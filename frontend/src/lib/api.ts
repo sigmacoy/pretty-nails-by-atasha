@@ -30,6 +30,8 @@ api.interceptors.response.use(
     // Store token from login/register response
     if (response.data?.token && typeof window !== 'undefined') {
       localStorage.setItem(TOKEN_KEY, response.data.token);
+      // Also set cookie for middleware access (HttpOnly not possible from JS, but readable by middleware)
+      document.cookie = `prettynails_token=${response.data.token}; path=/; max-age=${30 * 24 * 60 * 60}; SameSite=Lax`;
     }
     return response;
   },
@@ -53,6 +55,7 @@ api.interceptors.response.use(
 export const clearAuthToken = () => {
   if (typeof window !== 'undefined') {
     localStorage.removeItem(TOKEN_KEY);
+    document.cookie = 'prettynails_token=; path=/; max-age=0; SameSite=Lax';
   }
 };
 

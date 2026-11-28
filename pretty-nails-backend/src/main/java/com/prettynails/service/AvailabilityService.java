@@ -34,6 +34,12 @@ public class AvailabilityService {
                 .collect(Collectors.toList());
     }
 
+    public List<AvailabilityDto> getAllAvailability() {
+        return availabilityRepository.findAll().stream()
+                .map(this::mapToDto)
+                .collect(Collectors.toList());
+    }
+
     /**
      * Get available time slots for a specific date
      */

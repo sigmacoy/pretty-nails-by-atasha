@@ -81,16 +81,8 @@ export function LoginForm() {
     <div className="w-full max-w-[440px] mx-auto">
       {/* Studio Brand Header */}
       <div className="flex flex-col items-center text-center mb-8">
-        <Link
-          href="/"
-          className="inline-flex items-center justify-center mb-5 rounded-full focus-visible:outline-none focus:ring-1 focus:ring-rose-800/30 focus:border-rose-800/40 transition-transform duration-200 hover:scale-[1.03]"
-          aria-label="Pretty Nails by Atasha home"
-        >
-          <StudioMark size="lg" />
-        </Link>
-        <span className="text-[11px] uppercase tracking-[0.24em] text-rose-800 dark:text-rose-300 font-semibold mb-2">
-          Pretty Nails by Atasha · Cebu City
-        </span>
+
+
         <h1 className="text-2xl sm:text-3xl font-serif text-stone-900 dark:text-rose-50 font-normal tracking-tight">
           Client Sign In
         </h1>

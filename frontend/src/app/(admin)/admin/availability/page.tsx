@@ -103,7 +103,24 @@ export default function AdminAvailabilityPage() {
       enabled: true,
       deps: [],
       onError: (err) => {
-        addError(err.message || 'Failed to load availability schedule. Please try again.');
+        // Provide user-friendly error message, avoid exposing technical details
+        // Check for axios error with response status
+        const axiosErr = err as { response?: { status?: number }; message?: string };
+        const status = axiosErr.response?.status;
+        const message = err instanceof Error ? err.message : 'Unknown error';
+
+        // Check for common error patterns and provide friendly messages
+        if (message.includes('Network Error') || message.includes('ECONNREFUSED')) {
+          addError('Unable to connect to the server. Please ensure the backend is running.');
+        } else if (status === 401 || status === 403 || message.includes('401') || message.includes('403')) {
+          addError('Your session has expired. Please log in again.');
+        } else if (status === 404 || message.includes('404')) {
+          addError('Availability service not found. Please contact support.');
+        } else if (status === 500 || message.includes('500')) {
+          addError('Server error occurred. Please try again later.');
+        } else {
+          addError('Failed to load availability schedule. Please try again.');
+        }
       },
       onSuccess: () => {
         clearErrors();

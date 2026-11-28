@@ -37,6 +37,12 @@ public class AvailabilityController {
     }
 
     @PreAuthorize("hasRole('ADMIN')")
+    @GetMapping("/admin/availability")
+    public List<AvailabilityDto> getAllAvailability() {
+        return availabilityService.getAllAvailability();
+    }
+
+    @PreAuthorize("hasRole('ADMIN')")
     @PostMapping("/admin/availability")
     public ResponseEntity<AvailabilityDto> createAvailability(@Valid @RequestBody AvailabilityRequest request) {
         return ResponseEntity.ok(availabilityService.createAvailability(request));

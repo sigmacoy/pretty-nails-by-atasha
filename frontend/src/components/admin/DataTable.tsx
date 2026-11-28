@@ -1,6 +1,6 @@
 'use client';
 
-import { ReactNode, useState, useMemo } from 'react';
+import { ReactNode, useState, useMemo, useCallback, useRef } from 'react';
 import { Columns, ChevronDown, ChevronUp, Eye, EyeOff } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Badge } from '@/components/ui/Badge';
@@ -46,6 +46,135 @@ interface ColumnToggleState {
   [key: string]: boolean;
 }
 
+// Memoized row component to prevent re-renders when parent re-renders
+function TableRow<T>({
+  row,
+  rowIndex,
+  visibleColumns,
+  keyExtractor,
+  renderRowActions,
+  striped,
+  hoverable,
+}: {
+  row: T;
+  rowIndex: number;
+  visibleColumns: DataTableColumn<T>[];
+  keyExtractor: (row: T) => string;
+  renderRowActions?: (row: T) => ReactNode;
+  striped: boolean;
+  hoverable: boolean;
+}) {
+  return (
+    <tr
+      key={keyExtractor(row)}
+      className={cn(
+        'transition-colors',
+        striped && rowIndex % 2 === 0 && 'bg-stone-50/40 dark:bg-stone-900/20',
+        hoverable && 'hover:bg-stone-50/80 dark:hover:bg-stone-850/60'
+      )}
+    >
+      {visibleColumns.map((col) => (
+        <td
+          key={col.key}
+          className={cn('px-4 py-3 text-sm text-stone-800 dark:text-stone-200 tabular-nums', col.className)}
+        >
+          {col.render ? col.render(row, rowIndex) : String((row as Record<string, unknown>)[col.key] ?? '')}
+        </td>
+      ))}
+      {renderRowActions && (
+        <td className="px-4 py-3 text-right text-sm">
+          {renderRowActions(row)}
+        </td>
+      )}
+    </tr>
+  );
+}
+TableRow.displayName = 'TableRow';
+
+// Memoized mobile card component
+function MobileCard<T>({
+  row,
+  rowIndex,
+  visibleColumns,
+  keyExtractor,
+  renderMobileCard,
+  mobileCardTitleKey,
+  mobileCardSubtitleKey,
+  renderRowActions,
+}: {
+  row: T;
+  rowIndex: number;
+  visibleColumns: DataTableColumn<T>[];
+  keyExtractor: (row: T) => string;
+  renderMobileCard?: (row: T, visibleColumns: DataTableColumn<T>[]) => ReactNode;
+  mobileCardTitleKey?: string;
+  mobileCardSubtitleKey?: string;
+  renderRowActions?: (row: T) => ReactNode;
+}) {
+  const mobileVisibleColumns = useMemo(
+    () => visibleColumns.filter((c) => c.showOnMobile),
+    [visibleColumns]
+  );
+
+  return (
+    <div
+      key={keyExtractor(row)}
+      className="rounded-xl border border-rose-200/80 dark:border-rose-950/60 bg-white/80 dark:bg-[#1A0E15]/90 backdrop-blur-sm shadow-sm p-4 space-y-3"
+    >
+      {renderMobileCard ? (
+        renderMobileCard(row, mobileVisibleColumns)
+      ) : (
+        <>
+          {/* Card Header with Title/Subtitle */}
+          {(mobileCardTitleKey || mobileCardSubtitleKey) && (
+            <div className="flex items-start justify-between gap-2">
+              <div className="min-w-0 flex-1">
+                {mobileCardTitleKey && (
+                  <p className="font-medium text-sm text-stone-900 dark:text-rose-50 truncate">
+                    {String((row as Record<string, unknown>)[mobileCardTitleKey] ?? '')}
+                  </p>
+                )}
+                {mobileCardSubtitleKey && (
+                  <p className="text-xs text-stone-500 dark:text-stone-400 truncate mt-0.5">
+                    {String((row as Record<string, unknown>)[mobileCardSubtitleKey] ?? '')}
+                  </p>
+                )}
+              </div>
+              {renderRowActions && (
+                <div className="shrink-0">
+                  {renderRowActions(row)}
+                </div>
+              )}
+            </div>
+          )}
+
+          {/* Card Fields */}
+          <div className="space-y-2">
+            {mobileVisibleColumns.map((col) => (
+              <div key={col.key} className="flex items-start gap-3">
+                <span className="text-xs font-medium text-stone-500 dark:text-stone-400 shrink-0 w-24">
+                  {col.header}
+                </span>
+                <span className="text-sm text-stone-800 dark:text-stone-200 flex-1 min-w-0">
+                  {col.render ? col.render(row, rowIndex) : String((row as Record<string, unknown>)[col.key] ?? '')}
+                </span>
+              </div>
+            ))}
+          </div>
+
+          {/* Actions at bottom if not in header */}
+          {renderRowActions && !mobileCardTitleKey && !mobileCardSubtitleKey && (
+            <div className="pt-2 border-t border-rose-200/60 dark:border-rose-950/50 flex justify-end">
+              {renderRowActions(row)}
+            </div>
+          )}
+        </>
+      )}
+    </div>
+  );
+}
+MobileCard.displayName = 'MobileCard';
+
 export function DataTable<T>({
   columns,
   data,
@@ -62,14 +191,18 @@ export function DataTable<T>({
   mobileCardTitleKey,
   mobileCardSubtitleKey,
 }: DataTableProps<T>) {
+  // Initialize column visibility once based on columns prop
+  const initialVisibilityRef = useRef<ColumnToggleState | null>(null);
+  if (initialVisibilityRef.current === null) {
+    const initial: ColumnToggleState = {};
+    columns.forEach((col) => {
+      initial[col.key] = true;
+    });
+    initialVisibilityRef.current = initial;
+  }
+
   const [columnVisibility, setColumnVisibility] = useState<ColumnToggleState>(
-    useMemo(() => {
-      const initial: ColumnToggleState = {};
-      columns.forEach((col) => {
-        initial[col.key] = true;
-      });
-      return initial;
-    }, [columns])
+    initialVisibilityRef.current
   );
 
   const [isColumnMenuOpen, setIsColumnMenuOpen] = useState(false);
@@ -79,24 +212,60 @@ export function DataTable<T>({
     [columns, columnVisibility]
   );
 
-  const toggleColumn = (key: string) => {
+  const toggleColumn = useCallback((key: string) => {
     setColumnVisibility((prev) => ({ ...prev, [key]: !prev[key] }));
-  };
+  }, []);
 
-  const resetColumns = () => {
+  const resetColumns = useCallback(() => {
     setColumnVisibility(
       columns.reduce((acc, col) => ({ ...acc, [col.key]: true }), {})
     );
-  };
+  }, [columns]);
+
+  // Memoize the row renderer to prevent re-creation
+  const renderRow = useMemo(
+    // eslint-disable-next-line react/display-name
+    () => (row: T, rowIndex: number) => (
+      <TableRow
+        key={keyExtractor(row)}
+        row={row}
+        rowIndex={rowIndex}
+        visibleColumns={visibleColumns}
+        keyExtractor={keyExtractor}
+        renderRowActions={renderRowActions}
+        striped={striped}
+        hoverable={hoverable}
+      />
+    ),
+    [visibleColumns, keyExtractor, renderRowActions, striped, hoverable]
+  );
+
+  // Memoize the mobile card renderer
+  const renderMobileCardMemo = useMemo(
+    // eslint-disable-next-line react/display-name
+    () => (row: T, rowIndex: number) => (
+      <MobileCard
+        row={row}
+        rowIndex={rowIndex}
+        visibleColumns={visibleColumns}
+        keyExtractor={keyExtractor}
+        renderMobileCard={renderMobileCard}
+        mobileCardTitleKey={mobileCardTitleKey}
+        mobileCardSubtitleKey={mobileCardSubtitleKey}
+        renderRowActions={renderRowActions}
+      />
+    ),
+    [visibleColumns, keyExtractor, renderMobileCard, mobileCardTitleKey, mobileCardSubtitleKey, renderRowActions]
+  );
 
   // Loading state
   if (isLoading) {
     return (
-      <div className={cn('rounded-xl border border-stone-200/80 dark:border-stone-800/80 overflow-hidden bg-card', className)}>
+      <div className={cn('rounded-xl border border-rose-200/80 dark:border-rose-950/60 overflow-hidden bg-card', className)}>
         <div className="overflow-x-auto">
           <table className="w-full text-left">
             <thead>
-              <tr className="border-b border-stone-200/80 dark:border-stone-800/80 bg-stone-50/80 dark:bg-stone-900/60">
+              <tr className="border-b border-rose-200/80 dark:border-rose-950/60 bg-stone-50/80 dark:bg-stone-900/60">
                 {columns.map((col) => (
                   <th
                     key={col.key}
@@ -105,27 +274,27 @@ export function DataTable<T>({
                       col.headerClassName
                     )}
                   >
-                    <span className="h-4 bg-stone-200/50 dark:bg-stone-800/50 rounded animate-pulse inline-block" style={{ width: `${col.header.length * 8}px` }} />
+                    <span className="h-4 bg-rose-200/50 dark:bg-rose-950/50 rounded animate-pulse inline-block" style={{ width: `${col.header.length * 8}px` }} />
                   </th>
                 ))}
                 {renderRowActions && (
                   <th className="px-4 py-2.5 text-right text-xs font-medium text-stone-600 dark:text-stone-400">
-                    <span className="h-4 w-12 bg-stone-200/50 dark:bg-stone-800/50 rounded animate-pulse inline-block" />
+                    <span className="h-4 w-12 bg-rose-200/50 dark:bg-rose-950/50 rounded animate-pulse inline-block" />
                   </th>
                 )}
               </tr>
             </thead>
-            <tbody className="divide-y divide-stone-200/60 dark:divide-stone-800/60">
+            <tbody className="divide-y divide-rose-200/60 dark:divide-rose-950/60">
               {Array.from({ length: 5 }).map((_, i) => (
                 <tr key={i} className={cn(striped && i % 2 === 0 && 'bg-stone-50/40 dark:bg-stone-900/20')}>
                   {columns.map((col) => (
                     <td key={col.key} className={cn('px-4 py-3', col.className)}>
-                      <span className="h-4 w-24 bg-stone-200/50 dark:bg-stone-800/50 rounded animate-pulse inline-block" />
+                      <span className="h-4 w-24 bg-rose-200/50 dark:bg-rose-950/50 rounded animate-pulse inline-block" />
                     </td>
                   ))}
                   {renderRowActions && (
                     <td className="px-4 py-3 text-right">
-                      <span className="h-4 w-12 bg-stone-200/50 dark:bg-stone-800/50 rounded animate-pulse inline-block" />
+                      <span className="h-4 w-12 bg-rose-200/50 dark:bg-rose-950/50 rounded animate-pulse inline-block" />
                     </td>
                   )}
                 </tr>
@@ -137,10 +306,10 @@ export function DataTable<T>({
         <div className="md:hidden space-y-3 p-4">
           {Array.from({ length: 3 }).map((_, i) => (
             <div key={i} className="rounded-xl border border-rose-200/80 dark:border-rose-950/60 bg-white/80 dark:bg-[#1A0E15]/90 backdrop-blur-sm shadow-sm p-4 space-y-3 animate-pulse">
-              <div className="h-5 w-3/4 bg-stone-200/50 dark:bg-stone-800/50 rounded" />
-              <div className="h-4 w-1/2 bg-stone-200/50 dark:bg-stone-800/50 rounded" />
-              <div className="h-4 w-full bg-stone-200/50 dark:bg-stone-800/50 rounded" />
-              <div className="h-4 w-2/3 bg-stone-200/50 dark:bg-stone-800/50 rounded" />
+              <div className="h-5 w-3/4 bg-rose-200/50 dark:bg-rose-950/50 rounded" />
+              <div className="h-4 w-1/2 bg-rose-200/50 dark:bg-rose-950/50 rounded" />
+              <div className="h-4 w-full bg-rose-200/50 dark:bg-rose-950/50 rounded" />
+              <div className="h-4 w-2/3 bg-rose-200/50 dark:bg-rose-950/50 rounded" />
             </div>
           ))}
         </div>
@@ -259,30 +428,7 @@ export function DataTable<T>({
                 </tr>
               </thead>
               <tbody className="divide-y divide-stone-200/60 dark:divide-stone-800/60">
-                {data.map((row, rowIndex) => (
-                  <tr
-                    key={keyExtractor(row)}
-                    className={cn(
-                      'transition-colors',
-                      striped && rowIndex % 2 === 0 && 'bg-stone-50/40 dark:bg-stone-900/20',
-                      hoverable && 'hover:bg-stone-50/80 dark:hover:bg-stone-850/60'
-                    )}
-                  >
-                    {visibleColumns.map((col) => (
-                      <td
-                        key={col.key}
-                        className={cn('px-4 py-3 text-sm text-stone-800 dark:text-stone-200 tabular-nums', col.className)}
-                      >
-                        {col.render ? col.render(row, rowIndex) : String((row as Record<string, unknown>)[col.key] ?? '')}
-                      </td>
-                    ))}
-                    {renderRowActions && (
-                      <td className="px-4 py-3 text-right text-sm">
-                        {renderRowActions(row)}
-                      </td>
-                    )}
-                  </tr>
-                ))}
+                {data.map(renderRow)}
               </tbody>
             </table>
           </div>
@@ -291,64 +437,7 @@ export function DataTable<T>({
 
       {/* Mobile Card View */}
       <div className="md:hidden space-y-3">
-        {data.map((row, rowIndex) => (
-          <div
-            key={keyExtractor(row)}
-            className="rounded-xl border border-rose-200/80 dark:border-rose-950/60 bg-white/80 dark:bg-[#1A0E15]/90 backdrop-blur-sm shadow-sm p-4 space-y-3"
-          >
-            {renderMobileCard ? (
-              renderMobileCard(row, visibleColumns.filter((c) => c.showOnMobile))
-            ) : (
-              <>
-                {/* Card Header with Title/Subtitle */}
-                {(mobileCardTitleKey || mobileCardSubtitleKey) && (
-                  <div className="flex items-start justify-between gap-2">
-                    <div className="min-w-0 flex-1">
-                      {mobileCardTitleKey && (
-                        <p className="font-medium text-sm text-stone-900 dark:text-rose-50 truncate">
-                          {String((row as Record<string, unknown>)[mobileCardTitleKey] ?? '')}
-                        </p>
-                      )}
-                      {mobileCardSubtitleKey && (
-                        <p className="text-xs text-stone-500 dark:text-stone-400 truncate mt-0.5">
-                          {String((row as Record<string, unknown>)[mobileCardSubtitleKey] ?? '')}
-                        </p>
-                      )}
-                    </div>
-                    {renderRowActions && (
-                      <div className="shrink-0">
-                        {renderRowActions(row)}
-                      </div>
-                    )}
-                  </div>
-                )}
-
-                {/* Card Fields */}
-                <div className="space-y-2">
-                  {visibleColumns
-                    .filter((c) => c.showOnMobile)
-                    .map((col) => (
-                      <div key={col.key} className="flex items-start gap-3">
-                        <span className="text-xs font-medium text-stone-500 dark:text-stone-400 shrink-0 w-24">
-                          {col.header}
-                        </span>
-                        <span className="text-sm text-stone-800 dark:text-stone-200 flex-1 min-w-0">
-                          {col.render ? col.render(row, rowIndex) : String((row as Record<string, unknown>)[col.key] ?? '')}
-                        </span>
-                      </div>
-                    ))}
-                </div>
-
-                {/* Actions at bottom if not in header */}
-                {renderRowActions && !mobileCardTitleKey && !mobileCardSubtitleKey && (
-                  <div className="pt-2 border-t border-rose-200/60 dark:border-rose-950/50 flex justify-end">
-                    {renderRowActions(row)}
-                  </div>
-                )}
-              </>
-            )}
-          </div>
-        ))}
+        {data.map(renderMobileCardMemo)}
       </div>
     </div>
   );

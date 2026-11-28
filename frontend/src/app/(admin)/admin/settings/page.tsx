@@ -26,7 +26,7 @@ import { useAdminErrors } from '@/components/admin/AdminErrorBanner';
 const INITIAL_DEFAULTS: LoyaltySettingsDto = {
   stampsPerService: 1,
   stampsPerAmount: 0,
-  amountThreshold: 100000,
+  amountThreshold: 100000, // stored in centavos (1000 pesos = 100000 centavos)
   freeServiceReward: 'Free Gel Manicure',
   cardExpiryMonths: 12,
   loyaltyMaxStamps: 10,
@@ -344,19 +344,19 @@ export default function AdminSettingsPage() {
 
             <div className="space-y-3 pt-1">
               <Input
-                label="Amount threshold (centavos)"
+                label="Amount threshold (pesos)"
                 type="number"
-                value={formData.amountThreshold}
-                onChange={(e) => handleChange('amountThreshold', parseInt(e.target.value, 10) || 0)}
+                value={formData.amountThreshold / 100}
+                onChange={(e) => handleChange('amountThreshold', (parseFloat(e.target.value) || 0) * 100)}
                 min={0}
-                max={1000000}
-                step={1000}
-                helperText="Spending amount in centavos required to trigger additional bonus stamps"
+                max={10000}
+                step={100}
+                helperText="Spending amount in pesos required to trigger additional bonus stamps"
               />
 
               <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
                 <div className="text-xs text-stone-500 dark:text-stone-400 flex items-center gap-1.5 font-sans">
-                  <span>Equivalent threshold:</span>
+                  <span>Current threshold:</span>
                   <span className="font-mono font-medium text-stone-900 dark:text-rose-100 tabular-nums">
                     ₱{(formData.amountThreshold / 100).toLocaleString('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                   </span>

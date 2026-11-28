@@ -2,9 +2,10 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { LayoutDashboard, Scissors, Image, Calendar, Settings, Users, BarChart2, Award, Clock } from 'lucide-react';
+import { LayoutDashboard, Scissors, Image, Calendar, Settings, Users, BarChart2, Award, Clock, LogOut } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { StudioMark } from './Header';
+import { useAuth } from '@/lib/auth';
 
 const navigation = [
   { name: 'Dashboard', href: '/admin', icon: LayoutDashboard },
@@ -20,6 +21,11 @@ const navigation = [
 
 export function AdminSidebar({ isOpen, onClose }: { isOpen?: boolean; onClose?: () => void }) {
   const pathname = usePathname();
+  const { logout } = useAuth();
+
+  const handleLogout = async () => {
+    await logout();
+  };
 
   return (
     <aside className="fixed inset-y-0 left-0 z-40 w-60 bg-stone-50 dark:bg-[#0F0F10] border-r border-stone-200/80 dark:border-stone-800/80 flex flex-col">
@@ -61,6 +67,16 @@ export function AdminSidebar({ isOpen, onClose }: { isOpen?: boolean; onClose?: 
             </Link>
           );
         })}
+
+        {/* Logout button at bottom */}
+        <button
+          type="button"
+          onClick={handleLogout}
+          className="flex items-center gap-3 rounded-lg px-3 h-9 text-xs font-medium transition-colors w-full text-stone-600 dark:text-stone-400 hover:bg-stone-100 dark:hover:bg-stone-800/50 hover:text-rose-600 dark:hover:text-rose-400"
+        >
+          <LogOut className="h-4 w-4 stroke-[1.5] shrink-0 text-stone-500 dark:text-stone-400" aria-hidden="true" />
+          <span>Logout</span>
+        </button>
       </nav>
     </aside>
   );

@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useCallback, useMemo } from 'react';
 import { useQuery, useMutation } from '@/hooks/useApi';
 import { adminApi } from '@/lib/api';
 import { CustomerListDto } from '@/types';
@@ -24,8 +24,8 @@ export default function AdminCustomersPage() {
   const [blockedCustomers, setBlockedCustomers] = useState<Set<string>>(new Set());
   const [customerNicknames, setCustomerNicknames] = useState<Record<string, string>>({});
 
-  // Build API params with deps for useQuery
-  const params = { search: search || undefined };
+  // Build API params with deps for useQuery - memoized to prevent infinite re-fetching
+  const params = useMemo(() => ({ search: search || undefined }), [search]);
 
   const { data: customersData, isLoading, refetch } = useQuery(
     () => adminApi.getCustomers(search),
@@ -101,7 +101,7 @@ export default function AdminCustomersPage() {
     }
   );
 
-  const handleToggleBlock = (customer: CustomerListDto) => {
+  const handleToggleBlock = useCallback((customer: CustomerListDto) => {
     const isCurrentlyBlocked = blockedCustomers.has(customer.id) || customer.role === 'BLOCKED';
     if (isCurrentlyBlocked) {
       setBlockedCustomers((prev) => {
@@ -118,19 +118,19 @@ export default function AdminCustomersPage() {
       });
       blockMutation.mutate(customer.id);
     }
-  };
+  }, [blockedCustomers, blockMutation, unblockMutation]);
 
-  const handleOpenNoteModal = (customer: CustomerListDto) => {
+  const handleOpenNoteModal = useCallback((customer: CustomerListDto) => {
     setSelectedCustomer(customer);
     setNoteModalOpen(true);
-  };
+  }, []);
 
-  const handleCloseNoteModal = () => {
+  const handleCloseNoteModal = useCallback(() => {
     setNoteModalOpen(false);
     setSelectedCustomer(null);
-  };
+  }, []);
 
-  const handleSaveNoteSuccess = (customer: CustomerListDto, nickname?: string) => {
+  const handleSaveNoteSuccess = useCallback((customer: CustomerListDto, nickname?: string) => {
     if (nickname) {
       setCustomerNicknames((prev) => ({
         ...prev,
@@ -138,7 +138,7 @@ export default function AdminCustomersPage() {
       }));
     }
     refetch();
-  };
+  }, [refetch]);
 
   return (
     <div className="space-y-8 -m-4 sm:-m-6 lg:-m-8 p-6 sm:p-8 lg:p-10 min-h-screen bg-[#FFF0F3] dark:bg-[#160D12] text-foreground selection:bg-rose-200 selection:text-rose-950 transition-colors pb-16">
@@ -270,7 +270,7 @@ export default function AdminCustomersPage() {
       </div>
 
       {/* Directory Table Card */}
-      <div className="rounded-2xl border border-rose-200/80 dark:border-rose-950/60 bg-white/80 dark:bg-[#1A0E15]/90 backdrop-blur-sm shadow-[0_4px_24px_rgba(26,14,21,0.04)] overflow-hidden">
+      <div className="rounded-2xl border border-rose-200/80 dark:border-rose-800/50 bg-white dark:bg-[#1A0E15] shadow-sm dark:shadow-[0_4px_24px_rgba(0,0,0,0.3)] overflow-hidden">
         <CustomersTable
           customers={paginatedCustomers}
           isLoading={isLoading}

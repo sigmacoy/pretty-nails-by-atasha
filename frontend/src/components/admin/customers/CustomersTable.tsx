@@ -1,5 +1,6 @@
 'use client';
 
+import { useMemo } from 'react';
 import { DataTable, DataTableColumn } from '@/components/admin/DataTable';
 import { Pagination } from '@/components/ui/Table';
 import { Skeleton } from '@/components/ui/Skeleton';
@@ -39,11 +40,15 @@ export function CustomersTable({
   customerNicknames = {},
   emptyMessage = 'No customers found',
 }: CustomersTableProps) {
-  // Render Customer Name column
-  const renderCustomer = (row: CustomerListDto) => {
-    const isBlocked = blockedCustomerIds
-      ? blockedCustomerIds.has(row.id)
-      : row.role === 'BLOCKED';
+  const blockedSet = useMemo(
+    () => blockedCustomerIds ?? new Set<string>(),
+    [blockedCustomerIds?.size, ...Array.from(blockedCustomerIds ?? [])]
+  );
+
+  // Render Customer Name column - memoized to prevent re-renders
+  // eslint-disable-next-line react/display-name
+  const renderCustomer = useMemo(() => (row: CustomerListDto) => {
+    const isBlocked = blockedSet.has(row.id) || row.role === 'BLOCKED';
     const nickname = customerNicknames[row.id];
 
     return (
@@ -70,10 +75,11 @@ export function CustomersTable({
         </div>
       </div>
     );
-  };
+  }, [blockedSet, customerNicknames]);
 
   // Render Contact column
-  const renderContact = (row: CustomerListDto) => (
+  // eslint-disable-next-line react/display-name
+  const renderContact = useMemo(() => (row: CustomerListDto) => (
     <div className="space-y-0.5">
       <div className="flex items-center gap-1 text-xs text-stone-600 dark:text-stone-400 truncate max-w-[190px]">
         <Mail className="h-3 w-3 text-stone-400 shrink-0" strokeWidth={1.5} />
@@ -86,13 +92,12 @@ export function CustomersTable({
         </div>
       ) : null}
     </div>
-  );
+  ), []);
 
   // Render Status column
-  const renderStatus = (row: CustomerListDto) => {
-    const isBlocked = blockedCustomerIds
-      ? blockedCustomerIds.has(row.id)
-      : row.role === 'BLOCKED';
+  // eslint-disable-next-line react/display-name
+  const renderStatus = useMemo(() => (row: CustomerListDto) => {
+    const isBlocked = blockedSet.has(row.id) || row.role === 'BLOCKED';
 
     return isBlocked ? (
       <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-medium bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300 border border-rose-200/60 dark:border-rose-800/50 select-none">
@@ -105,33 +110,37 @@ export function CustomersTable({
         Active
       </span>
     );
-  };
+  }, [blockedSet]);
 
   // Render Visit Count column
-  const renderVisitCount = (row: CustomerListDto) => (
+  // eslint-disable-next-line react/display-name
+  const renderVisitCount = useMemo(() => (row: CustomerListDto) => (
     <span className="text-xs tabular-nums text-stone-800 dark:text-stone-200">
       <span className="font-semibold">{row.bookingCount ?? 0}</span>
       <span className="text-stone-400 dark:text-stone-500 ml-1">visits</span>
     </span>
-  );
+  ), []);
 
   // Render Loyalty Stamps column
-  const renderStamps = (row: CustomerListDto) => (
+  // eslint-disable-next-line react/display-name
+  const renderStamps = useMemo(() => (row: CustomerListDto) => (
     <span className="text-xs tabular-nums text-stone-800 dark:text-stone-200">
       <span className="font-semibold">{row.loyaltyStamps ?? 0}</span>
       <span className="text-stone-400 dark:text-stone-500 ml-1">stamps</span>
     </span>
-  );
+  ), []);
 
   // Render Registered Date column
-  const renderRegistered = (row: CustomerListDto) => (
+  // eslint-disable-next-line react/display-name
+  const renderRegistered = useMemo(() => (row: CustomerListDto) => (
     <span className="text-xs tabular-nums text-stone-500 dark:text-stone-400">
       {formatDateShort(row.createdAt)}
     </span>
-  );
+  ), []);
 
   // Render Actions column
-  const renderActions = (row: CustomerListDto) => (
+  // eslint-disable-next-line react/display-name
+  const renderActions = useMemo(() => (row: CustomerListDto) => (
     <div className="flex items-center justify-end gap-1">
       <Button
         variant="ghost"
@@ -148,11 +157,11 @@ export function CustomersTable({
           variant="ghost"
           size="icon"
           onClick={() => onToggleBlock(row)}
-          title={blockedCustomerIds?.has(row.id) || row.role === 'BLOCKED' ? 'Unblock customer' : 'Block customer'}
+          title={blockedSet.has(row.id) || row.role === 'BLOCKED' ? 'Unblock customer' : 'Block customer'}
           className="h-7 w-7 text-stone-400 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-rose-50/50 dark:hover:bg-rose-950/20 rounded-md"
-          aria-label={(blockedCustomerIds?.has(row.id) || row.role === 'BLOCKED') ? `Unblock ${row.name}` : `Block ${row.name}`}
+          aria-label={(blockedSet.has(row.id) || row.role === 'BLOCKED') ? `Unblock ${row.name}` : `Block ${row.name}`}
         >
-          {(blockedCustomerIds?.has(row.id) || row.role === 'BLOCKED') ? (
+          {(blockedSet.has(row.id) || row.role === 'BLOCKED') ? (
             <CheckCircle className="h-3.5 w-3.5 text-stone-500" strokeWidth={1.5} />
           ) : (
             <Ban className="h-3.5 w-3.5" strokeWidth={1.5} />
@@ -160,13 +169,12 @@ export function CustomersTable({
         </Button>
       )}
     </div>
-  );
+  ), [blockedSet, onAddNote, onToggleBlock]);
 
   // Mobile card render
-  const renderMobileCard = (row: CustomerListDto) => {
-    const isBlocked = blockedCustomerIds
-      ? blockedCustomerIds.has(row.id)
-      : row.role === 'BLOCKED';
+  // eslint-disable-next-line react/display-name
+  const renderMobileCard = useMemo(() => (row: CustomerListDto) => {
+    const isBlocked = blockedSet.has(row.id) || row.role === 'BLOCKED';
     const nickname = customerNicknames[row.id];
 
     return (
@@ -285,9 +293,9 @@ export function CustomersTable({
         </div>
       </div>
     );
-  };
+  }, [blockedSet, customerNicknames, onAddNote, onToggleBlock]);
 
-  const columns: DataTableColumn<CustomerListDto>[] = [
+  const columns = useMemo<DataTableColumn<CustomerListDto>[]>(() => [
     {
       key: 'customer',
       header: 'Customer',
@@ -334,14 +342,16 @@ export function CustomersTable({
       showOnMobile: true,
       hidePriority: 5,
     },
-  ];
+  ], [renderCustomer, renderContact, renderStatus, renderVisitCount, renderStamps, renderRegistered]);
+
+  const keyExtractor = useMemo(() => (row: CustomerListDto) => row.id, []);
 
   return (
     <div className="space-y-4">
       <DataTable
         columns={columns}
         data={customers}
-        keyExtractor={(row) => row.id}
+        keyExtractor={keyExtractor}
         isLoading={isLoading}
         emptyMessage={emptyMessage}
         renderRowActions={renderActions}

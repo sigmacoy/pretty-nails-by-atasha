@@ -42,11 +42,16 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     mountedRef.current = true;
     // Check if token exists in localStorage before calling me()
-    if (typeof window !== 'undefined' && localStorage.getItem('prettynails_token')) {
-      refreshUser();
-    } else {
-      if (mountedRef.current) {
-        setIsLoading(false);
+    if (typeof window !== 'undefined') {
+      const token = localStorage.getItem('prettynails_token');
+      if (token) {
+        // Sync token to cookie for middleware access
+        document.cookie = `prettynails_token=${token}; path=/; max-age=${30 * 24 * 60 * 60}; SameSite=Lax`;
+        refreshUser();
+      } else {
+        if (mountedRef.current) {
+          setIsLoading(false);
+        }
       }
     }
     return () => {
@@ -66,6 +71,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
     setUserState(null);
     clearAuthToken();
+    // Redirect to landing page after logout
+    if (typeof window !== 'undefined') {
+      window.location.href = '/';
+    }
   }, []);
 
   const value = useMemo<AuthContextType>(() => ({

@@ -1,0 +1,10 @@
+{
+  "name": "Pretty Nails",
+  "short_name": "Pretty Nails",
+  "description": "Nail salon booking and management system",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FFF0F3",
+  "theme_color": "#BE185D",
+  "orientation": "portrait-primary"
+}

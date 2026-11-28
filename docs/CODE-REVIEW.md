@@ -194,4 +194,4 @@ Medium/Low findings (567 items) remain largely unaddressed — these are code qu
 4. **DTO Validation Completion** (`@NotNull` + `@Min`, `@Pattern` on dates, URI scheme validation)
 5. **Entity Indexes/FKs** (missing indexes, `REDEEM` vs `REWARD_REDEMPTION` mismatch)
 6. **Test Coverage** (missing integration/unit tests, flaky time tests)
-7. **Keep admin account hardcoded for email and password both "admin"**
+7. **Keep admin account hardcoded for email and password both "admin"** (NO NEED TO FIX THIS, THIS IS IMPLEMENTED ALREADY)
