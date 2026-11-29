@@ -23,9 +23,12 @@ public class GalleryController {
     @GetMapping("/gallery")
     public ResponseEntity<List<GalleryDto>> getPublicGallery(
             @RequestParam(required = false) String search,
-            @RequestParam(required = false) String category
+            @RequestParam(required = false) String category,
+            @RequestParam(required = false) String style,
+            @RequestParam(required = false) String color,
+            @RequestParam(required = false) String shape
     ) {
-        List<GalleryDto> gallery = galleryService.getPublicGallery(search, category);
+        List<GalleryDto> gallery = galleryService.getPublicGallery(search, category, style, color, shape);
         return ResponseEntity.ok(gallery);
     }
 
@@ -34,14 +37,29 @@ public class GalleryController {
         return ResponseEntity.ok(galleryService.getGalleryById(id));
     }
 
+    @PostMapping("/gallery/{id}/favorite")
+    public ResponseEntity<FavoriteResponse> toggleFavorite(@PathVariable String id) {
+        FavoriteResponse response = galleryService.toggleFavorite(id);
+        return ResponseEntity.ok(response);
+    }
+
+    @GetMapping("/gallery/favorites")
+    public ResponseEntity<List<String>> getUserFavorites() {
+        List<String> favoriteIds = galleryService.getUserFavoriteGalleryIds();
+        return ResponseEntity.ok(favoriteIds);
+    }
+
     @GetMapping("/admin/gallery")
     @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<AdminGalleryPageResponse> getAdminGallery(
             @RequestParam(required = false) String search,
             @RequestParam(required = false) String category,
+            @RequestParam(required = false) String style,
+            @RequestParam(required = false) String color,
+            @RequestParam(required = false) String shape,
             @PageableDefault(size = 20) Pageable pageable
     ) {
-        Page<GalleryDto> page = galleryService.getAdminGallery(search, category, pageable);
+        Page<GalleryDto> page = galleryService.getAdminGallery(search, category, style, color, shape, pageable);
         AdminGalleryPageResponse response = AdminGalleryPageResponse.builder()
                 .content(page.getContent())
                 .number(page.getNumber())

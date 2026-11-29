@@ -15,12 +15,18 @@ public interface GalleryRepository extends JpaRepository<Gallery, String> {
     @Query("SELECT g FROM Gallery g WHERE g.isActive = true " +
             "AND (:search IS NULL OR LOWER(g.title) LIKE LOWER(CONCAT('%', CAST(:search AS string), '%')) OR LOWER(g.description) LIKE LOWER(CONCAT('%', CAST(:search AS string), '%'))) " +
             "AND (:category IS NULL OR g.category = :category) " +
+            "AND (:style IS NULL OR g.style = :style) " +
+            "AND (:color IS NULL OR g.color = :color) " +
+            "AND (:shape IS NULL OR g.shape = :shape) " +
             "ORDER BY g.createdAt DESC")
-    List<Gallery> searchActive(String search, String category);
+    List<Gallery> searchActive(String search, String category, String style, String color, String shape);
 
     @Query("SELECT g FROM Gallery g WHERE g.isActive = true " +
             "AND (:search IS NULL OR LOWER(g.title) LIKE LOWER(CONCAT('%', CAST(:search AS string), '%')) OR LOWER(g.description) LIKE LOWER(CONCAT('%', CAST(:search AS string), '%'))) " +
             "AND (:category IS NULL OR g.category = :category) " +
+            "AND (:style IS NULL OR g.style = :style) " +
+            "AND (:color IS NULL OR g.color = :color) " +
+            "AND (:shape IS NULL OR g.shape = :shape) " +
             "ORDER BY g.createdAt DESC")
-    Page<Gallery> searchActive(String search, String category, Pageable pageable);
+    Page<Gallery> searchActive(String search, String category, String style, String color, String shape, Pageable pageable);
 }

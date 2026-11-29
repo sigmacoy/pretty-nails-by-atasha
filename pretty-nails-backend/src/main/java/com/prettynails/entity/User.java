@@ -21,7 +21,7 @@ import java.util.List;
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
-@ToString(exclude = {"password", "accounts", "sessions", "bookings", "loyaltyCard", "notes", "adminNotes", "payments"})
+@ToString(exclude = {"password", "accounts", "sessions", "bookings", "loyaltyCard", "notes", "adminNotes", "payments", "galleryFavorites"})
 public class User implements UserDetails {
 
     @Id
@@ -131,6 +131,11 @@ public class User implements UserDetails {
     @Builder.Default
     @JsonIgnore
     private List<Payment> payments = new ArrayList<>();
+
+    @OneToMany(mappedBy = "user", cascade = {CascadeType.PERSIST, CascadeType.MERGE}, orphanRemoval = false)
+    @Builder.Default
+    @JsonIgnore
+    private List<GalleryFavorite> galleryFavorites = new ArrayList<>();
 
     @Override
     @JsonIgnore

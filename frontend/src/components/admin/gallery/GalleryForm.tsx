@@ -27,6 +27,46 @@ export const STUDIO_CATEGORIES = [
   { value: 'PEDICURE', label: 'Dry Cuticle Hygiene Care' },
 ] as const;
 
+export const STYLE_OPTIONS = [
+  { value: 'minimal', label: 'Minimal' },
+  { value: 'french', label: 'French' },
+  { value: 'chrome', label: 'Chrome' },
+  { value: 'marble', label: 'Marble' },
+  { value: 'velvet', label: 'Velvet' },
+  { value: 'glitter', label: 'Glitter' },
+  { value: 'ombre', label: 'Ombre' },
+  { value: 'matte', label: 'Matte' },
+  { value: 'cat_eye', label: 'Cat Eye' },
+  { value: 'aura', label: 'Aura' },
+] as const;
+
+export const COLOR_OPTIONS = [
+  { value: 'red', label: 'Red' },
+  { value: 'pink', label: 'Pink' },
+  { value: 'nude', label: 'Nude' },
+  { value: 'white', label: 'White' },
+  { value: 'black', label: 'Black' },
+  { value: 'blue', label: 'Blue' },
+  { value: 'purple', label: 'Purple' },
+  { value: 'green', label: 'Green' },
+  { value: 'yellow', label: 'Yellow' },
+  { value: 'orange', label: 'Orange' },
+  { value: 'brown', label: 'Brown' },
+  { value: 'silver', label: 'Silver' },
+  { value: 'gold', label: 'Gold' },
+] as const;
+
+export const SHAPE_OPTIONS = [
+  { value: 'almond', label: 'Almond' },
+  { value: 'coffin', label: 'Coffin' },
+  { value: 'stiletto', label: 'Stiletto' },
+  { value: 'square', label: 'Square' },
+  { value: 'round', label: 'Round' },
+  { value: 'ballerina', label: 'Ballerina' },
+  { value: 'squoval', label: 'Squoval' },
+  { value: 'lipstick', label: 'Lipstick' },
+] as const;
+
 export const ATELIER_CATEGORIES = STUDIO_CATEGORIES;
 
 export function GalleryForm({
@@ -41,6 +81,9 @@ export function GalleryForm({
     description: '',
     imageUrl: '',
     category: '',
+    style: '',
+    color: '',
+    shape: '',
     isActive: true,
   });
   const [errors, setErrors] = useState<Partial<GalleryRequest>>({});
@@ -56,6 +99,9 @@ export function GalleryForm({
           description: initialData.description || '',
           imageUrl: initialData.imageUrl,
           category: initialData.category || '',
+          style: initialData.style || '',
+          color: initialData.color || '',
+          shape: initialData.shape || '',
           isActive: initialData.isActive,
         });
         setImagePreview(initialData.imageUrl);
@@ -66,6 +112,9 @@ export function GalleryForm({
           description: '',
           imageUrl: '',
           category: 'GEL',
+          style: '',
+          color: '',
+          shape: '',
           isActive: true,
         });
         setImagePreview(null);
@@ -195,6 +244,96 @@ export function GalleryForm({
               <span>{errors.category}</span>
             </p>
           )}
+        </div>
+
+        {/* Style, Color, Shape Tags */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div>
+            <label className="block text-xs font-semibold uppercase tracking-wider text-rose-800 dark:text-rose-300 mb-2">
+              Style
+            </label>
+            <div className="flex flex-wrap gap-2 max-h-40 overflow-y-auto">
+              {STYLE_OPTIONS.map((opt) => {
+                const isSelected = formData.style === opt.value;
+                return (
+                  <button
+                    key={opt.value}
+                    type="button"
+                    onClick={() => {
+                      setFormData((prev) => ({ ...prev, style: opt.value }));
+                      if (errors.style) setErrors((prev) => ({ ...prev, style: undefined }));
+                    }}
+                    className={cn(
+                      'inline-flex items-center px-3 py-1.5 rounded-full text-xs font-medium transition-all duration-150',
+                      isSelected
+                        ? 'bg-rose-900 text-white border border-rose-800 shadow-sm'
+                        : 'bg-white/80 dark:bg-stone-900/80 text-stone-700 dark:text-rose-200 border border-rose-200/80 dark:border-rose-900/60 hover:bg-rose-50 dark:hover:bg-rose-950/50'
+                    )}
+                  >
+                    <span>{opt.label}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          <div>
+            <label className="block text-xs font-semibold uppercase tracking-wider text-rose-800 dark:text-rose-300 mb-2">
+              Color
+            </label>
+            <div className="flex flex-wrap gap-2 max-h-40 overflow-y-auto">
+              {COLOR_OPTIONS.map((opt) => {
+                const isSelected = formData.color === opt.value;
+                return (
+                  <button
+                    key={opt.value}
+                    type="button"
+                    onClick={() => {
+                      setFormData((prev) => ({ ...prev, color: opt.value }));
+                      if (errors.color) setErrors((prev) => ({ ...prev, color: undefined }));
+                    }}
+                    className={cn(
+                      'inline-flex items-center px-3 py-1.5 rounded-full text-xs font-medium transition-all duration-150',
+                      isSelected
+                        ? 'bg-rose-900 text-white border border-rose-800 shadow-sm'
+                        : 'bg-white/80 dark:bg-stone-900/80 text-stone-700 dark:text-rose-200 border border-rose-200/80 dark:border-rose-900/60 hover:bg-rose-50 dark:hover:bg-rose-950/50'
+                    )}
+                  >
+                    <span>{opt.label}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          <div>
+            <label className="block text-xs font-semibold uppercase tracking-wider text-rose-800 dark:text-rose-300 mb-2">
+              Shape
+            </label>
+            <div className="flex flex-wrap gap-2 max-h-40 overflow-y-auto">
+              {SHAPE_OPTIONS.map((opt) => {
+                const isSelected = formData.shape === opt.value;
+                return (
+                  <button
+                    key={opt.value}
+                    type="button"
+                    onClick={() => {
+                      setFormData((prev) => ({ ...prev, shape: opt.value }));
+                      if (errors.shape) setErrors((prev) => ({ ...prev, shape: undefined }));
+                    }}
+                    className={cn(
+                      'inline-flex items-center px-3 py-1.5 rounded-full text-xs font-medium transition-all duration-150',
+                      isSelected
+                        ? 'bg-rose-900 text-white border border-rose-800 shadow-sm'
+                        : 'bg-white/80 dark:bg-stone-900/80 text-stone-700 dark:text-rose-200 border border-rose-200/80 dark:border-rose-900/60 hover:bg-rose-50 dark:hover:bg-rose-950/50'
+                    )}
+                  >
+                    <span>{opt.label}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
         </div>
 
         {/* Photo Upload Zone: Editorial Framed Card */}

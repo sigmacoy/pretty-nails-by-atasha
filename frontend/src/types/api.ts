@@ -177,6 +177,9 @@ export interface GalleryDto {
   description?: string;
   imageUrl: string;
   category?: string;
+  style?: string;
+  color?: string;
+  shape?: string;
   isActive: boolean;
   createdAt: string;
   updatedAt: string;
@@ -187,6 +190,9 @@ export interface GalleryRequest {
   description?: string;
   imageUrl: string;
   category?: string;
+  style?: string;
+  color?: string;
+  shape?: string;
   isActive: boolean;
 }
 
@@ -199,6 +205,12 @@ export interface AdminGalleryPage {
   number: number;
   first: boolean;
   last: boolean;
+}
+
+export interface FavoriteResponse {
+  galleryId: string;
+  isFavorited: boolean;
+  message: string;
 }
 
 // ---------- Loyalty ----------

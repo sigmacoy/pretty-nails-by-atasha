@@ -136,11 +136,17 @@ export const bookingsApi = {
 
 // Gallery API
 export const galleryApi = {
-  getPublic: (params?: { search?: string; category?: string }) =>
+  getPublic: (params?: { search?: string; category?: string; style?: string; color?: string; shape?: string }) =>
     api.get<import('@/types').GalleryDto[]>('/gallery', { params }),
 
+  // Favorites
+  toggleFavorite: (id: string) =>
+    api.post<import('@/types').FavoriteResponse>(`/gallery/${id}/favorite`),
+  getFavorites: () =>
+    api.get<string[]>('/gallery/favorites'),
+
   // Admin
-  getAdmin: (params?: { search?: string; category?: string; page?: number; size?: number }) =>
+  getAdmin: (params?: { search?: string; category?: string; style?: string; color?: string; shape?: string; page?: number; size?: number }) =>
     api.get<import('@/types').GalleryDto[] | import('@/types').AdminGalleryPage>('/admin/gallery', { params }),
   create: (data: import('@/types').GalleryRequest) =>
     api.post<import('@/types').GalleryDto>('/admin/gallery', data),

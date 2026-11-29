@@ -1,16 +1,17 @@
 'use client';
 
-import { useState, useEffect, useMemo } from 'react';
+import { useState, useEffect, useMemo, useCallback } from 'react';
 import Link from 'next/link';
-import { Search, Eye, Check } from 'lucide-react';
-import { useQuery } from '@/hooks/useApi';
+import { Search, Eye, Check, Heart, Loader2, X } from 'lucide-react';
+import { useQuery, useMutation } from '@/hooks/useApi';
 import { galleryApi } from '@/lib/api';
-import { GalleryDto } from '@/types';
+import { GalleryDto, FavoriteResponse } from '@/types';
 import { Button } from '@/components/ui';
 import { Input } from '@/components/ui/Input';
 import { Modal } from '@/components/ui/Modal';
 import { Skeleton } from '@/components/ui/Skeleton';
 import { cn } from '@/lib/utils';
+import { toast } from 'sonner';
 
 interface CategoryOption {
   value: string;
@@ -23,6 +24,49 @@ const GALLERY_CATEGORIES: CategoryOption[] = [
   { value: 'EXTENSION', label: 'Soft Gel Extensions' },
   { value: 'PEDICURE', label: 'Luxe Pedicure' },
   { value: 'NAIL_ART', label: 'Bespoke Nail Art' },
+];
+
+const STYLE_FILTERS: CategoryOption[] = [
+  { value: '', label: 'All styles' },
+  { value: 'minimal', label: 'Minimal' },
+  { value: 'french', label: 'French' },
+  { value: 'chrome', label: 'Chrome' },
+  { value: 'marble', label: 'Marble' },
+  { value: 'velvet', label: 'Velvet' },
+  { value: 'glitter', label: 'Glitter' },
+  { value: 'ombre', label: 'Ombre' },
+  { value: 'matte', label: 'Matte' },
+  { value: 'cat_eye', label: 'Cat Eye' },
+  { value: 'aura', label: 'Aura' },
+];
+
+const COLOR_FILTERS: CategoryOption[] = [
+  { value: '', label: 'All colors' },
+  { value: 'red', label: 'Red' },
+  { value: 'pink', label: 'Pink' },
+  { value: 'nude', label: 'Nude' },
+  { value: 'white', label: 'White' },
+  { value: 'black', label: 'Black' },
+  { value: 'blue', label: 'Blue' },
+  { value: 'purple', label: 'Purple' },
+  { value: 'green', label: 'Green' },
+  { value: 'yellow', label: 'Yellow' },
+  { value: 'orange', label: 'Orange' },
+  { value: 'brown', label: 'Brown' },
+  { value: 'silver', label: 'Silver' },
+  { value: 'gold', label: 'Gold' },
+];
+
+const SHAPE_FILTERS: CategoryOption[] = [
+  { value: '', label: 'All shapes' },
+  { value: 'almond', label: 'Almond' },
+  { value: 'coffin', label: 'Coffin' },
+  { value: 'stiletto', label: 'Stiletto' },
+  { value: 'square', label: 'Square' },
+  { value: 'round', label: 'Round' },
+  { value: 'ballerina', label: 'Ballerina' },
+  { value: 'squoval', label: 'Squoval' },
+  { value: 'lipstick', label: 'Lipstick' },
 ];
 
 function formatCategory(category?: string): string {
@@ -49,6 +93,11 @@ function formatCategory(category?: string): string {
     default:
       return category.charAt(0) + category.slice(1).toLowerCase().replace(/_/g, ' ');
   }
+}
+
+function formatFilterValue(value?: string): string {
+  if (!value) return '';
+  return value.charAt(0).toUpperCase() + value.slice(1).replace(/_/g, ' ');
 }
 
 // Curated studio lookbook fallback photography (sample2.jpg to sample7.jpg, omitting hero sample1.jpg)
@@ -118,8 +167,13 @@ const localGalleryFallback: GalleryDto[] = [
 export default function GalleryPage() {
   const [search, setSearch] = useState('');
   const [category, setCategory] = useState('');
+  const [style, setStyle] = useState('');
+  const [color, setColor] = useState('');
+  const [shape, setShape] = useState('');
   const [selectedImage, setSelectedImage] = useState<GalleryDto | null>(null);
   const [debouncedSearch, setDebouncedSearch] = useState('');
+  const [favoriteIds, setFavoriteIds] = useState<string[]>([]);
+  const [isLoadingFavorites, setIsLoadingFavorites] = useState(false);
 
   // Debounced search with 300ms timing
   useEffect(() => {
@@ -129,10 +183,60 @@ export default function GalleryPage() {
     return () => clearTimeout(timer);
   }, [search]);
 
+  // Load user favorites on mount
+  useEffect(() => {
+    const loadFavorites = async () => {
+      try {
+        setIsLoadingFavorites(true);
+        const response = await galleryApi.getFavorites();
+        if (response.data) {
+          setFavoriteIds(response.data);
+        }
+      } catch (error) {
+        // User might not be logged in, ignore
+        console.log('Favorites not loaded:', error);
+      } finally {
+        setIsLoadingFavorites(false);
+      }
+    };
+    loadFavorites();
+  }, []);
+
   const { data: galleryData, isLoading } = useQuery(
-    () => galleryApi.getPublic({ search: debouncedSearch, category: category || undefined }),
-    { enabled: true, deps: [debouncedSearch, category] }
+    () => galleryApi.getPublic({
+      search: debouncedSearch,
+      category: category || undefined,
+      style: style || undefined,
+      color: color || undefined,
+      shape: shape || undefined,
+    }),
+    { enabled: true, deps: [debouncedSearch, category, style, color, shape] }
   );
+
+  // Toggle favorite mutation
+  const { mutate: toggleFavorite } = useMutation(
+    (galleryId: string) => galleryApi.toggleFavorite(galleryId),
+    {
+      onSuccess: (response) => {
+        if (response.data?.isFavorited) {
+          setFavoriteIds((prev) => [...prev, response.data.galleryId]);
+          toast.success(response.data.message || 'Added to favorites');
+        } else {
+          setFavoriteIds((prev) => prev.filter((id) => id !== response.data.galleryId));
+          toast.success(response.data.message || 'Removed from favorites');
+        }
+      },
+      onError: (error) => {
+        toast.error(error.message || 'Failed to update favorite');
+      },
+    }
+  );
+
+  const handleFavoriteClick = (e: React.MouseEvent, galleryId: string) => {
+    e.stopPropagation();
+    e.preventDefault();
+    toggleFavorite(galleryId);
+  };
 
   // Strict deduplication of lookbook items by imageUrl with curated local fallbacks
   const gallery = useMemo(() => {
@@ -168,20 +272,76 @@ export default function GalleryPage() {
         (category === 'NAIL_ART' && (item.category === 'NAIL_ART' || item.category === 'BESPOKE ART')) ||
         (category === 'GEL' && (item.category === 'GEL' || item.category === 'STRUCTURED BIAB' || item.category === 'CAT-EYE FINISH'));
 
+      const matchesStyle = !style || item.style?.toLowerCase() === style.toLowerCase();
+      const matchesColor = !color || item.color?.toLowerCase() === color.toLowerCase();
+      const matchesShape = !shape || item.shape?.toLowerCase() === shape.toLowerCase();
+
       const matchesSearch = !debouncedSearch ||
         item.title.toLowerCase().includes(debouncedSearch.toLowerCase()) ||
         (item.description && item.description.toLowerCase().includes(debouncedSearch.toLowerCase()));
 
-      return matchesCategory && matchesSearch;
+      return matchesCategory && matchesStyle && matchesColor && matchesShape && matchesSearch;
     });
-  }, [galleryData?.data, category, debouncedSearch]);
+  }, [galleryData?.data, category, style, color, shape, debouncedSearch]);
 
-  const hasFilters = Boolean(search || category);
+  const hasFilters = Boolean(search || category || style || color || shape);
 
   const handleClearFilters = () => {
     setSearch('');
     setCategory('');
+    setStyle('');
+    setColor('');
+    setShape('');
     setDebouncedSearch('');
+  };
+
+  const renderFilterChips = () => {
+    const chips: React.ReactNode[] = [];
+    if (category) {
+      const cat = GALLERY_CATEGORIES.find((c) => c.value === category);
+      chips.push(
+        <span key={`cat-${category}`} className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs bg-rose-100 dark:bg-rose-900/50 text-rose-800 dark:text-rose-200 border border-rose-200 dark:border-rose-800">
+          {cat?.label || category}
+          <button onClick={() => setCategory('')} className="hover:text-rose-600 dark:hover:text-rose-400"><X className="w-3 h-3" /></button>
+        </span>
+      );
+    }
+    if (style) {
+      const s = STYLE_FILTERS.find((c) => c.value === style);
+      chips.push(
+        <span key={`style-${style}`} className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs bg-blue-100 dark:bg-blue-900/50 text-blue-800 dark:text-blue-200 border border-blue-200 dark:border-blue-800">
+          Style: {s?.label || style}
+          <button onClick={() => setStyle('')} className="hover:text-blue-600 dark:hover:text-blue-400"><X className="w-3 h-3" /></button>
+        </span>
+      );
+    }
+    if (color) {
+      const c = COLOR_FILTERS.find((f) => f.value === color);
+      chips.push(
+        <span key={`color-${color}`} className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs bg-purple-100 dark:bg-purple-900/50 text-purple-800 dark:text-purple-200 border border-purple-200 dark:border-purple-800">
+          Color: {c?.label || color}
+          <button onClick={() => setColor('')} className="hover:text-purple-600 dark:hover:text-purple-400"><X className="w-3 h-3" /></button>
+        </span>
+      );
+    }
+    if (shape) {
+      const s = SHAPE_FILTERS.find((f) => f.value === shape);
+      chips.push(
+        <span key={`shape-${shape}`} className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs bg-green-100 dark:bg-green-900/50 text-green-800 dark:text-green-200 border border-green-200 dark:border-green-800">
+          Shape: {s?.label || shape}
+          <button onClick={() => setShape('')} className="hover:text-green-600 dark:hover:text-green-400"><X className="w-3 h-3" /></button>
+        </span>
+      );
+    }
+    if (search) {
+      chips.push(
+        <span key={`search-${search}`} className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs bg-stone-100 dark:bg-stone-800 text-stone-800 dark:text-stone-200 border border-stone-200 dark:border-stone-700">
+          Search: "{search}"
+          <button onClick={() => { setSearch(''); setDebouncedSearch(''); }} className="hover:text-stone-600 dark:hover:text-stone-400"><X className="w-3 h-3" /></button>
+        </span>
+      );
+    }
+    return chips;
   };
 
   return (
@@ -223,6 +383,40 @@ export default function GalleryPage() {
             })}
           </div>
 
+          {/* Style, Color, Shape Filter Dropdowns */}
+          <div className="flex flex-wrap items-center gap-2 w-full md:w-auto shrink-0">
+            <select
+              value={style}
+              onChange={(e) => setStyle(e.target.value)}
+              className="h-11 px-4 text-xs sm:text-sm bg-white/90 dark:bg-stone-900/90 border-rose-200/80 dark:border-rose-950/60 rounded-full focus:outline-none focus:ring-1 focus:ring-rose-800/30 focus:border-rose-800/40 appearance-none cursor-pointer"
+              aria-label="Filter by style"
+            >
+              {STYLE_FILTERS.map((opt) => (
+                <option key={opt.value} value={opt.value}>{opt.label}</option>
+              ))}
+            </select>
+            <select
+              value={color}
+              onChange={(e) => setColor(e.target.value)}
+              className="h-11 px-4 text-xs sm:text-sm bg-white/90 dark:bg-stone-900/90 border-rose-200/80 dark:border-rose-950/60 rounded-full focus:outline-none focus:ring-1 focus:ring-rose-800/30 focus:border-rose-800/40 appearance-none cursor-pointer"
+              aria-label="Filter by color"
+            >
+              {COLOR_FILTERS.map((opt) => (
+                <option key={opt.value} value={opt.value}>{opt.label}</option>
+              ))}
+            </select>
+            <select
+              value={shape}
+              onChange={(e) => setShape(e.target.value)}
+              className="h-11 px-4 text-xs sm:text-sm bg-white/90 dark:bg-stone-900/90 border-rose-200/80 dark:border-rose-950/60 rounded-full focus:outline-none focus:ring-1 focus:ring-rose-800/30 focus:border-rose-800/40 appearance-none cursor-pointer"
+              aria-label="Filter by shape"
+            >
+              {SHAPE_FILTERS.map((opt) => (
+                <option key={opt.value} value={opt.value}>{opt.label}</option>
+              ))}
+            </select>
+          </div>
+
           {/* Search input */}
           <div className="flex items-center gap-2 w-full md:w-80 shrink-0">
             <div className="relative flex-1">
@@ -248,13 +442,21 @@ export default function GalleryPage() {
                 size="sm"
                 onClick={handleClearFilters}
                 className="h-11 px-4 text-xs text-stone-500 hover:text-stone-900 dark:hover:text-stone-100 rounded-full shrink-0 border border-rose-200/80 dark:border-rose-950/60"
-                title="Clear search and category filters"
+                title="Clear all filters"
               >
                 <span>Reset</span>
               </Button>
             )}
           </div>
         </div>
+
+        {/* Active Filter Chips */}
+        {hasFilters && (
+          <div className="flex flex-wrap items-center gap-2 mb-6 p-3 rounded-xl bg-white/60 dark:bg-[#1A0E15]/60 border border-rose-200/50 dark:border-rose-950/50">
+            <span className="text-xs font-medium text-stone-600 dark:text-stone-400 mr-2">Active filters:</span>
+            {renderFilterChips()}
+          </div>
+        )}
 
         {/* Gallery Grid */}
         {isLoading ? (
@@ -295,6 +497,8 @@ export default function GalleryPage() {
                 key={item.id}
                 item={item}
                 onClick={() => setSelectedImage(item)}
+                isFavorited={favoriteIds.includes(item.id)}
+                onFavoriteClick={handleFavoriteClick}
               />
             ))}
           </div>
@@ -377,9 +581,11 @@ export default function GalleryPage() {
 interface GalleryItemProps {
   item: GalleryDto;
   onClick: () => void;
+  isFavorited?: boolean;
+  onFavoriteClick?: (e: React.MouseEvent, galleryId: string) => void;
 }
 
-function GalleryItem({ item, onClick }: GalleryItemProps) {
+function GalleryItem({ item, onClick, isFavorited = false, onFavoriteClick }: GalleryItemProps) {
   return (
     <div
       onClick={onClick}
@@ -404,17 +610,35 @@ function GalleryItem({ item, onClick }: GalleryItemProps) {
           ) : (
             <span />
           )}
-          <button
-            type="button"
-            onClick={(e) => {
-              e.stopPropagation();
-              onClick();
-            }}
-            className="p-2 rounded-full bg-stone-900/80 hover:bg-rose-950 text-rose-100 border border-rose-900/60 transition-colors duration-150"
-            aria-label="View design preview"
-          >
-            <Eye className="w-4 h-4" strokeWidth={1.5} />
-          </button>
+          <div className="flex items-center gap-1.5">
+            {/* Favorite Heart Button */}
+            {onFavoriteClick && (
+              <button
+                type="button"
+                onClick={(e) => onFavoriteClick(e, item.id)}
+                className={cn(
+                  'p-2 rounded-full bg-stone-900/80 hover:bg-rose-950 border border-rose-900/60 transition-all duration-150',
+                  isFavorited
+                    ? 'text-rose-400 fill-rose-400'
+                    : 'text-rose-100 hover:text-rose-400'
+                )}
+                aria-label={isFavorited ? 'Remove from favorites' : 'Add to favorites'}
+              >
+                <Heart className="w-5 h-5 stroke-[1.5]" fill={isFavorited ? 'currentColor' : 'none'} />
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                onClick();
+              }}
+              className="p-2 rounded-full bg-stone-900/80 hover:bg-rose-950 text-rose-100 border border-rose-900/60 transition-colors duration-150"
+              aria-label="View design preview"
+            >
+              <Eye className="w-4 h-4" strokeWidth={1.5} />
+            </button>
+          </div>
         </div>
 
         {/* Bottom Details & Direct Book Action */}

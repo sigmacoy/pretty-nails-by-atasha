@@ -24,6 +24,12 @@ public class GalleryDtos {
 
         private String category;
 
+        private String style;
+
+        private String color;
+
+        private String shape;
+
         private Boolean isActive = true;
     }
 
@@ -37,6 +43,9 @@ public class GalleryDtos {
         private String description;
         private String imageUrl;
         private String category;
+        private String style;
+        private String color;
+        private String shape;
         private Boolean isActive;
         private String createdAt;
         private String updatedAt;
@@ -54,5 +63,15 @@ public class GalleryDtos {
         private Integer totalPages;
         private Boolean first;
         private Boolean last;
+    }
+
+    @Data
+    @Builder
+    @NoArgsConstructor
+    @AllArgsConstructor
+    public static class FavoriteResponse {
+        private String galleryId;
+        private Boolean isFavorited;
+        private String message;
     }
 }

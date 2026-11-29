@@ -42,21 +42,70 @@ const categoryOptions: SelectOption[] = [
   { value: GALLERY_CATEGORIES.NAIL_ART, label: 'Bespoke Hand-Painted Art' },
 ];
 
+const styleOptions: SelectOption[] = [
+  { value: '', label: 'All styles' },
+  { value: 'minimal', label: 'Minimal' },
+  { value: 'french', label: 'French' },
+  { value: 'chrome', label: 'Chrome' },
+  { value: 'marble', label: 'Marble' },
+  { value: 'velvet', label: 'Velvet' },
+  { value: 'glitter', label: 'Glitter' },
+  { value: 'ombre', label: 'Ombre' },
+  { value: 'matte', label: 'Matte' },
+  { value: 'cat_eye', label: 'Cat Eye' },
+  { value: 'aura', label: 'Aura' },
+];
+
+const colorOptions: SelectOption[] = [
+  { value: '', label: 'All colors' },
+  { value: 'red', label: 'Red' },
+  { value: 'pink', label: 'Pink' },
+  { value: 'nude', label: 'Nude' },
+  { value: 'white', label: 'White' },
+  { value: 'black', label: 'Black' },
+  { value: 'blue', label: 'Blue' },
+  { value: 'purple', label: 'Purple' },
+  { value: 'green', label: 'Green' },
+  { value: 'yellow', label: 'Yellow' },
+  { value: 'orange', label: 'Orange' },
+  { value: 'brown', label: 'Brown' },
+  { value: 'silver', label: 'Silver' },
+  { value: 'gold', label: 'Gold' },
+];
+
+const shapeOptions: SelectOption[] = [
+  { value: '', label: 'All shapes' },
+  { value: 'almond', label: 'Almond' },
+  { value: 'coffin', label: 'Coffin' },
+  { value: 'stiletto', label: 'Stiletto' },
+  { value: 'square', label: 'Square' },
+  { value: 'round', label: 'Round' },
+  { value: 'ballerina', label: 'Ballerina' },
+  { value: 'squoval', label: 'Squoval' },
+  { value: 'lipstick', label: 'Lipstick' },
+];
+
 export default function AdminGalleryPage() {
   const { addError, clearErrors } = useAdminErrors();
 
   // Filter states
   const [search, setSearch] = useState('');
   const [category, setCategory] = useState('');
+  const [style, setStyle] = useState('');
+  const [color, setColor] = useState('');
+  const [shape, setShape] = useState('');
   const [currentPage, setCurrentPage] = useState(0);
 
   // Build API params - include pagination for server-side pagination
   const params = useMemo(() => ({
     search: search || undefined,
     category: category || undefined,
+    style: style || undefined,
+    color: color || undefined,
+    shape: shape || undefined,
     page: currentPage,
     size: DEFAULT_PAGE_SIZE,
-  }), [search, category, currentPage]);
+  }), [search, category, style, color, shape, currentPage]);
 
   // Fetch gallery items - API returns AxiosResponse<GalleryDto[] | AdminGalleryPage>
   const { data, isLoading, isError, error, refetch } = useQuery(
@@ -146,12 +195,15 @@ export default function AdminGalleryPage() {
   const [isFormOpen, setIsFormOpen] = useState(false);
 
   // Check if any filters are active
-  const hasActiveFilters = Boolean(search || category);
+  const hasActiveFilters = Boolean(search || category || style || color || shape);
 
   // Clear all filters
   const handleClearFilters = () => {
     setSearch('');
     setCategory('');
+    setStyle('');
+    setColor('');
+    setShape('');
     setCurrentPage(0);
   };
 
@@ -163,6 +215,21 @@ export default function AdminGalleryPage() {
 
   const handleCategoryChange = useCallback((value: string) => {
     setCategory(value);
+    setCurrentPage(0);
+  }, []);
+
+  const handleStyleChange = useCallback((value: string) => {
+    setStyle(value);
+    setCurrentPage(0);
+  }, []);
+
+  const handleColorChange = useCallback((value: string) => {
+    setColor(value);
+    setCurrentPage(0);
+  }, []);
+
+  const handleShapeChange = useCallback((value: string) => {
+    setShape(value);
     setCurrentPage(0);
   }, []);
 
@@ -291,7 +358,7 @@ export default function AdminGalleryPage() {
 
       {/* Filters Toolbar */}
       <div className="rounded-2xl border border-rose-200/80 dark:border-rose-950/60 bg-white/80 dark:bg-black/80 backdrop-blur-sm p-5 sm:p-6 shadow-sm space-y-4">
-        <div className="grid gap-4 md:grid-cols-3">
+        <div className="grid gap-4 md:grid-cols-5">
           <div className="relative md:col-span-2">
             <label htmlFor="admin-gallery-search" className="sr-only">
               Search gallery items
@@ -322,6 +389,45 @@ export default function AdminGalleryPage() {
               options={categoryOptions}
               placeholder="All studio disciplines"
               aria-label="Filter by studio discipline"
+            />
+          </div>
+          <div>
+            <label htmlFor="style-filter" className="sr-only">
+              Filter by style
+            </label>
+            <Select
+              id="style-filter"
+              value={style}
+              onChange={(e) => handleStyleChange(e.target.value)}
+              options={styleOptions}
+              placeholder="All styles"
+              aria-label="Filter by style"
+            />
+          </div>
+          <div>
+            <label htmlFor="color-filter" className="sr-only">
+              Filter by color
+            </label>
+            <Select
+              id="color-filter"
+              value={color}
+              onChange={(e) => handleColorChange(e.target.value)}
+              options={colorOptions}
+              placeholder="All colors"
+              aria-label="Filter by color"
+            />
+          </div>
+          <div>
+            <label htmlFor="shape-filter" className="sr-only">
+              Filter by shape
+            </label>
+            <Select
+              id="shape-filter"
+              value={shape}
+              onChange={(e) => handleShapeChange(e.target.value)}
+              options={shapeOptions}
+              placeholder="All shapes"
+              aria-label="Filter by shape"
             />
           </div>
         </div>

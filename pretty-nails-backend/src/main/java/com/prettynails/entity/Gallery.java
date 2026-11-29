@@ -9,7 +9,8 @@ import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "gallery", indexes = {
-        @Index(name = "idx_gallery_active_cat_created", columnList = "is_active, category, created_at")
+        @Index(name = "idx_gallery_active_cat_created", columnList = "is_active, category, created_at"),
+        @Index(name = "idx_gallery_style_color_shape", columnList = "style, color, shape")
 })
 @Getter
 @Setter
@@ -38,6 +39,18 @@ public class Gallery {
     @Column(name = "category", length = 20)
     @Builder.Default
     private String category = "";
+
+    @Column(name = "style", length = 30)
+    @Builder.Default
+    private String style = "";
+
+    @Column(name = "color", length = 30)
+    @Builder.Default
+    private String color = "";
+
+    @Column(name = "shape", length = 30)
+    @Builder.Default
+    private String shape = "";
 
     @Column(name = "is_active", nullable = false)
     @Builder.Default
