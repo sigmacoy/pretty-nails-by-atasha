@@ -1,9 +1,9 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { useQuery, useMutation } from '@/hooks/useApi';
 import { adminApi } from '@/lib/api';
-import { LoyaltySettingsDto } from '@/types';
+import { LoyaltySettingsDto, AuditLogDto, AuditLogPage } from '@/types';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/Card';
 import { Button } from '@/components/ui';
 import { Input } from '@/components/ui/Input';
@@ -20,8 +20,13 @@ import {
   Building2,
   CreditCard,
   HeartPulse,
+  FileText,
+  Search,
+  ChevronLeft,
+  ChevronRight,
 } from 'lucide-react';
 import { useAdminErrors } from '@/components/admin/AdminErrorBanner';
+import { formatDate, formatTime, cn } from '@/lib/utils';
 
 const INITIAL_DEFAULTS: LoyaltySettingsDto = {
   stampsPerService: 1,
@@ -29,7 +34,7 @@ const INITIAL_DEFAULTS: LoyaltySettingsDto = {
   amountThreshold: 100000, // stored in centavos (1000 pesos = 100000 centavos)
   freeServiceReward: 'Free Gel Manicure',
   cardExpiryMonths: 12,
-  loyaltyMaxStamps: 10,
+  rewardThreshold: 10,
 };
 
 const AMOUNT_PRESETS = [
@@ -45,9 +50,300 @@ const EXPIRY_PRESETS = [
   { label: '24 months', value: 24 },
 ];
 
+type SettingsTab = 'settings' | 'audit';
+
+function getActionLabel(action: string): string {
+  return action
+    .split('_')
+    .map(w => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase())
+    .join(' ');
+}
+
+function AuditLogTab() {
+  const { addError, clearErrors } = useAdminErrors();
+  const [auditLogs, setAuditLogs] = useState<AuditLogDto[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
+  const [currentPage, setCurrentPage] = useState(0);
+  const [totalPages, setTotalPages] = useState(1);
+  const [totalElements, setTotalElements] = useState(0);
+  const [filters, setFilters] = useState({
+    userId: '',
+    action: '',
+    entityType: '',
+    startDate: '',
+    endDate: '',
+    search: '',
+  });
+
+  const fetchAuditLogs = useCallback(async () => {
+    setIsLoading(true);
+    try {
+      const params = {
+        ...filters,
+        page: currentPage,
+        size: 20,
+      };
+      // Remove empty params
+      Object.keys(params).forEach(key => {
+        if (params[key as keyof typeof params] === '' || params[key as keyof typeof params] === undefined) {
+          delete params[key as keyof typeof params];
+        }
+      });
+
+      const response = await adminApi.getAuditLogs(params);
+      setAuditLogs(response.data.content || []);
+      setTotalPages(response.data.totalPages || 1);
+      setTotalElements(response.data.totalElements || 0);
+      clearErrors();
+    } catch (err: unknown) {
+      const error = err as { message?: string };
+      addError(error.message || 'Failed to load audit logs.');
+    } finally {
+      setIsLoading(false);
+    }
+  }, [currentPage, filters, addError, clearErrors]);
+
+  useEffect(() => {
+    fetchAuditLogs();
+  }, [fetchAuditLogs]);
+
+  const handleFilterChange = (key: string, value: string) => {
+    setFilters(prev => ({ ...prev, [key]: value }));
+    setCurrentPage(0);
+  };
+
+  const handleSearch = (e: React.FormEvent) => {
+    e.preventDefault();
+    setCurrentPage(0);
+  };
+
+  const handleClearFilters = () => {
+    setFilters({
+      userId: '',
+      action: '',
+      entityType: '',
+      startDate: '',
+      endDate: '',
+      search: '',
+    });
+    setCurrentPage(0);
+  };
+
+  const hasActiveFilters = Object.values(filters).some(v => v !== '');
+
+  return (
+    <div className="space-y-6 max-w-5xl">
+      <Card className="rounded-2xl border border-rose-200/80 dark:border-rose-950/60 bg-white/80 dark:bg-[#1A0E15]/90 backdrop-blur-sm shadow-[0_4px_24px_rgba(26,14,21,0.04)]">
+        <CardHeader className="border-b border-rose-200/60 dark:border-rose-950/50 pb-5">
+          <div className="flex items-center gap-3">
+            <div className="h-10 w-10 rounded-full bg-rose-50 dark:bg-rose-950/40 border border-rose-200/70 dark:border-rose-900/60 flex items-center justify-center text-rose-800 dark:text-rose-300 shrink-0">
+              <FileText className="h-5 w-5 stroke-[1.5]" />
+            </div>
+            <div>
+              <CardTitle className="text-lg font-serif font-medium text-stone-900 dark:text-rose-50">
+                Audit Log
+              </CardTitle>
+              <CardDescription className="text-xs text-stone-500 dark:text-stone-400 mt-0.5">
+                Track administrative actions and system events
+              </CardDescription>
+            </div>
+          </div>
+        </CardHeader>
+        <CardContent className="pt-4">
+          {/* Filters */}
+          <div className="space-y-4 mb-6 p-4 rounded-xl border border-rose-200/60 dark:border-rose-900/40 bg-rose-50/40 dark:bg-rose-950/20">
+            <form onSubmit={handleSearch} className="space-y-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <Input
+                  label="Search"
+                  placeholder="Search description..."
+                  value={filters.search}
+                  onChange={(e) => handleFilterChange('search', e.target.value)}
+                />
+                <Input
+                  label="Action"
+                  placeholder="e.g. UPDATE_BOOKING"
+                  value={filters.action}
+                  onChange={(e) => handleFilterChange('action', e.target.value.toUpperCase())}
+                />
+                <Input
+                  label="Entity Type"
+                  placeholder="e.g. Booking"
+                  value={filters.entityType}
+                  onChange={(e) => handleFilterChange('entityType', e.target.value)}
+                />
+                <Input
+                  label="User ID"
+                  placeholder="Filter by user"
+                  value={filters.userId}
+                  onChange={(e) => handleFilterChange('userId', e.target.value)}
+                />
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <Input
+                  label="Start Date"
+                  type="date"
+                  value={filters.startDate}
+                  onChange={(e) => handleFilterChange('startDate', e.target.value)}
+                />
+                <Input
+                  label="End Date"
+                  type="date"
+                  value={filters.endDate}
+                  onChange={(e) => handleFilterChange('endDate', e.target.value)}
+                />
+              </div>
+              <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-rose-200/60 dark:border-rose-950/50">
+                <div className="flex items-center gap-2 text-xs text-stone-500 dark:text-stone-400">
+                  <span>{totalElements} total records</span>
+                  {hasActiveFilters && (
+                    <span className="px-2 py-0.5 rounded-full bg-amber-100 dark:bg-amber-900/40 text-amber-800 dark:text-amber-300 border border-amber-200/80 dark:border-amber-800/60">
+                      Filters active
+                    </span>
+                  )}
+                </div>
+                {hasActiveFilters && (
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="sm"
+                    onClick={handleClearFilters}
+                    className="h-9 px-3 text-xs gap-1.5"
+                  >
+                    <RotateCcw className="h-3.5 w-3.5" />
+                    Clear
+                  </Button>
+                )}
+              </div>
+            </form>
+          </div>
+
+          {/* Audit Log Table */}
+          <div className="overflow-x-auto">
+            {isLoading ? (
+              <div className="space-y-3 p-4">
+                {Array.from({ length: 5 }).map((_, i) => (
+                  <Skeleton key={i} className="h-12 w-full rounded-xl" />
+                ))}
+              </div>
+            ) : auditLogs.length === 0 ? (
+              <div className="p-12 text-center">
+                <FileText className="h-12 w-12 text-stone-300 dark:text-stone-700 mx-auto mb-3 stroke-[1]" />
+                <h3 className="font-serif text-lg text-stone-900 dark:text-rose-50 mb-1">
+                  No audit logs found
+                </h3>
+                <p className="text-xs text-stone-500 dark:text-stone-400 max-w-sm mx-auto">
+                  {hasActiveFilters ? 'Try adjusting your filters to find matching records.' : 'No administrative actions have been recorded yet.'}
+                </p>
+              </div>
+            ) : (
+              <>
+                <table className="w-full text-left text-xs sm:text-sm">
+                  <thead>
+                    <tr className="border-y border-rose-200/80 dark:border-rose-950/60 bg-rose-50/70 dark:bg-[#20111A]/90 text-[11px] font-semibold uppercase tracking-[0.18em] text-rose-800 dark:text-rose-300">
+                      <th className="py-3 px-4">Timestamp</th>
+                      <th className="py-3 px-4">Action</th>
+                      <th className="py-3 px-4">Entity</th>
+                      <th className="py-3 px-4">User</th>
+                      <th className="py-3 px-4">Description</th>
+                      <th className="py-3 px-4">IP Address</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-rose-200/60 dark:divide-rose-950/60">
+                    {auditLogs.map((log) => (
+                      <tr
+                        key={log.id}
+                        className="hover:bg-rose-50/40 dark:hover:bg-rose-950/20 transition-colors duration-150"
+                      >
+                        <td className="py-3 px-4 font-mono tabular-nums text-stone-700 dark:text-stone-300 whitespace-nowrap">
+                          {log.createdAt ? formatDate(log.createdAt) + ' ' + formatTime(log.createdAt) : '—'}
+                        </td>
+                        <td className="py-3 px-4">
+                          <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-mono font-medium bg-rose-100/60 dark:bg-rose-950/40 text-rose-900 dark:text-rose-200 border border-rose-200/80 dark:border-rose-900/60">
+                            {getActionLabel(log.action)}
+                          </span>
+                        </td>
+                        <td className="py-3 px-4 text-stone-700 dark:text-stone-300">
+                          {log.entityType ? (
+                            <>
+                              <span className="font-medium">{log.entityType}</span>
+                              {log.entityId && (
+                                <span className="text-[10px] text-stone-400 dark:text-stone-500 ml-1 font-mono">
+                                  #{log.entityId.slice(-8)}
+                                </span>
+                              )}
+                            </>
+                          ) : (
+                            <span className="text-stone-400 dark:text-stone-500">—</span>
+                          )}
+                        </td>
+                        <td className="py-3 px-4 text-stone-700 dark:text-stone-300">
+                          {log.userEmail ? (
+                            <div className="space-y-0.5">
+                              <span className="font-medium text-stone-900 dark:text-rose-100">{log.userEmail}</span>
+                              {log.userRole && (
+                                <span className="text-[10px] px-1.5 py-0.5 rounded-full bg-rose-50 dark:bg-rose-950/40 text-rose-800 dark:text-rose-300 border border-rose-200/80 dark:border-rose-900/60">
+                                  {log.userRole}
+                                </span>
+                              )}
+                            </div>
+                          ) : (
+                            <span className="text-stone-400 dark:text-stone-500">System</span>
+                          )}
+                        </td>
+                        <td className="py-3 px-4 text-stone-600 dark:text-stone-400 max-w-xs truncate">
+                          {log.description || '—'}
+                        </td>
+                        <td className="py-3 px-4 font-mono text-[10px] text-stone-500 dark:text-stone-400">
+                          {log.ipAddress || '—'}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+
+                {/* Pagination */}
+                {totalPages > 1 && (
+                  <div className="flex items-center justify-between px-4 py-4 border-t border-rose-200/60 dark:border-rose-950/60">
+                    <div className="text-xs text-stone-500 dark:text-stone-400">
+                      Page {currentPage + 1} of {totalPages} • {totalElements} records
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        onClick={() => setCurrentPage(p => Math.max(0, p - 1))}
+                        disabled={currentPage === 0}
+                        className="h-8 px-3 text-xs"
+                      >
+                        <ChevronLeft className="h-3.5 w-3.5" />
+                        Prev
+                      </Button>
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        onClick={() => setCurrentPage(p => Math.min(totalPages - 1, p + 1))}
+                        disabled={currentPage >= totalPages - 1}
+                        className="h-8 px-3 text-xs"
+                      >
+                        Next
+                        <ChevronRight className="h-3.5 w-3.5" />
+                      </Button>
+                    </div>
+                  </div>
+                )}
+              </>
+            )}
+          </div>
+        </CardContent>
+      </Card>
+    </div>
+  );
+}
+
 export default function AdminSettingsPage() {
   const { addError, clearErrors } = useAdminErrors();
-
+  const [activeTab, setActiveTab] = useState<SettingsTab>('settings');
   const [formData, setFormData] = useState<LoyaltySettingsDto>(INITIAL_DEFAULTS);
 
   const { data: settingsData, isLoading, refetch } = useQuery(
@@ -122,12 +418,12 @@ export default function AdminSettingsPage() {
           <span className="inline-flex items-center px-4 py-1.5 rounded-full border border-rose-200/80 dark:border-rose-900/60 bg-white/80 dark:bg-stone-900/80 text-xs font-medium text-rose-900 dark:text-rose-200 shadow-xs">
             Studio Administration
           </span>
-          {isDirty && (
+          {isDirty && activeTab === 'settings' && (
             <span className="inline-flex items-center px-4 py-1.5 rounded-full text-xs font-medium bg-amber-50 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300 border border-amber-200/80 dark:border-amber-800/60">
               Unsaved changes
             </span>
           )}
-          {isDirty && (
+          {isDirty && activeTab === 'settings' && (
             <Button
               type="button"
               variant="outline"
@@ -143,7 +439,39 @@ export default function AdminSettingsPage() {
         </div>
       </div>
 
-      <form onSubmit={handleSubmit} className="space-y-8 max-w-5xl">
+      {/* Tab Navigation */}
+      <div className="flex items-center gap-1 bg-white/80 dark:bg-stone-900/80 rounded-2xl border border-rose-200/80 dark:border-rose-950/60 p-1 shadow-xs">
+        <button
+          type="button"
+          onClick={() => setActiveTab('settings')}
+          className={cn(
+            'flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-medium transition-colors',
+            activeTab === 'settings'
+              ? 'bg-rose-900 text-white shadow-sm'
+              : 'text-stone-600 dark:text-stone-400 hover:text-stone-900 dark:hover:text-stone-100'
+          )}
+        >
+          <Sliders className="h-4 w-4 stroke-[1.5]" />
+          Settings
+        </button>
+        <button
+          type="button"
+          onClick={() => setActiveTab('audit')}
+          className={cn(
+            'flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-medium transition-colors',
+            activeTab === 'audit'
+              ? 'bg-rose-900 text-white shadow-sm'
+              : 'text-stone-600 dark:text-stone-400 hover:text-stone-900 dark:hover:text-stone-100'
+          )}
+        >
+          <FileText className="h-4 w-4 stroke-[1.5]" />
+          Audit Log
+        </button>
+      </div>
+
+      {activeTab === 'settings' && (
+        <>
+          <form onSubmit={handleSubmit} className="space-y-8 max-w-5xl">
         {/* Domain 1: Studio Identity & Location */}
         <Card className="rounded-2xl border border-rose-200/80 dark:border-rose-950/60 bg-white/80 dark:bg-[#1A0E15]/90 backdrop-blur-sm shadow-[0_4px_24px_rgba(26,14,21,0.04)]">
           <CardHeader className="border-b border-rose-200/60 dark:border-rose-950/50 pb-5">
@@ -471,8 +799,8 @@ export default function AdminSettingsPage() {
         </div>
       </form>
 
-      {/* Current Configuration Overview */}
-      <Card className="rounded-2xl border border-rose-200/80 dark:border-rose-950/60 bg-white/80 dark:bg-[#1A0E15]/90 backdrop-blur-sm shadow-[0_4px_24px_rgba(26,14,21,0.04)] max-w-5xl">
+        {/* Current Configuration Overview */}
+        <Card className="rounded-2xl border border-rose-200/80 dark:border-rose-950/60 bg-white/80 dark:bg-[#1A0E15]/90 backdrop-blur-sm shadow-[0_4px_24px_rgba(26,14,21,0.04)] max-w-5xl">
         <CardHeader className="border-b border-rose-200/60 dark:border-rose-950/50 pb-5">
           <div className="flex items-center gap-3">
             <div className="h-10 w-10 rounded-full bg-rose-50 dark:bg-rose-950/40 border border-rose-200/70 dark:border-rose-900/60 flex items-center justify-center text-rose-800 dark:text-rose-300 shrink-0">
@@ -532,12 +860,15 @@ export default function AdminSettingsPage() {
                 <p className="text-base font-serif font-medium text-stone-900 dark:text-rose-50 truncate" title={formData.freeServiceReward}>
                   {formData.freeServiceReward || 'None'}
                 </p>
-                <p className="text-xs text-rose-800/80 dark:text-rose-300/80 mt-1 font-sans">at 10 stamps target</p>
+                <p className="text-xs text-rose-800/80 dark:text-rose-300/80 mt-1 font-sans">at {formData.rewardThreshold} stamps target</p>
               </div>
             </div>
           )}
         </CardContent>
       </Card>
+        </>
+    )}
+    {activeTab === 'audit' && <AuditLogTab />}
     </div>
   );
 }

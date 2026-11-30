@@ -1,5 +1,14 @@
 import { z } from 'zod';
 
+// Pricing rule validation schema
+export const pricingRuleSchema = z.object({
+  id: z.string().optional(),
+  shape: z.string().min(1, 'Shape is required'),
+  variantName: z.string().optional(),
+  surchargePercent: z.number().int().min(0, 'Surcharge must be positive').max(100, 'Surcharge cannot exceed 100%'),
+  isActive: z.boolean().default(true),
+});
+
 // Common weak passwords to reject (matches backend)
 const COMMON_PASSWORDS = new Set([
   'password', 'password123', '123456', '123456789', 'qwerty',
@@ -138,6 +147,9 @@ export const serviceSchema = z.object({
     name: z.enum(['SMALL', 'MEDIUM', 'LONG']),
     price: z.number().int().min(0),
   })).min(1, 'At least one variant required'),
+  pricingRules: z.object({
+    rules: z.array(pricingRuleSchema),
+  }).optional(),
 });
 
 export const gallerySchema = z.object({

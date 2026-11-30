@@ -2,6 +2,7 @@ package com.prettynails.service;
 
 import com.prettynails.dto.AvailabilityDtos.*;
 import com.prettynails.entity.Availability;
+import com.prettynails.entity.Booking;
 import com.prettynails.exception.ResourceNotFoundException;
 import com.prettynails.repository.AvailabilityRepository;
 import com.prettynails.repository.BookingRepository;
@@ -99,6 +100,14 @@ public class AvailabilityService {
         return availabilityRepository.findAll().stream()
                 .map(this::mapToDto)
                 .collect(Collectors.toList());
+    }
+
+    /**
+     * Get bookings for a specific date (for admin to see reserved slots)
+     */
+    @Transactional(readOnly = true)
+    public List<Booking> getBookingsForDate(LocalDate date) {
+        return bookingRepository.findByAppointmentDate(date);
     }
 
     @Transactional

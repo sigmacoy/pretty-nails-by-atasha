@@ -56,6 +56,10 @@ public class Gallery {
     @Builder.Default
     private Boolean isActive = true;
 
+    @Column(name = "view_count", nullable = false)
+    @Builder.Default
+    private Long viewCount = 0L;
+
     @CreationTimestamp
     @Column(name = "created_at", nullable = false, updatable = false)
     private LocalDateTime createdAt;

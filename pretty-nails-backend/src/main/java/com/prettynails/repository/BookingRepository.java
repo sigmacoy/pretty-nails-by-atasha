@@ -24,6 +24,10 @@ public interface BookingRepository extends JpaRepository<Booking, String> {
 
     long countByUserId(String userId);
 
+    boolean existsByServiceVariantIdAndStatusIn(String variantId, List<String> statuses);
+
+    long countByServiceVariantIdAndStatusIn(String variantId, List<String> statuses);
+
     
     List<Booking> findByAppointmentDateBetweenOrderByAppointmentDateAscStartTimeAsc(LocalDate start, LocalDate end);
 
@@ -67,4 +71,8 @@ public interface BookingRepository extends JpaRepository<Booking, String> {
     @EntityGraph(attributePaths = {"user", "services", "payment"})
     @Query("SELECT b FROM Booking b WHERE b.status IN :statuses ORDER BY b.appointmentDate ASC, b.startTime ASC")
     Page<Booking> findByStatusIn(@Param("statuses") List<String> statuses, Pageable pageable);
+
+    @EntityGraph(attributePaths = {"user", "services", "payment"})
+    @Query("SELECT b FROM Booking b WHERE b.appointmentDate = :appointmentDate ORDER BY b.startTime ASC")
+    List<Booking> findByAppointmentDate(@Param("appointmentDate") LocalDate appointmentDate);
 }

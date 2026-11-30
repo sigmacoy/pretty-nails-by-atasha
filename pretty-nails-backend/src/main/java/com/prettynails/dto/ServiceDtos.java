@@ -31,6 +31,7 @@ public class ServiceDtos {
         private Integer duration;
         private Boolean isActive;
         private List<ServiceVariantDto> variants;
+        private PricingRulesDto pricingRules;
     }
 
     @Data
@@ -72,5 +73,55 @@ public class ServiceDtos {
         private Boolean isActive;
 
         private List<ServiceVariantRequest> variants;
+    }
+
+    // Pricing Rules DTOs
+    @Data
+    @Builder
+    @NoArgsConstructor
+    @AllArgsConstructor
+    public static class PricingRulesDto {
+        private List<PricingRuleDto> rules;
+    }
+
+    @Data
+    @Builder
+    @NoArgsConstructor
+    @AllArgsConstructor
+    public static class PricingRuleDto {
+        private String id;
+        private String shape; // e.g., "coffin", "stiletto"
+        private String variantName; // e.g., "Long" - empty means all variants
+        private Integer surchargePercent; // e.g., 20 for +20%
+        private Boolean isActive;
+    }
+
+    @Data
+    @Builder
+    @NoArgsConstructor
+    @AllArgsConstructor
+    public static class PricingRulesRequest {
+        private List<PricingRuleDto> rules;
+    }
+
+    @Data
+    @Builder
+    @NoArgsConstructor
+    @AllArgsConstructor
+    public static class VariantPriceResponse {
+        private Integer basePrice;
+        private Integer surcharge;
+        private Integer total;
+        private List<PriceBreakdownDto> breakdown;
+    }
+
+    @Data
+    @Builder
+    @NoArgsConstructor
+    @AllArgsConstructor
+    public static class PriceBreakdownDto {
+        private String rule;
+        private Integer percent;
+        private Integer amount;
     }
 }

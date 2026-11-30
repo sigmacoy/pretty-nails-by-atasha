@@ -12,6 +12,8 @@ public interface ServiceRepository extends JpaRepository<Service, String> {
 
     Optional<Service> findByName(String name);
 
+    boolean existsByNameIgnoreCase(String name);
+
     List<Service> findByIsActiveTrueOrderByCreatedAtDesc();
 
     List<Service> findByIsActiveTrueAndCategoryOrderByCreatedAtDesc(String category);

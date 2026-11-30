@@ -97,6 +97,15 @@ export const authApi = {
 export const servicesApi = {
   getActive: () => api.get<import('@/types').ServiceDto[]>('/services'),
 
+  getVariants: (serviceId: string) =>
+    api.get<import('@/types').ServiceVariantDto[]>(`/services/${serviceId}/variants`),
+
+  calculateVariantPrice: (serviceId: string, variantId: string, shape?: string) =>
+    api.get<import('@/types').VariantPriceResponse>(
+      `/services/${serviceId}/variants/${variantId}/price`,
+      { params: { shape } }
+    ),
+
   // Admin
   getAll: () => api.get<import('@/types').ServiceDto[]>('/admin/services'),
   create: (data: import('@/types').ServiceRequest) =>
@@ -104,6 +113,10 @@ export const servicesApi = {
   update: (id: string, data: import('@/types').ServiceRequest) =>
     api.put<import('@/types').ServiceDto>(`/admin/services/${id}`, data),
   delete: (id: string) => api.delete(`/admin/services/${id}`),
+  updatePricingRules: (id: string, data: import('@/types').PricingRulesRequest) =>
+    api.put<import('@/types').PricingRulesDto>(`/admin/services/${id}/pricing-rules`, data),
+  deleteVariant: (serviceId: string, variantId: string) =>
+    api.delete(`/admin/services/${serviceId}/variants/${variantId}`),
 };
 
 // Bookings API
@@ -145,6 +158,10 @@ export const galleryApi = {
   getFavorites: () =>
     api.get<string[]>('/gallery/favorites'),
 
+  // View tracking
+  incrementViewCount: (id: string) =>
+    api.post<{ success: boolean }>(`/gallery/${id}/view`),
+
   // Admin
   getAdmin: (params?: { search?: string; category?: string; style?: string; color?: string; shape?: string; page?: number; size?: number }) =>
     api.get<import('@/types').GalleryDto[] | import('@/types').AdminGalleryPage>('/admin/gallery', { params }),
@@ -159,6 +176,7 @@ export const galleryApi = {
 export const loyaltyApi = {
   getCard: () => api.get<import('@/types').LoyaltyCardDto>('/loyalty/card'),
   getMyCard: () => api.get<import('@/types').LoyaltyCardDto>('/loyalty/card'),
+  getStampHistory: () => api.get<import('@/types').StampHistoryDto>('/loyalty/stamps'),
 
   addStamp: (qrCode: string) =>
     api.post<import('@/types').StampResponse>('/loyalty/stamp', { qrCode }),
@@ -166,6 +184,10 @@ export const loyaltyApi = {
   // Staff (for QR scanner)
   addStampAsStaff: (qrCode: string) =>
     api.post<import('@/types').StampResponse>('/staff/loyalty/stamp', { qrCode }),
+  scanQrCode: (qrCode: string) =>
+    api.post<import('@/types').QrScanResponse>('/staff/loyalty/scan', { qrCode }),
+  addStampAfterScan: (loyaltyCardId: string) =>
+    api.post<import('@/types').StampResponse>('/staff/loyalty/stamp-after-scan', null, { params: { loyaltyCardId } }),
 
   // Public settings endpoint (for customer loyalty page)
   getSettings: () => api.get<import('@/types').LoyaltySettingsDto>('/loyalty/settings'),
@@ -175,6 +197,9 @@ export const loyaltyApi = {
     api.get<import('@/types').AdminLoyaltyCardDto[] | import('@/types').AdminLoyaltyPage>('/admin/loyalty', { params }),
   loyaltyAction: (data: import('@/types').LoyaltyActionRequest) =>
     api.post<import('@/types').AdminLoyaltyCardDto>('/admin/loyalty', data),
+  getTiers: () => api.get<import('@/types').LoyaltyTiersDto>('/admin/loyalty/tiers'),
+  updateTiers: (data: import('@/types').LoyaltyTiersRequest) =>
+    api.put<import('@/types').LoyaltyTiersDto>('/admin/loyalty/tiers', data),
 };
 
 // Availability API
@@ -188,6 +213,8 @@ export const availabilityApi = {
   upsert: (data: import('@/types').AvailabilityRequest) =>
     api.post<import('@/types').AvailabilityDto>('/admin/availability', data),
   delete: (id: string) => api.delete(`/admin/availability/${id}`),
+  getBookingsForDate: (date: string) =>
+    api.get<import('@/types').BookingDto[]>(`/admin/availability/${date}/bookings`),
 };
 
 // Admin API
@@ -196,10 +223,14 @@ export const adminApi = {
   getReports: (period?: string) =>
     api.get<import('@/types').AdminReportsDto>('/admin/reports', { params: { period } }),
   getRevenue: (period?: string) =>
-    api.get<import('@/types').RevenueDataPoint[]>('/admin/reports/revenue', { params: { period } }),
+    api.get<import('@/types').RevenueReportDto>('/admin/reports/revenue', { params: { period } }),
+  getGalleryViews: () => api.get<import('@/types').GalleryViewDto[]>('/admin/reports/gallery'),
   getSettings: () => api.get<import('@/types').LoyaltySettingsDto>('/admin/settings'),
   updateSettings: (data: import('@/types').LoyaltySettingsDto) =>
     api.post<import('@/types').LoyaltySettingsDto>('/admin/settings', data),
+  getGeneralSettings: () => api.get<import('@/types').GeneralSettingsDto>('/admin/settings/general'),
+  updateGeneralSettings: (data: import('@/types').GeneralSettingsDto) =>
+    api.put<import('@/types').GeneralSettingsDto>('/admin/settings/general', data),
   getCustomers: (search?: string) =>
     api.get<import('@/types').CustomerListDto[]>('/admin/customers', { params: { search } }),
   blockCustomer: (userId: string) =>
@@ -208,6 +239,21 @@ export const adminApi = {
     api.patch<{ message: string }>(`/admin/customers/${userId}/unblock`),
   addCustomerNote: (userId: string, data: import('@/types').CustomerNoteRequest) =>
     api.post<import('@/types').CustomerNoteDto>(`/admin/customers/${userId}/notes`, data),
+
+  // Audit Logs
+  getAuditLogs: (params?: {
+    userId?: string;
+    action?: string;
+    entityType?: string;
+    startDate?: string;
+    endDate?: string;
+    page?: number;
+    size?: number;
+  }) => api.get<import('@/types').AuditLogPage>('/admin/audit-logs', { params }),
+  getEntityAuditLogs: (entityType: string, entityId: string, params?: { page?: number; size?: number }) =>
+    api.get<import('@/types').AuditLogDto[]>('/admin/audit-logs/entity', { params: { entityType, entityId, ...params } }),
+  getUserAuditLogs: (userId: string, params?: { page?: number; size?: number }) =>
+    api.get<import('@/types').AuditLogPage>('/admin/audit-logs/user/' + userId, { params }),
 };
 
 // Payments API
@@ -217,6 +263,14 @@ export const paymentsApi = {
 
   create: (data: import('@/types').PaymentRequest) =>
     api.post<import('@/types').PaymentResponse>('/payments', data),
+
+  uploadProof: (bookingId: string, file: File) => {
+    const formData = new FormData();
+    formData.append('file', file);
+    return api.post<import('@/types').PaymentDto>(`/payments/${bookingId}/proof`, formData, {
+      headers: { 'Content-Type': 'multipart/form-data' },
+    });
+  },
 
   verifyPayment: (id: string) =>
     api.put<import('@/types').PaymentDto>(`/admin/payments/${id}/verify`),

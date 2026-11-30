@@ -56,6 +56,22 @@ public class LoyaltyController extends BaseController {
         return ResponseEntity.ok(response);
     }
 
+    @PreAuthorize("hasRole('ADMIN') or hasRole('STAFF')")
+    @PostMapping("/staff/loyalty/scan")
+    public ResponseEntity<QrScanResponse> scanQrCode(@Valid @RequestBody StampRequest request) {
+        // Staff scans customer's loyalty card QR code
+        QrScanResponse response = loyaltyService.scanQrCode(request.getQrCode());
+        return ResponseEntity.ok(response);
+    }
+
+    @PreAuthorize("hasRole('ADMIN') or hasRole('STAFF')")
+    @PostMapping("/staff/loyalty/stamp-after-scan")
+    public ResponseEntity<StampResponse> addStampAfterScan(@RequestParam String loyaltyCardId) {
+        // Staff adds stamp after successful QR scan
+        StampResponse response = loyaltyService.addStampAfterScan(loyaltyCardId);
+        return ResponseEntity.ok(response);
+    }
+
     // Admin endpoints
     @PreAuthorize("hasRole('ADMIN')")
     @GetMapping("/admin/loyalty")
@@ -80,5 +96,17 @@ public class LoyaltyController extends BaseController {
     public ResponseEntity<LoyaltyActionResponse> adminLoyaltyAction(@Valid @RequestBody LoyaltyActionRequest request) {
         LoyaltyActionResponse response = loyaltyService.adminLoyaltyAction(request);
         return ResponseEntity.ok(response);
+    }
+
+    @PreAuthorize("hasRole('ADMIN')")
+    @GetMapping("/admin/loyalty/tiers")
+    public ResponseEntity<LoyaltyTiersDto> getLoyaltyTiers() {
+        return ResponseEntity.ok(loyaltyService.getLoyaltyTiers());
+    }
+
+    @PreAuthorize("hasRole('ADMIN')")
+    @PutMapping("/admin/loyalty/tiers")
+    public ResponseEntity<LoyaltyTiersDto> updateLoyaltyTiers(@Valid @RequestBody LoyaltyTiersRequest request) {
+        return ResponseEntity.ok(loyaltyService.updateLoyaltyTiers(request));
     }
 }

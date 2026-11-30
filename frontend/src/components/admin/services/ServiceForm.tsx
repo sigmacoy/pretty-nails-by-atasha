@@ -4,14 +4,14 @@ import { useEffect } from 'react';
 import { useForm, useFieldArray } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { serviceSchema, type ServiceInput } from '@/lib/validations';
-import { ServiceDto, ServiceRequest } from '@/types';
+import { ServiceDto, ServiceRequest, PricingRulesDto, PricingRuleDto } from '@/types';
 import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
 import { Select, SelectOption } from '@/components/ui/Select';
 import { Textarea } from '@/components/ui/Textarea';
 import { Modal } from '@/components/ui/Modal';
 import { formatPrice } from '@/lib/utils';
-import { Plus, Trash2, SlidersHorizontal } from 'lucide-react';
+import { Plus, Trash2, SlidersHorizontal, Zap, Calculator } from 'lucide-react';
 
 export const CATEGORIES: SelectOption[] = [
   { value: 'GEL', label: 'Gel nails' },
@@ -24,6 +24,18 @@ export const VARIANT_OPTIONS: SelectOption[] = [
   { value: 'SMALL', label: 'Small / Short' },
   { value: 'MEDIUM', label: 'Medium' },
   { value: 'LONG', label: 'Long' },
+];
+
+// Shape options for pricing rules surcharges
+export const SHAPE_OPTIONS: SelectOption[] = [
+  { value: 'almond', label: 'Almond' },
+  { value: 'coffin', label: 'Coffin / Ballerina' },
+  { value: 'stiletto', label: 'Stiletto' },
+  { value: 'square', label: 'Square' },
+  { value: 'round', label: 'Round' },
+  { value: 'ballerina', label: 'Ballerina' },
+  { value: 'squoval', label: 'Squoval' },
+  { value: 'lipstick', label: 'Lipstick' },
 ];
 
 export interface ServiceFormProps {
@@ -48,7 +60,7 @@ export function ServiceForm({
     reset,
     watch,
     formState: { errors },
-  } = useForm<ServiceInput>({
+  } = useForm<ServiceInput & { pricingRules: { rules: PricingRuleDto[] } }>({
     resolver: zodResolver(serviceSchema),
     defaultValues: {
       name: '',
@@ -61,6 +73,7 @@ export function ServiceForm({
         { name: 'MEDIUM', price: 65000 },
         { name: 'LONG', price: 80000 },
       ],
+      pricingRules: { rules: [] },
     },
   });
 
@@ -72,6 +85,7 @@ export function ServiceForm({
   const watchBasePrice = watch('basePrice') || 0;
   const watchDuration = watch('duration') || 0;
   const watchVariants = watch('variants') || [];
+  const watchPricingRules = watch('pricingRules') || { rules: [] };
 
   useEffect(() => {
     if (isOpen) {
@@ -86,6 +100,14 @@ export function ServiceForm({
               }))
             : [{ name: 'SMALL' as const, price: Number(service.basePrice) || 0 }];
 
+        const initialPricingRules = service.pricingRules?.rules?.map((rule) => ({
+          id: rule.id,
+          shape: rule.shape,
+          variantName: rule.variantName || '',
+          surchargePercent: rule.surchargePercent,
+          isActive: rule.isActive,
+        })) || [];
+
         reset({
           name: service.name || '',
           category: (['GEL', 'EXTENSION', 'PEDICURE', 'ADDON'].includes(service.category)
@@ -95,6 +117,7 @@ export function ServiceForm({
           basePrice: Number(service.basePrice) || 0,
           duration: Number(service.duration) || 60,
           variants: initialVariants,
+          pricingRules: { rules: initialPricingRules },
         });
       } else {
         reset({
@@ -108,12 +131,13 @@ export function ServiceForm({
             { name: 'MEDIUM', price: 65000 },
             { name: 'LONG', price: 80000 },
           ],
+          pricingRules: { rules: [] },
         });
       }
     }
   }, [isOpen, service, reset]);
 
-  const onFormSubmit = (data: ServiceInput) => {
+  const onFormSubmit = (data: ServiceInput & { pricingRules: { rules: PricingRuleDto[] } }) => {
     const requestData: ServiceRequest = {
       name: data.name.trim(),
       category: data.category,
@@ -140,6 +164,11 @@ export function ServiceForm({
       price: watchBasePrice || 50000,
     });
   };
+
+  const { fields: ruleFields, append: appendRule, remove: removeRule } = useFieldArray({
+    control,
+    name: 'pricingRules.rules',
+  });
 
   return (
     <Modal
@@ -300,6 +329,116 @@ export function ServiceForm({
               );
             })}
           </div>
+        </div>
+
+        {/* Shape Surcharge Pricing Rules */}
+        <div className="rounded-2xl border border-rose-200/80 dark:border-rose-950/60 bg-rose-50/40 dark:bg-rose-950/20 p-4 space-y-3">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-2">
+              <Calculator className="h-4 w-4 stroke-[1.5] text-rose-800 dark:text-rose-300" />
+              <div>
+                <h3 className="text-xs font-serif font-semibold text-rose-950 dark:text-rose-100 uppercase tracking-wide">
+                  Shape surcharges
+                </h3>
+                <p className="text-xs text-stone-500 dark:text-stone-400">
+                  Additional percentage for specific nail shapes
+                </p>
+              </div>
+            </div>
+
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              onClick={() => appendRule({ shape: 'almond', variantName: '', surchargePercent: 20, isActive: true })}
+              className="gap-1.5 h-9 px-4 text-xs rounded-full border-rose-300/80 dark:border-rose-800/80 text-rose-900 dark:text-rose-200"
+            >
+              <Plus className="h-3.5 w-3.5 stroke-[1.5]" />
+              Add rule
+            </Button>
+          </div>
+
+          {errors.pricingRules?.rules?.message && (
+            <p className="text-xs text-destructive font-normal" role="alert">
+              {errors.pricingRules.rules.message}
+            </p>
+          )}
+
+          <div className="space-y-2.5 pt-1">
+            {watchPricingRules.rules?.map((rule, index) => (
+              <div
+                key={rule.id || index}
+                className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 p-3 rounded-xl bg-white/90 dark:bg-stone-900/90 border border-rose-200/60 dark:border-rose-800/60"
+              >
+                <div className="w-full sm:w-44 shrink-0">
+                  <Select
+                    aria-label={`Shape for surcharge rule ${index + 1}`}
+                    options={SHAPE_OPTIONS}
+                    {...register(`pricingRules.rules.${index}.shape` as const)}
+                    error={errors.pricingRules?.rules?.[index]?.shape?.message}
+                    className="h-9 text-xs py-1"
+                    placeholder="Select shape"
+                  />
+                </div>
+
+                <div className="flex-1 min-w-0">
+                  <Select
+                    aria-label={`Variant for surcharge rule ${index + 1}`}
+                    options={[
+                      { value: '', label: 'All variants' },
+                      ...VARIANT_OPTIONS,
+                    ]}
+                    {...register(`pricingRules.rules.${index}.variantName` as const)}
+                    className="h-9 text-xs py-1"
+                    placeholder="Variant (optional)"
+                  />
+                </div>
+
+                <div className="w-full sm:w-36 shrink-0">
+                  <Input
+                    aria-label={`Surcharge percent for rule ${index + 1}`}
+                    type="number"
+                    step={1}
+                    min={0}
+                    max={100}
+                    placeholder="% surcharge"
+                    {...register(`pricingRules.rules.${index}.surchargePercent` as const, { valueAsNumber: true })}
+                    error={errors.pricingRules?.rules?.[index]?.surchargePercent?.message}
+                    className="h-9 text-xs py-1 font-mono tabular-nums"
+                  />
+                </div>
+
+                <div className="flex items-center justify-between sm:justify-end gap-2 shrink-0">
+                  <div className="flex items-center gap-2">
+                    <input
+                      type="checkbox"
+                      {...register(`pricingRules.rules.${index}.isActive` as const)}
+                      className="h-4 w-4 rounded border-rose-300 text-rose-600 focus:ring-rose-500"
+                    />
+                    <span className="text-xs text-stone-600 dark:text-stone-400">Active</span>
+                  </div>
+
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    size="icon"
+                    onClick={() => removeRule(index)}
+                    className="h-8 w-8 text-stone-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40 rounded-full shrink-0"
+                    title="Remove rule"
+                    aria-label={`Remove surcharge rule ${index + 1}`}
+                  >
+                    <Trash2 className="h-4 w-4 stroke-[1.5]" />
+                  </Button>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {watchPricingRules.rules?.length === 0 && (
+            <p className="text-xs text-stone-500 dark:text-stone-400 text-center py-4">
+              No shape surcharges configured. Base prices apply to all shapes.
+            </p>
+          )}
         </div>
 
         {/* Modal Actions */}

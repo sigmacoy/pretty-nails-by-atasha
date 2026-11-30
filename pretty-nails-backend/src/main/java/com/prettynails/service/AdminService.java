@@ -3,6 +3,7 @@ package com.prettynails.service;
 import com.prettynails.dto.AdminDtos.*;
 import com.prettynails.entity.Booking;
 import com.prettynails.entity.CustomerNote;
+import com.prettynails.entity.Gallery;
 import com.prettynails.entity.LoyaltyCard;
 import com.prettynails.entity.Setting;
 import com.prettynails.entity.User;
@@ -10,6 +11,7 @@ import com.prettynails.exception.BadRequestException;
 import com.prettynails.exception.ResourceNotFoundException;
 import com.prettynails.repository.BookingRepository;
 import com.prettynails.repository.CustomerNoteRepository;
+import com.prettynails.repository.GalleryRepository;
 import com.prettynails.repository.LoyaltyCardRepository;
 import com.prettynails.repository.SettingRepository;
 import com.prettynails.repository.UserRepository;
@@ -39,10 +41,12 @@ public class AdminService {
     private final LoyaltyCardRepository loyaltyCardRepository;
     private final SettingRepository settingRepository;
     private final CustomerNoteRepository customerNoteRepository;
+    private final GalleryRepository galleryRepository;
     private final TimeProvider timeProvider;
     private final ObjectMapper objectMapper;
 
     private static final String LOYALTY_SETTINGS_KEY = "loyalty_settings";
+    private static final String GENERAL_SETTINGS_KEY = "general_settings";
 
     /**
      * Get dashboard statistics
@@ -172,6 +176,48 @@ public class AdminService {
 
         Setting setting = settingRepository.findByKey(LOYALTY_SETTINGS_KEY)
                 .orElse(Setting.builder().key(LOYALTY_SETTINGS_KEY).description("Loyalty program settings").build());
+        setting.setValue(json);
+        settingRepository.save(setting);
+
+        return settings;
+    }
+
+    /**
+     * Get general settings
+     */
+    public GeneralSettingsDto getGeneralSettings() {
+        Optional<Setting> setting = settingRepository.findByKey(GENERAL_SETTINGS_KEY);
+        if (setting.isPresent()) {
+            try {
+                return objectMapper.readValue(setting.get().getValue(), GeneralSettingsDto.class);
+            } catch (Exception e) {
+                // Fall back to defaults
+            }
+        }
+        // Return defaults
+        return GeneralSettingsDto.builder()
+                .theme("system")
+                .openTime("09:00")
+                .closeTime("18:00")
+                .slotDuration(30)
+                .timezone("Asia/Manila")
+                .build();
+    }
+
+    /**
+     * Update general settings
+     */
+    @Transactional
+    public GeneralSettingsDto updateGeneralSettings(GeneralSettingsDto settings) {
+        String json;
+        try {
+            json = objectMapper.writeValueAsString(settings);
+        } catch (Exception e) {
+            throw new BadRequestException("Failed to serialize general settings");
+        }
+
+        Setting setting = settingRepository.findByKey(GENERAL_SETTINGS_KEY)
+                .orElse(Setting.builder().key(GENERAL_SETTINGS_KEY).description("General salon settings").build());
         setting.setValue(json);
         settingRepository.save(setting);
 
@@ -392,5 +438,20 @@ public class AdminService {
         userRepository.save(user);
 
         return mapToCustomerListDto(user);
+    }
+
+    /**
+     * Get gallery views report
+     */
+    public List<GalleryViewDto> getGalleryViewsReport() {
+        List<Gallery> galleries = galleryRepository.findAllByOrderByViewCountDesc();
+        return galleries.stream()
+                .map(g -> GalleryViewDto.builder()
+                        .galleryId(g.getId())
+                        .title(g.getTitle())
+                        .imageUrl(g.getImageUrl())
+                        .views(g.getViewCount())
+                        .build())
+                .collect(Collectors.toList());
     }
 }

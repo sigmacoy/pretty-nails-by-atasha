@@ -13,12 +13,7 @@ import {
 } from 'recharts';
 import { Skeleton } from '@/components/ui/Skeleton';
 import { formatPrice } from '@/lib/utils';
-
-export interface RevenueDataPoint {
-  date: string;
-  revenue: number;
-  isCurrentPeriod?: boolean;
-}
+import { RevenueDataPoint } from '@/types';
 
 export interface RevenueChartProps {
   data: RevenueDataPoint[] | null;
@@ -42,7 +37,7 @@ function RevenueCustomTooltip({ active, payload, label }: CustomTooltipProps) {
     const data = payload[0];
     return (
       <div className="rounded-md border border-stone-200/80 dark:border-stone-800/80 bg-card px-3 py-2 shadow-card text-xs">
-        <p className="font-medium text-foreground">{label}</p>
+        <p className="font-medium text-foreground">{data.payload.label}</p>
         <p className="mt-1 font-mono tabular-nums text-sm font-medium text-primary">
           {formatPrice(data.value)}
         </p>
@@ -141,7 +136,7 @@ export function RevenueChart({
                 strokeOpacity={0.6}
               />
               <XAxis
-                dataKey="date"
+                dataKey="label"
                 axisLine={{ stroke: 'hsl(var(--border))', strokeOpacity: 0.6 }}
                 tickLine={false}
                 tick={{

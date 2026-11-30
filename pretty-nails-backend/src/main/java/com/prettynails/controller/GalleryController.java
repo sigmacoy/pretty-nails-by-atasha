@@ -43,6 +43,12 @@ public class GalleryController {
         return ResponseEntity.ok(response);
     }
 
+    @PostMapping("/gallery/{id}/view")
+    public ResponseEntity<Void> incrementViewCount(@PathVariable String id) {
+        galleryService.incrementViewCount(id);
+        return ResponseEntity.ok().build();
+    }
+
     @GetMapping("/gallery/favorites")
     public ResponseEntity<List<String>> getUserFavorites() {
         List<String> favoriteIds = galleryService.getUserFavoriteGalleryIds();

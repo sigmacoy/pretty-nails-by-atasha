@@ -6,10 +6,14 @@ import com.prettynails.security.CustomUserDetails;
 import com.prettynails.service.PaymentService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
+
+import java.io.IOException;
 
 @RestController
 @RequestMapping("/api")
@@ -35,6 +39,14 @@ public class PaymentController extends BaseController {
     public ResponseEntity<PaymentResponse> createPayment(@Valid @RequestBody PaymentRequest request) {
         User currentUser = getCurrentUser();
         return ResponseEntity.ok(paymentService.createPayment(currentUser.getId(), request));
+    }
+
+    @PostMapping(value = "/payments/{bookingId}/proof", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    public ResponseEntity<PaymentDto> uploadProof(
+            @PathVariable String bookingId,
+            @RequestParam("file") MultipartFile file) throws IOException {
+        User currentUser = getCurrentUser();
+        return ResponseEntity.ok(paymentService.uploadProof(bookingId, currentUser.getId(), file));
     }
 
     @PreAuthorize("hasRole('ADMIN')")

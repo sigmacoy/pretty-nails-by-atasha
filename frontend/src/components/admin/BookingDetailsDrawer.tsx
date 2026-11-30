@@ -496,24 +496,37 @@ export function BookingDetailsDrawer({
                   <span className="font-mono font-semibold text-stone-900 dark:text-rose-100 text-xs tracking-wide tabular-nums">
                     {paymentRef}
                   </span>
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    onClick={handleCopyRef}
-                    className="h-8 px-3 gap-1 text-xs rounded-full border-rose-300/80 dark:border-rose-800/80 text-rose-900 dark:text-rose-200"
-                  >
-                    {copiedRef ? (
-                      <>
-                        <Check className="h-3.5 w-3.5 text-emerald-600 stroke-[1.5]" />
-                        <span className="text-emerald-600">Copied</span>
-                      </>
-                    ) : (
-                      <>
-                        <Copy className="h-3.5 w-3.5 stroke-[1.5]" />
-                        <span>Copy</span>
-                      </>
+                  <div className="flex items-center gap-2">
+                    {payment?.proofImageUrl && (
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        onClick={() => window.open(payment.proofImageUrl, '_blank')}
+                        className="h-8 px-3 gap-1 text-xs rounded-full border-rose-300/80 dark:border-rose-800/80 text-rose-900 dark:text-rose-200"
+                      >
+                        <ExternalLink className="h-3.5 w-3.5 stroke-[1.5]" />
+                        <span>View Proof</span>
+                      </Button>
                     )}
-                  </Button>
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={handleCopyRef}
+                      className="h-8 px-3 gap-1 text-xs rounded-full border-rose-300/80 dark:border-rose-800/80 text-rose-900 dark:text-rose-200"
+                    >
+                      {copiedRef ? (
+                        <>
+                          <Check className="h-3.5 w-3.5 text-emerald-600 stroke-[1.5]" />
+                          <span className="text-emerald-600">Copied</span>
+                        </>
+                      ) : (
+                        <>
+                          <Copy className="h-3.5 w-3.5 stroke-[1.5]" />
+                          <span>Copy</span>
+                        </>
+                      )}
+                    </Button>
+                  </div>
                 </div>
               ) : (
                 <span className="text-xs text-stone-500 dark:text-stone-400 italic">

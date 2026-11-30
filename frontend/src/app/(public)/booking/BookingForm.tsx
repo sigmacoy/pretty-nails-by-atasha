@@ -21,6 +21,7 @@ import {
   Tag,
   AlertCircle,
   ShieldCheck,
+  Gift,
 } from 'lucide-react';
 import { useForm, UseFormReturn, Controller } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -376,8 +377,9 @@ export function BookingForm() {
     const valid = await step4Form.trigger();
     if (!valid) return;
 
+    const isZeroDownpayment = redeemLoyaltyReward && hasRewardAvailable;
     const trimmedRef = paymentReference.trim();
-    if (paymentMethod !== 'CASH' && !trimmedRef) {
+    if (paymentMethod !== 'CASH' && !isZeroDownpayment && !trimmedRef) {
       toast.error(`Please provide your ${paymentMethod === 'GCASH' ? 'GCash' : 'Maya'} reference number after sending your reservation deposit.`);
       return;
     }
@@ -1064,8 +1066,9 @@ function ServiceCard({
             )}
           </div>
           <div className="flex flex-wrap gap-2.5">
-            {service.variants.map((variant) => {
-              const active = isSelected && (selectedVariant === variant.id || (!selectedVariant && variant.id === service.variants[0]?.id));
+            {service.variants.map((variant, index) => {
+              const isFirstVariant = index === 0;
+              const active = isSelected && (selectedVariant === variant.id || (!selectedVariant && isFirstVariant));
               return (
                 <button
                   key={variant.id}
@@ -1157,7 +1160,7 @@ function BookingStep2({
           Select date and timing
         </h2>
         <p className="text-xs sm:text-sm text-stone-600 dark:text-stone-300 font-normal">
-          Pick an appointment date and reserved 30-minute window for your session
+          Pick an appointment date and reserved {totalDuration > 0 ? `${totalDuration}-minute` : '30-minute'} window for your session
         </p>
       </div>
 
@@ -1456,6 +1459,7 @@ function BookingStep4({
   isSubmitting: boolean;
 }) {
   const isConfirmed = form.watch('confirmed');
+  const isZeroDownpayment = redeemLoyaltyReward && downpayment === 0;
 
   return (
     <div className="space-y-6">
@@ -1558,7 +1562,7 @@ function BookingStep4({
       </div>
 
       {/* QR Code Presentation */}
-      {(paymentMethod === 'GCASH' || paymentMethod === 'MAYA') && (
+      {(paymentMethod === 'GCASH' || paymentMethod === 'MAYA') && !isZeroDownpayment && (
         <div className="space-y-5">
           <PaymentQRCode method={paymentMethod} amount={downpayment} />
 
@@ -1584,6 +1588,25 @@ function BookingStep4({
               Enter the transaction reference number from your GCash or Maya confirmation SMS or receipt
             </p>
           </div>
+        </div>
+      )}
+
+      {/* Loyalty Reward Redeemed - No Payment Required */}
+      {(paymentMethod === 'GCASH' || paymentMethod === 'MAYA') && isZeroDownpayment && (
+        <div className="space-y-4 p-5 rounded-2xl border border-emerald-200/80 dark:border-emerald-900/60 bg-emerald-50/50 dark:bg-emerald-950/20">
+          <div className="flex items-start gap-3">
+            <Gift className="h-5 w-5 text-emerald-700 dark:text-emerald-400 mt-0.5 flex-shrink-0 stroke-[1.5]" />
+            <div className="space-y-1.5">
+              <p className="text-sm font-medium text-emerald-900 dark:text-emerald-100">
+                Loyalty reward redeemed — no reservation deposit required
+              </p>
+              <p className="text-xs text-emerald-700 dark:text-emerald-300 font-normal">
+                Your complimentary service covers the downpayment. No GCash or Maya reference needed.
+              </p>
+            </div>
+          </div>
+        </div>
+      )}
 
           {/* Structured Atelier Receipt Card */}
           <div className="space-y-1.5">
@@ -1691,8 +1714,6 @@ function BookingStep4({
               </div>
             )}
           </div>
-        </div>
-      )}
 
       {/* Confirmation Agreement */}
       <div className="space-y-5 pt-2">

@@ -1,8 +1,6 @@
 package com.prettynails.controller;
 
-import com.prettynails.dto.ServiceDtos.ServiceDto;
-import com.prettynails.dto.ServiceDtos.ServiceRequest;
-import com.prettynails.dto.ServiceDtos.ServiceVariantDto;
+import com.prettynails.dto.ServiceDtos.*;
 import com.prettynails.service.ServiceService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -39,6 +37,14 @@ public class ServiceController {
         return ResponseEntity.ok(serviceService.getServiceVariants(id));
     }
 
+    @GetMapping("/services/{serviceId}/variants/{variantId}/price")
+    public ResponseEntity<VariantPriceResponse> calculateVariantPrice(
+            @PathVariable String serviceId,
+            @PathVariable String variantId,
+            @RequestParam(required = false) String shape) {
+        return ResponseEntity.ok(serviceService.calculateVariantPrice(serviceId, variantId, shape));
+    }
+
     @PreAuthorize("hasRole('ADMIN')")
     @GetMapping("/admin/services")
     public ResponseEntity<List<ServiceDto>> getAllServices() {
@@ -63,6 +69,29 @@ public class ServiceController {
     @DeleteMapping("/admin/services/{id}")
     public ResponseEntity<Void> deleteService(@PathVariable String id) {
         serviceService.deleteService(id);
+        return ResponseEntity.noContent().build();
+    }
+
+    @PreAuthorize("hasRole('ADMIN')")
+    @GetMapping("/admin/services/{id}/pricing-rules")
+    public ResponseEntity<PricingRulesDto> getPricingRules(@PathVariable String id) {
+        return ResponseEntity.ok(serviceService.getPricingRules(id));
+    }
+
+    @PreAuthorize("hasRole('ADMIN')")
+    @PutMapping("/admin/services/{id}/pricing-rules")
+    public ResponseEntity<PricingRulesDto> updatePricingRules(
+            @PathVariable String id,
+            @Valid @RequestBody PricingRulesRequest request) {
+        return ResponseEntity.ok(serviceService.updatePricingRules(id, request));
+    }
+
+    @PreAuthorize("hasRole('ADMIN')")
+    @DeleteMapping("/admin/services/{serviceId}/variants/{variantId}")
+    public ResponseEntity<Void> deleteVariant(
+            @PathVariable String serviceId,
+            @PathVariable String variantId) {
+        serviceService.deleteVariant(serviceId, variantId);
         return ResponseEntity.noContent().build();
     }
 }

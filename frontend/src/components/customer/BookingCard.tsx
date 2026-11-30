@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import {
   Calendar,
   Clock,
@@ -15,6 +15,8 @@ import {
   Receipt,
   Eye,
   RotateCcw,
+  Upload,
+  X,
 } from 'lucide-react';
 import { BookingDto, BookingStatus, AvailabilitySlotDto } from '@/types';
 import { Badge } from '@/components/ui/Badge';
@@ -154,10 +156,18 @@ export function BookingCard({ booking, onCancel, onPaymentSubmitted }: BookingCa
   );
   const [reference, setReference] = useState(booking.payment?.reference || '');
   const [isSubmittingPayment, setIsSubmittingPayment] = useState(false);
+  const [proofFile, setProofFile] = useState<File | null>(null);
+  const [proofPreview, setProofPreview] = useState<string | null>(null);
+  const [isUploadingProof, setIsUploadingProof] = useState(false);
   const [rescheduleDate, setRescheduleDate] = useState('');
   const [rescheduleTime, setRescheduleTime] = useState('');
   const [availableSlots, setAvailableSlots] = useState<AvailabilitySlotDto[]>([]);
   const [isLoadingSlots, setIsLoadingSlots] = useState(false);
+
+  // Calculate total duration from booking services
+  const totalDuration = useMemo(() => {
+    return booking.services.reduce((sum, bs) => sum + (bs.service?.duration || 0) * bs.quantity, 0);
+  }, [booking.services]);
 
   const { isPending: isCancelling } = useMutation(
     (bookingId: string) => bookingsApi.cancelBooking(bookingId),
@@ -240,6 +250,31 @@ export function BookingCard({ booking, onCancel, onPaymentSubmitted }: BookingCa
       toast.error(axiosError.response?.data?.message || 'Unable to submit deposit reference. Please verify and retry.');
     } finally {
       setIsSubmittingPayment(false);
+    }
+  };
+
+  const handleProofUpload = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!proofFile) {
+      toast.error('Please select a payment proof image to upload.');
+      return;
+    }
+
+    setIsUploadingProof(true);
+    try {
+      await paymentsApi.uploadProof(booking.id, proofFile);
+      toast.success('Payment proof uploaded for studio review.');
+      setShowPaymentModal(false);
+      setProofFile(null);
+      setProofPreview(null);
+      if (onPaymentSubmitted) {
+        onPaymentSubmitted();
+      }
+    } catch (err: unknown) {
+      const axiosError = err as { response?: { data?: { message?: string } } };
+      toast.error(axiosError.response?.data?.message || 'Unable to upload payment proof. Please try again.');
+    } finally {
+      setIsUploadingProof(false);
     }
   };
 
@@ -428,12 +463,16 @@ export function BookingCard({ booking, onCancel, onPaymentSubmitted }: BookingCa
       {/* Payment Reference Submission Modal */}
       <Modal
         isOpen={showPaymentModal}
-        onClose={() => setShowPaymentModal(false)}
-        title="Submit Deposit Reference"
-        description="Scan the studio QR code or send payment via GCash or Maya, then enter your transaction reference number below."
+        onClose={() => {
+          setShowPaymentModal(false);
+          setProofFile(null);
+          setProofPreview(null);
+        }}
+        title="Submit Deposit Reference or Upload Proof"
+        description="Scan the studio QR code or send payment via GCash or Maya. Then either enter your transaction reference number OR upload a screenshot of your payment proof (or both)."
         size="lg"
       >
-        <form onSubmit={handlePaymentSubmit} className="space-y-4 pt-2 font-sans">
+        <form className="space-y-4 pt-2 font-sans">
           {/* Method selector tabs: 36px height, 4px gap */}
           <div className="flex gap-1.5 p-1 bg-rose-50/80 dark:bg-stone-900 rounded-full border border-rose-200/80 dark:border-rose-950/60">
             <button
@@ -466,7 +505,7 @@ export function BookingCard({ booking, onCancel, onPaymentSubmitted }: BookingCa
           {/* Reference Input */}
           <div className="space-y-1.5">
             <label className="block text-xs sm:text-sm font-medium text-stone-900 dark:text-stone-100">
-              Transaction reference number <span className="text-rose-700 dark:text-rose-400">*</span>
+              Transaction reference number <span className="text-rose-700 dark:text-rose-400">(optional if uploading proof)</span>
             </label>
             <div className="relative">
               <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-stone-400">
@@ -478,7 +517,6 @@ export function BookingCard({ booking, onCancel, onPaymentSubmitted }: BookingCa
                 onChange={(e) => setReference(e.target.value)}
                 placeholder="e.g. 1002 9384 1928 or Ref #"
                 className="w-full pl-10 pr-4 h-11 border border-rose-200/80 dark:border-rose-950/60 rounded-xl bg-white dark:bg-stone-900 text-foreground text-sm font-mono tabular-nums focus:outline-none focus:ring-1 focus:ring-rose-800/30 focus:border-rose-800/40"
-                required
                 autoFocus
               />
             </div>
@@ -487,31 +525,164 @@ export function BookingCard({ booking, onCancel, onPaymentSubmitted }: BookingCa
             </p>
           </div>
 
+          {/* Proof Image Upload */}
+          <div className="space-y-1.5">
+            <label className="block text-xs sm:text-sm font-medium text-stone-900 dark:text-stone-100">
+              Payment proof screenshot <span className="text-rose-700 dark:text-rose-400">(optional if entering reference)</span>
+            </label>
+            {!proofPreview ? (
+              <label className="rounded-2xl border-2 border-dashed border-rose-200/80 dark:border-rose-950/60 hover:border-rose-400 dark:hover:border-rose-800 p-6 flex flex-col items-center justify-center cursor-pointer transition-colors bg-[#FFF0F3] dark:bg-[#160D12] shadow-xs">
+                <div className="rounded-xl border border-rose-200/80 dark:border-rose-900/60 bg-rose-50/80 dark:bg-stone-800/80 p-3 text-rose-800 dark:text-rose-300 mb-2">
+                  <Upload className="h-5 w-5 stroke-[1.5]" />
+                </div>
+                <span className="text-xs font-medium text-stone-800 dark:text-stone-200 font-sans">
+                  Upload payment receipt screenshot
+                </span>
+                <span className="text-[11px] text-stone-500 dark:text-stone-400 mt-0.5 font-sans">
+                  JPG or PNG, maximum 5MB
+                </span>
+                <input
+                  type="file"
+                  accept="image/jpeg,image/png"
+                  className="hidden"
+                  onChange={(e) => {
+                    const file = e.target.files?.[0];
+                    if (!file) return;
+                    if (file.size > 5 * 1024 * 1024) {
+                      toast.error('Receipt file size exceeds the 5MB limit');
+                      return;
+                    }
+                    if (file.type !== 'image/jpeg' && file.type !== 'image/png') {
+                      toast.error('Only JPG and PNG receipt images are allowed');
+                      return;
+                    }
+                    setProofFile(file);
+                    const objectUrl = URL.createObjectURL(file);
+                    setProofPreview(objectUrl);
+                  }}
+                />
+              </label>
+            ) : (
+              <div className="flex items-center gap-4 p-4 sm:p-5 rounded-2xl border border-rose-200/80 dark:border-rose-950/60 bg-[#FFF0F3] dark:bg-[#160D12] shadow-xs">
+                <div className="relative h-20 w-20 sm:h-24 sm:w-24 flex-shrink-0 overflow-hidden rounded-xl border border-rose-200/80 dark:border-rose-900 bg-stone-100 dark:bg-stone-800">
+                  <img
+                    src={proofPreview}
+                    alt="Payment proof preview"
+                    className="h-full w-full object-cover"
+                  />
+                </div>
+                <div className="flex-1 min-w-0 font-sans">
+                  <p className="text-xs sm:text-sm font-medium text-stone-900 dark:text-stone-100 truncate">
+                    {proofFile?.name || 'receipt-attachment.jpg'}
+                  </p>
+                  <p className="text-[11px] text-rose-800 dark:text-rose-300 flex items-center gap-1 mt-1 font-medium">
+                    <CheckCircle2 className="h-3.5 w-3.5 text-rose-600 stroke-[1.5]" />
+                    Proof attached for manual verification by studio
+                  </p>
+                  <div className="mt-2.5 flex items-center space-x-3 text-xs">
+                    <label className="font-medium text-rose-900 dark:text-rose-300 hover:underline cursor-pointer">
+                      Replace proof
+                      <input
+                        type="file"
+                        accept="image/jpeg,image/png"
+                        className="hidden"
+                        onChange={(e) => {
+                          const file = e.target.files?.[0];
+                          if (!file) return;
+                          if (file.size > 5 * 1024 * 1024) {
+                            toast.error('Receipt file size exceeds the 5MB limit');
+                            return;
+                          }
+                          if (file.type !== 'image/jpeg' && file.type !== 'image/png') {
+                            toast.error('Only JPG and PNG receipt images are allowed');
+                            return;
+                          }
+                          setProofFile(file);
+                          const objectUrl = URL.createObjectURL(file);
+                          setProofPreview(objectUrl);
+                        }}
+                      />
+                    </label>
+                    <span className="text-stone-300 dark:text-stone-700">•</span>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setProofFile(null);
+                        setProofPreview(null);
+                      }}
+                      className="font-medium text-stone-500 dark:text-stone-400 hover:text-rose-900 dark:hover:text-rose-300 hover:underline"
+                    >
+                      Remove
+                    </button>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setProofFile(null);
+                    setProofPreview(null);
+                  }}
+                  className="p-1.5 rounded-full text-stone-400 hover:bg-rose-50 dark:hover:bg-stone-800 hover:text-stone-700 dark:hover:text-stone-200 transition-colors"
+                  aria-label="Remove proof attachment"
+                >
+                  <X className="h-4 w-4 stroke-[1.5]" />
+                </button>
+              </div>
+            )}
+          </div>
+
+          <p className="text-xs text-stone-500 dark:text-stone-400 text-center border-t border-rose-200/60 dark:border-rose-950/50 pt-3">
+            Provide either the transaction reference OR upload a proof screenshot (or both). Studio staff will manually verify your deposit.
+          </p>
+
           <div className="flex justify-end gap-3 pt-3 border-t border-rose-200/80 dark:border-rose-950/60">
             <Button
               type="button"
               variant="outline"
               size="md"
-              onClick={() => setShowPaymentModal(false)}
-              disabled={isSubmittingPayment}
+              onClick={() => {
+                setShowPaymentModal(false);
+                setProofFile(null);
+                setProofPreview(null);
+              }}
+              disabled={isSubmittingPayment || isUploadingProof}
               className="rounded-full px-5"
             >
               Cancel
             </Button>
-            <button
-              type="submit"
-              disabled={isSubmittingPayment || !reference.trim()}
-              className="inline-flex items-center justify-center h-10 px-6 rounded-full bg-rose-900 hover:bg-rose-950 disabled:opacity-60 text-white font-medium text-xs sm:text-sm transition-colors"
-            >
-              {isSubmittingPayment ? (
-                <>
-                  <Loader2 className="h-3.5 w-3.5 mr-1.5 animate-spin" />
-                  Submitting...
-                </>
-              ) : (
-                'Submit Deposit Reference'
-              )}
-            </button>
+            {proofFile ? (
+              <button
+                type="button"
+                onClick={handleProofUpload}
+                disabled={isUploadingProof}
+                className="inline-flex items-center justify-center h-10 px-6 rounded-full bg-rose-900 hover:bg-rose-950 disabled:opacity-60 text-white font-medium text-xs sm:text-sm transition-colors"
+              >
+                {isUploadingProof ? (
+                  <>
+                    <Loader2 className="h-3.5 w-3.5 mr-1.5 animate-spin" />
+                    Uploading...
+                  </>
+                ) : (
+                  'Upload Payment Proof'
+                )}
+              </button>
+            ) : (
+              <button
+                type="button"
+                onClick={handlePaymentSubmit}
+                disabled={isSubmittingPayment || !reference.trim()}
+                className="inline-flex items-center justify-center h-10 px-6 rounded-full bg-rose-900 hover:bg-rose-950 disabled:opacity-60 text-white font-medium text-xs sm:text-sm transition-colors"
+              >
+                {isSubmittingPayment ? (
+                  <>
+                    <Loader2 className="h-3.5 w-3.5 mr-1.5 animate-spin" />
+                    Submitting...
+                  </>
+                ) : (
+                  'Submit Deposit Reference'
+                )}
+              </button>
+            )}
           </div>
         </form>
       </Modal>
@@ -561,11 +732,12 @@ export function BookingCard({ booking, onCancel, onPaymentSubmitted }: BookingCa
             onSubmit={(e) => {
               e.preventDefault();
               if (rescheduleDate && rescheduleTime) {
-                // Calculate end time (default 3 hours = 180 minutes)
+                // Calculate end time based on total service duration
                 const [hours, minutes] = rescheduleTime.split(':').map(Number);
                 const startDate = new Date();
                 startDate.setHours(hours, minutes, 0, 0);
-                const endDate = new Date(startDate.getTime() + 180 * 60 * 1000);
+                const duration = totalDuration > 0 ? totalDuration : 180; // fallback to 3 hours
+                const endDate = new Date(startDate.getTime() + duration * 60 * 1000);
                 const endTime = endDate.toTimeString().slice(0, 5);
                 rescheduleBooking({
                   bookingId: booking.id,
@@ -609,11 +781,16 @@ export function BookingCard({ booking, onCancel, onPaymentSubmitted }: BookingCa
                   required
                 >
                   <option value="">Select a time slot</option>
-                  {availableSlots.map((slot) => (
-                    <option key={slot.startTime} value={slot.startTime}>
-                      {slot.startTime} - {slot.endTime}
-                    </option>
-                  ))}
+                  {availableSlots.map((slot) => {
+                    const slotStart = new Date(`2000-01-01T${slot.startTime}`);
+                    const slotEnd = new Date(slotStart.getTime() + (totalDuration > 0 ? totalDuration : 180) * 60 * 1000);
+                    const endTime = slotEnd.toTimeString().slice(0, 5);
+                    return (
+                      <option key={slot.startTime} value={slot.startTime}>
+                        {slot.startTime} - {endTime} ({(totalDuration > 0 ? totalDuration : 180)} min)
+                      </option>
+                    );
+                  })}
                 </select>
               </div>
               {isLoadingSlots && (

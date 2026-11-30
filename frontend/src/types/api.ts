@@ -42,6 +42,7 @@ export interface ServiceDto {
   duration: number; // in minutes
   isActive: boolean;
   variants: ServiceVariantDto[];
+  pricingRules?: PricingRulesDto;
   createdAt: string;
   updatedAt: string;
 }
@@ -62,6 +63,36 @@ export interface ServiceRequest {
   variants: { name: string; price: number }[];
 }
 
+// Pricing Rules
+export interface PricingRulesDto {
+  rules: PricingRuleDto[];
+}
+
+export interface PricingRuleDto {
+  id?: string;
+  shape: string; // e.g., "coffin", "stiletto"
+  variantName?: string; // e.g., "Long" - empty means all variants
+  surchargePercent: number; // e.g., 20 for +20%
+  isActive: boolean;
+}
+
+export interface PricingRulesRequest {
+  rules: PricingRuleDto[];
+}
+
+export interface VariantPriceResponse {
+  basePrice: number;
+  surcharge: number;
+  total: number;
+  breakdown: PriceBreakdownDto[];
+}
+
+export interface PriceBreakdownDto {
+  rule: string;
+  percent: number;
+  amount: number;
+}
+
 // ---------- Payments ----------
 export type PaymentStatus = 'UNPAID' | 'PENDING' | 'PENDING_VERIFICATION' | 'PAID' | 'FAILED' | 'REFUNDED' | 'FORFEITED';
 export type PaymentMethod = 'GCASH' | 'MAYA';
@@ -74,6 +105,7 @@ export interface PaymentDto {
   status: PaymentStatus;
   method: string;
   reference?: string;
+  proofImageUrl?: string;
   verifiedAt?: string;
   verifiedBy?: string;
   createdAt?: string;
@@ -181,6 +213,7 @@ export interface GalleryDto {
   color?: string;
   shape?: string;
   isActive: boolean;
+  viewCount?: number;
   createdAt: string;
   updatedAt: string;
 }
@@ -218,6 +251,10 @@ export interface LoyaltyCardDto {
   id: string;
   userId: string;
   stampCount: number;
+  tier?: string;
+  nextReward?: string;
+  stampsToNextReward?: number;
+  qrCode?: string;
   lastStampAt?: string;
   expiresAt: string;
   createdAt: string;
@@ -232,6 +269,7 @@ export interface StampResponse {
   success: boolean;
   stampCount: number;
   message: string;
+  requiredStamps?: number;
 }
 
 export interface AdminLoyaltyCardDto {
@@ -240,6 +278,7 @@ export interface AdminLoyaltyCardDto {
   userName: string;
   userEmail: string;
   stampCount: number;
+  tier?: string;
   lastStampAt?: string;
   expiresAt: string;
 }
@@ -261,6 +300,56 @@ export interface AdminLoyaltyPage {
   number: number;
   first: boolean;
   last: boolean;
+}
+
+// Loyalty Tiers
+export interface LoyaltyTierDto {
+  name: string; // BRONZE, SILVER, GOLD
+  minStamps: number;
+  maxStamps?: number;
+  rewards: string[];
+  color: string;
+}
+
+export interface LoyaltyTiersDto {
+  tiers: LoyaltyTierDto[];
+}
+
+export interface LoyaltyTiersRequest {
+  tiers: LoyaltyTierDto[];
+}
+
+// QR Scan
+export interface QrScanResponse {
+  customerId: string;
+  loyaltyCardId: string;
+  currentStamps: number;
+  customerName: string;
+  tier: string;
+}
+
+export interface LoyaltyStampDto {
+  id: string;
+  cardId: string;
+  bookingId: string;
+  earnedAt: string;
+  source: string;
+  amount?: number;
+}
+
+// Stamp History
+export interface StampHistoryEntryDto {
+  id: string;
+  type: 'EARNED' | 'REDEEMED' | 'EXPIRED' | 'ADJUSTMENT';
+  stamps: number;
+  description: string;
+  timestamp: string;
+  bookingId?: string;
+}
+
+export interface StampHistoryDto {
+  entries: StampHistoryEntryDto[];
+  totalStamps: number;
 }
 
 // ---------- Availability ----------
@@ -309,10 +398,24 @@ export interface AdminReportsDto {
   loyaltyStats: { issued: number; redeemed: number };
 }
 
+export interface RevenueReportDto {
+  period: string;
+  data: RevenueDataPoint[];
+  totalRevenue: number;
+}
+
 export interface RevenueDataPoint {
-  date: string;
-  revenue: number;
+  label: string; // e.g., "Jan", "Feb" or "Week 1", "Week 2"
+  revenue: number; // in centavos
+  bookingsCount: number;
   isCurrentPeriod?: boolean;
+}
+
+export interface GalleryViewDto {
+  galleryId: string;
+  title: string;
+  imageUrl: string;
+  views: number;
 }
 
 export interface LoyaltySettingsDto {
@@ -321,7 +424,15 @@ export interface LoyaltySettingsDto {
   amountThreshold: number; // in centavos
   freeServiceReward: string;
   cardExpiryMonths: number;
-  loyaltyMaxStamps: number;
+  rewardThreshold: number;
+}
+
+export interface GeneralSettingsDto {
+  theme: 'light' | 'dark' | 'system';
+  openTime: string; // HH:mm
+  closeTime: string; // HH:mm
+  slotDuration: number; // minutes
+  timezone: string;
 }
 
 export interface SettingsDto {
@@ -352,6 +463,31 @@ export interface CustomerNoteDto {
   nickname?: string;
   createdAt: string;
   updatedAt: string;
+}
+
+export interface AuditLogDto {
+  id: string;
+  userId?: string;
+  userEmail?: string;
+  userRole?: string;
+  action: string;
+  entityType?: string;
+  entityId?: string;
+  description?: string;
+  metadata?: Record<string, unknown>;
+  ipAddress?: string;
+  userAgent?: string;
+  createdAt?: string;
+}
+
+export interface AuditLogPage {
+  content: AuditLogDto[];
+  pageNumber: number;
+  pageSize: number;
+  totalElements: number;
+  totalPages: number;
+  first: boolean;
+  last: boolean;
 }
 
 // ---------- API Response Wrappers ----------

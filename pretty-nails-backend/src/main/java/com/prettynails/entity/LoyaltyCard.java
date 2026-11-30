@@ -30,6 +30,13 @@ public class LoyaltyCard {
     @Builder.Default
     private Integer stampCount = 0;
 
+    @Column(name = "tier", length = 20)
+    @Builder.Default
+    private String tier = "BRONZE";
+
+    @Column(name = "qr_code", length = 2000)
+    private String qrCode;
+
     @Column(name = "last_stamp_at")
     private LocalDateTime lastStampAt;
 

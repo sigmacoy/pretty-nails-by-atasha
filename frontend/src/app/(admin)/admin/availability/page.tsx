@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import {
   format,
   parseISO,
@@ -16,8 +16,8 @@ import {
   subMonths,
 } from 'date-fns';
 import { useQuery, useMutation } from '@/hooks/useApi';
-import { availabilityApi } from '@/lib/api';
-import { AvailabilityDto, AvailabilityRequest } from '@/types';
+import { availabilityApi, bookingsApi } from '@/lib/api';
+import { AvailabilityDto, AvailabilityRequest, BookingDto } from '@/types';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/Card';
 import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
@@ -34,6 +34,8 @@ import {
   ChevronLeft,
   ChevronRight,
   Edit2,
+  CalendarPlus,
+  UserPlus,
 } from 'lucide-react';
 import { useAdminErrors } from '@/components/admin/AdminErrorBanner';
 
@@ -74,6 +76,19 @@ function formatHourRange(startTime?: string, endTime?: string): string {
   return `${formatSlot(startTime)} – ${formatSlot(endTime)}`;
 }
 
+function formatTime(timeStr: string): string {
+  try {
+    const [h, m] = timeStr.split(':');
+    const hour = parseInt(h, 10);
+    const ampm = hour >= 12 ? 'PM' : 'AM';
+    const hour12 = hour % 12 || 12;
+    const hourPadded = hour12 < 10 ? `0${hour12}` : `${hour12}`;
+    return `${hourPadded}:${m} ${ampm}`;
+  } catch {
+    return timeStr;
+  }
+}
+
 export default function AdminAvailabilityPage() {
   const { addError, clearErrors } = useAdminErrors();
 
@@ -83,6 +98,8 @@ export default function AdminAvailabilityPage() {
   const [editingAvailability, setEditingAvailability] = useState<AvailabilityDto | null>(null);
   const [filterType, setFilterType] = useState<'all' | 'blackout' | 'open'>('all');
   const [isSyncing, setIsSyncing] = useState(false);
+  const [bookingsForDate, setBookingsForDate] = useState<BookingDto[]>([]);
+  const [isLoadingBookings, setIsLoadingBookings] = useState(false);
 
   // Weekly working hours state
   const [weeklySchedule, setWeeklySchedule] = useState<DaySchedule[]>(() => {
@@ -159,6 +176,30 @@ export default function AdminAvailabilityPage() {
     }
   );
 
+  // Book appointment modal state
+  const [bookModalOpen, setBookModalOpen] = useState(false);
+  const [bookSelectedDate, setBookSelectedDate] = useState<Date | null>(null);
+  const [bookSelectedSlot, setBookSelectedSlot] = useState<string | null>(null);
+
+  const createBookingMutation = useMutation(
+    (data: import('@/types').BookingRequest) => bookingsApi.create(data),
+    {
+      onSuccess: () => {
+        toast.success('Booking created successfully.');
+        setBookModalOpen(false);
+        setBookSelectedDate(null);
+        setBookSelectedSlot(null);
+        // Refresh bookings for the selected date
+        if (selectedDate) {
+          handleDateClick(selectedDate);
+        }
+      },
+      onError: (error: Error) => {
+        toast.error(error.message || 'Could not create booking. Check inputs and retry.');
+      },
+    }
+  );
+
   // Calendar day calculation
   const monthStart = startOfMonth(currentMonth);
   const monthEnd = endOfMonth(currentMonth);
@@ -171,7 +212,7 @@ export default function AdminAvailabilityPage() {
     return availabilities.find((a) => a.date.split('T')[0] === dateStr);
   };
 
-  const handleDateClick = (date: Date) => {
+  const handleDateClick = async (date: Date) => {
     const existing = getAvailabilityForDate(date);
     if (existing) {
       setEditingAvailability(existing);
@@ -181,12 +222,31 @@ export default function AdminAvailabilityPage() {
       setSelectedDate(date);
     }
     setModalOpen(true);
+
+    // Fetch bookings for this date
+    setIsLoadingBookings(true);
+    try {
+      const dateStr = format(date, 'yyyy-MM-dd');
+      const response = await availabilityApi.getBookingsForDate(dateStr);
+      setBookingsForDate(response.data || []);
+    } catch (err) {
+      console.error('Failed to load bookings for date:', err);
+      setBookingsForDate([]);
+    } finally {
+      setIsLoadingBookings(false);
+    }
   };
 
   const handleOpenAddBlackout = () => {
     setEditingAvailability(null);
     setSelectedDate(new Date());
     setModalOpen(true);
+  };
+
+  const handleOpenBookModal = (date: Date, slotTime: string) => {
+    setBookSelectedDate(date);
+    setBookSelectedSlot(slotTime);
+    setBookModalOpen(true);
   };
 
   const handleSubmit = (data: AvailabilityRequest) => {
@@ -480,6 +540,12 @@ export default function AdminAvailabilityPage() {
 
                 const isSelected = selectedDate ? isSameDay(day, selectedDate) : false;
 
+                // Check if this day has bookings (for reserved slots display)
+                const dateStr = format(day, 'yyyy-MM-dd');
+                const dayBookings = bookingsForDate.filter(b => b.appointmentDate.split('T')[0] === dateStr);
+                const hasBookings = dayBookings.length > 0;
+                const activeBookings = dayBookings.filter(b => b.status === 'PENDING' || b.status === 'CONFIRMED');
+
                 return (
                   <button
                     key={day.toISOString()}
@@ -496,7 +562,8 @@ export default function AdminAvailabilityPage() {
                         'bg-rose-100/70 dark:bg-rose-950/40 border-rose-300/80 dark:border-rose-900/70',
                       isOverrideOpen &&
                         'bg-emerald-50/60 dark:bg-emerald-950/30 border-emerald-300/70 dark:border-emerald-800/60',
-                      defaultClosed && !hasOverride && isCurrentMonthDay && 'bg-stone-50/40 dark:bg-stone-900/20'
+                      defaultClosed && !hasOverride && isCurrentMonthDay && 'bg-stone-50/40 dark:bg-stone-900/20',
+                      hasBookings && isCurrentMonthDay && 'border-rose-300/80 dark:border-rose-800/60'
                     )}
                   >
                     <div className="flex items-center justify-between">
@@ -513,29 +580,87 @@ export default function AdminAvailabilityPage() {
                       {isOverrideBlackout && (
                         <Lock className="h-3 w-3 text-rose-800 dark:text-rose-300 shrink-0" strokeWidth={1.5} />
                       )}
+                      {hasBookings && !isOverrideBlackout && (
+                        <span className="h-2 w-2 rounded-full bg-rose-600 shrink-0" title={`${activeBookings.length} reserved slot${activeBookings.length !== 1 ? 's' : ''}`} />
+                      )}
                     </div>
 
-                    {/* Status badge */}
+                    {/* Status badge and reserved slots */}
                     {isCurrentMonthDay && (
-                      <div className="mt-1">
+                      <div className="mt-1 space-y-1">
                         {isOverrideBlackout ? (
                           <span className="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-mono bg-rose-200/80 dark:bg-rose-900/60 text-rose-950 dark:text-rose-100">
                             Blackout
                           </span>
                         ) : isOverrideOpen ? (
-                          <div className="flex flex-col">
+                          <div className="flex flex-col space-y-1">
                             <span className="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-mono bg-emerald-100/80 dark:bg-emerald-900/50 text-emerald-900 dark:text-emerald-200">
                               Open
                             </span>
-                            <span className="text-[10px] text-stone-500 dark:text-stone-400 tabular-nums font-mono truncate mt-0.5">
+                            <span className="text-[10px] text-stone-500 dark:text-stone-400 tabular-nums font-mono truncate">
                               {avail.startTime}
                             </span>
+                            {hasBookings && (
+                              <div className="flex flex-wrap gap-0.5 mt-0.5">
+                                {activeBookings.slice(0, 3).map((booking) => (
+                                  <span
+                                    key={booking.id}
+                                    className="inline-flex items-center px-1.5 py-0.5 rounded-full text-[9px] font-mono bg-rose-100/80 dark:bg-rose-900/60 text-rose-900 dark:text-rose-300 border border-rose-200/60 dark:border-rose-900/50"
+                                    title={`Booking: ${booking.services.map(s => s.service.name).join(', ')}`}
+                                  >
+                                    {formatTime(booking.startTime)}
+                                  </span>
+                                ))}
+                                {activeBookings.length > 3 && (
+                                  <span className="inline-flex items-center px-1.5 py-0.5 rounded-full text-[9px] font-mono bg-stone-100 dark:bg-stone-800 text-stone-600 dark:text-stone-400 border border-stone-200/60 dark:border-stone-700">
+                                    +{activeBookings.length - 3}
+                                  </span>
+                                )}
+                              </div>
+                            )}
                           </div>
                         ) : defaultClosed ? (
                           <span className="inline-block text-[10px] text-stone-400 dark:text-stone-500 font-normal">
                             Closed
                           </span>
+                        ) : hasBookings ? (
+                          <div className="flex flex-wrap gap-0.5">
+                            {activeBookings.slice(0, 3).map((booking) => (
+                              <span
+                                key={booking.id}
+                                className="inline-flex items-center px-1.5 py-0.5 rounded-full text-[9px] font-mono bg-rose-100/80 dark:bg-rose-900/60 text-rose-900 dark:text-rose-300 border border-rose-200/60 dark:border-rose-900/50"
+                                title={`Booking: ${booking.services.map(s => s.service.name).join(', ')}`}
+                              >
+                                {formatTime(booking.startTime)}
+                              </span>
+                            ))}
+                            {activeBookings.length > 3 && (
+                              <span className="inline-flex items-center px-1.5 py-0.5 rounded-full text-[9px] font-mono bg-stone-100 dark:bg-stone-800 text-stone-600 dark:text-stone-400 border border-stone-200/60 dark:border-stone-700">
+                                +{activeBookings.length - 3}
+                              </span>
+                            )}
+                          </div>
                         ) : null}
+
+                        {/* Book button for open days */}
+                        {(!isOverrideBlackout && !defaultClosed) && (
+                          <div className="mt-1.5 pt-1.5 border-t border-rose-200/60 dark:border-rose-950/60">
+                            <button
+                              type="button"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                // Use the start time from override or weekly schedule
+                                const startTime = isOverrideOpen ? avail.startTime : weeklyDay?.startTime || '09:00';
+                                handleOpenBookModal(day, startTime);
+                              }}
+                              className="w-full py-1 px-2 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-[10px] font-mono font-medium transition-colors flex items-center justify-center gap-1"
+                              title="Create booking for this date"
+                            >
+                              <CalendarPlus className="h-3 w-3" strokeWidth={2} />
+                              <span>Book</span>
+                            </button>
+                          </div>
+                        )}
                       </div>
                     )}
                   </button>
@@ -753,6 +878,20 @@ export default function AdminAvailabilityPage() {
           isLoading={upsertMutation.isPending}
         />
       </Modal>
+
+      {/* Book Appointment Modal for Admin */}
+      <BookAppointmentModal
+        isOpen={bookModalOpen}
+        onClose={() => {
+          setBookModalOpen(false);
+          setBookSelectedDate(null);
+          setBookSelectedSlot(null);
+        }}
+        selectedDate={bookSelectedDate}
+        selectedSlot={bookSelectedSlot}
+        onSubmit={(data) => createBookingMutation.mutate(data)}
+        isLoading={createBookingMutation.isPending}
+      />
     </div>
   );
 }
@@ -904,5 +1043,176 @@ function AvailabilityForm({ initialData, defaultDate, onSubmit, onClose, isLoadi
         </Button>
       </div>
     </form>
+  );
+}
+
+/* Book Appointment Modal for Admin */
+interface BookAppointmentModalProps {
+  isOpen: boolean;
+  onClose: () => void;
+  selectedDate: Date | null;
+  selectedSlot: string | null;
+  onSubmit: (data: import('@/types').BookingRequest) => void;
+  isLoading: boolean;
+}
+
+/* Book Appointment Modal for Admin */
+interface BookAppointmentModalProps {
+  isOpen: boolean;
+  onClose: () => void;
+  selectedDate: Date | null;
+  selectedSlot: string | null;
+  onSubmit: (data: import('@/types').BookingRequest) => void;
+  isLoading: boolean;
+}
+
+function BookAppointmentModal({ isOpen, onClose, selectedDate, selectedSlot, onSubmit, isLoading }: BookAppointmentModalProps) {
+  const [formData, setFormData] = useState({
+    customerEmail: '',
+    serviceId: '',
+    variantId: '',
+    notes: '',
+  });
+
+  // Reset form when modal opens
+  useEffect(() => {
+    if (selectedDate && selectedSlot) {
+      setFormData({
+        customerEmail: '',
+        serviceId: '',
+        variantId: '',
+        notes: '',
+      });
+    }
+  }, [selectedDate, selectedSlot]);
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!selectedDate || !selectedSlot) return;
+
+    const endTime = calculateEndTime(selectedSlot);
+    onSubmit({
+      serviceIds: [formData.serviceId],
+      variantIds: formData.variantId ? [formData.variantId] : undefined,
+      appointmentDate: format(selectedDate, 'yyyy-MM-dd'),
+      startTime: selectedSlot,
+      endTime,
+      notes: formData.notes || undefined,
+    });
+  };
+
+  // Simple 30-minute slot duration calculation
+  const calculateEndTime = (startTime: string): string => {
+    try {
+      const [h, m] = startTime.split(':').map(Number);
+      const date = new Date();
+      date.setHours(h, m + 30, 0, 0);
+      return `${date.getHours().toString().padStart(2, '0')}:${date.getMinutes().toString().padStart(2, '0')}`;
+    } catch {
+      return '10:00';
+    }
+  };
+
+  if (!isOpen) return null;
+
+  return (
+    <Modal
+      isOpen={isOpen}
+      onClose={onClose}
+      title="Create booking"
+      description={selectedDate ? `Booking for ${format(selectedDate, 'MMMM d, yyyy')} at ${formatTime(selectedSlot || '')}` : 'Select a date and time slot'}
+      size="md"
+    >
+      <form onSubmit={handleSubmit} className="space-y-5 pt-2">
+        {/* Customer Email (required for admin booking) */}
+        <Input
+          label="Customer email"
+          type="email"
+          value={formData.customerEmail}
+          onChange={(e) => setFormData({ ...formData, customerEmail: e.target.value })}
+          required
+          placeholder="customer@example.com"
+          className="rounded-xl border-rose-200/80 dark:border-rose-900/60"
+        />
+
+        {/* Service Selection */}
+        <div className="space-y-2">
+          <label className="block text-xs font-semibold uppercase tracking-wider text-rose-800 dark:text-rose-300">
+            Service
+          </label>
+          <select
+            value={formData.serviceId}
+            onChange={(e) => setFormData({ ...formData, serviceId: e.target.value, variantId: '' })}
+            required
+            className="w-full px-3 py-2 rounded-xl border border-rose-200/80 dark:border-rose-900/60 bg-white/90 dark:bg-stone-900/90 text-stone-900 dark:text-rose-100 text-sm focus:outline-none focus:ring-1 focus:ring-rose-800/30 focus:border-rose-800/40"
+          >
+            <option value="">Select a service</option>
+            <option value="gel-manicure">Gel Manicure</option>
+            <option value="pedicure">Classic Pedicure</option>
+            <option value="nail-art">Nail Art</option>
+          </select>
+        </div>
+
+        {/* Variant Selection */}
+        <div className="space-y-2">
+          <label className="block text-xs font-semibold uppercase tracking-wider text-rose-800 dark:text-rose-300">
+            Variant
+          </label>
+          <select
+            value={formData.variantId}
+            onChange={(e) => setFormData({ ...formData, variantId: e.target.value })}
+            className="w-full px-3 py-2 rounded-xl border border-rose-200/80 dark:border-rose-900/60 bg-white/90 dark:bg-stone-900/90 text-stone-900 dark:text-rose-100 text-sm focus:outline-none focus:ring-1 focus:ring-rose-800/30 focus:border-rose-800/40"
+          >
+            <option value="">Select variant (optional)</option>
+            <option value="small">Small</option>
+            <option value="medium">Medium</option>
+            <option value="long">Long</option>
+          </select>
+        </div>
+
+        {/* Notes */}
+        <Input
+          label="Notes (optional)"
+          value={formData.notes}
+          onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
+          placeholder="Any special requests or notes"
+          className="rounded-xl border-rose-200/80 dark:border-rose-900/60"
+        />
+
+        {/* Time slot info */}
+        <div className="p-3 rounded-xl bg-rose-50/50 dark:bg-rose-950/20 border border-rose-200/60 dark:border-rose-900/40">
+          <div className="flex items-center justify-between text-xs">
+            <span className="text-rose-800 dark:text-rose-300 font-mono">
+              {selectedDate ? format(selectedDate, 'EEEE, MMMM d, yyyy') : 'Date not selected'}
+            </span>
+            <span className="text-stone-700 dark:text-stone-300 font-mono tabular-nums">
+              {selectedSlot ? `${formatTime(selectedSlot)} – ${calculateEndTime(selectedSlot)}` : 'Time not selected'}
+            </span>
+          </div>
+        </div>
+
+        {/* Form Action Buttons */}
+        <div className="flex items-center justify-end gap-3 pt-4 border-t border-rose-200/60 dark:border-rose-950/60">
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            onClick={onClose}
+            disabled={isLoading}
+            className="h-10 px-5 rounded-full text-xs font-medium border-rose-200/80 dark:border-rose-800/60"
+          >
+            Cancel
+          </Button>
+          <Button
+            type="submit"
+            size="sm"
+            isLoading={isLoading}
+            className="h-10 px-6 rounded-full text-xs font-medium bg-rose-900 hover:bg-rose-950 text-white border border-rose-800/80 shadow-xs"
+          >
+            Create booking
+          </Button>
+        </div>
+      </form>
+    </Modal>
   );
 }

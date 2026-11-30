@@ -63,6 +63,11 @@ public class GalleryService {
     }
 
     @Transactional
+    public void incrementViewCount(String id) {
+        galleryRepository.incrementViewCount(id);
+    }
+
+    @Transactional
     public GalleryDto createGallery(GalleryRequest request) {
         Gallery gallery = Gallery.builder()
                 .title(request.getTitle())
@@ -164,6 +169,7 @@ public class GalleryService {
                 .color(g.getColor())
                 .shape(g.getShape())
                 .isActive(g.getIsActive())
+                .viewCount(g.getViewCount())
                 .createdAt(g.getCreatedAt().toString())
                 .updatedAt(g.getUpdatedAt() != null ? g.getUpdatedAt().toString() : null)
                 .build();

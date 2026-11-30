@@ -9,9 +9,12 @@ import com.prettynails.repository.BookingRepository;
 import com.prettynails.repository.PaymentRepository;
 import com.prettynails.util.TimeProvider;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.multipart.MultipartFile;
 
+import java.io.IOException;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
@@ -19,6 +22,7 @@ import java.util.stream.Collectors;
 
 @Service
 @RequiredArgsConstructor
+@Slf4j
 public class PaymentService {
 
     private final PaymentRepository paymentRepository;
@@ -77,6 +81,42 @@ public class PaymentService {
     @Transactional
     public PaymentResponse createPayment(PaymentRequest request) {
         return createPayment(null, request);
+    }
+
+    @Transactional
+    public PaymentDto uploadProof(String bookingId, String userId, MultipartFile file) throws IOException {
+        // Validate file
+        if (file == null || file.isEmpty()) {
+            throw new IllegalArgumentException("No file provided");
+        }
+
+        String contentType = file.getContentType();
+        if (contentType == null || (!contentType.equals("image/jpeg") && !contentType.equals("image/png"))) {
+            throw new IllegalArgumentException("Only JPEG and PNG images are allowed");
+        }
+
+        if (file.getSize() > 5 * 1024 * 1024) {
+            throw new IllegalArgumentException("File size exceeds 5MB limit");
+        }
+
+        // Find payment for this booking
+        Payment payment = paymentRepository.findByBookingId(bookingId)
+                .orElseThrow(() -> new ResourceNotFoundException("Payment", "bookingId", bookingId));
+
+        // Verify ownership
+        if (!payment.getUserId().equals(userId)) {
+            throw new org.springframework.security.access.AccessDeniedException("You can only upload proof for your own payments");
+        }
+
+        // In a real implementation, upload to cloud storage (S3, Cloudinary, etc.)
+        // For now, we'll store a placeholder URL. In production, replace with actual upload logic.
+        String proofUrl = "data:" + contentType + ";base64," + java.util.Base64.getEncoder().encodeToString(file.getBytes());
+
+        payment.setProofImageUrl(proofUrl);
+        payment = paymentRepository.save(payment);
+
+        log.info("Payment proof uploaded for booking {} by user {}", bookingId, userId);
+        return mapToDto(payment);
     }
 
     @Transactional

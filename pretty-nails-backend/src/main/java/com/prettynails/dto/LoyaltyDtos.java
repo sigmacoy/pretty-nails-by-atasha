@@ -18,6 +18,10 @@ public class LoyaltyDtos {
         private String id;
         private String userId;
         private Integer stampCount;
+        private String tier;
+        private String nextReward;
+        private Integer stampsToNextReward;
+        private String qrCode;
         private LocalDateTime lastStampAt;
         private LocalDateTime expiresAt;
     }
@@ -65,6 +69,7 @@ public class LoyaltyDtos {
         private String userName;
         private String userEmail;
         private Integer stampCount;
+        private String tier;
         private LocalDateTime lastStampAt;
         private LocalDateTime expiresAt;
     }
@@ -113,5 +118,46 @@ public class LoyaltyDtos {
         private Integer totalPages;
         private Boolean first;
         private Boolean last;
+    }
+
+    // Loyalty Tiers Configuration
+    @Data
+    @Builder
+    @NoArgsConstructor
+    @AllArgsConstructor
+    public static class LoyaltyTierDto {
+        private String name; // BRONZE, SILVER, GOLD
+        private Integer minStamps;
+        private Integer maxStamps;
+        private List<String> rewards; // e.g., "Free Basic Manicure", "Free Gel Manicure"
+        private String color; // UI color for tier badge
+    }
+
+    @Data
+    @Builder
+    @NoArgsConstructor
+    @AllArgsConstructor
+    public static class LoyaltyTiersDto {
+        private List<LoyaltyTierDto> tiers;
+    }
+
+    @Data
+    @Builder
+    @NoArgsConstructor
+    @AllArgsConstructor
+    public static class LoyaltyTiersRequest {
+        private List<LoyaltyTierDto> tiers;
+    }
+
+    @Data
+    @Builder
+    @NoArgsConstructor
+    @AllArgsConstructor
+    public static class QrScanResponse {
+        private String customerId;
+        private String loyaltyCardId;
+        private Integer currentStamps;
+        private String customerName;
+        private String tier;
     }
 }

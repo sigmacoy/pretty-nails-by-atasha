@@ -12,6 +12,7 @@ import { Modal } from '@/components/ui/Modal';
 import { Skeleton } from '@/components/ui/Skeleton';
 import { cn } from '@/lib/utils';
 import { toast } from 'sonner';
+import { Lightbox } from '@/components/gallery/Lightbox';
 
 interface CategoryOption {
   value: string;
@@ -171,6 +172,7 @@ export default function GalleryPage() {
   const [color, setColor] = useState('');
   const [shape, setShape] = useState('');
   const [selectedImage, setSelectedImage] = useState<GalleryDto | null>(null);
+  const [lightboxIndex, setLightboxIndex] = useState(0);
   const [debouncedSearch, setDebouncedSearch] = useState('');
   const [favoriteIds, setFavoriteIds] = useState<string[]>([]);
   const [isLoadingFavorites, setIsLoadingFavorites] = useState(false);
@@ -492,11 +494,16 @@ export default function GalleryPage() {
           </div>
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 sm:gap-8">
-            {gallery.map((item: GalleryDto) => (
+            {gallery.map((item: GalleryDto, index: number) => (
               <GalleryItem
                 key={item.id}
                 item={item}
-                onClick={() => setSelectedImage(item)}
+                onClick={() => {
+                  setLightboxIndex(index);
+                  setSelectedImage(item);
+                  // Track gallery view when Lightbox opens
+                  galleryApi.incrementViewCount(item.id).catch(() => {});
+                }}
                 isFavorited={favoriteIds.includes(item.id)}
                 onFavoriteClick={handleFavoriteClick}
               />
@@ -504,75 +511,22 @@ export default function GalleryPage() {
           </div>
         )}
 
-        {/* Image Modal Preview */}
-        <Modal
+        {/* Lightbox */}
+        <Lightbox
           isOpen={!!selectedImage}
           onClose={() => setSelectedImage(null)}
-          size="xl"
-          showClose
-        >
-          {selectedImage && (
-            <div className="flex flex-col md:flex-row gap-8 items-start p-2 sm:p-4">
-              {/* High-res Photo Preview Card */}
-              <div className="w-full md:w-3/5 aspect-[4/5] rounded-2xl overflow-hidden bg-stone-100 dark:bg-stone-900 border border-rose-200/80 dark:border-rose-900/60 shadow-card shrink-0">
-                <img
-                  src={selectedImage.imageUrl}
-                  alt={selectedImage.title}
-                  className="h-full w-full object-cover"
-                />
-              </div>
-
-              {/* Design Details Column */}
-              <div className="w-full md:w-2/5 flex flex-col justify-between self-stretch py-2 text-left">
-                <div>
-                  <span className="text-[11px] font-medium uppercase tracking-[0.2em] text-rose-800 dark:text-rose-300 block mb-2">
-                    {formatCategory(selectedImage.category) || 'Studio Finish'}
-                  </span>
-                  <h3 className="text-2xl sm:text-3xl font-serif font-normal text-stone-900 dark:text-rose-50 tracking-tight leading-snug">
-                    {selectedImage.title}
-                  </h3>
-                  {selectedImage.description && (
-                    <p className="mt-4 text-xs sm:text-sm text-stone-600 dark:text-stone-300 font-normal leading-relaxed">
-                      {selectedImage.description}
-                    </p>
-                  )}
-
-                  <div className="mt-6 pt-5 border-t border-rose-200/70 dark:border-rose-950/60">
-                    <div className="flex items-center gap-2.5 text-xs text-rose-800 dark:text-rose-300 font-medium">
-                      <Check className="w-4 h-4 text-rose-600 shrink-0" strokeWidth={2} />
-                      <span>Pretty Nails by Atasha · Cebu City</span>
-                    </div>
-                    <p className="mt-1 text-xs text-stone-500 dark:text-stone-400 font-normal">
-                      Hospital-grade autoclave sterilization and custom Japanese apex gel architecture.
-                    </p>
-                  </div>
-                </div>
-
-                {/* Modal Actions */}
-                <div className="mt-8 pt-5 border-t border-rose-200/70 dark:border-rose-950/60 flex flex-col gap-3">
-                  <Link
-                    href={`/booking?design=${encodeURIComponent(selectedImage.title)}`}
-                    className="w-full"
-                  >
-                    <button
-                      type="button"
-                      className="w-full inline-flex items-center justify-center h-14 px-8 rounded-full bg-rose-900 hover:bg-rose-950 text-white font-medium text-sm sm:text-base tracking-normal shadow-[0_6px_24px_rgba(76,5,25,0.28)] hover:shadow-[0_8px_32px_rgba(76,5,25,0.4)] border border-rose-800/80 transition-all duration-300"
-                    >
-                      <span>Reserve This Treatment</span>
-                    </button>
-                  </Link>
-                  <button
-                    type="button"
-                    className="w-full inline-flex items-center justify-center h-11 px-6 rounded-full border border-rose-300/80 hover:bg-rose-50 dark:border-rose-800 dark:hover:bg-rose-950/40 text-rose-950 dark:text-rose-200 text-xs font-medium transition-colors"
-                    onClick={() => setSelectedImage(null)}
-                  >
-                    Close Preview
-                  </button>
-                </div>
-              </div>
-            </div>
-          )}
-        </Modal>
+          images={gallery.map(item => ({
+            id: item.id,
+            imageUrl: item.imageUrl,
+            title: item.title,
+            description: item.description,
+            category: item.category,
+            style: item.style,
+            color: item.color,
+            shape: item.shape,
+          }))}
+          initialIndex={lightboxIndex}
+        />
       </div>
     </div>
   );

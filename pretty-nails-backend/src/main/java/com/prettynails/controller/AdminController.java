@@ -1,11 +1,16 @@
 package com.prettynails.controller;
 
 import com.prettynails.dto.AdminDtos.*;
+import com.prettynails.dto.AuditDtos.AuditLogDto;
+import com.prettynails.dto.AuditDtos.AuditLogPage;
+import com.prettynails.entity.AuditLog;
 import com.prettynails.entity.User;
 import com.prettynails.security.CustomUserDetails;
 import com.prettynails.service.AdminService;
+import com.prettynails.service.AuditService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.web.PageableDefault;
 import org.springframework.http.ResponseEntity;
@@ -15,6 +20,9 @@ import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.bind.annotation.*;
 
+import java.time.LocalDateTime;
+import java.util.List;
+
 @RestController
 @RequestMapping("/api/admin")
 @RequiredArgsConstructor
@@ -22,6 +30,7 @@ import org.springframework.web.bind.annotation.*;
 public class AdminController {
 
     private final AdminService adminService;
+    private final AuditService auditService;
 
     private User getCurrentUser() {
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
@@ -48,6 +57,11 @@ public class AdminController {
         return ResponseEntity.ok(adminService.getReports(period));
     }
 
+    @GetMapping("/reports/gallery")
+    public ResponseEntity<List<GalleryViewDto>> getGalleryViewsReport() {
+        return ResponseEntity.ok(adminService.getGalleryViewsReport());
+    }
+
     @GetMapping("/settings")
     public ResponseEntity<LoyaltySettingsDto> getLoyaltySettings() {
         return ResponseEntity.ok(adminService.getLoyaltySettings());
@@ -56,6 +70,16 @@ public class AdminController {
     @PostMapping("/settings")
     public ResponseEntity<LoyaltySettingsDto> updateLoyaltySettings(@Valid @RequestBody LoyaltySettingsDto settings) {
         return ResponseEntity.ok(adminService.updateLoyaltySettings(settings));
+    }
+
+    @GetMapping("/settings/general")
+    public ResponseEntity<GeneralSettingsDto> getGeneralSettings() {
+        return ResponseEntity.ok(adminService.getGeneralSettings());
+    }
+
+    @PutMapping("/settings/general")
+    public ResponseEntity<GeneralSettingsDto> updateGeneralSettings(@Valid @RequestBody GeneralSettingsDto settings) {
+        return ResponseEntity.ok(adminService.updateGeneralSettings(settings));
     }
 
     @GetMapping("/customers")
@@ -119,5 +143,64 @@ public class AdminController {
         User currentUser = getCurrentUser();
         CustomerListDto customer = adminService.toggleCustomerBlock(userId, request.getBlocked(), currentUser.getId());
         return ResponseEntity.ok(customer);
+    }
+
+    /**
+     * Get audit logs with filtering and pagination
+     */
+    @GetMapping("/audit-logs")
+    public ResponseEntity<AuditLogPage> getAuditLogs(
+            @RequestParam(required = false) String userId,
+            @RequestParam(required = false) String action,
+            @RequestParam(required = false) String entityType,
+            @RequestParam(required = false) String startDate,
+            @RequestParam(required = false) String endDate,
+            @PageableDefault(size = 20) Pageable pageable) {
+        LocalDateTime start = startDate != null ? LocalDateTime.parse(startDate) : null;
+        LocalDateTime end = endDate != null ? LocalDateTime.parse(endDate) : null;
+        Page<AuditLog> logs = auditService.getAuditLogs(userId, action, entityType, start, end, pageable);
+        Page<AuditLogDto> dtoPage = logs.map(this::mapToAuditLogDto);
+        return ResponseEntity.ok(AuditLogPage.fromPage(dtoPage));
+    }
+
+    /**
+     * Get audit logs for a specific entity
+     */
+    @GetMapping("/audit-logs/entity")
+    public ResponseEntity<List<AuditLogDto>> getEntityAuditLogs(
+            @RequestParam String entityType,
+            @RequestParam String entityId,
+            @PageableDefault(size = 20) Pageable pageable) {
+        Page<AuditLog> logs = auditService.getEntityAuditLogs(entityType, entityId, pageable);
+        return ResponseEntity.ok(logs.getContent().stream().map(this::mapToAuditLogDto).toList());
+    }
+
+    /**
+     * Get audit logs for a specific user
+     */
+    @GetMapping("/audit-logs/user/{userId}")
+    public ResponseEntity<AuditLogPage> getUserAuditLogs(
+            @PathVariable String userId,
+            @PageableDefault(size = 20) Pageable pageable) {
+        Page<AuditLog> logs = auditService.getUserAuditLogs(userId, pageable);
+        Page<AuditLogDto> dtoPage = logs.map(this::mapToAuditLogDto);
+        return ResponseEntity.ok(AuditLogPage.fromPage(dtoPage));
+    }
+
+    private AuditLogDto mapToAuditLogDto(AuditLog log) {
+        return AuditLogDto.builder()
+                .id(log.getId())
+                .userId(log.getUserId())
+                .userEmail(log.getUserEmail())
+                .userRole(log.getUserRole())
+                .action(log.getAction())
+                .entityType(log.getEntityType())
+                .entityId(log.getEntityId())
+                .description(log.getDescription())
+                .metadata(log.getMetadata())
+                .ipAddress(log.getIpAddress())
+                .userAgent(log.getUserAgent())
+                .createdAt(log.getCreatedAt() != null ? log.getCreatedAt().toString() : null)
+                .build();
     }
 }

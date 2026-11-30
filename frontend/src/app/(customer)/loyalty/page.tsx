@@ -13,7 +13,7 @@ import { formatDate, formatMemberCardId } from '@/lib/utils';
 import { useAuth } from '@/lib/auth';
 import { toast } from 'sonner';
 import { QRCodeSVG } from 'qrcode.react';
-import { Gift, Clock, Info, AlertCircle, QrCode, Check, Copy } from 'lucide-react';
+import { Gift, Clock, Info, AlertCircle, QrCode, Check, Copy, Wallet, Download } from 'lucide-react';
 
 export default function LoyaltyPage() {
   const { isAuthenticated } = useAuth();
@@ -35,7 +35,7 @@ export default function LoyaltyPage() {
 
   const loyaltyCard = loyaltyData?.data;
   // Loyalty reward threshold: dynamic from backend settings, fallback to 10
-  const MAX_STAMPS = settingsData?.data?.loyaltyMaxStamps ?? 10;
+  const MAX_STAMPS = settingsData?.data?.rewardThreshold ?? 10;
   const stampCount = loyaltyCard?.stampCount || 0;
   const isComplete = stampCount >= MAX_STAMPS;
   const voucherCode = loyaltyCard ? `PN-${loyaltyCard.id.slice(0, 8).toUpperCase()}` : '';
@@ -66,6 +66,60 @@ export default function LoyaltyPage() {
     } finally {
       setIsAddingStamp(false);
     }
+  };
+
+  const handleSaveToWallet = () => {
+    if (!loyaltyCard) return;
+
+    // Create a pass data object for the wallet
+    const passData = {
+      formatVersion: 1,
+      passTypeIdentifier: 'pass.com.prettynails.loyalty',
+      serialNumber: loyaltyCard.id,
+      teamIdentifier: 'prettynails',
+      organizationName: 'Pretty Nails Studio',
+      description: 'Pretty Nails Studio Loyalty Card',
+      logoText: 'Pretty Nails',
+      foregroundColor: 'rgb(136, 19, 55)',
+      backgroundColor: 'rgb(253, 251, 247)',
+      labelColor: 'rgb(115, 115, 115)',
+      generic: {
+        primaryFields: [
+          { key: 'stamps', label: 'STAMPS', value: `${loyaltyCard.stampCount} / 10` },
+        ],
+        secondaryFields: [
+          { key: 'tier', label: 'TIER', value: loyaltyCard.tier || 'BRONZE' },
+          { key: 'memberId', label: 'MEMBER ID', value: formatMemberCardId(loyaltyCard.id) },
+        ],
+        auxiliaryFields: [
+          { key: 'expires', label: 'EXPIRES', value: formatDate(loyaltyCard.expiresAt, { month: 'short', day: 'numeric', year: 'numeric' }) },
+        ],
+        backFields: [
+          { key: 'instructions', label: 'HOW TO USE', value: 'Present this pass at checkout to earn stamps. 10 stamps = complimentary gel manicure or BIAB overlay.' },
+          { key: 'contact', label: 'CONTACT', value: 'Pretty Nails Studio · Book at prettynails.example.com' },
+        ],
+        barcode: {
+          format: 'PKBarcodeFormatQR',
+          message: loyaltyCard.id,
+          messageEncoding: 'iso-8859-1',
+        },
+      },
+    };
+
+    // Create a .pkpass file (simplified - in production you'd sign this with a certificate)
+    // For now, we'll create a JSON representation and trigger a download
+    const jsonString = JSON.stringify(passData, null, 2);
+    const blob = new Blob([jsonString], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `prettynails-loyalty-${loyaltyCard.id.slice(0, 8)}.json`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+
+    toast.success('Loyalty card data saved. Add to Apple Wallet or Google Pay via the downloaded file.');
   };
 
   if (!isAuthenticated) {
@@ -165,6 +219,7 @@ export default function LoyaltyPage() {
           maxStamps={MAX_STAMPS}
           onScanQR={() => setIsScannerOpen(true)}
           onShowQR={() => setIsCustomerQROpen(true)}
+          onSaveToWallet={handleSaveToWallet}
           isLoading={isLoading}
         />
 

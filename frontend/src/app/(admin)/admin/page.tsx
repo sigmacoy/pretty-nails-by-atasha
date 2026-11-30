@@ -6,7 +6,7 @@ import { adminApi, bookingsApi } from '@/lib/api';
 import { DashboardStats } from '@/components/admin/DashboardStats';
 import { RevenueChart } from '@/components/admin/RevenueChart';
 import { RecentBookings } from '@/components/admin/RecentBookings';
-import { AdminStatsDto, AdminReportsDto, AdminBookingPage, RevenueDataPoint } from '@/types';
+import { AdminStatsDto, AdminReportsDto, AdminBookingPage, RevenueReportDto } from '@/types';
 import {
   Calendar,
   Clock,
@@ -23,7 +23,7 @@ export default function AdminDashboard() {
   const [stats, setStats] = useState<AdminStatsDto | null>(null);
   const [reports, setReports] = useState<AdminReportsDto | null>(null);
   const [recentBookings, setRecentBookings] = useState<AdminBookingPage | null>(null);
-  const [revenueData, setRevenueData] = useState<RevenueDataPoint[] | null>(null);
+  const [revenueData, setRevenueData] = useState<RevenueReportDto | null>(null);
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
@@ -114,7 +114,7 @@ export default function AdminDashboard() {
         <div className="lg:col-span-2">
           <div className="rounded-2xl border border-rose-200/80 dark:border-rose-950/60 bg-white/80 dark:bg-[#1A0E15]/90 backdrop-blur-sm p-6 sm:p-7 shadow-[0_4px_24px_rgba(26,14,21,0.04)]">
             <RevenueChart
-              data={revenueData}
+              data={revenueData?.data || []}
               isLoading={isLoading}
               title="Revenue this week"
               description="Daily salon earnings across current week in tabular figures"

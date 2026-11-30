@@ -156,4 +156,46 @@ public class AdminDtos {
         private Long revenue; // in centavos
         private Long bookingsCount;
     }
+
+    @Data
+    @Builder
+    @NoArgsConstructor
+    @AllArgsConstructor
+    public static class GalleryViewDto {
+        private String galleryId;
+        private String title;
+        private String imageUrl;
+        private Long views;
+    }
+
+    @Data
+    @Builder
+    @NoArgsConstructor
+    @AllArgsConstructor
+    public static class GeneralSettingsDto {
+        private String theme; // "light", "dark", "system"
+        private String openTime; // "09:00"
+        private String closeTime; // "18:00"
+        private Integer slotDuration; // 30, 45, 60
+        private String timezone; // "Asia/Manila"
+    }
+
+    @Data
+    @Builder
+    @NoArgsConstructor
+    @AllArgsConstructor
+    public static class AuditLogDto {
+        private String id;
+        private String userId;
+        private String userEmail;
+        private String userRole;
+        private String action;
+        private String entityType;
+        private String entityId;
+        private String description;
+        private java.util.Map<String, Object> metadata;
+        private String ipAddress;
+        private String userAgent;
+        private String createdAt;
+    }
 }

@@ -1,7 +1,7 @@
 package com.prettynails.controller;
 
 import com.prettynails.dto.AvailabilityDtos.*;
-import com.prettynails.entity.User;
+import com.prettynails.entity.Booking;
 import com.prettynails.service.AvailabilityService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -40,6 +40,12 @@ public class AvailabilityController {
     @GetMapping("/admin/availability")
     public List<AvailabilityDto> getAllAvailability() {
         return availabilityService.getAllAvailability();
+    }
+
+    @PreAuthorize("hasRole('ADMIN')")
+    @GetMapping("/admin/availability/{date}/bookings")
+    public List<Booking> getBookingsForDate(@PathVariable @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate date) {
+        return availabilityService.getBookingsForDate(date);
     }
 
     @PreAuthorize("hasRole('ADMIN')")

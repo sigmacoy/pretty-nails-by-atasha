@@ -4,7 +4,7 @@ import { LoyaltyCardDto } from '@/types';
 import { Badge } from '@/components/ui/Badge';
 import { formatDate } from '@/lib/utils';
 import { cn } from '@/lib/utils';
-import { Clock, Check, Gift, QrCode } from 'lucide-react';
+import { Clock, Check, Gift, QrCode, Wallet, Download, CheckCheck } from 'lucide-react';
 
 interface LoyaltyCardProps {
   data: LoyaltyCardDto;
@@ -12,6 +12,7 @@ interface LoyaltyCardProps {
   onScanQR?: () => void;
   onShowQR?: () => void;
   isLoading?: boolean;
+  onSaveToWallet?: () => void;
 }
 
 /**
@@ -31,12 +32,62 @@ function LacquerDropMark({ className = 'h-4 w-4' }: { className?: string }) {
   );
 }
 
+/**
+ * Tier badge component displaying loyalty tier with color coding
+ */
+function TierBadge({ tier }: { tier: string }) {
+  const tierConfig: Record<string, { label: string; color: string; bg: string; border: string; text: string; iconColor: string }> = {
+    BRONZE: {
+      label: 'BRONZE',
+      color: '#CD7F32',
+      bg: 'bg-amber-100 dark:bg-amber-900/40',
+      border: 'border-amber-300 dark:border-amber-700',
+      text: 'text-amber-900 dark:text-amber-200',
+      iconColor: 'text-amber-700 dark:text-amber-400',
+    },
+    SILVER: {
+      label: 'SILVER',
+      color: '#C0C0C0',
+      bg: 'bg-slate-100 dark:bg-slate-800/40',
+      border: 'border-slate-300 dark:border-slate-600',
+      text: 'text-slate-900 dark:text-slate-200',
+      iconColor: 'text-slate-700 dark:text-slate-400',
+    },
+    GOLD: {
+      label: 'GOLD',
+      color: '#FFD700',
+      bg: 'bg-yellow-100 dark:bg-yellow-900/40',
+      border: 'border-yellow-300 dark:border-yellow-700',
+      text: 'text-yellow-900 dark:text-yellow-200',
+      iconColor: 'text-yellow-700 dark:text-yellow-400',
+    },
+  };
+
+  const config = tierConfig[tier.toUpperCase()] || tierConfig.BRONZE;
+
+  return (
+    <span
+      className={cn(
+        'inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-semibold uppercase tracking-[0.1em] border',
+        config.bg,
+        config.border,
+        config.text
+      )}
+      title={`Loyalty tier: ${tier}`}
+    >
+      <span className={cn('h-1.5 w-1.5 rounded-full', config.iconColor.replace('text-', 'bg-'))} />
+      {config.label}
+    </span>
+  );
+}
+
 export function LoyaltyCard({
   data,
   maxStamps = 10,
   onScanQR,
   onShowQR,
   isLoading = false,
+  onSaveToWallet,
 }: LoyaltyCardProps) {
   const stampCount = data.stampCount || 0;
   const isComplete = stampCount >= maxStamps;
@@ -64,7 +115,10 @@ export function LoyaltyCard({
                 : `${stampCount} / ${maxStamps} stamps earned · ${remaining} remaining for complimentary gel set`}
             </p>
           </div>
-          <div>
+          <div className="flex flex-col sm:flex-row items-start sm:items-center gap-2">
+            {data.tier && (
+              <TierBadge tier={data.tier} />
+            )}
             {isComplete ? (
               <Badge variant="success" className="gap-1.5 text-xs py-1 px-3 rounded-full font-medium">
                 <Check className="h-3.5 w-3.5 stroke-[1.5]" />
@@ -133,6 +187,16 @@ export function LoyaltyCard({
               >
                 <QrCode className="h-4 w-4 stroke-[1.5]" />
                 Scan Studio QR
+              </button>
+            )}
+            {onSaveToWallet && (
+              <button
+                type="button"
+                onClick={onSaveToWallet}
+                className="w-full sm:w-auto inline-flex items-center justify-center h-10 px-5 rounded-full border border-emerald-300/80 dark:border-emerald-700/60 bg-emerald-50/50 dark:bg-emerald-950/20 hover:bg-emerald-100 dark:hover:bg-emerald-950/40 text-emerald-900 dark:text-emerald-200 text-xs font-medium gap-2 transition-colors shadow-xs"
+              >
+                <Wallet className="h-4 w-4 stroke-[1.5]" />
+                Save to Wallet
               </button>
             )}
           </div>

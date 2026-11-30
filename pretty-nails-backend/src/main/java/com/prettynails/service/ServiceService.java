@@ -1,15 +1,23 @@
 package com.prettynails.service;
 
+import com.prettynails.dto.AdminDtos.LoyaltySettingsDto;
 import com.prettynails.dto.ServiceDtos.*;
 import com.prettynails.entity.ServiceVariant;
+import com.prettynails.entity.Setting;
+import com.prettynails.exception.BadRequestException;
 import com.prettynails.exception.ResourceNotFoundException;
+import com.prettynails.repository.BookingRepository;
 import com.prettynails.repository.ServiceRepository;
 import com.prettynails.repository.ServiceVariantRepository;
+import com.prettynails.repository.SettingRepository;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 import java.util.stream.Collectors;
 
 @Service
@@ -18,6 +26,11 @@ public class ServiceService {
 
     private final ServiceRepository serviceRepository;
     private final ServiceVariantRepository variantRepository;
+    private final SettingRepository settingRepository;
+    private final BookingRepository bookingRepository;
+    private final ObjectMapper objectMapper;
+
+    private static final String PRICING_RULES_KEY_PREFIX = "pricing_rules_";
 
     public List<ServiceDto> getAllServices() {
         return serviceRepository.findAll().stream()
@@ -39,6 +52,11 @@ public class ServiceService {
 
     @Transactional
     public ServiceDto createService(ServiceRequest request) {
+        // Check for duplicate service name
+        if (serviceRepository.existsByNameIgnoreCase(request.getName())) {
+            throw new BadRequestException("Service '" + request.getName() + "' already exists");
+        }
+
         com.prettynails.entity.Service service = com.prettynails.entity.Service.builder()
                 .name(request.getName())
                 .category(request.getCategory())
@@ -68,6 +86,12 @@ public class ServiceService {
     public ServiceDto updateService(String id, ServiceRequest request) {
         com.prettynails.entity.Service service = serviceRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Service", "id", id));
+
+        // Check for duplicate service name (excluding current service)
+        if (!service.getName().equalsIgnoreCase(request.getName())
+                && serviceRepository.existsByNameIgnoreCase(request.getName())) {
+            throw new BadRequestException("Service '" + request.getName() + "' already exists");
+        }
 
         service.setName(request.getName());
         service.setCategory(request.getCategory());
@@ -119,6 +143,130 @@ public class ServiceService {
                 .collect(Collectors.toList());
     }
 
+    /**
+     * Get pricing rules for a service
+     */
+    public PricingRulesDto getPricingRules(String serviceId) {
+        String key = PRICING_RULES_KEY_PREFIX + serviceId;
+        Optional<Setting> setting = settingRepository.findByKey(key);
+        if (setting.isPresent()) {
+            try {
+                return objectMapper.readValue(setting.get().getValue(), PricingRulesDto.class);
+            } catch (Exception e) {
+                // Return empty rules if parsing fails
+            }
+        }
+        return PricingRulesDto.builder().rules(new ArrayList<>()).build();
+    }
+
+    /**
+     * Update pricing rules for a service
+     */
+    @Transactional
+    public PricingRulesDto updatePricingRules(String serviceId, PricingRulesRequest request) {
+        // Verify service exists
+        serviceRepository.findById(serviceId)
+                .orElseThrow(() -> new ResourceNotFoundException("Service", "id", serviceId));
+
+        String key = PRICING_RULES_KEY_PREFIX + serviceId;
+        PricingRulesDto rulesDto = PricingRulesDto.builder()
+                .rules(request.getRules() != null ? request.getRules() : new ArrayList<>())
+                .build();
+
+        String json;
+        try {
+            json = objectMapper.writeValueAsString(rulesDto);
+        } catch (Exception e) {
+            throw new BadRequestException("Failed to serialize pricing rules");
+        }
+
+        Setting setting = settingRepository.findByKey(key)
+                .orElse(Setting.builder().key(key).description("Pricing rules for service " + serviceId).build());
+        setting.setValue(json);
+        settingRepository.save(setting);
+
+        return rulesDto;
+    }
+
+    /**
+     * Calculate variant price with shape surcharge
+     */
+    public VariantPriceResponse calculateVariantPrice(String serviceId, String variantId, String shape) {
+        com.prettynails.entity.Service service = serviceRepository.findById(serviceId)
+                .orElseThrow(() -> new ResourceNotFoundException("Service", "id", serviceId));
+
+        ServiceVariant variant = variantRepository.findById(variantId)
+                .orElseThrow(() -> new ResourceNotFoundException("ServiceVariant", "id", variantId));
+
+        Integer basePrice = variant.getPrice();
+        Integer totalSurcharge = 0;
+        List<PriceBreakdownDto> breakdown = new ArrayList<>();
+
+        if (shape != null && !shape.isBlank()) {
+            PricingRulesDto rules = getPricingRules(serviceId);
+            if (rules.getRules() != null) {
+                for (PricingRuleDto rule : rules.getRules()) {
+                    if (Boolean.TRUE.equals(rule.getIsActive())
+                            && shape.equalsIgnoreCase(rule.getShape())
+                            && (rule.getVariantName() == null || rule.getVariantName().isBlank()
+                                    || rule.getVariantName().equalsIgnoreCase(variant.getName()))) {
+                        int surcharge = (basePrice * rule.getSurchargePercent()) / 100;
+                        totalSurcharge += surcharge;
+                        breakdown.add(PriceBreakdownDto.builder()
+                                .rule(rule.getShape() + "_surcharge")
+                                .percent(rule.getSurchargePercent())
+                                .amount(surcharge)
+                                .build());
+                    }
+                }
+            }
+        }
+
+        return VariantPriceResponse.builder()
+                .basePrice(basePrice)
+                .surcharge(totalSurcharge)
+                .total(basePrice + totalSurcharge)
+                .breakdown(breakdown)
+                .build();
+    }
+
+    /**
+     * Check if a variant has active bookings
+     */
+    public boolean variantHasActiveBookings(String variantId) {
+        return bookingRepository.existsByServiceVariantIdAndStatusIn(
+                variantId,
+                List.of("PENDING", "CONFIRMED", "IN_PROGRESS")
+        );
+    }
+
+    /**
+     * Delete a variant with protection against active bookings
+     */
+    @Transactional
+    public void deleteVariant(String serviceId, String variantId) {
+        // Verify service exists
+        serviceRepository.findById(serviceId)
+                .orElseThrow(() -> new ResourceNotFoundException("Service", "id", serviceId));
+
+        ServiceVariant variant = variantRepository.findById(variantId)
+                .orElseThrow(() -> new ResourceNotFoundException("ServiceVariant", "id", variantId));
+
+        // Check for active bookings
+        if (variantHasActiveBookings(variantId)) {
+            long activeCount = bookingRepository.countByServiceVariantIdAndStatusIn(
+                    variantId,
+                    List.of("PENDING", "CONFIRMED", "IN_PROGRESS")
+            );
+            throw new BadRequestException(
+                    "Cannot delete variant: " + activeCount + " active booking(s) use this variant. " +
+                    "Reassign or cancel bookings first."
+            );
+        }
+
+        variantRepository.delete(variant);
+    }
+
     private ServiceDto mapToServiceDto(com.prettynails.entity.Service entity) {
         List<ServiceVariantDto> variantDtos = entity.getVariants().stream()
                 .map(v -> ServiceVariantDto.builder()
@@ -129,6 +277,9 @@ public class ServiceService {
                         .build())
                 .collect(Collectors.toList());
 
+        // Load pricing rules for this service
+        PricingRulesDto pricingRules = getPricingRules(entity.getId());
+
         return ServiceDto.builder()
                 .id(entity.getId())
                 .name(entity.getName())
@@ -138,6 +289,7 @@ public class ServiceService {
                 .duration(entity.getDuration())
                 .isActive(entity.getIsActive())
                 .variants(variantDtos)
+                .pricingRules(pricingRules)
                 .build();
     }
 }

@@ -47,6 +47,7 @@ public class GalleryDtos {
         private String color;
         private String shape;
         private Boolean isActive;
+        private Long viewCount;
         private String createdAt;
         private String updatedAt;
     }
