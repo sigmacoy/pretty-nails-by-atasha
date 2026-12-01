@@ -56,10 +56,16 @@ export function RegisterForm() {
     },
   });
 
-  // Helper to get register props without ref (we use our own callback refs)
+  // Helper to get register props while preserving RHF ref for field registration
   const registerField = (name: FieldName) => {
-    const { ref: _ref, ...rest } = register(name);
-    return rest;
+    const { ref: rhfRef, ...rest } = register(name);
+    return {
+      ...rest,
+      ref: (el: HTMLInputElement | null) => {
+        inputRefs.current[name] = el;
+        rhfRef?.(el);
+      },
+    };
   };
 
   const focusNextField = (currentField: FieldName) => {
@@ -174,12 +180,11 @@ export function RegisterForm() {
           </div>
         </div>
 
-        <form id="register-form" onSubmit={handleSubmit(onSubmit)} className="space-y-4 font-sans">
+        <form id="register-form" onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-4 font-sans">
           <Input
             label="Full name"
             placeholder="Maria Santos"
             autoComplete="name"
-            ref={(el) => { inputRefs.current.name = el; }}
             onKeyDown={(e) => handleKeyDown(e, 'name')}
             {...registerField('name')}
             error={errors.name?.message}
@@ -192,7 +197,6 @@ export function RegisterForm() {
             type="email"
             placeholder="maria@example.com"
             autoComplete="email"
-            ref={(el) => { inputRefs.current.email = el; }}
             onKeyDown={(e) => handleKeyDown(e, 'email')}
             {...registerField('email')}
             error={errors.email?.message}
@@ -214,7 +218,10 @@ export function RegisterForm() {
                   error={errors.phone?.message}
                   disabled={isSubmitting}
                   helperText="Philippine mobile number (09XXXXXXXXX)"
-                  ref={(el) => { inputRefs.current.phone = el; }}
+                  ref={(el) => {
+                    inputRefs.current.phone = el;
+                    _fieldRef?.(el);
+                  }}
                   onKeyDown={(e) => handleKeyDown(e, 'phone')}
                   {...fieldProps}
                 />
@@ -228,7 +235,6 @@ export function RegisterForm() {
               type={showPassword ? 'text' : 'password'}
               placeholder="••••••••"
               autoComplete="new-password"
-              ref={(el) => { inputRefs.current.password = el; }}
               onKeyDown={(e) => handleKeyDown(e, 'password')}
               className="pr-10 rounded-xl border-rose-200/80 focus:ring-1 focus:ring-rose-800/30 focus:border-rose-800/40"
               {...registerField('password')}
@@ -256,7 +262,6 @@ export function RegisterForm() {
               type={showConfirmPassword ? 'text' : 'password'}
               placeholder="••••••••"
               autoComplete="new-password"
-              ref={(el) => { inputRefs.current.confirmPassword = el; }}
               onKeyDown={(e) => handleKeyDown(e, 'confirmPassword')}
               className="pr-10 rounded-xl border-rose-200/80 focus:ring-1 focus:ring-rose-800/30 focus:border-rose-800/40"
               {...registerField('confirmPassword')}
