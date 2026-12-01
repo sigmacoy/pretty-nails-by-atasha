@@ -96,7 +96,7 @@ export default function AvailabilityPage() {
   const nextMonth = () => setCurrentMonth(addMonths(currentMonth, 1));
 
   return (
-    <div className="w-full flex-1 bg-[#FFF0F3][#160D12] text-foreground transition-colors selection:bg-rose-200 selection:text-rose-950">
+    <div className="w-full flex-1 bg-[#FFF0F3] text-stone-900 py-10 sm:py-14 px-4 sm:px-6 lg:px-8">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
         {/* Header */}
         <div className="mb-12 max-w-3xl mx-auto text-center">
@@ -111,7 +111,7 @@ export default function AvailabilityPage() {
         {/* Side-by-Side View: Calendar on left, Available slots on right */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Left Column: Month Calendar */}
-          <Card className="lg:col-span-7 rounded-2xl border border-rose-200/80/60 bg-white/90/90 shadow-card">
+          <Card className="lg:col-span-7 rounded-2xl border border-rose-200/80 bg-white/90 shadow-card">
             <CardContent className="p-6 sm:p-8">
               {/* Month Stepper */}
               <div className="flex items-center justify-between mb-6 pb-4 border-b border-rose-100/60">
@@ -120,7 +120,7 @@ export default function AvailabilityPage() {
                   size="icon"
                   onClick={prevMonth}
                   aria-label="Previous month"
-                  className="h-10 w-10 rounded-full border-rose-200/80/60 hover:bg-rose-50:bg-rose-950/40 text-stone-700"
+                  className="h-10 w-10 rounded-full border-rose-200/80 hover:bg-rose-50 text-stone-700"
                 >
                   <ChevronLeft className="h-4 w-4" strokeWidth={1.5} />
                 </Button>
@@ -132,7 +132,7 @@ export default function AvailabilityPage() {
                   size="icon"
                   onClick={nextMonth}
                   aria-label="Next month"
-                  className="h-10 w-10 rounded-full border-rose-200/80/60 hover:bg-rose-50:bg-rose-950/40 text-stone-700"
+                  className="h-10 w-10 rounded-full border-rose-200/80 hover:bg-rose-50 text-stone-700"
                 >
                   <ChevronRight className="h-4 w-4" strokeWidth={1.5} />
                 </Button>
@@ -143,7 +143,7 @@ export default function AvailabilityPage() {
                 {['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map((day) => (
                   <div
                     key={day}
-                    className="text-center text-[11px] font-medium uppercase tracking-wider text-rose-800/80/80 py-2"
+                    className="text-center text-[11px] font-medium uppercase tracking-wider text-rose-800/80 py-2"
                   >
                     {day}
                   </div>
@@ -170,11 +170,11 @@ export default function AvailabilityPage() {
                       disabled={past || !isCurrentMonthDay}
                       className={cn(
                         'h-12 sm:h-14 w-full rounded-xl flex flex-col items-center justify-center text-xs sm:text-sm relative transition-all duration-150 select-none border',
-                        !isCurrentMonthDay && 'text-stone-300/30/30 border-transparent pointer-events-none',
+                        !isCurrentMonthDay && 'text-stone-300/30 border-transparent pointer-events-none',
                         isCurrentMonthDay && past && 'text-stone-300 opacity-40 border-transparent cursor-not-allowed pointer-events-none',
-                        isCurrentMonthDay && !past && !isSelected && available && 'border-rose-200/70/60 text-stone-900 hover:bg-rose-50:bg-rose-950/40 cursor-pointer font-medium hover:border-rose-300',
-                        isCurrentMonthDay && !past && !isSelected && !available && hasData && 'border-stone-100/40 text-stone-400 bg-stone-50/40/20 cursor-not-allowed',
-                        isCurrentMonthDay && !past && !isSelected && !hasData && 'border-rose-100/60/30 text-stone-600 hover:bg-rose-50:bg-rose-950/40 cursor-pointer',
+                        isCurrentMonthDay && !past && !isSelected && available && 'border-rose-200/70 text-stone-900 hover:bg-rose-50 cursor-pointer font-medium hover:border-rose-300',
+                        isCurrentMonthDay && !past && !isSelected && !available && hasData && 'border-stone-100/40 text-stone-400 bg-stone-50/40 cursor-not-allowed',
+                        isCurrentMonthDay && !past && !isSelected && !hasData && 'border-rose-100/60 text-stone-600 hover:bg-rose-50 cursor-pointer',
                         today && !isSelected && 'ring-1 ring-rose-500/60 font-semibold',
                         isSelected && 'bg-rose-900 border-rose-900 text-white font-semibold shadow-xs'
                       )}
@@ -215,13 +215,13 @@ export default function AvailabilityPage() {
           </Card>
 
           {/* Right Column: Available Time Slots */}
-          <Card className="lg:col-span-5 rounded-2xl border border-rose-200/80/60 bg-white/90/90 shadow-card">
+          <Card className="lg:col-span-5 rounded-2xl border border-rose-200/80 bg-white/90 shadow-card">
             <CardContent className="p-6 sm:p-8">
               {selectedDate ? (
                 <div>
                   <div className="flex items-start justify-between gap-3 pb-4 border-b border-rose-100/60">
                     <div>
-                      <span className="text-[11px] font-medium uppercase tracking-[0.2em] text-rose-800/80/80 block">
+                      <span className="text-[11px] font-medium uppercase tracking-[0.2em] text-rose-800/80 block">
                         Selected Date
                       </span>
                       <h3 className="text-base sm:text-lg font-serif font-medium text-stone-900 tabular-nums mt-0.5">
@@ -234,14 +234,14 @@ export default function AvailabilityPage() {
                   </div>
 
                   {isLoadingSlots ? (
-                    <div className="text-center py-14 px-4 rounded-2xl border border-rose-200/80/60 bg-white/80/80">
+                    <div className="text-center py-14 px-4 rounded-2xl border border-rose-200/80 bg-white/80">
                       <div className="flex flex-col items-center gap-3">
                         <Loader2 className="h-8 w-8 animate-spin text-rose-800" strokeWidth={1.5} />
                         <p className="text-xs sm:text-sm text-stone-600">Loading available time slots...</p>
                       </div>
                     </div>
                   ) : timeSlots.length === 0 ? (
-                    <div className="text-center py-14 px-4 rounded-2xl border border-rose-200/80/60 bg-white/80/80">
+                    <div className="text-center py-14 px-4 rounded-2xl border border-rose-200/80 bg-white/80">
                       <h4 className="text-xl font-serif font-normal text-stone-900 mb-2">
                         No appointments scheduled for this date
                       </h4>
@@ -268,16 +268,16 @@ export default function AvailabilityPage() {
                           >
                             <div
                               className={cn(
-                                'w-full h-12 px-4 rounded-xl border border-rose-200/80/60 flex items-center justify-between transition-all duration-150',
+                                'w-full h-12 px-4 rounded-xl border border-rose-200/80 flex items-center justify-between transition-all duration-150',
                                 slot.available
-                                  ? 'bg-white/80 hover:bg-rose-50:bg-rose-950/40 hover:border-rose-300 text-stone-900 cursor-pointer shadow-2xs'
-                                  : 'bg-stone-50/50/20 text-stone-400 cursor-not-allowed opacity-60'
+                                  ? 'bg-white/80 hover:bg-rose-50 hover:border-rose-300 text-stone-900 cursor-pointer shadow-2xs'
+                                  : 'bg-stone-50/50 text-stone-400 cursor-not-allowed opacity-60'
                               )}
                             >
-                              <span className="tabular-nums text-xs sm:text-sm font-medium group-hover:text-rose-900:text-rose-200 transition-colors">
+                              <span className="tabular-nums text-xs sm:text-sm font-medium group-hover:text-rose-900 transition-colors">
                                 {formatTime(slot.startTime)} – {formatTime(slot.endTime)}
                               </span>
-                              <ChevronRight className="h-4 w-4 text-stone-400 group-hover:text-rose-800:text-rose-200 transition-colors shrink-0" strokeWidth={1.5} />
+                              <ChevronRight className="h-4 w-4 text-stone-400 group-hover:text-rose-800 transition-colors shrink-0" strokeWidth={1.5} />
                             </div>
                           </Link>
                         ))}
@@ -286,7 +286,7 @@ export default function AvailabilityPage() {
                   )}
                 </div>
               ) : (
-                <div className="text-center py-14 px-4 rounded-2xl border border-rose-200/80/60 bg-white/60/40">
+                <div className="text-center py-14 px-4 rounded-2xl border border-rose-200/80 bg-white/60">
                   <h4 className="text-xl font-serif font-normal text-stone-900 mb-2">
                     Select an appointment date
                   </h4>
@@ -300,7 +300,7 @@ export default function AvailabilityPage() {
         </div>
 
         {/* CTA Bottom Banner */}
-        <div className="mt-14 sm:mt-16 text-center p-8 sm:p-12 rounded-2xl border border-rose-200/80/60 bg-gradient-to-br from-white via-rose-50/50 to-pink-50/30/20 shadow-card max-w-3xl mx-auto">
+        <div className="mt-14 sm:mt-16 text-center p-8 sm:p-12 rounded-2xl border border-rose-200/80 bg-gradient-to-br from-white via-rose-50/50 to-pink-50/30 shadow-card max-w-3xl mx-auto">
 
           <h2 className="text-2xl sm:text-3xl font-serif font-normal text-stone-900 tracking-tight">
             Ready to reserve your appointment?
@@ -318,7 +318,7 @@ export default function AvailabilityPage() {
               </button>
             </Link>
           </div>
-          <p className="mt-4 text-xs text-rose-800/70/70 font-normal tracking-wide">
+          <p className="mt-4 text-xs text-rose-800/70 font-normal tracking-wide">
             Deposit manually reviewed before confirmation
           </p>
         </div>

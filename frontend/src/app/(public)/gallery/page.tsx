@@ -339,7 +339,7 @@ export default function GalleryPage() {
       chips.push(
         <span key={`search-${search}`} className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs bg-stone-100 text-stone-800 border border-stone-200">
           Search: "{search}"
-          <button onClick={() => { setSearch(''); setDebouncedSearch(''); }} className="hover:text-stone-600:text-stone-400"><X className="w-3 h-3" /></button>
+          <button onClick={() => { setSearch(''); setDebouncedSearch(''); }} className="hover:text-stone-600"><X className="w-3 h-3" /></button>
         </span>
       );
     }
@@ -347,7 +347,7 @@ export default function GalleryPage() {
   };
 
   return (
-    <div className="w-full flex-1 bg-[#FFF0F3][#160D12] text-foreground transition-colors selection:bg-rose-200 selection:text-rose-950">
+    <div className="w-full flex-1 bg-[#FFF0F3] text-stone-900 py-10 sm:py-14 px-4 sm:px-6 lg:px-8">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
         {/* Header */}
         <div className="mb-12 max-w-3xl mx-auto text-center">
@@ -376,7 +376,7 @@ export default function GalleryPage() {
                     'inline-flex items-center px-4 sm:px-5 py-2 sm:py-2.5 text-xs sm:text-sm rounded-full transition-all duration-200 whitespace-nowrap border select-none',
                     isActive
                       ? 'bg-rose-900 text-white font-medium border-rose-900 shadow-xs'
-                      : 'bg-white/80/80 text-stone-700 hover:bg-rose-50:bg-rose-950/40 border-rose-200/80/60 font-normal'
+                      : 'bg-white/80 text-stone-700 hover:bg-rose-50 border-rose-200/80 font-normal'
                   )}
                 >
                   {cat.label}
@@ -390,7 +390,7 @@ export default function GalleryPage() {
             <select
               value={style}
               onChange={(e) => setStyle(e.target.value)}
-              className="h-11 px-4 text-xs sm:text-sm bg-white/90/90 border-rose-200/80/60 rounded-full focus:outline-none focus:ring-1 focus:ring-rose-800/30 focus:border-rose-800/40 appearance-none cursor-pointer"
+              className="h-11 px-4 text-xs sm:text-sm bg-white/90 border-rose-200/80 rounded-full focus:outline-none focus:ring-1 focus:ring-rose-800/30 focus:border-rose-800/40 appearance-none cursor-pointer"
               aria-label="Filter by style"
             >
               {STYLE_FILTERS.map((opt) => (
@@ -400,7 +400,7 @@ export default function GalleryPage() {
             <select
               value={color}
               onChange={(e) => setColor(e.target.value)}
-              className="h-11 px-4 text-xs sm:text-sm bg-white/90/90 border-rose-200/80/60 rounded-full focus:outline-none focus:ring-1 focus:ring-rose-800/30 focus:border-rose-800/40 appearance-none cursor-pointer"
+              className="h-11 px-4 text-xs sm:text-sm bg-white/90 border-rose-200/80 rounded-full focus:outline-none focus:ring-1 focus:ring-rose-800/30 focus:border-rose-800/40 appearance-none cursor-pointer"
               aria-label="Filter by color"
             >
               {COLOR_FILTERS.map((opt) => (
@@ -410,7 +410,7 @@ export default function GalleryPage() {
             <select
               value={shape}
               onChange={(e) => setShape(e.target.value)}
-              className="h-11 px-4 text-xs sm:text-sm bg-white/90/90 border-rose-200/80/60 rounded-full focus:outline-none focus:ring-1 focus:ring-rose-800/30 focus:border-rose-800/40 appearance-none cursor-pointer"
+              className="h-11 px-4 text-xs sm:text-sm bg-white/90 border-rose-200/80 rounded-full focus:outline-none focus:ring-1 focus:ring-rose-800/30 focus:border-rose-800/40 appearance-none cursor-pointer"
               aria-label="Filter by shape"
             >
               {SHAPE_FILTERS.map((opt) => (
@@ -435,7 +435,7 @@ export default function GalleryPage() {
                 placeholder="Search lookbook designs..."
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                className="pl-10 h-11 text-xs sm:text-sm bg-white/90/90 border-rose-200/80/60 rounded-full focus:outline-none focus:ring-1 focus:ring-rose-800/30 focus:border-rose-800/40"
+                className="pl-10 h-11 text-xs sm:text-sm bg-white/90 border-rose-200/80 rounded-full focus:outline-none focus:ring-1 focus:ring-rose-800/30 focus:border-rose-800/40"
               />
             </div>
             {hasFilters && (
@@ -443,7 +443,7 @@ export default function GalleryPage() {
                 variant="ghost"
                 size="sm"
                 onClick={handleClearFilters}
-                className="h-11 px-4 text-xs text-stone-500 hover:text-stone-900:text-stone-100 rounded-full shrink-0 border border-rose-200/80/60"
+                className="h-11 px-4 text-xs text-stone-500 hover:text-stone-900 rounded-full shrink-0 border border-rose-200/80"
                 title="Clear all filters"
               >
                 <span>Reset</span>
@@ -454,7 +454,7 @@ export default function GalleryPage() {
 
         {/* Active Filter Chips */}
         {hasFilters && (
-          <div className="flex flex-wrap items-center gap-2 mb-6 p-3 rounded-xl bg-white/60[#1A0E15]/60 border border-rose-200/50/50">
+          <div className="flex flex-wrap items-center gap-2 mb-6 p-3 rounded-xl bg-white/60 border border-rose-200/50">
             <span className="text-xs font-medium text-stone-600 mr-2">Active filters:</span>
             {renderFilterChips()}
           </div>
@@ -466,14 +466,14 @@ export default function GalleryPage() {
             {Array.from({ length: 8 }).map((_, i) => (
               <div
                 key={i}
-                className="aspect-[4/5] rounded-2xl overflow-hidden bg-rose-100/40/60 border border-rose-200/80/60"
+                className="aspect-[4/5] rounded-2xl overflow-hidden bg-rose-100/40 border border-rose-200/80"
               >
-                <Skeleton className="h-full w-full bg-rose-200/30/40" />
+                <Skeleton className="h-full w-full bg-rose-200/30" />
               </div>
             ))}
           </div>
         ) : gallery.length === 0 ? (
-          <div className="text-center py-16 px-6 rounded-2xl border border-rose-200/80/60 bg-white/80/80 shadow-card max-w-md mx-auto my-12">
+          <div className="text-center py-16 px-6 rounded-2xl border border-rose-200/80 bg-white/80 shadow-card max-w-md mx-auto my-12">
             <h2 className="text-2xl font-serif font-normal text-stone-900 mb-2">
               No lookbook entries found in this category
             </h2>
@@ -543,7 +543,7 @@ function GalleryItem({ item, onClick, isFavorited = false, onFavoriteClick }: Ga
   return (
     <div
       onClick={onClick}
-      className="group relative aspect-[4/5] rounded-2xl overflow-hidden cursor-pointer bg-white border border-rose-200/80/60 shadow-card hover:shadow-[0_8px_28px_-6px_rgba(244,114,182,0.22)] transition-all duration-300"
+      className="group relative aspect-[4/5] rounded-2xl overflow-hidden cursor-pointer bg-white border border-rose-200/80 shadow-card hover:shadow-[0_8px_28px_-6px_rgba(244,114,182,0.22)] transition-all duration-300"
     >
       {/* Photography Hero Moment */}
       <img

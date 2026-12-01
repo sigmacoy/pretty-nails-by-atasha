@@ -41,7 +41,7 @@ export function Stepper({ steps, currentStep, className }: StepperProps) {
                       ? 'bg-primary text-primary-foreground shadow-sm'
                       : isCurrent
                       ? 'bg-background border-2 border-primary text-primary ring-2 ring-primary/15 shadow-sm'
-                      : 'bg-stone-100 border border-stone-200 text-stone-400'
+                      : 'bg-stone-100 border border-stone-200 text-stone-500'
                   )}
                   aria-current={isCurrent ? 'step' : undefined}
                 >

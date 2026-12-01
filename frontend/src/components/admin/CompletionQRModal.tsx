@@ -70,7 +70,7 @@ export function CompletionQRModal({
     >
       <div className="space-y-4">
         {/* Top Banner: Success & Stamping Notice */}
-        <div className="flex items-center justify-between p-4 rounded-2xl bg-rose-50/70/40 border border-rose-200/80/60">
+        <div className="flex items-center justify-between p-4 rounded-2xl bg-rose-50/70 border border-rose-200/80">
           <div className="flex items-center gap-3">
             <div className="h-10 w-10 rounded-full bg-rose-900 text-white flex items-center justify-center shrink-0">
               <Award className="h-5 w-5 stroke-[1.5]" />
@@ -86,14 +86,14 @@ export function CompletionQRModal({
           </div>
           <Badge
             variant="outline"
-            className="bg-white/80/80 text-rose-900 border-rose-300/80 rounded-full font-medium text-xs tabular-nums px-3 py-1"
+            className="bg-white/80 text-rose-900 border-rose-300/80 rounded-full font-medium text-xs tabular-nums px-3 py-1"
           >
             +1 stamp
           </Badge>
         </div>
 
         {/* Client & Booking Meta Info */}
-        <div className="bg-white/90[#1A0E15]/90 p-4 rounded-2xl border border-rose-200/80/60 text-xs space-y-2">
+        <div className="bg-white/90[#1A0E15]/90 p-4 rounded-2xl border border-rose-200/80 text-xs space-y-2">
           <div className="flex justify-between">
             <span className="text-stone-500">Client name:</span>
             <span className="font-medium text-stone-900">
@@ -120,7 +120,7 @@ export function CompletionQRModal({
         <div className="flex flex-col items-center justify-center py-1">
           <div
             ref={qrRef}
-            className="p-5 bg-white rounded-2xl shadow-[0_4px_24px_rgba(26,14,21,0.06)] border border-rose-200/80/60 flex flex-col items-center justify-center relative"
+            className="p-5 bg-white rounded-2xl shadow-[0_4px_24px_rgba(26,14,21,0.06)] border border-rose-200/80 flex flex-col items-center justify-center relative"
           >
             <QRCodeSVG
               value={qrPayload}
@@ -139,7 +139,7 @@ export function CompletionQRModal({
 
           {/* Payload Display & Copy */}
           <div className="mt-4 flex items-center gap-2 max-w-sm w-full">
-            <div className="flex-1 px-3.5 py-2 bg-rose-50/50/30 rounded-full font-mono text-xs text-stone-600 truncate border border-rose-200/70/50 tabular-nums">
+            <div className="flex-1 px-3.5 py-2 bg-rose-50/50 rounded-full font-mono text-xs text-stone-600 truncate border border-rose-200/70 tabular-nums">
               {qrPayload}
             </div>
             <Button
@@ -147,7 +147,7 @@ export function CompletionQRModal({
               variant="outline"
               size="sm"
               onClick={handleCopyPayload}
-              className="h-9 px-3.5 text-xs gap-1.5 shrink-0 rounded-full border-rose-300/80/80 text-rose-900"
+              className="h-9 px-3.5 text-xs gap-1.5 shrink-0 rounded-full border-rose-300/80 text-rose-900"
               title="Copy QR payload"
             >
               {copied ? (
@@ -166,7 +166,7 @@ export function CompletionQRModal({
         </div>
 
         {/* Step-by-Step Scanning Instructions for Customer */}
-        <div className="rounded-2xl border border-rose-200/80/60 bg-white/90[#1A0E15]/90 p-4 space-y-2.5">
+        <div className="rounded-2xl border border-rose-200/80 bg-white/90[#1A0E15]/90 p-4 space-y-2.5">
           <h4 className="text-[11px] font-serif font-semibold uppercase tracking-[0.18em] text-rose-800 flex items-center gap-1.5">
             <Smartphone className="h-4 w-4 stroke-[1.5]" /> Instructions for client
           </h4>
@@ -188,14 +188,14 @@ export function CompletionQRModal({
             </li>
           </ol>
 
-          <p className="text-[11px] text-stone-500 border-t border-rose-200/60/50 pt-2 flex items-center gap-1.5">
+          <p className="text-[11px] text-stone-500 border-t border-rose-200/60 pt-2 flex items-center gap-1.5">
             <Gift className="h-3.5 w-3.5 text-rose-800 shrink-0 stroke-[1.5]" />
             <span>Clients collect 1 stamp per completed appointment. 10 stamps redeem 1 complimentary treatment.</span>
           </p>
         </div>
 
         {/* Modal Actions */}
-        <div className="flex items-center justify-between pt-3 border-t border-rose-200/80/60">
+        <div className="flex items-center justify-between pt-3 border-t border-rose-200/80">
           <Button
             type="button"
             variant="ghost"
@@ -212,7 +212,7 @@ export function CompletionQRModal({
               variant="outline"
               size="sm"
               onClick={handleCopyPayload}
-              className="text-xs gap-1.5 h-10 px-4 rounded-full border-rose-300/80/80 text-rose-900"
+              className="text-xs gap-1.5 h-10 px-4 rounded-full border-rose-300/80 text-rose-900"
             >
               {copied ? (
                 <>

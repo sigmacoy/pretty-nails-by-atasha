@@ -261,9 +261,9 @@ export function QRScanner({ onScanSuccess, onClose, isOpen }: QRScannerProps) {
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
-      <div className="relative w-full max-w-md bg-white[#1A0E15] rounded-2xl overflow-hidden shadow-2xl border border-rose-200/80/60">
+      <div className="relative w-full max-w-md bg-white[#1A0E15] rounded-2xl overflow-hidden shadow-2xl border border-rose-200/80">
         {/* Header */}
-        <div className="flex items-center justify-between p-4 border-b border-rose-200/80/60">
+        <div className="flex items-center justify-between p-4 border-b border-rose-200/80">
           <h3 className="font-serif text-lg font-medium text-stone-900">Scan QR Code</h3>
           <button
             onClick={onClose}
@@ -354,7 +354,7 @@ export function QRScanner({ onScanSuccess, onClose, isOpen }: QRScannerProps) {
           ) : (
             /* Manual entry form */
             <div className="space-y-4">
-              <div className="p-4 rounded-xl border border-rose-200/80/60 bg-white/40/40 text-center">
+              <div className="p-4 rounded-xl border border-rose-200/80 bg-white/40 text-center">
                 <h4 className="font-serif text-base font-medium text-stone-900">
                   Manual Code Verification
                 </h4>

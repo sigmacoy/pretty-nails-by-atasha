@@ -34,13 +34,13 @@ interface BookingsTableProps {
 function getRestrainedStatusBadge(status: BookingStatus) {
   switch (status) {
     case 'CONFIRMED':
-      return 'bg-emerald-50 text-emerald-800 border-emerald-200/40/60';
+      return 'bg-emerald-50 text-emerald-800 border-emerald-200/40';
     case 'PENDING':
-      return 'bg-amber-50 text-amber-800 border-amber-200/40/60';
+      return 'bg-amber-50 text-amber-800 border-amber-200/40';
     case 'COMPLETED':
       return 'bg-stone-100 text-stone-700 border-stone-200/60';
     case 'CANCELLED':
-      return 'bg-rose-50 text-rose-800 border-rose-200/40/60';
+      return 'bg-rose-50 text-rose-800 border-rose-200/40';
     case 'NO_SHOW':
       return 'bg-stone-100 text-stone-600 border-stone-200';
     default:
@@ -106,7 +106,7 @@ export function BookingsTable({
 
     return (
       <div className="flex items-center gap-2.5 py-0.5">
-        <div className="h-8 w-8 rounded-full bg-rose-50/40 text-rose-800 border border-rose-200/70/60 flex items-center justify-center font-medium text-xs shrink-0">
+        <div className="h-8 w-8 rounded-full bg-rose-50/40 text-rose-800 border border-rose-200/70 flex items-center justify-center font-medium text-xs shrink-0">
           {getInitials(customerName)}
         </div>
         <div className="min-w-0">
@@ -150,7 +150,7 @@ export function BookingsTable({
             <Badge
               key={service.id || index}
               variant="outline"
-              className="text-[11px] py-0.5 px-2 font-normal rounded-full bg-white/80/80 border-rose-200/70/60 text-stone-800"
+              className="text-[11px] py-0.5 px-2 font-normal rounded-full bg-white/80 border-rose-200/70 text-stone-800"
             >
               {service.service?.name || service.serviceId}
               {service.variantId && ` (${service.variantId})`}
@@ -160,7 +160,7 @@ export function BookingsTable({
           {hasInspiration && (
             <Badge
               variant="outline"
-              className="text-[10px] py-0.5 px-2 rounded-full bg-rose-50/40 text-rose-800 border-rose-200/80/60 font-medium"
+              className="text-[10px] py-0.5 px-2 rounded-full bg-rose-50/40 text-rose-800 border-rose-200/80 font-medium"
               title="Customer attached an inspiration photo"
             >
               Client Inspo
@@ -182,12 +182,12 @@ export function BookingsTable({
     return (
       <div className="py-0.5 flex items-center gap-2">
         {paymentStatus === 'PAID' ? (
-          <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] font-medium bg-emerald-50 text-emerald-800 border border-emerald-200/40/60 tabular-nums font-mono">
+          <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] font-medium bg-emerald-50 text-emerald-800 border border-emerald-200/40 tabular-nums font-mono">
             <CheckCircle2 className="h-3 w-3 stroke-[1.5] text-emerald-600" />
             <span>Verified {formatPrice(depositAmount)}</span>
           </div>
         ) : paymentStatus === 'PENDING' || extRow.paymentReference ? (
-          <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] font-medium bg-amber-50 text-amber-800 border border-amber-200/40/60 tabular-nums font-mono">
+          <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] font-medium bg-amber-50 text-amber-800 border border-amber-200/40 tabular-nums font-mono">
             <Clock className="h-3 w-3 stroke-[1.5] text-amber-600" />
             <span>Verify {formatPrice(depositAmount)}</span>
           </div>
@@ -201,7 +201,7 @@ export function BookingsTable({
           <button
             type="button"
             onClick={() => setViewProofBooking(row)}
-            className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-medium bg-rose-50/40 text-rose-800 border border-rose-200/80/60 hover:bg-rose-100/80:bg-rose-950/60 transition-colors"
+            className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-medium bg-rose-50/40 text-rose-800 border border-rose-200/80 hover:bg-rose-100/80:bg-rose-950/60 transition-colors"
             title="View payment proof"
           >
             <Eye className="h-3 w-3 stroke-[1.5]" />
@@ -246,7 +246,7 @@ export function BookingsTable({
           variant="outline"
           size="sm"
           onClick={() => onShowCompletionQR(row.id)}
-          className="h-9 px-3 text-xs gap-1.5 rounded-full border-rose-200/80/60 text-stone-800 hover:bg-rose-100/60:bg-rose-950/50"
+          className="h-9 px-3 text-xs gap-1.5 rounded-full border-rose-200/80 text-stone-800 hover:bg-rose-100/60:bg-rose-950/50"
           title="Show completion QR code for loyalty stamp"
         >
           <QrCode className="h-3.5 w-3.5 stroke-[1.5]" />
@@ -281,7 +281,7 @@ export function BookingsTable({
         <div className="flex items-start justify-between gap-2">
           <div className="min-w-0 flex-1">
             <div className="flex items-center gap-2">
-              <div className="h-8 w-8 rounded-full bg-rose-50/40 text-rose-800 border border-rose-200/70/60 flex items-center justify-center font-medium text-xs shrink-0">
+              <div className="h-8 w-8 rounded-full bg-rose-50/40 text-rose-800 border border-rose-200/70 flex items-center justify-center font-medium text-xs shrink-0">
                 {getInitials(customerName)}
               </div>
               <div>
@@ -326,7 +326,7 @@ export function BookingsTable({
                 <Badge
                   key={service.id || index}
                   variant="outline"
-                  className="text-[10px] py-0.5 px-2 font-normal rounded-full bg-white/80/80 border-rose-200/70/60 text-stone-700"
+                  className="text-[10px] py-0.5 px-2 font-normal rounded-full bg-white/80 border-rose-200/70 text-stone-700"
                 >
                   {service.service?.name || service.serviceId}
                   {service.variantId && ` (${service.variantId})`}
@@ -352,12 +352,12 @@ export function BookingsTable({
         </div>
 
         {/* Actions */}
-        <div className="pt-2 border-t border-rose-200/60/50 flex justify-end gap-1.5 flex-wrap">
+        <div className="pt-2 border-t border-rose-200/60 flex justify-end gap-1.5 flex-wrap">
           {row.payment?.proofImageUrl && (
             <button
               type="button"
               onClick={() => setViewProofBooking(row)}
-              className="h-9 px-3 text-xs gap-1.5 rounded-full border-rose-200/80/60 text-stone-800 hover:bg-rose-100/60:bg-rose-950/50 inline-flex items-center"
+              className="h-9 px-3 text-xs gap-1.5 rounded-full border-rose-200/80 text-stone-800 hover:bg-rose-100/60:bg-rose-950/50 inline-flex items-center"
               title="View payment proof"
             >
               <Eye className="h-3.5 w-3.5 stroke-[1.5]" />
@@ -369,7 +369,7 @@ export function BookingsTable({
               variant="outline"
               size="sm"
               onClick={() => onShowCompletionQR(row.id)}
-              className="h-9 px-3 text-xs gap-1.5 rounded-full border-rose-200/80/60 text-stone-800 hover:bg-rose-100/60:bg-rose-950/50"
+              className="h-9 px-3 text-xs gap-1.5 rounded-full border-rose-200/80 text-stone-800 hover:bg-rose-100/60:bg-rose-950/50"
               title="Show completion QR code for loyalty stamp"
             >
               <QrCode className="h-3.5 w-3.5 stroke-[1.5]" />
@@ -486,7 +486,7 @@ export function BookingsTable({
           size="lg"
         >
           <div className="space-y-4 pt-2 font-sans">
-            <div className="relative max-h-[65vh] flex items-center justify-center bg-stone-900/90 rounded-2xl overflow-hidden p-2 border border-rose-200/60/50">
+            <div className="relative max-h-[65vh] flex items-center justify-center bg-stone-900/90 rounded-2xl overflow-hidden p-2 border border-rose-200/60">
               <img
                 src={viewProofBooking.payment?.proofImageUrl || ''}
                 alt="Payment proof"

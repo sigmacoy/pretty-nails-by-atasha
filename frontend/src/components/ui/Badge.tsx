@@ -11,19 +11,19 @@ const Badge = forwardRef<HTMLSpanElement, BadgeProps>(
   ({ className, variant = 'default', ...props }, ref) => {
     const variants = {
       default:
-        'bg-primary/10 text-primary border border-primary/20/15/30',
+        'bg-primary/10 text-primary border border-primary/20',
       secondary:
-        'bg-stone-100 text-stone-700 border border-stone-200/80/80',
+        'bg-stone-100 text-stone-700 border border-stone-200',
       destructive:
-        'bg-rose-50/40 text-rose-700 border border-rose-200/60/50',
+        'bg-rose-50 text-rose-700 border border-rose-200',
       outline:
         'text-stone-700 border border-stone-200 bg-transparent',
       success:
-        'bg-emerald-50/40 text-emerald-700 border border-emerald-200/60/50',
+        'bg-emerald-50 text-emerald-700 border border-emerald-200',
       warning:
-        'bg-amber-50/40 text-amber-700 border border-amber-200/60/50',
+        'bg-amber-50 text-amber-700 border border-amber-200',
       info:
-        'bg-sky-50/40 text-sky-700 border border-sky-200/60/50',
+        'bg-sky-50 text-sky-700 border border-sky-200',
     };
 
     return (

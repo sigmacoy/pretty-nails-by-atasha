@@ -100,11 +100,11 @@ export function LoyaltyCard({
   }
 
   return (
-    <div className="relative rounded-3xl border border-rose-300/80/60 bg-[#FDFBF7][#1A1316] text-stone-900 shadow-[0_12px_40px_rgba(76,5,25,0.08)] overflow-hidden">
+    <div className="relative rounded-3xl border border-rose-300/80 bg-[#FDFBF7][#1A1316] text-stone-900 shadow-[0_12px_40px_rgba(76,5,25,0.08)] overflow-hidden">
       {/* Delicate tactile blind-debossed inner framing */}
-      <div className="m-3 sm:m-4 p-5 sm:p-7 rounded-2xl border border-rose-200/70/60 bg-white/50/40 backdrop-blur-xs space-y-6">
+      <div className="m-3 sm:m-4 p-5 sm:p-7 rounded-2xl border border-rose-200/70 bg-white/50 backdrop-blur-xs space-y-6">
         {/* Studio Card Header */}
-        <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 pb-5 border-b border-rose-200/70/60">
+        <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 pb-5 border-b border-rose-200/70">
           <div className="space-y-1">
             <h2 className="text-2xl sm:text-3xl font-serif text-stone-900 font-normal tracking-tight">
               Studio Loyalty Stamp Card
@@ -125,7 +125,7 @@ export function LoyaltyCard({
                 Reward Unlocked
               </Badge>
             ) : (
-              <span className="inline-flex items-center text-xs font-sans font-medium py-1 px-3 rounded-full bg-rose-100/60 text-rose-900 border border-rose-200/80/60 tabular-nums">
+              <span className="inline-flex items-center text-xs font-sans font-medium py-1 px-3 rounded-full bg-rose-100/60 text-rose-900 border border-rose-200/80 tabular-nums">
                 {stampCount} / {maxStamps} stamps
               </span>
             )}
@@ -157,7 +157,7 @@ export function LoyaltyCard({
                 {stampCount} / {maxStamps} stamps ({percentage}%)
               </span>
             </div>
-            <div className="h-2 bg-rose-100/60 rounded-full overflow-hidden border border-rose-200/60/40">
+            <div className="h-2 bg-rose-100/60 rounded-full overflow-hidden border border-rose-200/60">
               <div
                 className="h-full bg-rose-900 rounded-full transition-all duration-300 ease-out"
                 style={{ width: `${percentage}%` }}
@@ -173,7 +173,7 @@ export function LoyaltyCard({
               <button
                 type="button"
                 onClick={onShowQR}
-                className="w-full sm:w-auto inline-flex items-center justify-center h-10 px-5 rounded-full border border-rose-200/80/60 bg-white hover:bg-rose-50:bg-rose-950/40 text-stone-800 text-xs font-medium gap-2 transition-colors shadow-xs"
+                className="w-full sm:w-auto inline-flex items-center justify-center h-10 px-5 rounded-full border border-rose-200/80 bg-white hover:bg-rose-50:bg-rose-950/40 text-stone-800 text-xs font-medium gap-2 transition-colors shadow-xs"
               >
                 <QrCode className="h-4 w-4 stroke-[1.5]" />
                 Present Member QR
@@ -193,7 +193,7 @@ export function LoyaltyCard({
               <button
                 type="button"
                 onClick={onSaveToWallet}
-                className="w-full sm:w-auto inline-flex items-center justify-center h-10 px-5 rounded-full border border-emerald-300/80/60 bg-emerald-50/50/20 hover:bg-emerald-100:bg-emerald-950/40 text-emerald-900 text-xs font-medium gap-2 transition-colors shadow-xs"
+                className="w-full sm:w-auto inline-flex items-center justify-center h-10 px-5 rounded-full border border-emerald-300/80 bg-emerald-50/50 hover:bg-emerald-100:bg-emerald-950/40 text-emerald-900 text-xs font-medium gap-2 transition-colors shadow-xs"
               >
                 <Wallet className="h-4 w-4 stroke-[1.5]" />
                 Save to Wallet
@@ -203,7 +203,7 @@ export function LoyaltyCard({
         )}
 
         {/* 10-Stamp Complimentary Gel Reward Notice */}
-        <div className="p-4 sm:p-5 rounded-2xl bg-rose-50/70/60 border border-rose-200/80/60 flex items-start gap-3.5 font-sans">
+        <div className="p-4 sm:p-5 rounded-2xl bg-rose-50/70 border border-rose-200/80 flex items-start gap-3.5 font-sans">
           <div className="p-2 rounded-xl bg-rose-100/80 text-rose-900 shrink-0 border border-rose-200">
             <Gift className="h-5 w-5 stroke-[1.5]" />
           </div>
@@ -218,8 +218,8 @@ export function LoyaltyCard({
         </div>
 
         {/* Card Details Footer */}
-        <div className="grid grid-cols-2 gap-3 pt-4 border-t border-rose-200/70/60 text-xs font-sans">
-          <div className="flex items-center gap-2.5 p-3 rounded-xl bg-stone-50/80/40 border border-rose-200/60/50">
+        <div className="grid grid-cols-2 gap-3 pt-4 border-t border-rose-200/70 text-xs font-sans">
+          <div className="flex items-center gap-2.5 p-3 rounded-xl bg-stone-50/80 border border-rose-200/60">
             <Clock className="h-4 w-4 stroke-[1.5] text-rose-800 shrink-0" />
             <div className="min-w-0">
               <p className="text-[11px] text-stone-500">Card Expiration</p>
@@ -234,7 +234,7 @@ export function LoyaltyCard({
             </div>
           </div>
 
-          <div className="flex items-center gap-2.5 p-3 rounded-xl bg-stone-50/80/40 border border-rose-200/60/50">
+          <div className="flex items-center gap-2.5 p-3 rounded-xl bg-stone-50/80 border border-rose-200/60">
             <Check className="h-4 w-4 stroke-[1.5] text-rose-800 shrink-0" />
             <div className="min-w-0">
               <p className="text-[11px] text-stone-500">Last Studio Visit</p>
@@ -277,7 +277,7 @@ function StampWell({
           'relative w-12 h-12 sm:w-14 sm:h-14 rounded-full flex items-center justify-center transition-all duration-200',
           isStamped
             ? 'bg-rose-900 text-white shadow-[0_3px_12px_rgba(136,19,55,0.38)] ring-2 ring-rose-800/40 border border-rose-700/80 scale-[1.02]'
-            : 'bg-rose-50/70/70 border border-rose-200/80/60 text-stone-400 shadow-[inset_0_2px_4px_rgba(76,5,25,0.08)][inset_0_2px_5px_rgba(0,0,0,0.5)]'
+            : 'bg-rose-50/70 border border-rose-200/80 text-stone-400 shadow-[inset_0_2px_4px_rgba(76,5,25,0.08)][inset_0_2px_5px_rgba(0,0,0,0.5)]'
         )}
         title={isStamped ? `Stamp ${index} verified` : isReward ? 'Complimentary Gel Reward' : `Stamp well ${index}`}
       >
@@ -287,7 +287,7 @@ function StampWell({
             <span className="text-[8px] uppercase tracking-widest text-rose-200/80 font-sans">Seal</span>
           </div>
         ) : isReward ? (
-          <Gift className="h-5 w-5 stroke-[1.5] text-rose-800/80/80" />
+          <Gift className="h-5 w-5 stroke-[1.5] text-rose-800/80" />
         ) : (
           <span className="text-xs font-serif font-medium tabular-nums text-stone-400">
             {index}
@@ -303,11 +303,11 @@ function StampWell({
 
 export function LoyaltyCardSkeleton() {
   return (
-    <div className="rounded-3xl border border-rose-200/80/60 bg-[#FDFBF7][#1A1316] p-6 sm:p-8 space-y-6">
-      <div className="flex justify-between items-start gap-4 pb-5 border-b border-rose-200/70/60">
+    <div className="rounded-3xl border border-rose-200/80 bg-[#FDFBF7][#1A1316] p-6 sm:p-8 space-y-6">
+      <div className="flex justify-between items-start gap-4 pb-5 border-b border-rose-200/70">
         <div className="space-y-2">
           <div className="h-7 w-52 bg-stone-200/80 rounded-xl animate-pulse" />
-          <div className="h-3.5 w-40 bg-stone-200/60/70 rounded-md animate-pulse" />
+          <div className="h-3.5 w-40 bg-stone-200/60 rounded-md animate-pulse" />
         </div>
         <div className="h-6 w-24 bg-stone-200/80 rounded-full animate-pulse" />
       </div>
@@ -325,7 +325,7 @@ export function LoyaltyCardSkeleton() {
         <div className="h-2 max-w-md mx-auto w-full bg-stone-200/70 rounded-full animate-pulse" />
       </div>
 
-      <div className="grid grid-cols-2 gap-3 pt-4 border-t border-rose-200/70/60">
+      <div className="grid grid-cols-2 gap-3 pt-4 border-t border-rose-200/70">
         <div className="h-14 bg-stone-200/70 rounded-xl animate-pulse" />
         <div className="h-14 bg-stone-200/70 rounded-xl animate-pulse" />
       </div>

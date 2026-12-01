@@ -50,10 +50,10 @@ export function LoyaltyCard({
   }
 
   return (
-    <div className="relative rounded-2xl border border-stone-200/90/80 bg-[#FDFBF7][#1E1C1A] text-stone-900 shadow-[0_1px_3px_rgba(28,25,23,0.04)] overflow-hidden">
+    <div className="relative rounded-2xl border border-stone-200/90 bg-[#FDFBF7][#1E1C1A] text-stone-900 shadow-[0_1px_3px_rgba(28,25,23,0.04)] overflow-hidden">
       <div className="p-6 sm:p-8 space-y-6">
         {/* Studio Card Header */}
-        <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 pb-5 border-b border-rose-200/80/60">
+        <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 pb-5 border-b border-rose-200/80">
           <div className="space-y-1">
             <div className="flex items-center gap-1.5 text-xs font-medium text-stone-500">
               <LacquerDropMark className="h-3.5 w-3.5 text-primary shrink-0" />
@@ -148,7 +148,7 @@ export function LoyaltyCard({
 
         {/* Reward Unlocked Notice */}
         {isComplete && (
-          <div className="p-4 rounded-xl bg-stone-100/80/80 border border-stone-200 flex items-start gap-3">
+          <div className="p-4 rounded-xl bg-stone-100/80 border border-stone-200 flex items-start gap-3">
             <div className="p-2 rounded-lg bg-primary/10 text-primary shrink-0">
               <Gift className="h-4 w-4 stroke-[1.5]" />
             </div>
@@ -164,8 +164,8 @@ export function LoyaltyCard({
         )}
 
         {/* Card Details Footer */}
-        <div className="grid grid-cols-2 gap-3 pt-4 border-t border-stone-200/80/80 text-xs">
-          <div className="flex items-center gap-2.5 p-2.5 rounded-lg bg-stone-100/60/40 border border-stone-200/60/60">
+        <div className="grid grid-cols-2 gap-3 pt-4 border-t border-stone-200/80 text-xs">
+          <div className="flex items-center gap-2.5 p-2.5 rounded-lg bg-stone-100/60 border border-stone-200/60">
             <Clock className="h-4 w-4 stroke-[1.5] text-stone-500 shrink-0" />
             <div className="min-w-0">
               <p className="text-[11px] text-stone-500">Expires</p>
@@ -180,7 +180,7 @@ export function LoyaltyCard({
             </div>
           </div>
 
-          <div className="flex items-center gap-2.5 p-2.5 rounded-lg bg-stone-100/60/40 border border-stone-200/60/60">
+          <div className="flex items-center gap-2.5 p-2.5 rounded-lg bg-stone-100/60 border border-stone-200/60">
             <Check className="h-4 w-4 stroke-[1.5] text-stone-500 shrink-0" />
             <div className="min-w-0">
               <p className="text-[11px] text-stone-500">Last visit</p>
@@ -222,7 +222,7 @@ function StampWell({
           'relative w-10 h-10 sm:w-11 sm:h-11 rounded-full flex items-center justify-center transition-colors duration-150',
           isStamped
             ? 'bg-[#BE185D] text-white shadow-sm ring-1 ring-[#BE185D]/30'
-            : 'bg-stone-100/90/60 border border-stone-200/90 text-stone-400 shadow-[inset_0_1.5px_2px_rgba(28,25,23,0.06)][inset_0_1.5px_2px_rgba(0,0,0,0.35)]'
+            : 'bg-stone-100/90 border border-stone-200/90 text-stone-400 shadow-[inset_0_1.5px_2px_rgba(28,25,23,0.06)][inset_0_1.5px_2px_rgba(0,0,0,0.35)]'
         )}
         title={isStamped ? `Stamp ${index} recorded` : `Stamp ${index}`}
       >
@@ -245,8 +245,8 @@ function StampWell({
 
 function LoyaltyCardSkeleton() {
   return (
-    <div className="rounded-2xl border border-stone-200/80/80 bg-[#FDFBF7][#1E1C1A] p-6 sm:p-8 space-y-6">
-      <div className="flex justify-between items-start gap-4 pb-5 border-b border-stone-200/80/80">
+    <div className="rounded-2xl border border-stone-200/80 bg-[#FDFBF7][#1E1C1A] p-6 sm:p-8 space-y-6">
+      <div className="flex justify-between items-start gap-4 pb-5 border-b border-stone-200/80">
         <div className="space-y-2">
           <div className="h-3 w-28 bg-stone-200/80 rounded animate-pulse" />
           <div className="h-6 w-44 bg-stone-200/80 rounded animate-pulse" />
@@ -268,7 +268,7 @@ function LoyaltyCardSkeleton() {
         <div className="h-1.5 max-w-sm mx-auto w-full bg-stone-200/80 rounded-full animate-pulse" />
       </div>
 
-      <div className="grid grid-cols-2 gap-3 pt-4 border-t border-stone-200/80/80">
+      <div className="grid grid-cols-2 gap-3 pt-4 border-t border-stone-200/80">
         <div className="h-12 bg-stone-200/80 rounded-lg animate-pulse" />
         <div className="h-12 bg-stone-200/80 rounded-lg animate-pulse" />
       </div>

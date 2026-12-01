@@ -245,7 +245,7 @@ export function ServiceForm({
         </div>
 
         {/* Length Tiers & Variant Rates Configuration */}
-        <div className="rounded-2xl border border-rose-200/80/60 bg-rose-50/40/20 p-4 space-y-3">
+        <div className="rounded-2xl border border-rose-200/80 bg-rose-50/40 p-4 space-y-3">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
               <SlidersHorizontal className="h-4 w-4 stroke-[1.5] text-rose-800" />
@@ -264,7 +264,7 @@ export function ServiceForm({
               variant="outline"
               size="sm"
               onClick={addVariantTier}
-              className="gap-1.5 h-9 px-4 text-xs rounded-full border-rose-300/80/80 text-rose-900"
+              className="gap-1.5 h-9 px-4 text-xs rounded-full border-rose-300/80 text-rose-900"
               disabled={fields.length >= 3}
             >
               <Plus className="h-3.5 w-3.5 stroke-[1.5]" />
@@ -284,7 +284,7 @@ export function ServiceForm({
               return (
                 <div
                   key={field.id}
-                  className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 p-3 rounded-xl bg-white/90/90 border border-rose-200/60/60"
+                  className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 p-3 rounded-xl bg-white/90 border border-rose-200/60"
                 >
                   <div className="w-full sm:w-44 shrink-0">
                     <Select
@@ -310,7 +310,7 @@ export function ServiceForm({
                   </div>
 
                   <div className="flex items-center justify-between sm:justify-end gap-2 shrink-0">
-                    <span className="inline-flex items-center px-2.5 py-1 rounded-full bg-rose-50/40 text-xs font-mono tabular-nums text-rose-900 border border-rose-200/80/60 min-w-[70px] justify-center">
+                    <span className="inline-flex items-center px-2.5 py-1 rounded-full bg-rose-50/40 text-xs font-mono tabular-nums text-rose-900 border border-rose-200/80 min-w-[70px] justify-center">
                       {formatPrice(currentPrice)}
                     </span>
 
@@ -335,7 +335,7 @@ export function ServiceForm({
         </div>
 
         {/* Shape Surcharge Pricing Rules */}
-        <div className="rounded-2xl border border-rose-200/80/60 bg-rose-50/40/20 p-4 space-y-3">
+        <div className="rounded-2xl border border-rose-200/80 bg-rose-50/40 p-4 space-y-3">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
               <Calculator className="h-4 w-4 stroke-[1.5] text-rose-800" />
@@ -354,7 +354,7 @@ export function ServiceForm({
               variant="outline"
               size="sm"
               onClick={() => appendRule({ shape: 'almond', variantName: '', surchargePercent: 20, isActive: true })}
-              className="gap-1.5 h-9 px-4 text-xs rounded-full border-rose-300/80/80 text-rose-900"
+              className="gap-1.5 h-9 px-4 text-xs rounded-full border-rose-300/80 text-rose-900"
             >
               <Plus className="h-3.5 w-3.5 stroke-[1.5]" />
               Add rule
@@ -371,7 +371,7 @@ export function ServiceForm({
             {watchPricingRules.rules?.map((rule, index) => (
               <div
                 key={rule.id || index}
-                className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 p-3 rounded-xl bg-white/90/90 border border-rose-200/60/60"
+                className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 p-3 rounded-xl bg-white/90 border border-rose-200/60"
               >
                 <div className="w-full sm:w-44 shrink-0">
                   <Select
@@ -445,7 +445,7 @@ export function ServiceForm({
         </div>
 
         {/* Modal Actions */}
-        <div className="flex items-center justify-end gap-2.5 pt-4 border-t border-rose-200/70/60">
+        <div className="flex items-center justify-end gap-2.5 pt-4 border-t border-rose-200/70">
           <Button
             type="button"
             variant="outline"

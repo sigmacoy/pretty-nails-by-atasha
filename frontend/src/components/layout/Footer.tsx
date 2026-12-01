@@ -33,7 +33,7 @@ export function Footer() {
   };
 
   return (
-    <footer className="border-t border-stone-200/80/80 bg-stone-50/50/40 text-stone-700" id="contact">
+    <footer className="border-t border-stone-200/80 bg-stone-50 text-stone-700" id="contact">
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
         <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-5">
           <div className="lg:col-span-2">
@@ -56,7 +56,7 @@ export function Footer() {
                 href="https://facebook.com/prettynailsbyatasha"
                 target="_blank"
                 rel="noreferrer"
-                className="p-1.5 rounded-md text-stone-400 hover:text-stone-600:text-stone-200 transition-colors"
+                className="p-1.5 rounded-md text-stone-400 hover:text-stone-600 transition-colors"
                 aria-label="Facebook"
               >
                 <Facebook className="h-4 w-4 stroke-[1.5]" />
@@ -65,7 +65,7 @@ export function Footer() {
                 href="https://instagram.com/prettynailsbyatasha"
                 target="_blank"
                 rel="noreferrer"
-                className="p-1.5 rounded-md text-stone-400 hover:text-stone-600:text-stone-200 transition-colors"
+                className="p-1.5 rounded-md text-stone-400 hover:text-stone-600 transition-colors"
                 aria-label="Instagram"
               >
                 <Instagram className="h-4 w-4 stroke-[1.5]" />
@@ -82,7 +82,7 @@ export function Footer() {
                 <li key={link.name}>
                   <Link
                     href={link.href}
-                    className="text-sm text-stone-600 hover:text-stone-900:text-stone-100 transition-colors"
+                    className="text-sm text-stone-600 hover:text-stone-900 transition-colors"
                   >
                     {link.name}
                   </Link>
@@ -100,7 +100,7 @@ export function Footer() {
                 <li key={link.name}>
                   <Link
                     href={link.href}
-                    className="text-sm text-stone-600 hover:text-stone-900:text-stone-100 transition-colors"
+                    className="text-sm text-stone-600 hover:text-stone-900 transition-colors"
                   >
                     {link.name}
                   </Link>
@@ -120,7 +120,7 @@ export function Footer() {
               </div>
               <div className="flex items-start gap-2.5">
                 <Phone className="h-4 w-4 stroke-[1.5] text-stone-400 shrink-0 mt-0.5" aria-hidden="true" />
-                <a href={`tel:${contactInfo.phone}`} className="hover:text-stone-900:text-stone-100 transition-colors">
+                <a href={`tel:${contactInfo.phone}`} className="hover:text-stone-900 transition-colors">
                   {contactInfo.phone}
                 </a>
               </div>
@@ -132,7 +132,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 border-t border-stone-200/80/80 pt-6">
+        <div className="mt-12 border-t border-stone-200/80 pt-6">
           <p className="text-center text-xs text-stone-500">
             &copy; {currentYear} Pretty Nails by Atasha. All rights reserved.
           </p>

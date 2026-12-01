@@ -17,7 +17,7 @@ export default function Error({
 
   return (
     <div className="min-h-[60vh] flex items-center justify-center px-4 py-12">
-      <div className="rounded-2xl border border-rose-200/80/60 p-8 sm:p-12 bg-white/90/90 shadow-card text-center max-w-md w-full">
+      <div className="rounded-2xl border border-rose-200/80 p-8 sm:p-12 bg-white/90 shadow-card text-center max-w-md w-full">
         <h2 className="text-2xl sm:text-3xl font-serif font-normal text-stone-900 mb-2">
           Studio service interruption
         </h2>
@@ -31,14 +31,14 @@ export default function Error({
           </Button>
           <Button
             variant="outline"
-            className="h-14 px-8 rounded-full border-rose-200/80/60 font-sans font-medium text-xs sm:text-sm"
+            className="h-14 px-8 rounded-full border-rose-200/80 font-sans font-medium text-xs sm:text-sm"
             onClick={() => window.location.href = '/'}
           >
             Return to Studio
           </Button>
         </div>
         {process.env.NODE_ENV === 'development' && (
-          <details className="mt-8 text-left p-4 bg-rose-50/50/60 border border-rose-200/60/40 rounded-xl text-xs font-mono">
+          <details className="mt-8 text-left p-4 bg-rose-50/50 border border-rose-200/60 rounded-xl text-xs font-mono">
             <summary className="font-medium font-sans text-stone-700 cursor-pointer mb-2">Diagnostic Details</summary>
             <pre className="whitespace-pre-wrap text-rose-800">
               {error.message}

@@ -189,11 +189,11 @@ export default function HomePage() {
   }, [servicesData?.data]);
 
   return (
-    <div className="flex flex-col bg-[#FFF0F3][#160D12] text-foreground transition-colors selection:bg-rose-200 selection:text-rose-950">
+    <div className="flex flex-col bg-[#FFF0F3] text-stone-900">
       {/* ========================================================================= */}
       {/* SECTION 1: THE PRIVATE ATELIER HERO                                       */}
       {/* ========================================================================= */}
-      <section className="relative overflow-hidden border-b border-rose-200/70/60 pt-16 pb-20 sm:pt-20 sm:pb-24 lg:pt-24 lg:pb-32 bg-gradient-to-b from-[#FFF5F7] via-[#FFF0F3] to-[#FFF0F3][#1A0E15][#160D12][#160D12]">
+      <section className="relative overflow-hidden border-b border-rose-200/70 pt-16 pb-20 sm:pt-20 sm:pb-24 lg:pt-24 lg:pb-32 bg-gradient-to-b from-[#FFF5F7] via-[#FFF0F3] to-[#FFF0F3]">
         {/* Soft Ambient Rose Silk Radiance */}
         <div
           aria-hidden="true"
@@ -233,7 +233,7 @@ export default function HomePage() {
                 <Link href="/services" className="w-full sm:w-auto">
                   <button
                     type="button"
-                    className="w-full sm:w-auto inline-flex items-center justify-center h-14 sm:h-16 px-10 rounded-full bg-white/95 hover:bg-rose-50/90:bg-rose-950/40 text-rose-950 font-medium text-base sm:text-lg border border-rose-300/80/80 shadow-xs transition-colors duration-200"
+                    className="w-full sm:w-auto inline-flex items-center justify-center h-14 sm:h-16 px-10 rounded-full bg-white/95 hover:bg-rose-50 text-rose-950 font-medium text-base sm:text-lg border border-rose-300/80 shadow-xs transition-colors duration-200"
                   >
                     Explore Service Catalog
                   </button>
@@ -244,7 +244,7 @@ export default function HomePage() {
 
             {/* Right Column: Clean Editorial Framed Portrait */}
             <div className="lg:col-span-5 w-full">
-              <div className="relative aspect-[3/4] sm:aspect-[4/5] rounded-3xl overflow-hidden border border-rose-200/90/60 shadow-[0_20px_50px_-12px_rgba(244,114,182,0.22)] bg-stone-100">
+              <div className="relative aspect-[3/4] sm:aspect-[4/5] rounded-3xl overflow-hidden border border-rose-200/90 shadow-[0_20px_50px_-12px_rgba(244,114,182,0.22)] bg-stone-100">
                 <img
                   src={heroImage}
                   alt="Pretty Nails by Atasha signature structured BIAB manicure"
@@ -260,7 +260,7 @@ export default function HomePage() {
       {/* ========================================================================= */}
       {/* SECTION 2: THE SERVICE MENU (Clean Haute Atelier Rate Card)               */}
       {/* ========================================================================= */}
-      <section className="py-20 lg:py-28 border-b border-rose-200/70/60 bg-gradient-to-b from-transparent via-rose-50/30 to-transparent/20">
+      <section className="py-20 lg:py-28 border-b border-rose-200/70 bg-gradient-to-b from-transparent via-rose-50/30 to-transparent/20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 text-left">
             <div>
@@ -274,7 +274,7 @@ export default function HomePage() {
             </div>
             <Link
               href="/services"
-              className="inline-flex items-center justify-center px-5 py-2.5 rounded-full border border-rose-300/80 bg-white/80/80 text-rose-950 text-xs font-medium hover:bg-rose-50 transition-colors shadow-xs"
+              className="inline-flex items-center justify-center px-5 py-2.5 rounded-full border border-rose-300/80 bg-white/80 text-rose-950 text-xs font-medium hover:bg-rose-50 transition-colors shadow-xs"
             >
               View Full Menu & Pricing
             </Link>
@@ -282,32 +282,32 @@ export default function HomePage() {
 
           {/* Clean Hairline Typographic Table (No chip-cloud tags) */}
           {servicesLoading ? (
-            <div className="divide-y divide-rose-200/60/60 border-y border-rose-200/70/70">
+            <div className="divide-y divide-rose-200/60 border-y border-rose-200/70">
               {Array.from({ length: 4 }).map((_, i) => (
                 <div key={i} className="py-6 flex items-center justify-between">
                   <div className="space-y-2">
-                    <Skeleton className="h-3 w-24 bg-rose-100/60/40" />
-                    <Skeleton className="h-5 w-56 bg-rose-100/60/40" />
+                    <Skeleton className="h-3 w-24 bg-rose-100/60" />
+                    <Skeleton className="h-5 w-56 bg-rose-100/60" />
                   </div>
                   <div className="flex items-center gap-6">
-                    <Skeleton className="h-4 w-16 bg-rose-100/60/40" />
-                    <Skeleton className="h-6 w-24 bg-rose-100/60/40" />
+                    <Skeleton className="h-4 w-16 bg-rose-100/60" />
+                    <Skeleton className="h-6 w-24 bg-rose-100/60" />
                   </div>
                 </div>
               ))}
             </div>
           ) : (
-            <div className="divide-y divide-rose-200/60/60 border-y border-rose-200/70/70">
+            <div className="divide-y divide-rose-200/60 border-y border-rose-200/70">
               {displayedServices.map((service: ServiceDto) => (
                 <Link
                   key={service.id}
                   href={`/services#${service.id}`}
-                  className="group block py-6 px-4 -mx-4 rounded-xl transition-all duration-200 ease-out hover:bg-white/90:bg-rose-950/30 hover:shadow-xs"
+                  className="group block py-6 px-4 -mx-4 rounded-xl transition-all duration-200 ease-out hover:bg-white/90 hover:shadow-xs"
                 >
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-left">
                     <div className="flex items-start sm:items-center gap-4 sm:gap-6">
                       {/* Quiet Typographic Category Column (No rounded pill chip) */}
-                      <span className="text-[11px] font-medium uppercase tracking-[0.2em] text-rose-800/80/80 w-28 shrink-0">
+                      <span className="text-[11px] font-medium uppercase tracking-[0.2em] text-rose-800/80 w-28 shrink-0">
                         {service.category.toLowerCase().replace('_', ' ')}
                       </span>
                       <div>
@@ -354,7 +354,7 @@ export default function HomePage() {
             </p>
             <Link
               href="/services"
-              className="inline-flex items-center text-xs font-semibold uppercase tracking-[0.14em] text-rose-900 hover:text-rose-950:text-rose-200 shrink-0 transition-colors"
+              className="inline-flex items-center text-xs font-semibold uppercase tracking-[0.14em] text-rose-900 hover:text-rose-950 shrink-0 transition-colors"
             >
               Explore All Tiers & Pricing
             </Link>
@@ -365,7 +365,7 @@ export default function HomePage() {
       {/* ========================================================================= */}
       {/* SECTION 3: LOOKBOOK ARCHIVE & MASTERWORK FINISHES                         */}
       {/* ========================================================================= */}
-      <section className="py-20 lg:py-28 border-b border-rose-200/70/60">
+      <section className="py-20 lg:py-28 border-b border-rose-200/70">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           {/* Header */}
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 text-left">
@@ -376,7 +376,7 @@ export default function HomePage() {
             </div>
             <Link
               href="/gallery"
-              className="inline-flex items-center justify-center px-5 py-2.5 rounded-full border border-rose-300/80 bg-white/80/80 text-rose-950 text-xs font-medium hover:bg-rose-50 transition-colors shadow-xs"
+              className="inline-flex items-center justify-center px-5 py-2.5 rounded-full border border-rose-300/80 bg-white/80 text-rose-950 text-xs font-medium hover:bg-rose-50 transition-colors shadow-xs"
             >
               View Complete Gallery
             </Link>
@@ -388,9 +388,9 @@ export default function HomePage() {
               {Array.from({ length: 4 }).map((_, i) => (
                 <div
                   key={i}
-                  className="aspect-[4/5] rounded-2xl overflow-hidden border border-rose-200/80/60 bg-white"
+                  className="aspect-[4/5] rounded-2xl overflow-hidden border border-rose-200/80 bg-white"
                 >
-                  <Skeleton className="h-full w-full bg-rose-100/60/40" />
+                  <Skeleton className="h-full w-full bg-rose-100/60" />
                 </div>
               ))}
             </div>
@@ -399,7 +399,7 @@ export default function HomePage() {
               {galleryItems.map((item: GalleryDto) => (
                 <div
                   key={item.id}
-                  className="group relative aspect-[4/5] rounded-2xl overflow-hidden border border-rose-200/80/60 bg-white shadow-card hover:shadow-[0_8px_28px_-6px_rgba(244,114,182,0.22)] transition-all duration-300 text-left"
+                  className="group relative aspect-[4/5] rounded-2xl overflow-hidden border border-rose-200/80 bg-white shadow-card hover:shadow-[0_8px_28px_-6px_rgba(244,114,182,0.22)] transition-all duration-300 text-left"
                 >
                   <img
                     src={item.imageUrl}
@@ -407,7 +407,7 @@ export default function HomePage() {
                     className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
                     loading="lazy"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-stone-950/90 via-stone-950/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 ease-out flex flex-col justify-end p-4">
+                  <div className="absolute inset-0 bg-gradient-to-t from-stone-900/90 via-stone-900/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 ease-out flex flex-col justify-end p-4">
                     <span className="text-[10px] text-rose-200 font-semibold uppercase tracking-[0.18em]">
                       {item.category?.toLowerCase() || 'atelier finish'}
                     </span>
@@ -423,10 +423,10 @@ export default function HomePage() {
           {/* ========================================================================= */}
           {/* THE ATELIER PHILOSOPHY & ATASHA'S STATEMENT                               */}
           {/* ========================================================================= */}
-          <div className="mt-20 sm:mt-28 pt-16 border-t border-rose-200/70/70 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+          <div className="mt-20 sm:mt-28 pt-16 border-t border-rose-200/70 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
             {/* Left: Founder's Quote Card */}
             <div className="lg:col-span-5 text-left">
-              <div className="p-8 sm:p-10 rounded-3xl bg-gradient-to-br from-white via-rose-50/70 to-pink-50/50/30 border border-rose-200/90/60 shadow-card">
+              <div className="p-8 sm:p-10 rounded-3xl bg-gradient-to-br from-white via-rose-50/70 to-pink-50/50 border border-rose-200/90 shadow-card">
                 <h3 className="text-2xl sm:text-3xl font-serif tracking-tight text-stone-900 leading-tight">
                   Natural nail health, <span className="italic font-normal text-rose-700">unrushed patience</span>, & precision.
                 </h3>
@@ -442,7 +442,7 @@ export default function HomePage() {
                     pouches unsealed in your presence, and files are single-use for each client.&rdquo;
                   </p>
                 </blockquote>
-                <div className="mt-8 pt-5 border-t border-rose-200/70/60 flex items-center justify-between">
+                <div className="mt-8 pt-5 border-t border-rose-200/70 flex items-center justify-between">
                   <div>
                     <div className="text-stone-900 font-serif font-medium text-base">
                       Atasha
@@ -458,7 +458,7 @@ export default function HomePage() {
 
             {/* Right: Studio Standards & Concierge Cards */}
             <div className="lg:col-span-7 space-y-6 text-left">
-              <div className="p-6 sm:p-7 rounded-2xl bg-white/90 border border-rose-200/80/50 shadow-card">
+              <div className="p-6 sm:p-7 rounded-2xl bg-white/90 border border-rose-200/80 shadow-card">
                 <div className="flex items-center gap-3">
                   <div className="h-8 w-8 rounded-full bg-rose-100/80 text-primary flex items-center justify-center border border-rose-200">
                     <Check className="h-4 w-4" strokeWidth={2} />
@@ -474,7 +474,7 @@ export default function HomePage() {
                 </p>
               </div>
 
-              <div className="p-6 sm:p-7 rounded-2xl bg-white/90 border border-rose-200/80/50 shadow-card">
+              <div className="p-6 sm:p-7 rounded-2xl bg-white/90 border border-rose-200/80 shadow-card">
                 <div className="flex items-center gap-3">
                   <div className="h-8 w-8 rounded-full bg-rose-100/80 text-primary flex items-center justify-center border border-rose-200">
                     <Check className="h-4 w-4" strokeWidth={2} />
@@ -490,7 +490,7 @@ export default function HomePage() {
                 </p>
               </div>
 
-              <div className="p-6 sm:p-7 rounded-2xl bg-white/90 border border-rose-200/80/50 shadow-card">
+              <div className="p-6 sm:p-7 rounded-2xl bg-white/90 border border-rose-200/80 shadow-card">
                 <div className="flex items-center gap-3">
                   <div className="h-8 w-8 rounded-full bg-rose-100/80 text-primary flex items-center justify-center border border-rose-200">
                     <Check className="h-4 w-4" strokeWidth={2} />
@@ -520,7 +520,7 @@ export default function HomePage() {
       {/* ========================================================================= */}
       {/* SECTION 4: FINAL PRIVATE BOOKING INVITATION                               */}
       {/* ========================================================================= */}
-      <section className="relative overflow-hidden py-24 lg:py-36 bg-gradient-to-b from-transparent via-[#FFEBF0]/70 to-[#FFF0F3]/25[#160D12]">
+      <section className="relative overflow-hidden py-24 lg:py-36 bg-gradient-to-b from-transparent via-[#FFEBF0]/70 to-[#FFF0F3]/25">
         {/* Soft Ambient Rose Background Glow */}
         <div
           aria-hidden="true"
@@ -550,14 +550,14 @@ export default function HomePage() {
             <Link href="/availability" className="w-full sm:w-auto">
               <button
                 type="button"
-                className="w-full sm:w-auto inline-flex items-center justify-center h-14 sm:h-16 px-8 sm:px-10 rounded-full bg-white/95 hover:bg-rose-50/90:bg-rose-950/40 text-rose-950 font-medium text-base sm:text-lg border border-rose-300/80/80 shadow-xs transition-colors duration-200"
+                className="w-full sm:w-auto inline-flex items-center justify-center h-14 sm:h-16 px-8 sm:px-10 rounded-full bg-white/95 hover:bg-rose-50 text-rose-950 font-medium text-base sm:text-lg border border-rose-300/80 shadow-xs transition-colors duration-200"
               >
                 Check Live Availability
               </button>
             </Link>
           </div>
 
-          <p className="mt-6 text-xs text-rose-800/70/70 tracking-wide font-normal">
+          <p className="mt-6 text-xs text-rose-800/70 tracking-wide font-normal">
             GCash & Maya reservation deposits · Confirmed by studio upon deposit review · 12-hr advance rescheduling
           </p>
         </div>

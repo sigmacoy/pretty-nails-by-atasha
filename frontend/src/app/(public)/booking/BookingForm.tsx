@@ -473,7 +473,7 @@ export function BookingForm() {
   const customerPhone = step3Form.watch('phone');
 
   return (
-    <div className="min-h-screen bg-[#FFF0F3][#160D12] text-foreground transition-colors selection:bg-rose-200 selection:text-rose-950">
+    <div className="min-h-screen bg-[#FFF0F3] text-stone-900">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20 lg:py-24">
         {/* Studio Header */}
         <div className="mb-10 max-w-3xl">
@@ -489,7 +489,7 @@ export function BookingForm() {
         </div>
 
         {/* Studio Notice Banner */}
-        <div className="mb-8 rounded-2xl border border-rose-200/80/60 bg-white/90/90 p-5 sm:p-6 shadow-card flex items-start sm:items-center gap-4">
+        <div className="mb-8 rounded-2xl border border-rose-200/80 bg-white/90 p-5 sm:p-6 shadow-card flex items-start sm:items-center gap-4">
           <div className="h-10 w-10 rounded-full bg-rose-100/80 text-rose-800 flex items-center justify-center shrink-0 border border-rose-200">
             <ShieldCheck className="h-5 w-5" strokeWidth={1.5} />
           </div>
@@ -502,7 +502,7 @@ export function BookingForm() {
         </div>
 
         {/* 4-Step Stepper */}
-        <div className="mb-10 rounded-2xl border border-rose-200/80/60 bg-white/90/90 p-5 sm:p-6 shadow-card">
+        <div className="mb-10 rounded-2xl border border-rose-200/80 bg-white/90 p-5 sm:p-6 shadow-card">
           <BookingStepper
             steps={STEPS}
             currentStep={currentStep}
@@ -516,7 +516,7 @@ export function BookingForm() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Left Column: Active Step Panel */}
           <div className="lg:col-span-7 xl:col-span-8 space-y-6">
-            <div className="rounded-2xl border border-rose-200/80/60 bg-white/90/90 p-6 sm:p-8 shadow-card transition-opacity duration-200">
+            <div className="rounded-2xl border border-rose-200/80 bg-white/90 p-6 sm:p-8 shadow-card transition-opacity duration-200">
               {currentStep === 1 && (
                 <BookingStep1
                   services={services}
@@ -629,7 +629,7 @@ export function BookingForm() {
             <Link href={`/register?redirect=${encodeURIComponent('/booking')}`}>
               <button
                 type="button"
-                className="w-full h-12 sm:h-14 px-8 rounded-full border border-rose-300/80 hover:bg-rose-50:bg-rose-950/40 text-rose-950 font-medium text-sm sm:text-base transition-colors inline-flex items-center justify-center"
+                className="w-full h-12 sm:h-14 px-8 rounded-full border border-rose-300/80 hover:bg-rose-50 text-rose-950 font-medium text-sm sm:text-base transition-colors inline-flex items-center justify-center"
               >
                 Create Studio Account
               </button>
@@ -666,7 +666,7 @@ function BookingStepper({
       {/* Stepper track */}
       <div className="relative">
         <div
-          className="hidden sm:block absolute top-[20px] left-12 right-12 h-[1.5px] bg-rose-200/80/60 -z-0"
+          className="hidden sm:block absolute top-[20px] left-12 right-12 h-[1.5px] bg-rose-200/80 -z-0"
           aria-hidden="true"
         />
 
@@ -690,7 +690,7 @@ function BookingStepper({
                       ? 'bg-stone-900 text-stone-50 border-stone-900 cursor-pointer hover:bg-stone-800'
                       : isCurrent
                       ? 'bg-rose-900 text-white border-rose-900 shadow-xs ring-4 ring-rose-900/15'
-                      : 'bg-white text-stone-400 border-rose-200/80/60 cursor-default'
+                      : 'bg-white text-stone-400 border-rose-200/80 cursor-default'
                   }`}
                 >
                   {isCompleted ? (
@@ -749,7 +749,7 @@ function AppointmentSummaryCard({
   const remainingBalance = Math.max(0, totalPrice - downpayment);
 
   return (
-    <div className="rounded-2xl border border-rose-200/80/60 bg-white/90/90 p-6 sm:p-7 shadow-card space-y-5">
+    <div className="rounded-2xl border border-rose-200/80 bg-white/90 p-6 sm:p-7 shadow-card space-y-5">
       <div className="border-b border-rose-100/60 pb-3.5">
         <h3 className="font-serif text-lg font-medium text-stone-900 tracking-tight">
           Appointment Summary
@@ -758,7 +758,7 @@ function AppointmentSummaryCard({
 
       {/* Selected Services List */}
       <div className="space-y-3">
-        <span className="text-[11px] font-medium uppercase tracking-[0.18em] text-rose-800/70/70 block">
+        <span className="text-[11px] font-medium uppercase tracking-[0.18em] text-rose-800/70 block">
           Selected Treatments
         </span>
         {serviceDetails.length === 0 ? (
@@ -799,7 +799,7 @@ function AppointmentSummaryCard({
 
       {/* Date & Time Slot */}
       <div className="border-t border-rose-100/60 pt-3.5 space-y-1.5 text-xs">
-        <span className="text-[11px] font-medium uppercase tracking-[0.18em] text-rose-800/70/70 block">
+        <span className="text-[11px] font-medium uppercase tracking-[0.18em] text-rose-800/70 block">
           Reserved Schedule
         </span>
         {appointmentDate && startTime ? (
@@ -831,7 +831,7 @@ function AppointmentSummaryCard({
       {/* Customer Info (if filled in Step 3) */}
       {(customerName || customerPhone) && (
         <div className="border-t border-rose-100/60 pt-3.5 space-y-1 text-xs">
-          <span className="text-[11px] font-medium uppercase tracking-[0.18em] text-rose-800/70/70 block">
+          <span className="text-[11px] font-medium uppercase tracking-[0.18em] text-rose-800/70 block">
             Client Details
           </span>
           {customerName && (
@@ -889,7 +889,7 @@ function AppointmentSummaryCard({
       </div>
 
       {/* Salon Guarantee Notice */}
-      <div className="rounded-xl bg-rose-50/50/30 p-3.5 text-[11px] text-stone-600 leading-relaxed border border-rose-200/60/40">
+      <div className="rounded-xl bg-rose-50/50 p-3.5 text-[11px] text-stone-600 leading-relaxed border border-rose-200/60">
         Slots are held for 15 minutes past appointment time. Fresh, hospital-grade autoclave sterilized implements are prepared for each private 1-on-1 session.
       </div>
     </div>
@@ -934,7 +934,7 @@ function BookingStep1({
     return (
       <div className="space-y-6">
         <div className="space-y-1">
-          <span className="text-[11px] font-medium uppercase tracking-[0.2em] text-rose-800/80/80 block">
+          <span className="text-[11px] font-medium uppercase tracking-[0.2em] text-rose-800/80 block">
             Step 01
           </span>
           <h2 className="text-2xl font-serif font-normal text-stone-900">
@@ -945,7 +945,7 @@ function BookingStep1({
           </p>
         </div>
 
-        <div className="rounded-2xl border border-rose-200/80/60 bg-white/70/60 p-8 text-center">
+        <div className="rounded-2xl border border-rose-200/80 bg-white/70 p-8 text-center">
           <AlertCircle className="h-10 w-10 text-rose-500 mx-auto mb-3 stroke-[1.5]" />
           <h3 className="font-serif text-base sm:text-lg text-stone-900 font-medium">
             Services currently unavailable
@@ -956,7 +956,7 @@ function BookingStep1({
           <button
             type="button"
             onClick={() => window.location.reload()}
-            className="mt-4 h-10 px-6 rounded-full border border-rose-300/80 hover:bg-rose-50:bg-rose-950/40 text-stone-700 font-medium text-sm transition-colors inline-flex items-center justify-center gap-2"
+            className="mt-4 h-10 px-6 rounded-full border border-rose-300/80 hover:bg-rose-50 text-stone-700 font-medium text-sm transition-colors inline-flex items-center justify-center gap-2"
           >
             <span>Refresh Page</span>
           </button>
@@ -968,7 +968,7 @@ function BookingStep1({
   return (
     <div className="space-y-6">
       <div className="space-y-1">
-        <span className="text-[11px] font-medium uppercase tracking-[0.2em] text-rose-800/80/80 block">
+        <span className="text-[11px] font-medium uppercase tracking-[0.2em] text-rose-800/80 block">
           Step 01
         </span>
         <h2 className="text-2xl font-serif font-normal text-stone-900">
@@ -1041,7 +1041,7 @@ function BookingStep1({
       </div>
 
       {selectedServices.length === 0 && services.length > 0 && (
-        <div className="rounded-2xl border border-rose-200/80/60 bg-white/70/60 p-6 text-center">
+        <div className="rounded-2xl border border-rose-200/80 bg-white/70 p-6 text-center">
           <h3 className="font-serif text-base sm:text-lg text-stone-900 font-medium">
             No treatments selected
           </h3>
@@ -1105,8 +1105,8 @@ function ServiceCard({
     <div
       className={`rounded-2xl border p-5 transition-all duration-200 cursor-pointer ${
         isSelected
-          ? 'border-rose-800/80 bg-rose-50/40/20 shadow-xs'
-          : 'border-rose-200/80/60 bg-white/95/60 hover:border-rose-300:border-rose-800'
+          ? 'border-rose-800/80 bg-rose-50/40 shadow-xs'
+          : 'border-rose-200/80 bg-white/95 hover:border-rose-300'
       }`}
       onClick={() => !isSelected && onToggle(service.id)}
     >
@@ -1116,7 +1116,7 @@ function ServiceCard({
             <h4 className="font-serif font-medium text-base text-stone-900">
               {service.name}
             </h4>
-            <span className="rounded-full px-2.5 py-0.5 text-[10px] font-medium tracking-wide text-rose-800 bg-rose-100/60/60 border border-rose-200/80/60 uppercase">
+            <span className="rounded-full px-2.5 py-0.5 text-[10px] font-medium tracking-wide text-rose-800 bg-rose-100/60 border border-rose-200/80 uppercase">
               {service.category.toLowerCase().replace(/_/g, ' ')}
             </span>
           </div>
@@ -1175,7 +1175,7 @@ function ServiceCard({
                   className={`group relative inline-flex items-center gap-2.5 px-4 py-2 rounded-xl text-xs font-sans transition-all duration-150 border cursor-pointer select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-800/40 active:scale-[0.98] ${
                     active
                       ? 'bg-rose-900 text-rose-50 border-rose-900 shadow-xs/80 ring-1 ring-rose-900/40'
-                      : 'bg-white/90 text-stone-800 border-rose-200/90/70 hover:border-rose-400:border-rose-800/80 hover:bg-rose-50/50:bg-rose-950/30 hover:shadow-2xs'
+                      : 'bg-white/90 text-stone-800 border-rose-200/90 hover:border-rose-400 hover:bg-rose-50/50 hover:shadow-2xs'
                   }`}
                 >
                   <span className="font-medium tracking-normal text-stone-800 group-aria-pressed:text-white:text-rose-100">
@@ -1230,7 +1230,7 @@ function ServiceCard({
           <select
             value={selectedShape}
             onChange={(e) => onShapeChange(e.target.value)}
-            className="w-full sm:w-64 h-10 px-3 py-2 rounded-xl border border-rose-200/90/70 bg-white/90 text-stone-900 text-xs focus:outline-none focus:ring-1 focus:ring-rose-800/30 focus:border-rose-800/40 appearance-none cursor-pointer"
+            className="w-full sm:w-64 h-10 px-3 py-2 rounded-xl border border-rose-200/90 bg-white/90 text-stone-900 text-xs focus:outline-none focus:ring-1 focus:ring-rose-800/30 focus:border-rose-800/40 appearance-none cursor-pointer"
           >
             {SHAPE_OPTIONS.map((opt) => (
               <option key={opt.value} value={opt.value}>
@@ -1285,7 +1285,7 @@ function BookingStep2({
   return (
     <div className="space-y-6">
       <div className="space-y-1">
-        <span className="text-[11px] font-medium uppercase tracking-[0.2em] text-rose-800/80/80 block">
+        <span className="text-[11px] font-medium uppercase tracking-[0.2em] text-rose-800/80 block">
           Step 02
         </span>
         <h2 className="text-2xl font-serif font-normal text-stone-900">
@@ -1313,7 +1313,7 @@ function BookingStep2({
               form.setValue('appointmentDate', date, { shouldValidate: true });
               fetchAvailableSlots(date);
             }}
-            className="w-full h-12 px-4 rounded-xl border border-rose-200/80/60 bg-white text-stone-900 text-sm focus:outline-none focus:ring-1 focus:ring-rose-800/30 focus:border-rose-800/40 font-mono tabular-nums shadow-xs"
+            className="w-full h-12 px-4 rounded-xl border border-rose-200/80 bg-white text-stone-900 text-sm focus:outline-none focus:ring-1 focus:ring-rose-800/30 focus:border-rose-800/40 font-mono tabular-nums shadow-xs"
           />
           <p className="text-[11px] text-stone-500 font-normal">
             Reservations are accepted up to 90 days in advance
@@ -1333,7 +1333,7 @@ function BookingStep2({
               ))}
             </div>
           ) : !appointmentDate ? (
-            <div className="rounded-2xl border border-rose-200/80/60 bg-white/70/60 p-6 text-center">
+            <div className="rounded-2xl border border-rose-200/80 bg-white/70 p-6 text-center">
               <h4 className="font-serif text-sm sm:text-base text-stone-900 font-medium">
                 No appointment date selected
               </h4>
@@ -1342,7 +1342,7 @@ function BookingStep2({
               </p>
             </div>
           ) : filteredSlots.length === 0 ? (
-            <div className="rounded-2xl border border-rose-200/80/60 bg-white/70/60 p-6 text-center">
+            <div className="rounded-2xl border border-rose-200/80 bg-white/70 p-6 text-center">
               <h4 className="font-serif text-sm sm:text-base text-stone-900 font-medium">
                 {totalDuration > 0 ? 'No available windows for this service duration' : 'No appointments scheduled for this date'}
               </h4>
@@ -1369,7 +1369,7 @@ function BookingStep2({
                     className={`p-3 rounded-xl border text-left transition-all duration-150 font-mono tabular-nums text-xs ${
                       isSelected
                         ? 'border-rose-900 bg-rose-900 text-white font-medium shadow-xs'
-                        : 'border-rose-200/80/60 bg-white text-stone-800 hover:border-rose-300'
+                        : 'border-rose-200/80 bg-white text-stone-800 hover:border-rose-300'
                     }`}
                   >
                     <div className="font-medium">{formatTime(slot.startTime)}</div>
@@ -1390,7 +1390,7 @@ function BookingStep2({
         <button
           type="button"
           onClick={onBack}
-          className="h-12 sm:h-14 px-6 sm:px-8 rounded-full border border-rose-300/80 hover:bg-rose-50:bg-rose-950/40 text-stone-700 font-medium text-sm transition-colors inline-flex items-center justify-center gap-2"
+          className="h-12 sm:h-14 px-6 sm:px-8 rounded-full border border-rose-300/80 hover:bg-rose-50 text-stone-700 font-medium text-sm transition-colors inline-flex items-center justify-center gap-2"
         >
           <ChevronLeft className="h-4 w-4 stroke-[1.5]" />
           <span>Back</span>
@@ -1423,7 +1423,7 @@ function BookingStep3({
   return (
     <div className="space-y-6">
       <div className="space-y-1">
-        <span className="text-[11px] font-medium uppercase tracking-[0.2em] text-rose-800/80/80 block">
+        <span className="text-[11px] font-medium uppercase tracking-[0.2em] text-rose-800/80 block">
           Step 03
         </span>
         <h2 className="text-2xl font-serif font-normal text-stone-900">
@@ -1450,7 +1450,7 @@ function BookingStep3({
             {...form.register('name')}
             placeholder="e.g. Maria Santos"
             readOnly={isPrefilled}
-            className={`w-full h-12 px-4 rounded-xl border border-rose-200/80/60 text-stone-900 text-sm focus:outline-none shadow-xs ${
+            className={`w-full h-12 px-4 rounded-xl border border-rose-200/80 text-stone-900 text-sm focus:outline-none shadow-xs ${
               isPrefilled
                 ? 'bg-stone-100 cursor-not-allowed'
                 : 'bg-white focus:ring-1 focus:ring-rose-800/30 focus:border-rose-800/40'
@@ -1499,7 +1499,7 @@ function BookingStep3({
             {...form.register('notes')}
             rows={3}
             placeholder="Share details about current nail condition, previous gel sets, sensitivities, or shape preferences..."
-            className="w-full p-4 rounded-xl border border-rose-200/80/60 bg-white text-stone-900 text-sm focus:outline-none focus:ring-1 focus:ring-rose-800/30 focus:border-rose-800/40 shadow-xs resize-none"
+            className="w-full p-4 rounded-xl border border-rose-200/80 bg-white text-stone-900 text-sm focus:outline-none focus:ring-1 focus:ring-rose-800/30 focus:border-rose-800/40 shadow-xs resize-none"
           />
         </div>
 
@@ -1512,7 +1512,7 @@ function BookingStep3({
             type="url"
             {...form.register('inspirationImg')}
             placeholder="https://..."
-            className="w-full h-12 px-4 rounded-xl border border-rose-200/80/60 bg-white text-stone-900 text-sm focus:outline-none focus:ring-1 focus:ring-rose-800/30 focus:border-rose-800/40 shadow-xs"
+            className="w-full h-12 px-4 rounded-xl border border-rose-200/80 bg-white text-stone-900 text-sm focus:outline-none focus:ring-1 focus:ring-rose-800/30 focus:border-rose-800/40 shadow-xs"
           />
         </div>
       </div>
@@ -1521,7 +1521,7 @@ function BookingStep3({
         <button
           type="button"
           onClick={onBack}
-          className="h-12 sm:h-14 px-6 sm:px-8 rounded-full border border-rose-300/80 hover:bg-rose-50:bg-rose-950/40 text-stone-700 font-medium text-sm transition-colors inline-flex items-center justify-center gap-2"
+          className="h-12 sm:h-14 px-6 sm:px-8 rounded-full border border-rose-300/80 hover:bg-rose-50 text-stone-700 font-medium text-sm transition-colors inline-flex items-center justify-center gap-2"
         >
           <ChevronLeft className="h-4 w-4 stroke-[1.5]" />
           <span>Back</span>
@@ -1596,7 +1596,7 @@ function BookingStep4({
   return (
     <div className="space-y-6">
       <div className="space-y-1">
-        <span className="text-[11px] font-medium uppercase tracking-[0.2em] text-rose-800/80/80 block">
+        <span className="text-[11px] font-medium uppercase tracking-[0.2em] text-rose-800/80 block">
           Step 04
         </span>
         <h2 className="text-2xl font-serif font-normal text-stone-900">
@@ -1609,7 +1609,7 @@ function BookingStep4({
 
       {/* Loyalty Reward Voucher Card */}
       {hasRewardAvailable && (
-        <div className="rounded-2xl border border-rose-200/80/60 bg-rose-50/40/20 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="rounded-2xl border border-rose-200/80 bg-rose-50/40 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-start gap-3">
             <Tag className="h-5 w-5 text-rose-700 mt-0.5 flex-shrink-0 stroke-[1.5]" />
             <div className="space-y-0.5">
@@ -1621,7 +1621,7 @@ function BookingStep4({
               </p>
             </div>
           </div>
-          <label className="flex items-center gap-2 cursor-pointer text-xs font-medium text-stone-900 bg-white px-4 py-2 rounded-full border border-rose-200/80/60 shadow-xs self-start sm:self-auto">
+          <label className="flex items-center gap-2 cursor-pointer text-xs font-medium text-stone-900 bg-white px-4 py-2 rounded-full border border-rose-200/80 shadow-xs self-start sm:self-auto">
             <input
               type="checkbox"
               checked={redeemLoyaltyReward}
@@ -1651,8 +1651,8 @@ function BookingStep4({
             onClick={() => setPaymentMethod('GCASH')}
             className={`rounded-2xl border p-4 text-left transition-all duration-150 ${
               paymentMethod === 'GCASH'
-                ? 'border-rose-900 bg-rose-50/50/30 ring-1 ring-rose-900/30'
-                : 'border-rose-200/80/60 bg-white hover:border-rose-300'
+                ? 'border-rose-900 bg-rose-50/50 ring-1 ring-rose-900/30'
+                : 'border-rose-200/80 bg-white hover:border-rose-300'
             }`}
           >
             <div className="flex items-center justify-between mb-1">
@@ -1674,8 +1674,8 @@ function BookingStep4({
             onClick={() => setPaymentMethod('MAYA')}
             className={`rounded-2xl border p-4 text-left transition-all duration-150 ${
               paymentMethod === 'MAYA'
-                ? 'border-rose-900 bg-rose-50/50/30 ring-1 ring-rose-900/30'
-                : 'border-rose-200/80/60 bg-white hover:border-rose-300'
+                ? 'border-rose-900 bg-rose-50/50 ring-1 ring-rose-900/30'
+                : 'border-rose-200/80 bg-white hover:border-rose-300'
             }`}
           >
             <div className="flex items-center justify-between mb-1">
@@ -1712,7 +1712,7 @@ function BookingStep4({
                 value={paymentReference}
                 onChange={(e) => setPaymentReference(e.target.value)}
                 placeholder="e.g. 1002 9384 1928"
-                className="w-full pl-10 pr-4 h-12 rounded-xl border border-rose-200/80/60 bg-white text-stone-900 font-mono text-sm tabular-nums focus:outline-none focus:ring-1 focus:ring-rose-800/30 focus:border-rose-800/40 shadow-xs"
+                className="w-full pl-10 pr-4 h-12 rounded-xl border border-rose-200/80 bg-white text-stone-900 font-mono text-sm tabular-nums focus:outline-none focus:ring-1 focus:ring-rose-800/30 focus:border-rose-800/40 shadow-xs"
                 required
               />
             </div>
@@ -1725,7 +1725,7 @@ function BookingStep4({
 
       {/* Loyalty Reward Redeemed - No Payment Required */}
       {(paymentMethod === 'GCASH' || paymentMethod === 'MAYA') && isZeroDownpayment && (
-        <div className="space-y-4 p-5 rounded-2xl border border-emerald-200/80/60 bg-emerald-50/50/20">
+        <div className="space-y-4 p-5 rounded-2xl border border-emerald-200/80 bg-emerald-50/50">
           <div className="flex items-start gap-3">
             <Gift className="h-5 w-5 text-emerald-700 mt-0.5 flex-shrink-0 stroke-[1.5]" />
             <div className="space-y-1.5">
@@ -1746,8 +1746,8 @@ function BookingStep4({
               Payment Receipt Screenshot <span className="text-stone-400 font-normal">(optional attachment)</span>
             </label>
             {!receiptPreview ? (
-              <label className="rounded-2xl border border-rose-200/80/60 hover:border-rose-400:border-rose-800 p-6 flex flex-col items-center justify-center cursor-pointer transition-colors bg-[#FFF0F3][#160D12] shadow-xs">
-                <div className="rounded-xl border border-rose-200/80/60 bg-rose-50/80/80 p-3 text-rose-800 mb-2">
+              <label className="rounded-2xl border border-rose-200/80 hover:border-rose-400 p-6 flex flex-col items-center justify-center cursor-pointer transition-colors bg-[#FFF0F3] shadow-xs">
+                <div className="rounded-xl border border-rose-200/80 bg-rose-50/80 p-3 text-rose-800 mb-2">
                   <Upload className="h-5 w-5 stroke-[1.5]" />
                 </div>
                 <span className="text-xs font-medium text-stone-800 font-sans">
@@ -1778,7 +1778,7 @@ function BookingStep4({
                 />
               </label>
             ) : (
-              <div className="flex items-center gap-4 p-4 sm:p-5 rounded-2xl border border-rose-200/80/60 bg-[#FFF0F3][#160D12] shadow-xs">
+              <div className="flex items-center gap-4 p-4 sm:p-5 rounded-2xl border border-rose-200/80 bg-[#FFF0F3] shadow-xs">
                 <div className="relative h-20 w-20 sm:h-24 sm:w-24 flex-shrink-0 overflow-hidden rounded-xl border border-rose-200/80 bg-stone-100">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
@@ -1865,7 +1865,7 @@ function BookingStep4({
           <button
             type="button"
             onClick={onBack}
-            className="h-12 sm:h-14 px-6 sm:px-8 rounded-full border border-rose-300/80 hover:bg-rose-50:bg-rose-950/40 text-stone-700 font-medium text-sm transition-colors inline-flex items-center justify-center gap-2"
+            className="h-12 sm:h-14 px-6 sm:px-8 rounded-full border border-rose-300/80 hover:bg-rose-50 text-stone-700 font-medium text-sm transition-colors inline-flex items-center justify-center gap-2"
           >
             <ChevronLeft className="h-4 w-4 stroke-[1.5]" />
             <span>Back</span>

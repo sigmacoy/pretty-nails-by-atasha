@@ -83,7 +83,7 @@ export default function StaffScannerPage() {
   return (
     <div className="min-h-screen bg-stone-50 flex flex-col">
       {/* Header */}
-      <header className="bg-white/95/95 border-b border-rose-200/80/60 px-4 py-4 sticky top-0 z-10">
+      <header className="bg-white/95 border-b border-rose-200/80 px-4 py-4 sticky top-0 z-10">
         <div className="max-w-md mx-auto flex items-center justify-between">
           <div className="flex items-center gap-3">
             <div className="p-2 bg-rose-100/30 rounded-xl">
@@ -106,7 +106,7 @@ export default function StaffScannerPage() {
 
         {/* Instructions */}
         <div className="mt-6 w-full max-w-md px-4">
-          <div className="bg-white/90/90 border border-rose-200/80/60 rounded-xl p-4">
+          <div className="bg-white/90 border border-rose-200/80 rounded-xl p-4">
             <h3 className="font-medium text-stone-900 mb-3 flex items-center gap-2">
               <span className="text-rose-800">📋</span>
               How to Use
@@ -136,7 +136,7 @@ export default function StaffScannerPage() {
       </main>
 
       {/* Footer */}
-      <footer className="bg-white/95/95 border-t border-rose-200/80/60 px-4 py-3">
+      <footer className="bg-white/95 border-t border-rose-200/80 px-4 py-3">
         <p className="text-center text-xs text-stone-500 max-w-md mx-auto">
           Pretty Nails by Atasha · Staff Loyalty Scanner
         </p>

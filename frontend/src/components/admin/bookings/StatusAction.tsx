@@ -33,13 +33,13 @@ const STATUS_OPTIONS: { value: BookingStatus; label: string }[] = [
 function getStatusBadgeStyle(status: BookingStatus) {
   switch (status) {
     case 'CONFIRMED':
-      return 'bg-emerald-50 text-emerald-800 border-emerald-200/40/60';
+      return 'bg-emerald-50 text-emerald-800 border-emerald-200/40';
     case 'PENDING':
-      return 'bg-amber-50 text-amber-800 border-amber-200/40/60';
+      return 'bg-amber-50 text-amber-800 border-amber-200/40';
     case 'COMPLETED':
       return 'bg-stone-100 text-stone-700 border-stone-200/60';
     case 'CANCELLED':
-      return 'bg-rose-50 text-rose-800 border-rose-200/40/60';
+      return 'bg-rose-50 text-rose-800 border-rose-200/40';
     case 'NO_SHOW':
       return 'bg-stone-100 text-stone-600 border-stone-200';
     default:
@@ -461,7 +461,7 @@ export function StatusAction({ bookingId, userId, currentStatus, onStatusChange,
                   setAvailableSlots([]);
                 }}
                 min={new Date().toISOString().split('T')[0]}
-                className="w-full h-11 pl-4 pr-4 border border-rose-200/80/60 rounded-xl bg-white text-foreground text-sm focus:outline-none focus:ring-1 focus:ring-rose-800/30 focus:border-rose-800/40"
+                className="w-full h-11 pl-4 pr-4 border border-rose-200/80 rounded-xl bg-white text-foreground text-sm focus:outline-none focus:ring-1 focus:ring-rose-800/30 focus:border-rose-800/40"
                 required
               />
             </div>
@@ -478,7 +478,7 @@ export function StatusAction({ bookingId, userId, currentStatus, onStatusChange,
                   value={rescheduleTime}
                   onChange={(e) => setRescheduleTime(e.target.value)}
                   disabled={!rescheduleDate || isLoadingSlots}
-                  className="w-full h-11 pl-10 pr-4 border border-rose-200/80/60 rounded-xl bg-white text-foreground text-sm focus:outline-none focus:ring-1 focus:ring-rose-800/30 focus:border-rose-800/40 disabled:opacity-50"
+                  className="w-full h-11 pl-10 pr-4 border border-rose-200/80 rounded-xl bg-white text-foreground text-sm focus:outline-none focus:ring-1 focus:ring-rose-800/30 focus:border-rose-800/40 disabled:opacity-50"
                   required
                 >
                   <option value="">Select a time slot</option>
@@ -502,7 +502,7 @@ export function StatusAction({ bookingId, userId, currentStatus, onStatusChange,
               )}
             </div>
 
-            <div className="flex justify-end gap-3 pt-3 border-t border-rose-200/80/60">
+            <div className="flex justify-end gap-3 pt-3 border-t border-rose-200/80">
               <Button
                 type="button"
                 variant="outline"
@@ -566,12 +566,12 @@ export function StatusAction({ bookingId, userId, currentStatus, onStatusChange,
                 placeholder="Enter your message to the customer..."
                 value={notifyMessage}
                 onChange={(e) => setNotifyMessage(e.target.value)}
-                className="text-xs rounded-md border-rose-200/80/60 bg-white focus:ring-rose-800/30 focus:border-rose-800/40"
+                className="text-xs rounded-md border-rose-200/80 bg-white focus:ring-rose-800/30 focus:border-rose-800/40"
                 required
               />
             </div>
 
-            <div className="flex justify-end gap-3 pt-3 border-t border-rose-200/80/60">
+            <div className="flex justify-end gap-3 pt-3 border-t border-rose-200/80">
               <Button
                 type="button"
                 variant="outline"

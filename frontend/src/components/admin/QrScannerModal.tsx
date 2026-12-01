@@ -262,7 +262,7 @@ export function QrScannerModal({
       <div className="space-y-4">
         {/* Mode selector tab */}
         {!selectedCard && (
-          <div className="flex rounded-lg border border-stone-200/80/80 p-0.5 bg-stone-100/60/60">
+          <div className="flex rounded-lg border border-stone-200/80 p-0.5 bg-stone-100/60">
             <button
               type="button"
               onClick={() => setActiveTab('camera')}
@@ -293,7 +293,7 @@ export function QrScannerModal({
         {/* Selected Member View */}
         {selectedCard ? (
           <div className="space-y-4">
-            <div className="p-4 rounded-xl border border-stone-200/80/80 bg-stone-50/70/40 space-y-3">
+            <div className="p-4 rounded-xl border border-stone-200/80 bg-stone-50/70 space-y-3">
               <div className="flex items-start justify-between gap-3">
                 <div>
                   <div className="flex items-center gap-2">
@@ -323,7 +323,7 @@ export function QrScannerModal({
               </div>
 
               {/* Stamp progress dots */}
-              <div className="pt-2 border-t border-stone-200/60/60">
+              <div className="pt-2 border-t border-stone-200/60">
                 <div className="flex items-center justify-between text-xs text-stone-500 mb-1.5">
                   <span>Card progress</span>
                   <span className="font-mono tabular-nums">
@@ -391,7 +391,7 @@ export function QrScannerModal({
                   size="sm"
                   onClick={() => handleQuickIssue(1)}
                   disabled={isSubmitting}
-                  className="h-9 justify-between text-xs border border-stone-200/80/80"
+                  className="h-9 justify-between text-xs border border-stone-200/80"
                 >
                   <span className="text-stone-600">₱500 rule</span>
                   <span className="font-mono font-medium text-primary tabular-nums">+1 stamp</span>
@@ -402,7 +402,7 @@ export function QrScannerModal({
                   size="sm"
                   onClick={() => handleQuickIssue(2)}
                   disabled={isSubmitting}
-                  className="h-9 justify-between text-xs border border-stone-200/80/80"
+                  className="h-9 justify-between text-xs border border-stone-200/80"
                 >
                   <span className="text-stone-600">₱1,000 rule</span>
                   <span className="font-mono font-medium text-primary tabular-nums">+2 stamps</span>
@@ -410,13 +410,13 @@ export function QrScannerModal({
               </div>
 
               {/* Custom quantity stepper */}
-              <div className="pt-2 flex items-center justify-between gap-3 border-t border-stone-200/60/60">
+              <div className="pt-2 flex items-center justify-between gap-3 border-t border-stone-200/60">
                 <div className="flex items-center gap-1.5">
                   <button
                     type="button"
                     onClick={() => setStampQuantity(Math.max(1, stampQuantity - 1))}
                     disabled={stampQuantity <= 1 || isSubmitting}
-                    className="w-8 h-8 rounded-lg border border-stone-200/80/80 flex items-center justify-center text-stone-600 hover:bg-stone-100:bg-stone-800 disabled:opacity-40 transition-colors"
+                    className="w-8 h-8 rounded-lg border border-stone-200/80 flex items-center justify-center text-stone-600 hover:bg-stone-100:bg-stone-800 disabled:opacity-40 transition-colors"
                   >
                     <Minus className="w-3.5 h-3.5" strokeWidth={1.5} />
                   </button>
@@ -427,7 +427,7 @@ export function QrScannerModal({
                     type="button"
                     onClick={() => setStampQuantity(Math.min(10, stampQuantity + 1))}
                     disabled={stampQuantity >= 10 || isSubmitting}
-                    className="w-8 h-8 rounded-lg border border-stone-200/80/80 flex items-center justify-center text-stone-600 hover:bg-stone-100:bg-stone-800 disabled:opacity-40 transition-colors"
+                    className="w-8 h-8 rounded-lg border border-stone-200/80 flex items-center justify-center text-stone-600 hover:bg-stone-100:bg-stone-800 disabled:opacity-40 transition-colors"
                   >
                     <Plus className="w-3.5 h-3.5" strokeWidth={1.5} />
                   </button>
@@ -451,7 +451,7 @@ export function QrScannerModal({
           <div>
             {activeTab === 'camera' ? (
               <div className="space-y-3">
-                <div className="relative aspect-[4/3] rounded-xl overflow-hidden bg-stone-950 flex items-center justify-center border border-stone-200/80/80">
+                <div className="relative aspect-[4/3] rounded-xl overflow-hidden bg-stone-950 flex items-center justify-center border border-stone-200/80">
                   {hasPermission ? (
                     <video
                       ref={videoRef}
@@ -514,7 +514,7 @@ export function QrScannerModal({
                 </div>
 
                 {/* Quick list of top members for convenience */}
-                <div className="rounded-xl border border-stone-200/80/80 divide-y divide-stone-200/60/60 max-h-56 overflow-y-auto bg-card">
+                <div className="rounded-xl border border-stone-200/80 divide-y divide-stone-200/60 max-h-56 overflow-y-auto bg-card">
                   {cards
                     .filter((c) =>
                       manualQuery
@@ -547,7 +547,7 @@ export function QrScannerModal({
           </div>
         )}
 
-        <div className="flex justify-end pt-2 border-t border-stone-200/60/60">
+        <div className="flex justify-end pt-2 border-t border-stone-200/60">
           <Button variant="ghost" size="sm" onClick={onClose} className="h-8 text-xs">
             Close
           </Button>

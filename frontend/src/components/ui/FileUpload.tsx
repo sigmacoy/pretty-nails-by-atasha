@@ -314,7 +314,7 @@ export const FileUpload: FC<FileUploadProps> = ({
 
       {/* Preview mode or Dropzone mode */}
       {showPreview && previewUrl ? (
-        <div className="relative rounded-2xl border border-rose-200/80/60 bg-[#FFF0F3][#160D12] p-4 sm:p-5 shadow-xs transition-all">
+        <div className="relative rounded-2xl border border-rose-200/80 bg-[#FFF0F3][#160D12] p-4 sm:p-5 shadow-xs transition-all">
           <div className="flex items-center space-x-4">
             <div className="relative h-20 w-20 sm:h-24 sm:w-24 flex-shrink-0 overflow-hidden rounded-xl border border-rose-200/80 bg-stone-100">
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -405,9 +405,9 @@ export const FileUpload: FC<FileUploadProps> = ({
           onDrop={handleDrop}
           aria-disabled={disabled || isUploading}
           className={cn(
-            'group relative flex flex-col items-center justify-center rounded-2xl border border-rose-200/80/60 p-5 text-center transition-all cursor-pointer select-none bg-[#FFF0F3][#160D12] shadow-xs',
+            'group relative flex flex-col items-center justify-center rounded-2xl border border-rose-200/80 p-5 text-center transition-all cursor-pointer select-none bg-[#FFF0F3][#160D12] shadow-xs',
             'hover:border-rose-400:border-rose-800 hover:bg-rose-50/30:bg-stone-900/80 focus:outline-none focus-visible:ring-1 focus-visible:ring-rose-800/30',
-            isDragging && 'border-rose-500 bg-rose-50/50/30 ring-1 ring-rose-500/20',
+            isDragging && 'border-rose-500 bg-rose-50/50 ring-1 ring-rose-500/20',
             activeError && 'border-rose-500 bg-rose-50/20',
             (disabled || isUploading) && 'opacity-60 cursor-not-allowed pointer-events-none'
           )}
@@ -430,7 +430,7 @@ export const FileUpload: FC<FileUploadProps> = ({
             </div>
           ) : (
             <div className="flex flex-col items-center space-y-2.5">
-              <div className="rounded-xl border border-rose-200/80/60 bg-rose-50/80/80 p-3 text-rose-800 transition-colors">
+              <div className="rounded-xl border border-rose-200/80 bg-rose-50/80 p-3 text-rose-800 transition-colors">
                 <Upload className="h-5 w-5 stroke-[1.5]" />
               </div>
               <div className="space-y-1">

@@ -179,7 +179,7 @@ export default function AdminServicesPage() {
       header: 'Category',
       headerClassName: 'w-[14%]',
       render: (row) => (
-        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium bg-rose-50/40 text-rose-800 border border-rose-200/80/60">
+        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium bg-rose-50/40 text-rose-800 border border-rose-200/80">
           <Tag className="h-3 w-3 stroke-[1.5]" />
           {CATEGORY_NAMES[row.category] || row.category}
         </span>
@@ -226,7 +226,7 @@ export default function AdminServicesPage() {
                 <span
                   key={v.id || `${row.id}-${v.name}`}
                   title={`${tierLabel}: ${formatPrice(v.price)}`}
-                  className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-white/80/80 border border-rose-200/80/60 text-[11px] text-stone-700"
+                  className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-white/80 border border-rose-200/80 text-[11px] text-stone-700"
                 >
                   <span className="text-rose-800 font-sans font-medium">{tierCode}:</span>
                   <span className="font-mono tabular-nums font-medium">{formatPrice(v.price)}</span>
@@ -252,7 +252,7 @@ export default function AdminServicesPage() {
   return (
     <div className="space-y-8 -m-4 sm:-m-6 lg:-m-8 p-6 sm:p-8 lg:p-10 min-h-screen bg-[#FFF0F3][#160D12] text-foreground selection:bg-rose-200 selection:text-rose-950 transition-colors pb-16">
       {/* Standard Header Block */}
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 pb-6 border-b border-rose-200/80/60">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 pb-6 border-b border-rose-200/80">
         <div>
 
           <h1 className="text-3xl sm:text-4xl font-serif tracking-tight text-stone-900">
@@ -290,7 +290,7 @@ export default function AdminServicesPage() {
                 className={`inline-flex items-center gap-2 h-11 px-5 text-xs font-medium rounded-full transition-colors whitespace-nowrap border ${
                   isActive
                     ? 'bg-rose-900 text-white border-rose-800 shadow-sm'
-                    : 'text-stone-700 bg-white/80/80 border-rose-200/80/60 hover:bg-rose-50:bg-rose-950/40'
+                    : 'text-stone-700 bg-white/80 border-rose-200/80 hover:bg-rose-50:bg-rose-950/40'
                 }`}
               >
                 <span>{tab.label}</span>
@@ -313,7 +313,7 @@ export default function AdminServicesPage() {
           <label htmlFor="services-search-input" className="sr-only">
             Search treatments
           </label>
-          <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 stroke-[1.5] text-rose-800/70/70 pointer-events-none" />
+          <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 stroke-[1.5] text-rose-800/70 pointer-events-none" />
           <input
             id="services-search-input"
             type="text"
@@ -324,7 +324,7 @@ export default function AdminServicesPage() {
               setCurrentPage(0);
             }}
             placeholder="Search treatments..."
-            className="h-11 w-full rounded-full border border-rose-200/80/60 bg-white/90/90 pl-10 pr-9 text-xs text-stone-900 placeholder:text-stone-400 focus:outline-none focus:ring-1 focus:ring-rose-800/30 focus:border-rose-800/40 transition-colors shadow-xs"
+            className="h-11 w-full rounded-full border border-rose-200/80 bg-white/90 pl-10 pr-9 text-xs text-stone-900 placeholder:text-stone-400 focus:outline-none focus:ring-1 focus:ring-rose-800/30 focus:border-rose-800/40 transition-colors shadow-xs"
           />
           {search && (
             <button
@@ -342,7 +342,7 @@ export default function AdminServicesPage() {
       </div>
 
       {/* Main Table Card */}
-      <Card className="rounded-2xl border border-rose-200/80/60 bg-white/80/80 backdrop-blur-sm shadow-[0_4px_24px_rgba(26,14,21,0.04)] overflow-hidden">
+      <Card className="rounded-2xl border border-rose-200/80 bg-white/80 backdrop-blur-sm shadow-[0_4px_24px_rgba(26,14,21,0.04)] overflow-hidden">
         <CardContent className="p-0">
           {isLoading ? (
             <div className="p-8">
@@ -421,7 +421,7 @@ export default function AdminServicesPage() {
                 )}
               />
               {filteredServices.length > PAGE_SIZE && (
-                <div className="px-6 py-4 border-t border-rose-200/70/60 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-stone-500">
+                <div className="px-6 py-4 border-t border-rose-200/70 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-stone-500">
                   <div>
                     Showing <span className="font-mono tabular-nums font-semibold text-stone-800">{currentPage * PAGE_SIZE + 1}</span> to{' '}
                     <span className="font-mono tabular-nums font-semibold text-stone-800">

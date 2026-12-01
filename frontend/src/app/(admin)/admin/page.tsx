@@ -80,9 +80,9 @@ export default function AdminDashboard() {
   ];
 
   return (
-    <div className="space-y-8 -m-4 sm:-m-6 lg:-m-8 p-6 sm:p-8 lg:p-10 min-h-screen bg-[#FFF0F3][#160D12] text-foreground selection:bg-rose-200 selection:text-rose-950 transition-colors">
+    <div className="space-y-8 -m-4 sm:-m-6 lg:-m-8 p-6 sm:p-8 lg:p-10 min-h-screen bg-[#FFF0F3] text-stone-900">
       {/* Standard Header Block */}
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 pb-6 border-b border-rose-200/80/60">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 pb-6 border-b border-rose-200/80">
         <div>
           <h1 className="text-3xl sm:text-4xl font-serif tracking-tight text-stone-900">
             Studio Command Hub
@@ -93,7 +93,7 @@ export default function AdminDashboard() {
         </div>
 
         <div className="flex flex-wrap items-center gap-3">
-          <span className="inline-flex items-center px-3.5 py-1.5 rounded-full border border-rose-200/80/60 bg-white/80[#1A0E15]/80 text-xs font-medium text-rose-900 shadow-xs">
+          <span className="inline-flex items-center px-3.5 py-1.5 rounded-full border border-rose-200/80 bg-white/80 text-xs font-medium text-rose-900 shadow-xs">
             Private Studio Active
           </span>
           <Link
@@ -112,7 +112,7 @@ export default function AdminDashboard() {
       {/* Middle Grid: Revenue Visualization + Studio Shortcuts */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <div className="lg:col-span-2">
-          <div className="rounded-2xl border border-rose-200/80/60 bg-white/80[#1A0E15]/90 backdrop-blur-sm p-6 sm:p-7 shadow-[0_4px_24px_rgba(26,14,21,0.04)]">
+          <div className="rounded-2xl border border-rose-200/80 bg-white/80 backdrop-blur-sm p-6 sm:p-7 shadow-[0_4px_24px_rgba(26,14,21,0.04)]">
             <RevenueChart
               data={revenueData?.data || []}
               isLoading={isLoading}
@@ -121,7 +121,7 @@ export default function AdminDashboard() {
               action={
                 <Link
                   href="/admin/reports"
-                  className="h-9 px-4 rounded-full border border-rose-200/80/60 text-stone-800 hover:bg-rose-100/60:bg-rose-950/50 text-xs font-medium transition-colors inline-flex items-center"
+                  className="h-9 px-4 rounded-full border border-rose-200/80 text-stone-800 hover:bg-rose-100/60 text-xs font-medium transition-colors inline-flex items-center"
                 >
                   Full report
                 </Link>
@@ -131,13 +131,13 @@ export default function AdminDashboard() {
         </div>
 
         <div className="lg:col-span-1">
-          <div className="rounded-2xl border border-rose-200/80/60 bg-white/80[#1A0E15]/90 backdrop-blur-sm p-6 sm:p-7 shadow-[0_4px_24px_rgba(26,14,21,0.04)] h-full flex flex-col justify-between">
+          <div className="rounded-2xl border border-rose-200/80 bg-white/80 backdrop-blur-sm p-6 sm:p-7 shadow-[0_4px_24px_rgba(26,14,21,0.04)] h-full flex flex-col justify-between">
             <div>
-              <div className="flex items-center justify-between pb-4 border-b border-rose-200/60/50 mb-4">
+              <div className="flex items-center justify-between pb-4 border-b border-rose-200/60 mb-4">
                 <h3 className="text-base font-serif font-medium text-stone-900 tracking-tight">
                   Studio Actions
                 </h3>
-                <span className="text-[11px] uppercase tracking-[0.16em] text-rose-800/80/80 font-semibold">
+                <span className="text-[11px] uppercase tracking-[0.16em] text-rose-800/80 font-semibold">
                   Shortcuts
                 </span>
               </div>
@@ -149,14 +149,14 @@ export default function AdminDashboard() {
                     <Link
                       key={action.href}
                       href={action.href}
-                      className="p-3.5 rounded-xl border border-rose-200/60/50 bg-rose-50/40/20 hover:bg-rose-100/60:bg-rose-950/40 transition-colors flex items-center justify-between group"
+                      className="p-3.5 rounded-xl border border-rose-200/60 bg-rose-50/40 hover:bg-rose-100/60 transition-colors flex items-center justify-between group"
                     >
                       <div className="flex items-center gap-3.5 min-w-0">
-                        <div className="w-9 h-9 rounded-full bg-white border border-rose-200/60/60 flex items-center justify-center text-rose-800 group-hover:bg-rose-900 group-hover:text-white transition-colors flex-shrink-0">
+                        <div className="w-9 h-9 rounded-full bg-white border border-rose-200/60 flex items-center justify-center text-rose-800 group-hover:bg-rose-900 group-hover:text-white transition-colors flex-shrink-0">
                           <Icon className="h-4 w-4 stroke-[1.5]" aria-hidden="true" />
                         </div>
                         <div className="min-w-0">
-                          <p className="text-xs font-semibold text-stone-900 group-hover:text-rose-900:text-rose-200 transition-colors truncate">
+                          <p className="text-xs font-semibold text-stone-900 group-hover:text-rose-900 transition-colors truncate">
                             {action.title}
                           </p>
                           <p className="text-[11px] text-stone-500 truncate mt-0.5">
@@ -170,7 +170,7 @@ export default function AdminDashboard() {
               </div>
             </div>
 
-            <div className="pt-4 mt-4 border-t border-rose-200/60/50 flex items-center justify-between text-[11px] text-stone-500">
+            <div className="pt-4 mt-4 border-t border-rose-200/60 flex items-center justify-between text-[11px] text-stone-500">
               <span>Admin studio panel</span>
               <span className="flex items-center gap-1.5 text-stone-600 font-medium">
                 <ShieldCheck className="h-3.5 w-3.5 text-rose-800 stroke-[1.5]" />
@@ -182,7 +182,7 @@ export default function AdminDashboard() {
       </div>
 
       {/* Recent Bookings Queue */}
-      <div className="rounded-2xl border border-rose-200/80/60 bg-white/80[#1A0E15]/90 backdrop-blur-sm p-6 sm:p-8 shadow-[0_4px_24px_rgba(26,14,21,0.04)]">
+      <div className="rounded-2xl border border-rose-200/80 bg-white/80 backdrop-blur-sm p-6 sm:p-8 shadow-[0_4px_24px_rgba(26,14,21,0.04)]">
         <RecentBookings
           bookings={recentBookings?.content || null}
           isLoading={isLoading}

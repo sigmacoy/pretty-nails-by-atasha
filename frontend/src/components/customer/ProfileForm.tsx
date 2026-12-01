@@ -58,8 +58,8 @@ export function ProfileForm() {
   };
 
   return (
-    <div className="rounded-2xl bg-white/95/95 border border-rose-200/80/60 p-6 sm:p-8 shadow-card backdrop-blur-sm">
-      <div className="mb-6 pb-5 border-b border-rose-200/70/60">
+    <div className="rounded-2xl bg-white/95 border border-rose-200/80 p-6 sm:p-8 shadow-card backdrop-blur-sm">
+      <div className="mb-6 pb-5 border-b border-rose-200/70">
         <h2 className="text-xl sm:text-2xl font-serif text-stone-900 font-normal">
           Profile Details
         </h2>
@@ -75,14 +75,14 @@ export function ProfileForm() {
           {...register('name')}
           error={errors.name?.message}
           disabled={isSubmitting}
-          className="rounded-xl border-rose-200/80/60 focus:ring-1 focus:ring-rose-800/30 focus:border-rose-800/40"
+          className="rounded-xl border-rose-200/80 focus:ring-1 focus:ring-rose-800/30 focus:border-rose-800/40"
         />
         <Input
           label="Phone number"
           type="tel"
           placeholder="+63 9XX XXX XXXX"
           helperText="Used for appointment reminders and deposit verification"
-          className="tabular-nums rounded-xl border-rose-200/80/60 focus:ring-1 focus:ring-rose-800/30 focus:border-rose-800/40"
+          className="tabular-nums rounded-xl border-rose-200/80 focus:ring-1 focus:ring-rose-800/30 focus:border-rose-800/40"
           {...register('phone')}
           error={errors.phone?.message}
           disabled={isSubmitting}
@@ -92,7 +92,7 @@ export function ProfileForm() {
           {...register('nickname')}
           error={errors.nickname?.message}
           disabled={isSubmitting}
-          className="rounded-xl border-rose-200/80/60 focus:ring-1 focus:ring-rose-800/30 focus:border-rose-800/40"
+          className="rounded-xl border-rose-200/80 focus:ring-1 focus:ring-rose-800/30 focus:border-rose-800/40"
         />
 
         <div className="pt-3">

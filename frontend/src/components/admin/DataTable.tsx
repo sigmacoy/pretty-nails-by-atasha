@@ -69,7 +69,7 @@ function TableRow<T>({
       key={keyExtractor(row)}
       className={cn(
         'transition-colors',
-        striped && rowIndex % 2 === 0 && 'bg-stone-50/40/20',
+        striped && rowIndex % 2 === 0 && 'bg-stone-50/40',
         hoverable && 'hover:bg-stone-50/80:bg-stone-850/60'
       )}
     >
@@ -119,7 +119,7 @@ function MobileCard<T>({
   return (
     <div
       key={keyExtractor(row)}
-      className="rounded-xl border border-rose-200/80/60 bg-white/80[#1A0E15]/90 backdrop-blur-sm shadow-sm p-4 space-y-3"
+      className="rounded-xl border border-rose-200/80 bg-white/80[#1A0E15]/90 backdrop-blur-sm shadow-sm p-4 space-y-3"
     >
       {renderMobileCard ? (
         renderMobileCard(row, mobileVisibleColumns)
@@ -164,7 +164,7 @@ function MobileCard<T>({
 
           {/* Actions at bottom if not in header */}
           {renderRowActions && !mobileCardTitleKey && !mobileCardSubtitleKey && (
-            <div className="pt-2 border-t border-rose-200/60/50 flex justify-end">
+            <div className="pt-2 border-t border-rose-200/60 flex justify-end">
               {renderRowActions(row)}
             </div>
           )}
@@ -261,11 +261,11 @@ export function DataTable<T>({
   // Loading state
   if (isLoading) {
     return (
-      <div className={cn('rounded-xl border border-rose-200/80/60 overflow-hidden bg-card', className)}>
+      <div className={cn('rounded-xl border border-rose-200/80 overflow-hidden bg-card', className)}>
         <div className="overflow-x-auto">
           <table className="w-full text-left">
             <thead>
-              <tr className="border-b border-rose-200/80/60 bg-stone-50/80/60">
+              <tr className="border-b border-rose-200/80 bg-stone-50/80">
                 {columns.map((col) => (
                   <th
                     key={col.key}
@@ -274,27 +274,27 @@ export function DataTable<T>({
                       col.headerClassName
                     )}
                   >
-                    <span className="h-4 bg-rose-200/50/50 rounded animate-pulse inline-block" style={{ width: `${col.header.length * 8}px` }} />
+                    <span className="h-4 bg-rose-200/50 rounded animate-pulse inline-block" style={{ width: `${col.header.length * 8}px` }} />
                   </th>
                 ))}
                 {renderRowActions && (
                   <th className="px-4 py-2.5 text-right text-xs font-medium text-stone-600">
-                    <span className="h-4 w-12 bg-rose-200/50/50 rounded animate-pulse inline-block" />
+                    <span className="h-4 w-12 bg-rose-200/50 rounded animate-pulse inline-block" />
                   </th>
                 )}
               </tr>
             </thead>
-            <tbody className="divide-y divide-rose-200/60/60">
+            <tbody className="divide-y divide-rose-200/60">
               {Array.from({ length: 5 }).map((_, i) => (
-                <tr key={i} className={cn(striped && i % 2 === 0 && 'bg-stone-50/40/20')}>
+                <tr key={i} className={cn(striped && i % 2 === 0 && 'bg-stone-50/40')}>
                   {columns.map((col) => (
                     <td key={col.key} className={cn('px-4 py-3', col.className)}>
-                      <span className="h-4 w-24 bg-rose-200/50/50 rounded animate-pulse inline-block" />
+                      <span className="h-4 w-24 bg-rose-200/50 rounded animate-pulse inline-block" />
                     </td>
                   ))}
                   {renderRowActions && (
                     <td className="px-4 py-3 text-right">
-                      <span className="h-4 w-12 bg-rose-200/50/50 rounded animate-pulse inline-block" />
+                      <span className="h-4 w-12 bg-rose-200/50 rounded animate-pulse inline-block" />
                     </td>
                   )}
                 </tr>
@@ -305,11 +305,11 @@ export function DataTable<T>({
         {/* Mobile card loading skeleton */}
         <div className="md:hidden space-y-3 p-4">
           {Array.from({ length: 3 }).map((_, i) => (
-            <div key={i} className="rounded-xl border border-rose-200/80/60 bg-white/80[#1A0E15]/90 backdrop-blur-sm shadow-sm p-4 space-y-3 animate-pulse">
-              <div className="h-5 w-3/4 bg-rose-200/50/50 rounded" />
-              <div className="h-4 w-1/2 bg-rose-200/50/50 rounded" />
-              <div className="h-4 w-full bg-rose-200/50/50 rounded" />
-              <div className="h-4 w-2/3 bg-rose-200/50/50 rounded" />
+            <div key={i} className="rounded-xl border border-rose-200/80 bg-white/80[#1A0E15]/90 backdrop-blur-sm shadow-sm p-4 space-y-3 animate-pulse">
+              <div className="h-5 w-3/4 bg-rose-200/50 rounded" />
+              <div className="h-4 w-1/2 bg-rose-200/50 rounded" />
+              <div className="h-4 w-full bg-rose-200/50 rounded" />
+              <div className="h-4 w-2/3 bg-rose-200/50 rounded" />
             </div>
           ))}
         </div>
@@ -320,7 +320,7 @@ export function DataTable<T>({
   // Empty state
   if (data.length === 0) {
     return (
-      <div className={cn('rounded-2xl border border-rose-200/80/60 p-12 text-center bg-white/80[#1A0E15]/90 backdrop-blur-sm shadow-card', className)}>
+      <div className={cn('rounded-2xl border border-rose-200/80 p-12 text-center bg-white/80[#1A0E15]/90 backdrop-blur-sm shadow-card', className)}>
         <h3 className="font-serif text-lg font-medium text-stone-900 mb-1">
           {emptyMessage}
         </h3>
@@ -360,8 +360,8 @@ export function DataTable<T>({
                     onClick={() => setIsColumnMenuOpen(false)}
                     aria-hidden="true"
                   />
-                  <div className="absolute right-0 top-full z-50 mt-1.5 w-56 rounded-xl border border-rose-200/80/60 bg-white/95/95 backdrop-blur-sm shadow-lg overflow-hidden">
-                    <div className="px-3 py-2 border-b border-rose-200/60/60 flex items-center justify-between">
+                  <div className="absolute right-0 top-full z-50 mt-1.5 w-56 rounded-xl border border-rose-200/80 bg-white/95 backdrop-blur-sm shadow-lg overflow-hidden">
+                    <div className="px-3 py-2 border-b border-rose-200/60 flex items-center justify-between">
                       <span className="text-xs font-semibold text-stone-900 uppercase tracking-wider">
                         {columnToggleTitle}
                       </span>
@@ -404,11 +404,11 @@ export function DataTable<T>({
           </div>
         )}
 
-        <div className="rounded-xl border border-rose-200/80/60 overflow-hidden bg-card">
+        <div className="rounded-xl border border-rose-200/80 overflow-hidden bg-card">
           <div className="overflow-x-auto">
             <table className="w-full text-left">
               <thead>
-                <tr className="border-b border-rose-200/80/60 bg-stone-50/80/60">
+                <tr className="border-b border-rose-200/80 bg-stone-50/80">
                   {visibleColumns.map((col) => (
                     <th
                       key={col.key}
@@ -427,7 +427,7 @@ export function DataTable<T>({
                   )}
                 </tr>
               </thead>
-              <tbody className="divide-y divide-stone-200/60/60">
+              <tbody className="divide-y divide-stone-200/60">
                 {data.map(renderRow)}
               </tbody>
             </table>

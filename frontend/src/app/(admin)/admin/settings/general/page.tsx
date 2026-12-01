@@ -90,8 +90,8 @@ export default function AdminGeneralSettingsPage() {
 
   if (isLoading && !data) {
     return (
-      <div className="space-y-8 bg-[#FFF0F3][#160D12] text-foreground min-h-screen p-6 sm:p-8 lg:p-10 transition-colors selection:bg-rose-200 selection:text-rose-950">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 pb-6 border-b border-rose-200/80/60">
+      <div className="space-y-8 bg-[#FFF0F3] text-stone-900 min-h-screen p-6 sm:p-8 lg:p-10">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 pb-6 border-b border-rose-200/80">
           <div>
             <h1 className="text-3xl sm:text-4xl font-serif tracking-tight text-stone-900">
               General Settings
@@ -101,15 +101,15 @@ export default function AdminGeneralSettingsPage() {
             </p>
           </div>
         </div>
-        <div className="rounded-2xl border border-rose-200/80/60 bg-white/80/80 backdrop-blur-sm p-6 sm:p-8 shadow-sm space-y-6 animate-pulse">
-          <div className="h-12 w-1/3 bg-stone-200/50/50 rounded-xl" />
+        <div className="rounded-2xl border border-rose-200/80 bg-white/80 backdrop-blur-sm p-6 sm:p-8 shadow-sm space-y-6 animate-pulse">
+          <div className="h-12 w-1/3 bg-stone-200/50 rounded-xl" />
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-            <div className="h-12 w-full bg-stone-200/50/50 rounded-xl" />
-            <div className="h-12 w-full bg-stone-200/50/50 rounded-xl" />
+            <div className="h-12 w-full bg-stone-200/50 rounded-xl" />
+            <div className="h-12 w-full bg-stone-200/50 rounded-xl" />
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-            <div className="h-12 w-full bg-stone-200/50/50 rounded-xl" />
-            <div className="h-12 w-full bg-stone-200/50/50 rounded-xl" />
+            <div className="h-12 w-full bg-stone-200/50 rounded-xl" />
+            <div className="h-12 w-full bg-stone-200/50 rounded-xl" />
           </div>
         </div>
       </div>
@@ -117,9 +117,9 @@ export default function AdminGeneralSettingsPage() {
   }
 
   return (
-    <div className="space-y-8 bg-[#FFF0F3][#160D12] text-foreground min-h-screen p-6 sm:p-8 lg:p-10 transition-colors selection:bg-rose-200 selection:text-rose-950">
+    <div className="space-y-8 bg-[#FFF0F3] text-stone-900 min-h-screen p-6 sm:p-8 lg:p-10">
       {/* Page Header */}
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 pb-6 border-b border-rose-200/80/60">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 pb-6 border-b border-rose-200/80">
         <div>
           <h1 className="text-3xl sm:text-4xl font-serif tracking-tight text-stone-900">
             General Settings
@@ -146,7 +146,7 @@ export default function AdminGeneralSettingsPage() {
       {/* Settings Form */}
       <form id="settings-form" onSubmit={handleSubmit} className="space-y-6">
         {/* Salon Hours Section */}
-        <Card className="rounded-2xl border border-rose-200/80/60 bg-white/80/80 backdrop-blur-sm shadow-[0_4px_24px_rgba(26,14,21,0.04)] overflow-hidden">
+        <Card className="rounded-2xl border border-rose-200/80 bg-white/80 backdrop-blur-sm shadow-[0_4px_24px_rgba(26,14,21,0.04)] overflow-hidden">
           <CardContent className="p-6 sm:p-8 space-y-6">
             <h2 className="text-lg sm:text-xl font-serif font-medium text-stone-900">
               Salon Hours
@@ -164,7 +164,7 @@ export default function AdminGeneralSettingsPage() {
                   value={formData.openTime}
                   onChange={handleChange}
                   required
-                  className="rounded-xl border-rose-200/80/60 bg-white/90/90"
+                  className="rounded-xl border-rose-200/80 bg-white/90"
                 />
               </div>
               <div>
@@ -175,7 +175,7 @@ export default function AdminGeneralSettingsPage() {
                   value={formData.closeTime}
                   onChange={handleChange}
                   required
-                  className="rounded-xl border-rose-200/80/60 bg-white/90/90"
+                  className="rounded-xl border-rose-200/80 bg-white/90"
                 />
               </div>
             </div>
@@ -183,7 +183,7 @@ export default function AdminGeneralSettingsPage() {
         </Card>
 
         {/* Booking Configuration Section */}
-        <Card className="rounded-2xl border border-rose-200/80/60 bg-white/80/80 backdrop-blur-sm shadow-[0_4px_24px_rgba(26,14,21,0.04)] overflow-hidden">
+        <Card className="rounded-2xl border border-rose-200/80 bg-white/80 backdrop-blur-sm shadow-[0_4px_24px_rgba(26,14,21,0.04)] overflow-hidden">
           <CardContent className="p-6 sm:p-8 space-y-6">
             <h2 className="text-lg sm:text-xl font-serif font-medium text-stone-900">
               Booking Configuration
@@ -209,7 +209,7 @@ export default function AdminGeneralSettingsPage() {
                     { value: '60', label: '60 minutes' },
                   ]}
                   placeholder="Select slot duration"
-                  className="rounded-xl border-rose-200/80/60 bg-white/90/90"
+                  className="rounded-xl border-rose-200/80 bg-white/90"
                 />
               </div>
             </div>
@@ -217,7 +217,7 @@ export default function AdminGeneralSettingsPage() {
         </Card>
 
         {/* Timezone Section */}
-        <Card className="rounded-2xl border border-rose-200/80/60 bg-white/80/80 backdrop-blur-sm shadow-[0_4px_24px_rgba(26,14,21,0.04)] overflow-hidden">
+        <Card className="rounded-2xl border border-rose-200/80 bg-white/80 backdrop-blur-sm shadow-[0_4px_24px_rgba(26,14,21,0.04)] overflow-hidden">
           <CardContent className="p-6 sm:p-8 space-y-6">
             <h2 className="text-lg sm:text-xl font-serif font-medium text-stone-900">
               Timezone
@@ -235,7 +235,7 @@ export default function AdminGeneralSettingsPage() {
                   onChange={handleChange}
                   options={TIMEZONE_OPTIONS}
                   placeholder="Select timezone"
-                  className="rounded-xl border-rose-200/80/60 bg-white/90/90"
+                  className="rounded-xl border-rose-200/80 bg-white/90"
                 />
               </div>
             </div>

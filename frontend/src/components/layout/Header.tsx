@@ -18,7 +18,7 @@ export function StudioMark({ className, size = 'md' }: { className?: string; siz
   return (
     <div
       className={cn(
-        'relative rounded-full overflow-hidden border border-rose-200/90/80 shrink-0 shadow-xs bg-rose-50/40',
+        'relative rounded-full overflow-hidden border border-rose-200/90 shrink-0 shadow-xs bg-rose-50/40',
         dims,
         className
       )}
@@ -74,7 +74,7 @@ export function Header() {
   ];
 
   return (
-    <header className="sticky top-0 z-40 w-full border-b border-stone-200/80/80 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/80">
+    <header className="sticky top-0 z-40 w-full border-b border-stone-200/80 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/80">
       <nav className="mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8 h-16" aria-label="Main navigation">
         <div className="flex items-center gap-8 lg:gap-10">
           <Link href="/" className="flex items-center gap-2.5 group" aria-label="Pretty Nails by Atasha">
@@ -100,7 +100,7 @@ export function Header() {
                     'text-sm font-medium transition-colors py-1',
                     isActive
                       ? 'text-stone-900 border-b-2 border-primary -mb-0.5'
-                      : 'text-stone-600 hover:text-stone-900:text-stone-100'
+                      : 'text-stone-600 hover:text-stone-900'
                   )}
                 >
                   {item.name}
@@ -117,7 +117,7 @@ export function Header() {
                 variant="ghost"
                 size="sm"
                 className={cn(
-                  "relative h-9 w-9 rounded-full p-0 border border-stone-200/60/60",
+                  "relative h-9 w-9 rounded-full p-0 border border-stone-200/60",
                   isUserMenuOpen && "z-[60]"
                 )}
                 onClick={() => {
@@ -150,10 +150,10 @@ export function Header() {
                     }}
                     aria-hidden="true"
                   />
-                  <div className={`absolute right-0 mt-2 w-56 origin-top-right rounded-xl border border-stone-200/80/80 bg-card p-1.5 shadow-float z-50 ${
+                  <div className={`absolute right-0 mt-2 w-56 origin-top-right rounded-xl border border-stone-200/80 bg-card p-1.5 shadow-float z-50 ${
                     isUserMenuAnimating ? 'animate-dropdown-exit' : 'animate-dropdown-enter'
                   }`}>
-                    <div className="px-3 py-2 border-b border-stone-200/60/60 mb-1">
+                    <div className="px-3 py-2 border-b border-stone-200/60 mb-1">
                       <p className="text-sm font-medium text-stone-900 truncate">{user?.name}</p>
                       <p className="text-xs text-stone-500 truncate">{user?.email}</p>
                     </div>
@@ -161,7 +161,7 @@ export function Header() {
                     {isAdmin ? (
                       <Link
                         href="/admin"
-                        className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm text-stone-700 hover:bg-stone-100:bg-stone-800/60 transition-colors"
+                        className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm text-stone-700 hover:bg-stone-100 transition-colors"
                         onClick={closeUserMenu}
                       >
                         <LayoutDashboard className="h-4 w-4 stroke-[1.5] text-stone-500" />
@@ -172,7 +172,7 @@ export function Header() {
                         <Link
                           key={link.name}
                           href={link.href}
-                          className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm text-stone-700 hover:bg-stone-100:bg-stone-800/60 transition-colors"
+                          className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm text-stone-700 hover:bg-stone-100 transition-colors"
                           onClick={closeUserMenu}
                         >
                           <link.icon className="h-4 w-4 stroke-[1.5] text-stone-500" />
@@ -181,13 +181,13 @@ export function Header() {
                       ))
                     )}
 
-                    <div className="my-1 border-t border-stone-200/60/60" />
+                    <div className="my-1 border-t border-stone-200/60" />
                     <button
                       onClick={() => {
                         logout();
                         closeUserMenu();
                       }}
-                      className="flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-sm text-rose-600 hover:bg-rose-50:bg-rose-950/30 transition-colors"
+                      className="flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-sm text-rose-600 hover:bg-rose-50 transition-colors"
                     >
                       <LogOut className="h-4 w-4 stroke-[1.5]" />
                       Log out
@@ -200,14 +200,14 @@ export function Header() {
             <div className="hidden lg:flex lg:items-center lg:gap-3">
               <Link
                 href="/login"
-                className="px-3.5 py-1.5 text-xs font-medium uppercase tracking-[0.18em] text-stone-700 hover:text-stone-950:text-white transition-colors"
+                className="px-3.5 py-1.5 text-xs font-medium uppercase tracking-[0.18em] text-stone-700 hover:text-stone-950 transition-colors"
               >
                 Sign In
               </Link>
               <Link href="/booking">
                 <button
                   type="button"
-                  className="px-4 py-2 rounded-full text-xs font-medium uppercase tracking-[0.14em] bg-rose-900 hover:bg-rose-950 text-white:bg-white shadow-[0_2px_8px_rgba(76,5,25,0.22)] border border-rose-800/80 transition-all duration-200"
+                  className="px-4 py-2 rounded-full text-xs font-medium uppercase tracking-[0.14em] bg-rose-900 hover:bg-rose-950 text-white shadow-[0_2px_8px_rgba(76,5,25,0.22)] border border-rose-800/80 transition-all duration-200"
                 >
                   Book Appointment
                 </button>
@@ -216,7 +216,7 @@ export function Header() {
           )}
 
           <button
-            className="lg:hidden p-2 rounded-lg text-stone-700 hover:bg-stone-100:bg-stone-800"
+            className="lg:hidden p-2 rounded-lg text-stone-700 hover:bg-stone-100"
             onClick={() => {
               if (isMenuOpen) {
                 closeMobileMenu();
@@ -234,7 +234,7 @@ export function Header() {
       </nav>
 
       {(isMenuOpen || isMenuAnimating) && (
-        <div id="mobile-menu" className={`lg:hidden border-t border-stone-200/80/80 bg-background/98 px-4 py-4 space-y-1 ${
+        <div id="mobile-menu" className={`lg:hidden border-t border-stone-200/80 bg-background/98 px-4 py-4 space-y-1 ${
           isMenuAnimating ? 'animate-dropdown-exit' : 'animate-dropdown-enter'
         }`}>
           {navigation.map((item) => (
@@ -245,20 +245,20 @@ export function Header() {
                 'block px-3 py-2 rounded-lg text-sm font-medium transition-colors',
                 pathname === item.href
                   ? 'bg-stone-100 text-stone-900'
-                  : 'text-stone-700 hover:bg-stone-100:bg-stone-800'
+                  : 'text-stone-700 hover:bg-stone-100'
               )}
               onClick={closeMobileMenu}
             >
               {item.name}
             </Link>
           ))}
-          <div className="my-3 border-t border-stone-200/60/60" />
+          <div className="my-3 border-t border-stone-200/60" />
           {isAuthenticated ? (
             <>
               {isAdmin ? (
                 <Link
                   href="/admin"
-                  className="block px-3 py-2 rounded-lg text-sm font-medium text-stone-700 hover:bg-stone-100:bg-stone-800"
+                  className="block px-3 py-2 rounded-lg text-sm font-medium text-stone-700 hover:bg-stone-100"
                   onClick={closeMobileMenu}
                 >
                   Admin dashboard
@@ -268,7 +268,7 @@ export function Header() {
                   <Link
                     key={link.name}
                     href={link.href}
-                    className="block px-3 py-2 rounded-lg text-sm font-medium text-stone-700 hover:bg-stone-100:bg-stone-800"
+                    className="block px-3 py-2 rounded-lg text-sm font-medium text-stone-700 hover:bg-stone-100"
                     onClick={closeMobileMenu}
                   >
                     {link.name}
@@ -280,13 +280,13 @@ export function Header() {
                   logout();
                   closeMobileMenu();
                 }}
-                className="w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-rose-600 hover:bg-rose-50:bg-rose-950/30"
+                className="w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-rose-600 hover:bg-rose-50"
               >
                 Log out
               </button>
             </>
           ) : (
-            <div className="flex flex-col gap-2 pt-3 border-t border-stone-200/80/80 mt-2">
+            <div className="flex flex-col gap-2 pt-3 border-t border-stone-200/80 mt-2">
               <Link
                 href="/login"
                 onClick={closeMobileMenu}

@@ -53,8 +53,8 @@ export function ChangePasswordForm() {
   };
 
   return (
-    <div className="rounded-2xl bg-white/95/95 border border-rose-200/80/60 p-6 sm:p-8 shadow-card backdrop-blur-sm">
-      <div className="mb-6 pb-5 border-b border-rose-200/70/60">
+    <div className="rounded-2xl bg-white/95 border border-rose-200/80 p-6 sm:p-8 shadow-card backdrop-blur-sm">
+      <div className="mb-6 pb-5 border-b border-rose-200/70">
         <h2 className="text-xl sm:text-2xl font-serif text-stone-900 font-normal">
           Account Security
         </h2>
@@ -69,7 +69,7 @@ export function ChangePasswordForm() {
             label="Current password"
             type={showCurrentPassword ? 'text' : 'password'}
             placeholder="••••••••"
-            className="pr-10 rounded-xl border-rose-200/80/60 focus:ring-1 focus:ring-rose-800/30 focus:border-rose-800/40"
+            className="pr-10 rounded-xl border-rose-200/80 focus:ring-1 focus:ring-rose-800/30 focus:border-rose-800/40"
             {...register('currentPassword')}
             error={errors.currentPassword?.message}
             disabled={isSubmitting}
@@ -93,7 +93,7 @@ export function ChangePasswordForm() {
             label="New password"
             type={showNewPassword ? 'text' : 'password'}
             placeholder="••••••••"
-            className="pr-10 rounded-xl border-rose-200/80/60 focus:ring-1 focus:ring-rose-800/30 focus:border-rose-800/40"
+            className="pr-10 rounded-xl border-rose-200/80 focus:ring-1 focus:ring-rose-800/30 focus:border-rose-800/40"
             {...register('newPassword')}
             error={errors.newPassword?.message}
             disabled={isSubmitting}
@@ -117,7 +117,7 @@ export function ChangePasswordForm() {
             label="Confirm new password"
             type={showConfirmPassword ? 'text' : 'password'}
             placeholder="••••••••"
-            className="pr-10 rounded-xl border-rose-200/80/60 focus:ring-1 focus:ring-rose-800/30 focus:border-rose-800/40"
+            className="pr-10 rounded-xl border-rose-200/80 focus:ring-1 focus:ring-rose-800/30 focus:border-rose-800/40"
             {...register('confirmPassword')}
             error={errors.confirmPassword?.message}
             disabled={isSubmitting}

@@ -36,7 +36,7 @@ function RevenueCustomTooltip({ active, payload, label }: CustomTooltipProps) {
   if (active && payload && payload.length) {
     const data = payload[0];
     return (
-      <div className="rounded-md border border-stone-200/80/80 bg-card px-3 py-2 shadow-card text-xs">
+      <div className="rounded-md border border-stone-200/80 bg-card px-3 py-2 shadow-card text-xs">
         <p className="font-medium text-foreground">{data.payload.label}</p>
         <p className="mt-1 font-mono tabular-nums text-sm font-medium text-primary">
           {formatPrice(data.value)}
@@ -64,7 +64,7 @@ export function RevenueChart({
 
   if (isLoading) {
     return (
-      <div className="rounded-xl border border-stone-200/80/80 bg-card p-6 shadow-card h-full flex flex-col justify-between">
+      <div className="rounded-xl border border-stone-200/80 bg-card p-6 shadow-card h-full flex flex-col justify-between">
         <div className="flex items-start justify-between pb-6">
           <div className="space-y-1">
             <Skeleton variant="text" width={140} height={20} />
@@ -81,7 +81,7 @@ export function RevenueChart({
 
   if (chartData.length === 0) {
     return (
-      <div className="rounded-2xl border border-rose-200/80/60 bg-white/80/80 p-6 shadow-card h-full flex flex-col justify-between">
+      <div className="rounded-2xl border border-rose-200/80 bg-white/80 p-6 shadow-card h-full flex flex-col justify-between">
         <div className="flex items-start justify-between pb-6">
           <div>
             <h3 className="text-base font-serif font-medium text-stone-900 tracking-tight">{title}</h3>
@@ -89,7 +89,7 @@ export function RevenueChart({
           </div>
           {action}
         </div>
-        <div className="h-64 flex flex-col items-center justify-center border border-rose-200/80/60 rounded-xl text-center p-6 bg-white/80/80">
+        <div className="h-64 flex flex-col items-center justify-center border border-rose-200/80 rounded-xl text-center p-6 bg-white/80">
           <h4 className="text-base font-serif font-normal text-stone-900 mb-1">
             No revenue data recorded
           </h4>
@@ -111,7 +111,7 @@ export function RevenueChart({
     : chartData.length - 1;
 
   return (
-    <div className="rounded-xl border border-rose-200/80/60 bg-card p-6 shadow-card h-full flex flex-col justify-between">
+    <div className="rounded-xl border border-rose-200/80 bg-card p-6 shadow-card h-full flex flex-col justify-between">
       {/* Header */}
       <div className="flex items-start justify-between pb-4">
         <div>
@@ -189,7 +189,7 @@ export function RevenueChart({
       </div>
 
       {/* Legend & Meta */}
-      <div className="pt-4 border-t border-stone-200/60/60 flex items-center justify-between text-xs font-mono text-muted-foreground">
+      <div className="pt-4 border-t border-stone-200/60 flex items-center justify-between text-xs font-mono text-muted-foreground">
         <div className="flex items-center gap-4">
           <span className="flex items-center gap-1.5">
             <span className="w-2 h-2 rounded-sm bg-muted-foreground/25" />

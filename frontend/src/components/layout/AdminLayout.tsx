@@ -30,7 +30,7 @@ export function AdminLayout({ children }: AdminLayoutProps) {
       <div className="flex-1 flex flex-col min-w-0 lg:ml-60">
         {/* Mobile sidebar toggle button */}
         <button
-          className="lg:hidden fixed top-4 left-4 z-50 p-2 rounded-lg bg-white/90/90 border border-stone-200/80/80 shadow-md"
+          className="lg:hidden fixed top-4 left-4 z-50 p-2 rounded-lg bg-white/90 border border-stone-200/80 shadow-md"
           onClick={() => setIsSidebarOpen(true)}
           aria-label="Open sidebar menu"
           aria-expanded={isSidebarOpen}

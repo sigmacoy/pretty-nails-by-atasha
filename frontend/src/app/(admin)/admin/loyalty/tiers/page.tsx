@@ -201,7 +201,7 @@ export default function AdminLoyaltyTiersPage() {
   return (
     <div className="space-y-8 -m-4 sm:-m-6 lg:-m-8 p-6 sm:p-8 lg:p-10 min-h-screen bg-[#FFF0F3][#160D12] text-foreground selection:bg-rose-200 selection:text-rose-950 transition-colors pb-16">
       {/* Standard Header Block */}
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 pb-6 border-b border-rose-200/80/60">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 pb-6 border-b border-rose-200/80">
         <div>
           <h1 className="text-3xl sm:text-4xl font-serif tracking-tight text-stone-900">
             Loyalty Tiers
@@ -213,11 +213,11 @@ export default function AdminLoyaltyTiersPage() {
         </div>
 
         <div className="flex flex-wrap items-center gap-3">
-          <span className="inline-flex items-center px-4 py-1.5 rounded-full border border-rose-200/80/60 bg-white/80/80 text-xs font-medium text-rose-900 shadow-xs">
+          <span className="inline-flex items-center px-4 py-1.5 rounded-full border border-rose-200/80 bg-white/80 text-xs font-medium text-rose-900 shadow-xs">
             Studio Administration
           </span>
           {isDirty && (
-            <span className="inline-flex items-center px-4 py-1.5 rounded-full text-xs font-medium bg-amber-50/40 text-amber-800 border border-amber-200/80/60">
+            <span className="inline-flex items-center px-4 py-1.5 rounded-full text-xs font-medium bg-amber-50/40 text-amber-800 border border-amber-200/80">
               Unsaved changes
             </span>
           )}
@@ -228,7 +228,7 @@ export default function AdminLoyaltyTiersPage() {
               size="sm"
               onClick={handleReset}
               disabled={updateMutation.isPending}
-              className="h-12 px-6 rounded-full border-rose-300/80/80 text-xs font-medium gap-2"
+              className="h-12 px-6 rounded-full border-rose-300/80 text-xs font-medium gap-2"
             >
               <RotateCcw className="h-4 w-4 stroke-[1.5]" />
               Reset changes
@@ -240,7 +240,7 @@ export default function AdminLoyaltyTiersPage() {
       <form onSubmit={handleSubmit} className="space-y-8 max-w-5xl">
         {/* Validation Error Banner */}
         {validationErrors.length > 0 && (
-          <Card className="rounded-2xl border border-rose-300/80/80 bg-rose-50/60/40 p-4">
+          <Card className="rounded-2xl border border-rose-300/80 bg-rose-50/60 p-4">
             <div className="flex items-start gap-3">
               <AlertTriangle className="h-5 w-5 text-rose-700 shrink-0 mt-0.5 stroke-[1.5]" />
               <div>
@@ -269,9 +269,9 @@ export default function AdminLoyaltyTiersPage() {
             return (
               <Card
                 key={tier.name}
-                className={`rounded-2xl border-2 ${colors.border}/80 bg-white/80[#1A0E15]/90 backdrop-blur-sm shadow-[0_4px_24px_rgba(26,14,21,0.04)] ${isActive ? 'ring-2 ring-rose-200/80/60' : ''}`}
+                className={`rounded-2xl border-2 ${colors.border}/80 bg-white/80[#1A0E15]/90 backdrop-blur-sm shadow-[0_4px_24px_rgba(26,14,21,0.04)] ${isActive ? 'ring-2 ring-rose-200/80' : ''}`}
               >
-                <CardHeader className="border-b border-rose-200/60/50 pb-5">
+                <CardHeader className="border-b border-rose-200/60 pb-5">
                   <div className="flex items-center gap-4">
                     <div className={`h-12 w-12 rounded-full ${colors.bg} border ${colors.border}/70 flex items-center justify-center shrink-0`}>
                       <Icon className="h-6 w-6 stroke-[1.5]" style={{ color: `var(--${tier.name.toLowerCase()}-color)` }} />
@@ -367,8 +367,8 @@ export default function AdminLoyaltyTiersPage() {
                       rows={2}
                       className={`w-full px-3 py-2.5 rounded-xl border ${
                         isActive
-                          ? 'border-rose-200/80/60 bg-white focus:border-rose-400:border-rose-600'
-                          : 'border-stone-200/80/60 bg-stone-50/50/50'
+                          ? 'border-rose-200/80 bg-white focus:border-rose-400:border-rose-600'
+                          : 'border-stone-200/80 bg-stone-50/50'
                       } text-sm text-stone-900 placeholder:text-stone-400:text-stone-500 transition-colors resize-none`}
                       placeholder="e.g., 8 stamps: Free add-on (design/nail art)"
                     />
@@ -378,7 +378,7 @@ export default function AdminLoyaltyTiersPage() {
                   </div>
 
                   {isActive && (
-                    <div className="p-4 rounded-xl border border-rose-200/60/40 bg-rose-50/40/20 text-xs text-stone-600 flex items-start gap-3">
+                    <div className="p-4 rounded-xl border border-rose-200/60 bg-rose-50/40 text-xs text-stone-600 flex items-start gap-3">
                       <Info className="h-4 w-4 text-rose-800 shrink-0 mt-0.5 stroke-[1.5]" />
                       <p className="leading-relaxed font-sans">
                         Changes to tier thresholds affect new customers immediately.
@@ -393,10 +393,10 @@ export default function AdminLoyaltyTiersPage() {
         </div>
 
         {/* Tier Logic Summary */}
-        <Card className="rounded-2xl border border-rose-200/80/60 bg-white/80[#1A0E15]/90 backdrop-blur-sm shadow-[0_4px_24px_rgba(26,14,21,0.04)]">
-          <CardHeader className="border-b border-rose-200/60/50 pb-5">
+        <Card className="rounded-2xl border border-rose-200/80 bg-white/80[#1A0E15]/90 backdrop-blur-sm shadow-[0_4px_24px_rgba(26,14,21,0.04)]">
+          <CardHeader className="border-b border-rose-200/60 pb-5">
             <div className="flex items-center gap-3">
-              <div className="h-10 w-10 rounded-full bg-rose-50/40 border border-rose-200/70/60 flex items-center justify-center text-rose-800 shrink-0">
+              <div className="h-10 w-10 rounded-full bg-rose-50/40 border border-rose-200/70 flex items-center justify-center text-rose-800 shrink-0">
                 <BadgeCheck className="h-5 w-5 stroke-[1.5]" />
               </div>
               <div>
@@ -410,7 +410,7 @@ export default function AdminLoyaltyTiersPage() {
             </div>
           </CardHeader>
           <CardContent className="pt-6 space-y-4">
-            <div className="p-4 rounded-xl border border-rose-200/60/40 bg-rose-50/40/20 space-y-2">
+            <div className="p-4 rounded-xl border border-rose-200/60 bg-rose-50/40 space-y-2">
               <p className="text-sm font-medium text-stone-900">Automatic Tier Assignment</p>
               <ul className="text-xs text-stone-600 space-y-1 font-sans list-disc list-inside">
                 <li>New customers start at <strong>Bronze</strong> (0 stamps minimum).</li>
@@ -419,7 +419,7 @@ export default function AdminLoyaltyTiersPage() {
               </ul>
             </div>
 
-            <div className="p-4 rounded-xl border border-rose-200/60/40 bg-rose-50/40/20 space-y-2">
+            <div className="p-4 rounded-xl border border-rose-200/60 bg-rose-50/40 space-y-2">
               <p className="text-sm font-medium text-stone-900">Reward Redemption</p>
               <ul className="text-xs text-stone-600 space-y-1 font-sans list-disc list-inside">
                 <li>Each tier has its own <strong>maxStamps</strong> (stamps needed for a reward).</li>
@@ -428,7 +428,7 @@ export default function AdminLoyaltyTiersPage() {
               </ul>
             </div>
 
-            <div className="p-4 rounded-xl border border-rose-200/60/40 bg-rose-50/40/20 space-y-2">
+            <div className="p-4 rounded-xl border border-rose-200/60 bg-rose-50/40 space-y-2">
               <p className="text-sm font-medium text-stone-900">Constraints</p>
               <ul className="text-xs text-stone-600 space-y-1 font-sans list-disc list-inside">
                 <li>Bronze <strong>minStamps</strong> must be 0 (entry tier).</li>
@@ -441,7 +441,7 @@ export default function AdminLoyaltyTiersPage() {
         </Card>
 
         {/* Save Action Bar */}
-        <div className="p-5 rounded-2xl border border-rose-200/80/60 bg-white/90[#1A0E15]/90 backdrop-blur-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 shadow-[0_4px_24px_rgba(26,14,21,0.04)]">
+        <div className="p-5 rounded-2xl border border-rose-200/80 bg-white/90[#1A0E15]/90 backdrop-blur-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 shadow-[0_4px_24px_rgba(26,14,21,0.04)]">
           <p className="text-xs text-stone-500 font-sans">
             Saved changes apply immediately to all customer loyalty cards and staff QR scanner.
           </p>
@@ -453,7 +453,7 @@ export default function AdminLoyaltyTiersPage() {
                 size="md"
                 onClick={handleReset}
                 disabled={updateMutation.isPending}
-                className="h-14 px-8 rounded-full border-rose-300/80/80 text-rose-950 font-medium text-xs sm:text-sm"
+                className="h-14 px-8 rounded-full border-rose-300/80 text-rose-950 font-medium text-xs sm:text-sm"
               >
                 Cancel
               </Button>

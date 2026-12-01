@@ -133,10 +133,10 @@ function AuditLogTab() {
 
   return (
     <div className="space-y-6 max-w-5xl">
-      <Card className="rounded-2xl border border-rose-200/80/60 bg-white/80[#1A0E15]/90 backdrop-blur-sm shadow-[0_4px_24px_rgba(26,14,21,0.04)]">
-        <CardHeader className="border-b border-rose-200/60/50 pb-5">
+      <Card className="rounded-2xl border border-rose-200/80 bg-white/80[#1A0E15]/90 backdrop-blur-sm shadow-[0_4px_24px_rgba(26,14,21,0.04)]">
+        <CardHeader className="border-b border-rose-200/60 pb-5">
           <div className="flex items-center gap-3">
-            <div className="h-10 w-10 rounded-full bg-rose-50/40 border border-rose-200/70/60 flex items-center justify-center text-rose-800 shrink-0">
+            <div className="h-10 w-10 rounded-full bg-rose-50/40 border border-rose-200/70 flex items-center justify-center text-rose-800 shrink-0">
               <FileText className="h-5 w-5 stroke-[1.5]" />
             </div>
             <div>
@@ -151,7 +151,7 @@ function AuditLogTab() {
         </CardHeader>
         <CardContent className="pt-4">
           {/* Filters */}
-          <div className="space-y-4 mb-6 p-4 rounded-xl border border-rose-200/60/40 bg-rose-50/40/20">
+          <div className="space-y-4 mb-6 p-4 rounded-xl border border-rose-200/60 bg-rose-50/40">
             <form onSubmit={handleSearch} className="space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                 <Input
@@ -193,11 +193,11 @@ function AuditLogTab() {
                   onChange={(e) => handleFilterChange('endDate', e.target.value)}
                 />
               </div>
-              <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-rose-200/60/50">
+              <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-rose-200/60">
                 <div className="flex items-center gap-2 text-xs text-stone-500">
                   <span>{totalElements} total records</span>
                   {hasActiveFilters && (
-                    <span className="px-2 py-0.5 rounded-full bg-amber-100/40 text-amber-800 border border-amber-200/80/60">
+                    <span className="px-2 py-0.5 rounded-full bg-amber-100/40 text-amber-800 border border-amber-200/80">
                       Filters active
                     </span>
                   )}
@@ -240,7 +240,7 @@ function AuditLogTab() {
               <>
                 <table className="w-full text-left text-xs sm:text-sm">
                   <thead>
-                    <tr className="border-y border-rose-200/80/60 bg-rose-50/70[#20111A]/90 text-[11px] font-semibold uppercase tracking-[0.18em] text-rose-800">
+                    <tr className="border-y border-rose-200/80 bg-rose-50/70[#20111A]/90 text-[11px] font-semibold uppercase tracking-[0.18em] text-rose-800">
                       <th className="py-3 px-4">Timestamp</th>
                       <th className="py-3 px-4">Action</th>
                       <th className="py-3 px-4">Entity</th>
@@ -249,7 +249,7 @@ function AuditLogTab() {
                       <th className="py-3 px-4">IP Address</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-rose-200/60/60">
+                  <tbody className="divide-y divide-rose-200/60">
                     {auditLogs.map((log) => (
                       <tr
                         key={log.id}
@@ -259,7 +259,7 @@ function AuditLogTab() {
                           {log.createdAt ? formatDate(log.createdAt) + ' ' + formatTime(log.createdAt) : '—'}
                         </td>
                         <td className="py-3 px-4">
-                          <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-mono font-medium bg-rose-100/60/40 text-rose-900 border border-rose-200/80/60">
+                          <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-mono font-medium bg-rose-100/60 text-rose-900 border border-rose-200/80">
                             {getActionLabel(log.action)}
                           </span>
                         </td>
@@ -282,7 +282,7 @@ function AuditLogTab() {
                             <div className="space-y-0.5">
                               <span className="font-medium text-stone-900">{log.userEmail}</span>
                               {log.userRole && (
-                                <span className="text-[10px] px-1.5 py-0.5 rounded-full bg-rose-50/40 text-rose-800 border border-rose-200/80/60">
+                                <span className="text-[10px] px-1.5 py-0.5 rounded-full bg-rose-50/40 text-rose-800 border border-rose-200/80">
                                   {log.userRole}
                                 </span>
                               )}
@@ -304,7 +304,7 @@ function AuditLogTab() {
 
                 {/* Pagination */}
                 {totalPages > 1 && (
-                  <div className="flex items-center justify-between px-4 py-4 border-t border-rose-200/60/60">
+                  <div className="flex items-center justify-between px-4 py-4 border-t border-rose-200/60">
                     <div className="text-xs text-stone-500">
                       Page {currentPage + 1} of {totalPages} • {totalElements} records
                     </div>
@@ -403,7 +403,7 @@ export default function AdminSettingsPage() {
   return (
     <div className="space-y-8 -m-4 sm:-m-6 lg:-m-8 p-6 sm:p-8 lg:p-10 min-h-screen bg-[#FFF0F3][#160D12] text-foreground selection:bg-rose-200 selection:text-rose-950 transition-colors pb-16">
       {/* Standard Header Block */}
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 pb-6 border-b border-rose-200/80/60">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 pb-6 border-b border-rose-200/80">
         <div>
 
           <h1 className="text-3xl sm:text-4xl font-serif tracking-tight text-stone-900">
@@ -415,11 +415,11 @@ export default function AdminSettingsPage() {
         </div>
 
         <div className="flex flex-wrap items-center gap-3">
-          <span className="inline-flex items-center px-4 py-1.5 rounded-full border border-rose-200/80/60 bg-white/80/80 text-xs font-medium text-rose-900 shadow-xs">
+          <span className="inline-flex items-center px-4 py-1.5 rounded-full border border-rose-200/80 bg-white/80 text-xs font-medium text-rose-900 shadow-xs">
             Studio Administration
           </span>
           {isDirty && activeTab === 'settings' && (
-            <span className="inline-flex items-center px-4 py-1.5 rounded-full text-xs font-medium bg-amber-50/40 text-amber-800 border border-amber-200/80/60">
+            <span className="inline-flex items-center px-4 py-1.5 rounded-full text-xs font-medium bg-amber-50/40 text-amber-800 border border-amber-200/80">
               Unsaved changes
             </span>
           )}
@@ -430,7 +430,7 @@ export default function AdminSettingsPage() {
               size="sm"
               onClick={handleReset}
               disabled={updateMutation.isPending}
-              className="h-12 px-6 rounded-full border-rose-300/80/80 text-xs font-medium gap-2"
+              className="h-12 px-6 rounded-full border-rose-300/80 text-xs font-medium gap-2"
             >
               <RotateCcw className="h-4 w-4 stroke-[1.5]" />
               Reset changes
@@ -440,7 +440,7 @@ export default function AdminSettingsPage() {
       </div>
 
       {/* Tab Navigation */}
-      <div className="flex items-center gap-1 bg-white/80/80 rounded-2xl border border-rose-200/80/60 p-1 shadow-xs">
+      <div className="flex items-center gap-1 bg-white/80 rounded-2xl border border-rose-200/80 p-1 shadow-xs">
         <button
           type="button"
           onClick={() => setActiveTab('settings')}
@@ -473,10 +473,10 @@ export default function AdminSettingsPage() {
         <>
           <form onSubmit={handleSubmit} className="space-y-8 max-w-5xl">
         {/* Domain 1: Studio Identity & Location */}
-        <Card className="rounded-2xl border border-rose-200/80/60 bg-white/80[#1A0E15]/90 backdrop-blur-sm shadow-[0_4px_24px_rgba(26,14,21,0.04)]">
-          <CardHeader className="border-b border-rose-200/60/50 pb-5">
+        <Card className="rounded-2xl border border-rose-200/80 bg-white/80[#1A0E15]/90 backdrop-blur-sm shadow-[0_4px_24px_rgba(26,14,21,0.04)]">
+          <CardHeader className="border-b border-rose-200/60 pb-5">
             <div className="flex items-center gap-3">
-              <div className="h-10 w-10 rounded-full bg-rose-50/40 border border-rose-200/70/60 flex items-center justify-center text-rose-800 shrink-0">
+              <div className="h-10 w-10 rounded-full bg-rose-50/40 border border-rose-200/70 flex items-center justify-center text-rose-800 shrink-0">
                 <Building2 className="h-5 w-5 stroke-[1.5]" />
               </div>
               <div>
@@ -491,7 +491,7 @@ export default function AdminSettingsPage() {
           </CardHeader>
           <CardContent className="pt-6 space-y-4">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div className="p-4 rounded-xl border border-rose-200/60/40 bg-rose-50/40/20 space-y-1">
+              <div className="p-4 rounded-xl border border-rose-200/60 bg-rose-50/40 space-y-1">
                 <span className="text-[11px] text-stone-500 block font-sans">Official Studio Name</span>
                 <p className="font-serif font-medium text-base text-stone-900">
                   Pretty Nails by Atasha · Cebu City
@@ -501,7 +501,7 @@ export default function AdminSettingsPage() {
                 </p>
               </div>
 
-              <div className="p-4 rounded-xl border border-rose-200/60/40 bg-rose-50/40/20 space-y-1">
+              <div className="p-4 rounded-xl border border-rose-200/60 bg-rose-50/40 space-y-1">
                 <span className="text-[11px] text-stone-500 block font-sans">Location & Sanctuary Notice</span>
                 <p className="font-sans font-medium text-xs text-stone-900">
                   Cebu City, Central Visayas, Philippines
@@ -512,7 +512,7 @@ export default function AdminSettingsPage() {
               </div>
             </div>
 
-            <div className="p-4 rounded-xl border border-rose-200/60/40 bg-white/70/50 text-xs text-stone-600 leading-relaxed space-y-1">
+            <div className="p-4 rounded-xl border border-rose-200/60 bg-white/70 text-xs text-stone-600 leading-relaxed space-y-1">
               <p className="font-semibold text-stone-900">Private 1-on-1 Studio Model:</p>
               <p className="text-stone-600 font-sans">
                 Each appointment is booked exclusively for one client at a time. No double-booking or walk-in queue overlaps are allowed. A mandatory 15-minute buffer is scheduled between clients for room sanitation and tool sterilization.
@@ -522,10 +522,10 @@ export default function AdminSettingsPage() {
         </Card>
 
         {/* Domain 2: Reservation & Deposit Policy */}
-        <Card className="rounded-2xl border border-rose-200/80/60 bg-white/80[#1A0E15]/90 backdrop-blur-sm shadow-[0_4px_24px_rgba(26,14,21,0.04)]">
-          <CardHeader className="border-b border-rose-200/60/50 pb-5">
+        <Card className="rounded-2xl border border-rose-200/80 bg-white/80[#1A0E15]/90 backdrop-blur-sm shadow-[0_4px_24px_rgba(26,14,21,0.04)]">
+          <CardHeader className="border-b border-rose-200/60 pb-5">
             <div className="flex items-center gap-3">
-              <div className="h-10 w-10 rounded-full bg-rose-50/40 border border-rose-200/70/60 flex items-center justify-center text-rose-800 shrink-0">
+              <div className="h-10 w-10 rounded-full bg-rose-50/40 border border-rose-200/70 flex items-center justify-center text-rose-800 shrink-0">
                 <CreditCard className="h-5 w-5 stroke-[1.5]" />
               </div>
               <div>
@@ -540,7 +540,7 @@ export default function AdminSettingsPage() {
           </CardHeader>
           <CardContent className="pt-6 space-y-4">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div className="p-4 rounded-xl border border-rose-200/60/40 bg-rose-50/40/20 space-y-1">
+              <div className="p-4 rounded-xl border border-rose-200/60 bg-rose-50/40 space-y-1">
                 <span className="text-[11px] text-stone-500 block font-sans">Standard Reservation Deposit</span>
                 <p className="font-mono font-semibold text-lg text-stone-900 tabular-nums">
                   ₱100.00
@@ -550,7 +550,7 @@ export default function AdminSettingsPage() {
                 </p>
               </div>
 
-              <div className="p-4 rounded-xl border border-rose-200/60/40 bg-rose-50/40/20 space-y-1">
+              <div className="p-4 rounded-xl border border-rose-200/60 bg-rose-50/40 space-y-1">
                 <span className="text-[11px] text-stone-500 block font-sans">Confirmation Mode</span>
                 <p className="font-sans font-semibold text-xs text-rose-900 uppercase tracking-wide">
                   Manual Verification Only
@@ -561,7 +561,7 @@ export default function AdminSettingsPage() {
               </div>
             </div>
 
-            <div className="p-4 rounded-xl border border-rose-200/70/60 bg-rose-50/50/30 text-xs text-stone-700 leading-relaxed space-y-2">
+            <div className="p-4 rounded-xl border border-rose-200/70 bg-rose-50/50 text-xs text-stone-700 leading-relaxed space-y-2">
               <p className="font-semibold text-rose-950">Manual Verification Protocol:</p>
               <ul className="list-disc list-inside space-y-1 text-stone-600 font-sans">
                 <li>Clients submit a GCash or Maya payment transaction reference upon checkout.</li>
@@ -573,10 +573,10 @@ export default function AdminSettingsPage() {
         </Card>
 
         {/* Domain 3: Hygiene & Sanitation Protocol */}
-        <Card className="rounded-2xl border border-rose-200/80/60 bg-white/80[#1A0E15]/90 backdrop-blur-sm shadow-[0_4px_24px_rgba(26,14,21,0.04)]">
-          <CardHeader className="border-b border-rose-200/60/50 pb-5">
+        <Card className="rounded-2xl border border-rose-200/80 bg-white/80[#1A0E15]/90 backdrop-blur-sm shadow-[0_4px_24px_rgba(26,14,21,0.04)]">
+          <CardHeader className="border-b border-rose-200/60 pb-5">
             <div className="flex items-center gap-3">
-              <div className="h-10 w-10 rounded-full bg-rose-50/40 border border-rose-200/70/60 flex items-center justify-center text-rose-800 shrink-0">
+              <div className="h-10 w-10 rounded-full bg-rose-50/40 border border-rose-200/70 flex items-center justify-center text-rose-800 shrink-0">
                 <HeartPulse className="h-5 w-5 stroke-[1.5]" />
               </div>
               <div>
@@ -591,7 +591,7 @@ export default function AdminSettingsPage() {
           </CardHeader>
           <CardContent className="pt-6 space-y-4">
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              <div className="p-4 rounded-xl border border-rose-200/60/40 bg-rose-50/40/20 space-y-1">
+              <div className="p-4 rounded-xl border border-rose-200/60 bg-rose-50/40 space-y-1">
                 <span className="text-[11px] text-stone-500 block font-sans">Metal Implements</span>
                 <p className="font-sans font-semibold text-xs text-stone-900">
                   Dry Autoclave Cycle
@@ -601,7 +601,7 @@ export default function AdminSettingsPage() {
                 </p>
               </div>
 
-              <div className="p-4 rounded-xl border border-rose-200/60/40 bg-rose-50/40/20 space-y-1">
+              <div className="p-4 rounded-xl border border-rose-200/60 bg-rose-50/40 space-y-1">
                 <span className="text-[11px] text-stone-500 block font-sans">Client Pouch Unsealing</span>
                 <p className="font-sans font-semibold text-xs text-stone-900">
                   Unsealed In Client Presence
@@ -611,7 +611,7 @@ export default function AdminSettingsPage() {
                 </p>
               </div>
 
-              <div className="p-4 rounded-xl border border-rose-200/60/40 bg-rose-50/40/20 space-y-1">
+              <div className="p-4 rounded-xl border border-rose-200/60 bg-rose-50/40 space-y-1">
                 <span className="text-[11px] text-stone-500 block font-sans">Abrasives & Buffers</span>
                 <p className="font-sans font-semibold text-xs text-stone-900">
                   Single-Use Disposable
@@ -622,7 +622,7 @@ export default function AdminSettingsPage() {
               </div>
             </div>
 
-            <div className="p-4 rounded-xl border border-rose-200/60/40 bg-white/70/50 text-xs text-stone-600 flex items-start gap-3">
+            <div className="p-4 rounded-xl border border-rose-200/60 bg-white/70 text-xs text-stone-600 flex items-start gap-3">
               <ShieldCheck className="h-4 w-4 text-emerald-600 shrink-0 mt-0.5 stroke-[1.5]" />
               <p className="leading-relaxed font-sans">
                 Sanitation records and autoclave test strips are logged weekly. Non-metal implements (nail files, orange wood sticks, lint-free wipes) are never shared between clients.
@@ -632,10 +632,10 @@ export default function AdminSettingsPage() {
         </Card>
 
         {/* Domain 4: Loyalty Stamp Program Parameters */}
-        <Card className="rounded-2xl border border-rose-200/80/60 bg-white/80[#1A0E15]/90 backdrop-blur-sm shadow-[0_4px_24px_rgba(26,14,21,0.04)]">
-          <CardHeader className="border-b border-rose-200/60/50 pb-5">
+        <Card className="rounded-2xl border border-rose-200/80 bg-white/80[#1A0E15]/90 backdrop-blur-sm shadow-[0_4px_24px_rgba(26,14,21,0.04)]">
+          <CardHeader className="border-b border-rose-200/60 pb-5">
             <div className="flex items-center gap-3">
-              <div className="h-10 w-10 rounded-full bg-rose-50/40 border border-rose-200/70/60 flex items-center justify-center text-rose-800 shrink-0">
+              <div className="h-10 w-10 rounded-full bg-rose-50/40 border border-rose-200/70 flex items-center justify-center text-rose-800 shrink-0">
                 <Sliders className="h-5 w-5 stroke-[1.5]" />
               </div>
               <div>
@@ -702,7 +702,7 @@ export default function AdminSettingsPage() {
                         className={`text-xs h-10 px-4 rounded-full transition-colors tabular-nums border font-medium ${
                           isSelected
                             ? 'bg-rose-900 text-white border-rose-800 shadow-sm'
-                            : 'bg-white/80/80 text-stone-700 border-rose-200/80/60 hover:bg-rose-50:bg-rose-950/40'
+                            : 'bg-white/80 text-stone-700 border-rose-200/80 hover:bg-rose-50:bg-rose-950/40'
                         }`}
                       >
                         {preset.label}
@@ -713,7 +713,7 @@ export default function AdminSettingsPage() {
               </div>
             </div>
 
-            <div className="space-y-4 pt-4 border-t border-rose-200/60/50">
+            <div className="space-y-4 pt-4 border-t border-rose-200/60">
               <Input
                 label="Complimentary service reward"
                 type="text"
@@ -723,7 +723,7 @@ export default function AdminSettingsPage() {
                 helperText="Name of the salon service awarded when the customer fills their 10-stamp loyalty card"
               />
 
-              <div className="rounded-2xl border border-rose-200/60/40 bg-rose-50/40/20 p-4 flex items-start gap-3">
+              <div className="rounded-2xl border border-rose-200/60 bg-rose-50/40 p-4 flex items-start gap-3">
                 <Award className="h-5 w-5 text-rose-800 shrink-0 mt-0.5 stroke-[1.5]" />
                 <div className="text-xs text-stone-600 leading-relaxed font-sans">
                   <p className="font-semibold text-stone-900 mb-0.5">Physical Stamp Card Aesthetic Policy:</p>
@@ -732,7 +732,7 @@ export default function AdminSettingsPage() {
               </div>
             </div>
 
-            <div className="space-y-3 pt-4 border-t border-rose-200/60/50">
+            <div className="space-y-3 pt-4 border-t border-rose-200/60">
               <Input
                 label="Card expiration period (months)"
                 type="number"
@@ -755,7 +755,7 @@ export default function AdminSettingsPage() {
                       className={`text-xs h-10 px-4 rounded-full transition-colors tabular-nums border font-medium ${
                         isSelected
                           ? 'bg-rose-900 text-white border-rose-800 shadow-sm'
-                          : 'bg-white/80/80 text-stone-700 border-rose-200/80/60 hover:bg-rose-50:bg-rose-950/40'
+                          : 'bg-white/80 text-stone-700 border-rose-200/80 hover:bg-rose-50:bg-rose-950/40'
                       }`}
                     >
                       {preset.label}
@@ -768,7 +768,7 @@ export default function AdminSettingsPage() {
         </Card>
 
         {/* Save Action Bar */}
-        <div className="p-5 rounded-2xl border border-rose-200/80/60 bg-white/90[#1A0E15]/90 backdrop-blur-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 shadow-[0_4px_24px_rgba(26,14,21,0.04)]">
+        <div className="p-5 rounded-2xl border border-rose-200/80 bg-white/90[#1A0E15]/90 backdrop-blur-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 shadow-[0_4px_24px_rgba(26,14,21,0.04)]">
           <p className="text-xs text-stone-500 font-sans">
             Saved changes apply immediately across all client accounts and studio booking policies.
           </p>
@@ -780,7 +780,7 @@ export default function AdminSettingsPage() {
                 size="md"
                 onClick={handleReset}
                 disabled={updateMutation.isPending}
-                className="h-14 px-8 rounded-full border-rose-300/80/80 text-rose-950 font-medium text-xs sm:text-sm"
+                className="h-14 px-8 rounded-full border-rose-300/80 text-rose-950 font-medium text-xs sm:text-sm"
               >
                 Cancel
               </Button>
@@ -800,10 +800,10 @@ export default function AdminSettingsPage() {
       </form>
 
         {/* Current Configuration Overview */}
-        <Card className="rounded-2xl border border-rose-200/80/60 bg-white/80[#1A0E15]/90 backdrop-blur-sm shadow-[0_4px_24px_rgba(26,14,21,0.04)] max-w-5xl">
-        <CardHeader className="border-b border-rose-200/60/50 pb-5">
+        <Card className="rounded-2xl border border-rose-200/80 bg-white/80[#1A0E15]/90 backdrop-blur-sm shadow-[0_4px_24px_rgba(26,14,21,0.04)] max-w-5xl">
+        <CardHeader className="border-b border-rose-200/60 pb-5">
           <div className="flex items-center gap-3">
-            <div className="h-10 w-10 rounded-full bg-rose-50/40 border border-rose-200/70/60 flex items-center justify-center text-rose-800 shrink-0">
+            <div className="h-10 w-10 rounded-full bg-rose-50/40 border border-rose-200/70 flex items-center justify-center text-rose-800 shrink-0">
               <DollarSign className="h-5 w-5 stroke-[1.5]" />
             </div>
             <div>
@@ -820,7 +820,7 @@ export default function AdminSettingsPage() {
           {isLoading ? (
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
               {Array.from({ length: 4 }).map((_, i) => (
-                <div key={i} className="p-4 rounded-xl border border-rose-200/60/40 bg-rose-50/40/20 space-y-2">
+                <div key={i} className="p-4 rounded-xl border border-rose-200/60 bg-rose-50/40 space-y-2">
                   <Skeleton variant="text" width="60%" className="h-3" />
                   <Skeleton variant="text" width="40%" className="h-6" />
                   <Skeleton variant="text" width="75%" className="h-3" />
@@ -829,38 +829,38 @@ export default function AdminSettingsPage() {
             </div>
           ) : (
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-              <div className="p-5 rounded-xl border border-rose-200/60/40 bg-rose-50/40/20">
+              <div className="p-5 rounded-xl border border-rose-200/60 bg-rose-50/40">
                 <p className="text-xs text-stone-500 mb-1 font-sans">Stamps per service</p>
                 <p className="text-2xl font-serif font-medium tracking-tight text-stone-900 tabular-nums">
                   {formData.stampsPerService}
                 </p>
-                <p className="text-xs text-rose-800/80/80 mt-1 font-sans">base earning</p>
+                <p className="text-xs text-rose-800/80 mt-1 font-sans">base earning</p>
               </div>
 
-              <div className="p-5 rounded-xl border border-rose-200/60/40 bg-rose-50/40/20">
+              <div className="p-5 rounded-xl border border-rose-200/60 bg-rose-50/40">
                 <p className="text-xs text-stone-500 mb-1 font-sans">Spend bonus</p>
                 <p className="text-2xl font-serif font-medium tracking-tight text-stone-900 tabular-nums">
                   {formData.stampsPerAmount > 0 ? `+${formData.stampsPerAmount}` : '0'}
                 </p>
-                <p className="text-xs text-rose-800/80/80 mt-1 font-sans">
+                <p className="text-xs text-rose-800/80 mt-1 font-sans">
                   at ₱{(formData.amountThreshold / 100).toLocaleString('en-PH', { minimumFractionDigits: 0 })} spend
                 </p>
               </div>
 
-              <div className="p-5 rounded-xl border border-rose-200/60/40 bg-rose-50/40/20">
+              <div className="p-5 rounded-xl border border-rose-200/60 bg-rose-50/40">
                 <p className="text-xs text-stone-500 mb-1 font-sans">Card expiration</p>
                 <p className="text-2xl font-serif font-medium tracking-tight text-stone-900 tabular-nums">
                   {formData.cardExpiryMonths} <span className="text-sm font-sans font-normal text-stone-500">mo</span>
                 </p>
-                <p className="text-xs text-rose-800/80/80 mt-1 font-sans">validity window</p>
+                <p className="text-xs text-rose-800/80 mt-1 font-sans">validity window</p>
               </div>
 
-              <div className="p-5 rounded-xl border border-rose-200/60/40 bg-rose-50/40/20">
+              <div className="p-5 rounded-xl border border-rose-200/60 bg-rose-50/40">
                 <p className="text-xs text-stone-500 mb-1 font-sans">Reward service</p>
                 <p className="text-base font-serif font-medium text-stone-900 truncate" title={formData.freeServiceReward}>
                   {formData.freeServiceReward || 'None'}
                 </p>
-                <p className="text-xs text-rose-800/80/80 mt-1 font-sans">at {formData.rewardThreshold} stamps target</p>
+                <p className="text-xs text-rose-800/80 mt-1 font-sans">at {formData.rewardThreshold} stamps target</p>
               </div>
             </div>
           )}

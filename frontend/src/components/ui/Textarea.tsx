@@ -24,7 +24,7 @@ const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
           ref={ref}
           id={textareaId}
           className={cn(
-            'flex min-h-[80px] w-full rounded-md border border-stone-200 bg-background/60 px-3 py-2 text-sm text-stone-900 placeholder:text-stone-400:text-stone-500 focus:outline-none focus:ring-1 focus:ring-rose-800/30 focus:border-rose-800/40 disabled:cursor-not-allowed disabled:opacity-50 font-sans',
+            'flex min-h-[80px] w-full rounded-md border border-stone-200 bg-background/60 px-3 py-2 text-sm text-stone-900 placeholder:text-stone-400 focus:outline-none focus:ring-1 focus:ring-rose-800/30 focus:border-rose-800/40 disabled:cursor-not-allowed disabled:opacity-50 font-sans',
             error && 'border-destructive focus:ring-destructive/30 focus:border-destructive/40',
             className
           )}

@@ -55,7 +55,7 @@ export function RecentBookings({ bookings, isLoading, totalElements }: RecentBoo
             <Badge
               key={i}
               variant="outline"
-              className="text-[11px] py-0 px-2 font-normal rounded-full bg-white/70/60 border-rose-200/70/60 text-stone-800"
+              className="text-[11px] py-0 px-2 font-normal rounded-full bg-white/70 border-rose-200/70 text-stone-800"
             >
               {s.service?.name || s.serviceId} ({s.variantId || 'Standard'})
             </Badge>
@@ -86,7 +86,7 @@ export function RecentBookings({ bookings, isLoading, totalElements }: RecentBoo
   const renderRowActions = (row: BookingDto) => (
     <Link
       href={`/admin/bookings`}
-      className="h-8 px-3 rounded-full text-xs font-medium border border-rose-200/80/60 text-rose-900 hover:bg-rose-100/60:bg-rose-950/50 transition-colors inline-flex items-center justify-center"
+      className="h-8 px-3 rounded-full text-xs font-medium border border-rose-200/80 text-rose-900 hover:bg-rose-100/60:bg-rose-950/50 transition-colors inline-flex items-center justify-center"
     >
       Review
     </Link>
@@ -94,7 +94,7 @@ export function RecentBookings({ bookings, isLoading, totalElements }: RecentBoo
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-rose-200/70/60">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-rose-200/70">
         <div>
           <h3 className="text-lg font-serif font-medium text-stone-900">
             Recent Appointments Queue
@@ -105,7 +105,7 @@ export function RecentBookings({ bookings, isLoading, totalElements }: RecentBoo
         </div>
         <Link
           href="/admin/bookings"
-          className="h-9 px-4 rounded-full border border-rose-200/80/60 text-stone-800 hover:bg-rose-100/60:bg-rose-950/50 text-xs font-medium transition-colors inline-flex items-center justify-center self-start sm:self-auto"
+          className="h-9 px-4 rounded-full border border-rose-200/80 text-stone-800 hover:bg-rose-100/60:bg-rose-950/50 text-xs font-medium transition-colors inline-flex items-center justify-center self-start sm:self-auto"
         >
           View queue ({totalElements})
         </Link>

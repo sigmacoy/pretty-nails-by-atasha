@@ -100,12 +100,12 @@ export function CustomersTable({
     const isBlocked = blockedSet.has(row.id) || row.role === 'BLOCKED';
 
     return isBlocked ? (
-      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-medium bg-rose-50/40 text-rose-700 border border-rose-200/60/50 select-none">
+      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-medium bg-rose-50/40 text-rose-700 border border-rose-200/60 select-none">
         <Ban className="h-3 w-3 text-rose-600 shrink-0" strokeWidth={1.5} />
         Blocked
       </span>
     ) : (
-      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-medium bg-stone-100 text-stone-700 border border-stone-200/80/80 select-none">
+      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-medium bg-stone-100 text-stone-700 border border-stone-200/80 select-none">
         <CheckCircle className="h-3 w-3 text-stone-500 shrink-0" strokeWidth={1.5} />
         Active
       </span>
@@ -207,12 +207,12 @@ export function CustomersTable({
           </div>
           <div className="shrink-0">
             {isBlocked ? (
-              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-medium bg-rose-50/40 text-rose-700 border border-rose-200/60/50 select-none">
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-medium bg-rose-50/40 text-rose-700 border border-rose-200/60 select-none">
                 <Ban className="h-3 w-3 text-rose-600 shrink-0" strokeWidth={1.5} />
                 Blocked
               </span>
             ) : (
-              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-medium bg-stone-100 text-stone-700 border border-stone-200/80/80 select-none">
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-medium bg-stone-100 text-stone-700 border border-stone-200/80 select-none">
                 <CheckCircle className="h-3 w-3 text-stone-500 shrink-0" strokeWidth={1.5} />
                 Active
               </span>
@@ -263,7 +263,7 @@ export function CustomersTable({
         </div>
 
         {/* Actions */}
-        <div className="pt-2 border-t border-rose-200/60/50 flex justify-end gap-1">
+        <div className="pt-2 border-t border-rose-200/60 flex justify-end gap-1">
           <Button
             variant="ghost"
             size="sm"

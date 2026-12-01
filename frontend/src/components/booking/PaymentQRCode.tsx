@@ -33,7 +33,7 @@ export function PaymentQRCode({ method, amount = 10000, compact = false }: Payme
   const formattedAmount = `₱${(amount / 100).toFixed(2)}`;
 
   return (
-    <div className="rounded-[12px] border border-stone-200/80 bg-stone-50/70/40 p-4 sm:p-5 transition-colors">
+    <div className="rounded-[12px] border border-stone-200/80 bg-stone-50/70 p-4 sm:p-5 transition-colors">
       <div className={`flex ${compact ? 'flex-col items-center gap-3 text-center' : 'flex-col sm:flex-row items-center sm:items-start gap-5'}`}>
         {/* QR Code Container */}
         <div className="relative flex-shrink-0 bg-white p-3 rounded-[8px] border border-stone-200/90 shadow-xs">
@@ -163,7 +163,7 @@ export function PaymentQRCode({ method, amount = 10000, compact = false }: Payme
             </div>
           </div>
 
-          <div className="text-xs text-stone-600 bg-stone-100/80/60 p-2.5 rounded-[8px] border border-stone-200/60/60 leading-relaxed">
+          <div className="text-xs text-stone-600 bg-stone-100/80 p-2.5 rounded-[8px] border border-stone-200/60 leading-relaxed">
             Scan the QR code or send payment to the number above, then enter your reference number below to secure your appointment.
           </div>
         </div>

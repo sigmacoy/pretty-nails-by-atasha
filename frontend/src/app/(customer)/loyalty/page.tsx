@@ -187,8 +187,8 @@ export default function LoyaltyPage() {
 
   if (!isAuthenticated) {
     return (
-      <div className="flex-1 min-h-[calc(100vh-14rem)] flex items-center justify-center py-10 px-4 bg-[#FFF0F3][#160D12] text-foreground transition-colors selection:bg-rose-200 selection:text-rose-950">
-        <div className="max-w-md w-full rounded-2xl border border-rose-200/80/60 bg-white/80/80 p-8 sm:p-10 text-center space-y-6 shadow-card backdrop-blur-sm">
+      <div className="flex-1 min-h-[calc(100vh-14rem)] flex items-center justify-center py-10 px-4 bg-[#FFF0F3] text-stone-900">
+        <div className="max-w-md w-full rounded-2xl border border-rose-200/80 bg-white/80 p-8 sm:p-10 text-center space-y-6 shadow-card">
           <div className="space-y-2">
             <h2 className="text-2xl font-serif text-stone-900 font-normal">
               Client Loyalty Card
@@ -209,7 +209,7 @@ export default function LoyaltyPage() {
             <Link href="/register?redirect=/loyalty">
               <button
                 type="button"
-                className="w-full inline-flex items-center justify-center h-14 px-8 rounded-full border border-rose-300/80 bg-white/90 text-stone-900 hover:bg-rose-50:bg-rose-950/40 font-medium text-base transition-colors"
+                className="w-full inline-flex items-center justify-center h-14 px-8 rounded-full border border-rose-300/80 bg-white/90 text-stone-900 hover:bg-rose-50 font-medium text-base transition-colors"
               >
                 Create Account
               </button>
@@ -222,15 +222,15 @@ export default function LoyaltyPage() {
 
   if (isLoading) {
     return (
-      <div className="w-full flex-1 bg-[#FFF0F3][#160D12] text-foreground py-10 sm:py-14 px-4 sm:px-6 lg:px-8 transition-colors selection:bg-rose-200 selection:text-rose-950">
+      <div className="w-full flex-1 bg-[#FFF0F3] text-stone-900 py-10 sm:py-14 px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl mx-auto space-y-6">
           <LoyaltyCard
             data={{} as LoyaltyCardDto}
             maxStamps={MAX_STAMPS}
             isLoading={true}
           />
-          <div className="rounded-2xl border border-rose-200/80/60 bg-white/95/95 p-6 animate-pulse space-y-3">
-            <div className="h-4 w-40 bg-rose-200/60/60 rounded-full" />
+          <div className="rounded-2xl border border-rose-200/80 bg-white/95 p-6 animate-pulse space-y-3">
+            <div className="h-4 w-40 bg-rose-200/60 rounded-full" />
             <div className="h-3 w-64 bg-stone-200/70 rounded-md" />
             <div className="h-16 bg-stone-100/50 rounded-xl" />
           </div>
@@ -241,8 +241,8 @@ export default function LoyaltyPage() {
 
   if (error || !loyaltyCard) {
     return (
-      <div className="flex-1 min-h-[calc(100vh-14rem)] flex items-center justify-center py-10 px-4 bg-[#FFF0F3][#160D12] text-foreground transition-colors selection:bg-rose-200 selection:text-rose-950">
-        <div className="max-w-md w-full rounded-2xl border border-rose-200/80/60 bg-white/80/80 p-8 sm:p-10 text-center space-y-4 shadow-card backdrop-blur-sm">
+      <div className="flex-1 min-h-[calc(100vh-14rem)] flex items-center justify-center py-10 px-4 bg-[#FFF0F3] text-stone-900">
+        <div className="max-w-md w-full rounded-2xl border border-rose-200/80 bg-white/80 p-8 sm:p-10 text-center space-y-4 shadow-card">
           <div className="space-y-1">
             <h2 className="text-xl font-serif text-stone-900 font-normal">
               Unable to Load Loyalty Card
@@ -254,7 +254,7 @@ export default function LoyaltyPage() {
           <button
             type="button"
             onClick={() => refetch()}
-            className="inline-flex items-center justify-center h-10 px-6 rounded-full border border-rose-300 text-rose-900 hover:bg-rose-50:bg-rose-950/40 text-xs font-medium transition-colors"
+            className="inline-flex items-center justify-center h-10 px-6 rounded-full border border-rose-300 text-rose-900 hover:bg-rose-50 text-xs font-medium transition-colors"
           >
             Retry Connection
           </button>
@@ -264,7 +264,7 @@ export default function LoyaltyPage() {
   }
 
   return (
-    <div className="w-full flex-1 bg-[#FFF0F3][#160D12] text-foreground py-10 sm:py-14 px-4 sm:px-6 lg:px-8 transition-colors selection:bg-rose-200 selection:text-rose-950">
+    <div className="w-full flex-1 bg-[#FFF0F3] text-stone-900 py-10 sm:py-14 px-4 sm:px-6 lg:px-8">
       <div className="max-w-2xl mx-auto space-y-8">
         {/* Editorial Page Header */}
         <div className="max-w-2xl mx-auto text-center mb-10">
@@ -287,8 +287,8 @@ export default function LoyaltyPage() {
         />
 
         {/* Voucher Redemption Card */}
-        <div className="rounded-2xl border border-rose-200/80/60 bg-white/95/95 p-6 sm:p-7 shadow-card backdrop-blur-sm space-y-4 font-sans">
-          <div className="flex items-center justify-between pb-3 border-b border-rose-200/70/60">
+        <div className="rounded-2xl border border-rose-200/80 bg-white/95 p-6 sm:p-7 shadow-card backdrop-blur-sm space-y-4 font-sans">
+          <div className="flex items-center justify-between pb-3 border-b border-rose-200/70">
             <div className="flex items-center gap-2">
               <Gift className="h-4 w-4 stroke-[1.5] text-rose-800" />
               <h2 className="text-lg sm:text-xl font-serif text-stone-900 font-normal">
@@ -300,7 +300,7 @@ export default function LoyaltyPage() {
                 Voucher Ready
               </Badge>
             ) : (
-              <span className="text-xs font-sans font-medium px-3 py-1 rounded-full bg-rose-50/60 text-rose-900 border border-rose-200/80/60 tabular-nums">
+              <span className="text-xs font-sans font-medium px-3 py-1 rounded-full bg-rose-50/60 text-rose-900 border border-rose-200/80 tabular-nums">
                 {stampCount} / {MAX_STAMPS} stamps
               </span>
             )}
@@ -313,7 +313,7 @@ export default function LoyaltyPage() {
           </p>
 
           {isComplete ? (
-            <div className="space-y-3 p-4 rounded-xl bg-rose-50/70/60 border border-rose-200/80/60">
+            <div className="space-y-3 p-4 rounded-xl bg-rose-50/70 border border-rose-200/80">
               <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
                 <div>
                   <p className="text-[11px] text-stone-500">Voucher code</p>
@@ -324,7 +324,7 @@ export default function LoyaltyPage() {
                     <button
                       type="button"
                       onClick={handleCopyVoucher}
-                      className="p-1 rounded text-stone-400 hover:text-stone-700:text-stone-200 transition-colors"
+                      className="p-1 rounded text-stone-400 hover:text-stone-700 transition-colors"
                       title="Copy voucher code"
                     >
                       {hasCopiedVoucher ? (
@@ -338,18 +338,18 @@ export default function LoyaltyPage() {
                 <button
                   type="button"
                   onClick={() => setIsCustomerQROpen(true)}
-                  className="inline-flex items-center justify-center h-10 px-5 rounded-full border border-rose-200/80/60 bg-white hover:bg-rose-50:bg-rose-950/40 text-stone-800 text-xs font-medium gap-1.5 transition-colors shadow-xs"
+                  className="inline-flex items-center justify-center h-10 px-5 rounded-full border border-rose-200/80 bg-white hover:bg-rose-50 text-stone-800 text-xs font-medium gap-1.5 transition-colors shadow-xs"
                 >
                   <QrCode className="h-3.5 w-3.5 stroke-[1.5]" />
                   Present Voucher QR
                 </button>
               </div>
-              <p className="text-xs text-stone-600 leading-relaxed border-t border-rose-200/60/50 pt-2.5">
+              <p className="text-xs text-stone-600 leading-relaxed border-t border-rose-200/60 pt-2.5">
                 Redeemable for one complimentary gel manicure or structured BIAB treatment. Present this card or voucher QR to your nail artist during checkout.
               </p>
             </div>
           ) : (
-            <div className="space-y-2.5 p-4 rounded-xl bg-stone-50/80/40 border border-rose-200/60/50 text-xs">
+            <div className="space-y-2.5 p-4 rounded-xl bg-stone-50/80 border border-rose-200/60 text-xs">
               <div className="flex justify-between items-center">
                 <span className="text-stone-500">Reward tier</span>
                 <span className="font-medium text-stone-900">
@@ -373,8 +373,8 @@ export default function LoyaltyPage() {
         </div>
 
         {/* Card Details & Visit Activity */}
-        <div className="rounded-2xl border border-rose-200/80/60 bg-white/95/95 p-6 sm:p-7 shadow-card backdrop-blur-sm space-y-4 font-sans">
-          <div className="pb-3 border-b border-rose-200/70/60">
+        <div className="rounded-2xl border border-rose-200/80 bg-white/95 p-6 sm:p-7 shadow-card backdrop-blur-sm space-y-4 font-sans">
+          <div className="pb-3 border-b border-rose-200/70">
             <div className="flex items-center gap-2">
               <Clock className="h-4 w-4 stroke-[1.5] text-rose-800" />
               <h2 className="text-lg sm:text-xl font-serif text-stone-900 font-normal">
@@ -387,14 +387,14 @@ export default function LoyaltyPage() {
           </div>
 
           <div className="space-y-2.5">
-            <div className="flex items-center justify-between p-3 rounded-xl bg-stone-50/80/40 border border-rose-200/60/50 text-xs">
+            <div className="flex items-center justify-between p-3 rounded-xl bg-stone-50/80 border border-rose-200/60 text-xs">
               <span className="text-stone-500">Member card ID</span>
               <span className="font-mono text-stone-800 tabular-nums">
                 {formatMemberCardId(loyaltyCard.id)}
               </span>
             </div>
 
-            <div className="flex items-center justify-between p-3 rounded-xl bg-stone-50/80/40 border border-rose-200/60/50 text-xs">
+            <div className="flex items-center justify-between p-3 rounded-xl bg-stone-50/80 border border-rose-200/60 text-xs">
               <span className="text-stone-500">Last visit stamp</span>
               <span className="font-medium text-stone-800 tabular-nums">
                 {loyaltyCard.lastStampAt
@@ -408,7 +408,7 @@ export default function LoyaltyPage() {
               </span>
             </div>
 
-            <div className="flex items-center justify-between p-3 rounded-xl bg-stone-50/80/40 border border-rose-200/60/50 text-xs">
+            <div className="flex items-center justify-between p-3 rounded-xl bg-stone-50/80 border border-rose-200/60 text-xs">
               <span className="text-stone-500">Card expiration</span>
               <span className="font-medium text-stone-800 tabular-nums">
                 {formatDate(loyaltyCard.expiresAt, {
@@ -423,8 +423,8 @@ export default function LoyaltyPage() {
         </div>
 
         {/* How It Works */}
-        <div className="rounded-2xl border border-rose-200/80/60 bg-white/95/95 p-6 sm:p-7 shadow-card backdrop-blur-sm space-y-4 font-sans">
-          <div className="pb-3 border-b border-rose-200/70/60">
+        <div className="rounded-2xl border border-rose-200/80 bg-white/95 p-6 sm:p-7 shadow-card backdrop-blur-sm space-y-4 font-sans">
+          <div className="pb-3 border-b border-rose-200/70">
             <div className="flex items-center gap-2">
               <Info className="h-4 w-4 stroke-[1.5] text-rose-800" />
               <h2 className="text-lg sm:text-xl font-serif text-stone-900 font-normal">
@@ -437,8 +437,8 @@ export default function LoyaltyPage() {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
-            <div className="p-4 rounded-xl bg-stone-50/80/40 border border-rose-200/60/50 space-y-2">
-              <div className="w-8 h-8 rounded-full bg-rose-100/70 flex items-center justify-center text-rose-900 border border-rose-200/80/60">
+            <div className="p-4 rounded-xl bg-stone-50/80 border border-rose-200/60 space-y-2">
+              <div className="w-8 h-8 rounded-full bg-rose-100/70 flex items-center justify-center text-rose-900 border border-rose-200/80">
                 <span className="text-xs font-serif font-semibold tabular-nums">1</span>
               </div>
               <p className="text-xs font-medium text-stone-900">
@@ -449,8 +449,8 @@ export default function LoyaltyPage() {
               </p>
             </div>
 
-            <div className="p-4 rounded-xl bg-stone-50/80/40 border border-rose-200/60/50 space-y-2">
-              <div className="w-8 h-8 rounded-full bg-rose-100/70 flex items-center justify-center text-rose-900 border border-rose-200/80/60">
+            <div className="p-4 rounded-xl bg-stone-50/80 border border-rose-200/60 space-y-2">
+              <div className="w-8 h-8 rounded-full bg-rose-100/70 flex items-center justify-center text-rose-900 border border-rose-200/80">
                 <span className="text-xs font-serif font-semibold tabular-nums">2</span>
               </div>
               <p className="text-xs font-medium text-stone-900">
@@ -461,8 +461,8 @@ export default function LoyaltyPage() {
               </p>
             </div>
 
-            <div className="p-4 rounded-xl bg-stone-50/80/40 border border-rose-200/60/50 space-y-2">
-              <div className="w-8 h-8 rounded-full bg-rose-100/70 flex items-center justify-center text-rose-900 border border-rose-200/80/60">
+            <div className="p-4 rounded-xl bg-stone-50/80 border border-rose-200/60 space-y-2">
+              <div className="w-8 h-8 rounded-full bg-rose-100/70 flex items-center justify-center text-rose-900 border border-rose-200/80">
                 <span className="text-xs font-serif font-semibold tabular-nums">3</span>
               </div>
               <p className="text-xs font-medium text-stone-900">
@@ -477,8 +477,8 @@ export default function LoyaltyPage() {
 
         {/* Stamp History Tab */}
         {activeTab === 'history' && (
-          <div className="rounded-2xl border border-rose-200/80/60 bg-white/95/95 p-6 sm:p-7 shadow-card backdrop-blur-sm space-y-4 font-sans">
-            <div className="pb-3 border-b border-rose-200/70/60">
+          <div className="rounded-2xl border border-rose-200/80 bg-white/95 p-6 sm:p-7 shadow-card backdrop-blur-sm space-y-4 font-sans">
+            <div className="pb-3 border-b border-rose-200/70">
               <div className="flex items-center gap-2">
                 <History className="h-4 w-4 stroke-[1.5] text-rose-800" />
                 <h2 className="text-lg sm:text-xl font-serif text-stone-900 font-normal">
@@ -499,7 +499,7 @@ export default function LoyaltyPage() {
                 id="history-filter"
                 value={historyFilter}
                 onChange={(e) => setHistoryFilter(e.target.value as HistoryFilter)}
-                className="h-9 px-3 text-xs rounded-xl border border-rose-200/80/60 bg-white/90/90 text-stone-900 focus:outline-none focus:ring-1 focus:ring-rose-800/30"
+                className="h-9 px-3 text-xs rounded-xl border border-rose-200/80 bg-white/90 text-stone-900 focus:outline-none focus:ring-1 focus:ring-rose-800/30"
               >
                 <option value="all">All types</option>
                 <option value="EARNED">Earned</option>
@@ -516,7 +516,7 @@ export default function LoyaltyPage() {
                 .map((entry, index) => (
                   <div
                     key={entry.id || index}
-                    className="flex items-start gap-4 p-4 rounded-xl border border-rose-200/60/50 bg-stone-50/50/30"
+                    className="flex items-start gap-4 p-4 rounded-xl border border-rose-200/60 bg-stone-50/50"
                   >
                     <div
                       className={`flex-shrink-0 w-10 h-10 rounded-full flex items-center justify-center ${getEntryIcon(entry.type)}`}
@@ -565,7 +565,7 @@ export default function LoyaltyPage() {
             )}
 
             {stampHistory && (
-              <div className="pt-4 border-t border-rose-200/70/60">
+              <div className="pt-4 border-t border-rose-200/70">
                 <div className="flex items-center justify-between text-xs">
                   <span className="text-stone-500">Total stamps earned</span>
                   <span className="font-mono font-semibold text-stone-900 tabular-nums">
@@ -579,8 +579,8 @@ export default function LoyaltyPage() {
 
         {/* Tiers Tab */}
         {activeTab === 'tiers' && (
-          <div className="rounded-2xl border border-rose-200/80/60 bg-white/95/95 p-6 sm:p-7 shadow-card backdrop-blur-sm space-y-6 font-sans">
-            <div className="pb-3 border-b border-rose-200/70/60">
+          <div className="rounded-2xl border border-rose-200/80 bg-white/95 p-6 sm:p-7 shadow-card backdrop-blur-sm space-y-6 font-sans">
+            <div className="pb-3 border-b border-rose-200/70">
               <div className="flex items-center gap-2">
                 <Award className="h-4 w-4 stroke-[1.5] text-rose-800" />
                 <h2 className="text-lg sm:text-xl font-serif text-stone-900 font-normal">
@@ -612,7 +612,7 @@ export default function LoyaltyPage() {
             )}
 
             {/* Tier progression indicator */}
-            <div className="pt-4 border-t border-rose-200/70/60">
+            <div className="pt-4 border-t border-rose-200/70">
               <p className="text-xs text-stone-500 text-center mb-3">
                 Your current progress toward next tier
               </p>
@@ -667,7 +667,7 @@ export default function LoyaltyPage() {
             className={`px-4 py-2 rounded-full text-xs font-medium transition-colors ${
               activeTab === 'card'
                 ? 'bg-rose-900 text-white shadow-xs'
-                : 'bg-white text-stone-600 hover:bg-rose-50:bg-rose-950/40 border border-rose-200/80/60'
+                : 'bg-white text-stone-600 hover:bg-rose-50 border border-rose-200/80'
             }`}
           >
             My Card
@@ -678,7 +678,7 @@ export default function LoyaltyPage() {
             className={`px-4 py-2 rounded-full text-xs font-medium transition-colors ${
               activeTab === 'history'
                 ? 'bg-rose-900 text-white shadow-xs'
-                : 'bg-white text-stone-600 hover:bg-rose-50:bg-rose-950/40 border border-rose-200/80/60'
+                : 'bg-white text-stone-600 hover:bg-rose-50 border border-rose-200/80'
             }`}
           >
             <History className="h-3.5 w-3.5 stroke-[1.5] inline-block mr-1" />
@@ -690,7 +690,7 @@ export default function LoyaltyPage() {
             className={`px-4 py-2 rounded-full text-xs font-medium transition-colors ${
               activeTab === 'tiers'
                 ? 'bg-rose-900 text-white shadow-xs'
-                : 'bg-white text-stone-600 hover:bg-rose-50:bg-rose-950/40 border border-rose-200/80/60'
+                : 'bg-white text-stone-600 hover:bg-rose-50 border border-rose-200/80'
             }`}
           >
             <Award className="h-3.5 w-3.5 stroke-[1.5] inline-block mr-1" />
@@ -815,7 +815,7 @@ function TierCard({ tier, isCurrent, currentStamps, maxStamps }: TierCardProps) 
           ? `${config.border} ${config.bg} ring-2 ring-rose-800/30 shadow-[0_0_0_2px_rgba(136,19,55,0.15)]`
           : isReached
           ? `${config.border} ${config.bg}`
-          : 'border-rose-200/60/50 bg-white/80/80'
+          : 'border-rose-200/60 bg-white/80'
       }`}
     >
       {isCurrent && (

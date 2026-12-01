@@ -92,14 +92,14 @@ export function LoginForm() {
       </div>
 
       {/* Warm Editorial Salon Sheet */}
-      <div className="rounded-3xl bg-white/95/95 border border-rose-200/80/60 p-7 sm:p-9 shadow-card backdrop-blur-sm">
+      <div className="rounded-3xl bg-white/95 border border-rose-200/80 p-7 sm:p-9 shadow-card backdrop-blur-sm">
         {/* OAuth Buttons */}
         <div className="grid grid-cols-2 gap-3 mb-6">
           <button
             type="button"
             onClick={() => handleOAuthLogin(OAUTH_GOOGLE_URL)}
             disabled={isSubmitting}
-            className="inline-flex items-center justify-center gap-2 h-12 px-4 rounded-xl border border-rose-200/80/60 bg-white/90/90 text-stone-700 font-medium text-sm hover:bg-rose-50/50:bg-rose-950/20 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+            className="inline-flex items-center justify-center gap-2 h-12 px-4 rounded-xl border border-rose-200/80 bg-white/90 text-stone-700 font-medium text-sm hover:bg-rose-50/50:bg-rose-950/20 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
             aria-label="Continue with Google"
           >
             <Chrome className="h-5 w-5" />
@@ -109,7 +109,7 @@ export function LoginForm() {
             type="button"
             onClick={() => handleOAuthLogin(OAUTH_FACEBOOK_URL)}
             disabled={isSubmitting}
-            className="inline-flex items-center justify-center gap-2 h-12 px-4 rounded-xl border border-rose-200/80/60 bg-white/90/90 text-stone-700 font-medium text-sm hover:bg-rose-50/50:bg-rose-950/20 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+            className="inline-flex items-center justify-center gap-2 h-12 px-4 rounded-xl border border-rose-200/80 bg-white/90 text-stone-700 font-medium text-sm hover:bg-rose-50/50:bg-rose-950/20 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
             aria-label="Continue with Facebook"
           >
             <Facebook className="h-5 w-5" />
@@ -120,10 +120,10 @@ export function LoginForm() {
         {/* Divider */}
         <div className="relative mb-6">
           <div className="absolute inset-0 flex items-center">
-            <div className="w-full border-t border-rose-200/80/60" />
+            <div className="w-full border-t border-rose-200/80" />
           </div>
           <div className="relative flex justify-center text-xs">
-            <span className="bg-white/95/95 px-4 text-stone-500">Or continue with email</span>
+            <span className="bg-white/95 px-4 text-stone-500">Or continue with email</span>
           </div>
         </div>
 
@@ -136,7 +136,7 @@ export function LoginForm() {
             {...register('email')}
             error={errors.email?.message}
             disabled={isSubmitting}
-            className="rounded-xl border-rose-200/80/60 focus:ring-1 focus:ring-rose-800/30 focus:border-rose-800/40"
+            className="rounded-xl border-rose-200/80 focus:ring-1 focus:ring-rose-800/30 focus:border-rose-800/40"
           />
 
           <div className="relative">
@@ -145,7 +145,7 @@ export function LoginForm() {
               type={showPassword ? 'text' : 'password'}
               autoComplete="current-password"
               placeholder="••••••••"
-              className="pr-10 rounded-xl border-rose-200/80/60 focus:ring-1 focus:ring-rose-800/30 focus:border-rose-800/40"
+              className="pr-10 rounded-xl border-rose-200/80 focus:ring-1 focus:ring-rose-800/30 focus:border-rose-800/40"
               {...register('password')}
               error={errors.password?.message}
               disabled={isSubmitting}

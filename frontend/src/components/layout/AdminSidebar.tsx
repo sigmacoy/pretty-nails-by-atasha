@@ -28,8 +28,8 @@ export function AdminSidebar({ isOpen, onClose }: { isOpen?: boolean; onClose?: 
   };
 
   return (
-    <aside className="fixed inset-y-0 left-0 z-40 w-60 bg-stone-50[#0F0F10] border-r border-stone-200/80/80 flex flex-col">
-      <div className="flex h-16 items-center px-5 border-b border-stone-200/80/80">
+    <aside className="fixed inset-y-0 left-0 z-40 w-60 bg-stone-50[#0F0F10] border-r border-stone-200/80 flex flex-col">
+      <div className="flex h-16 items-center px-5 border-b border-stone-200/80">
         <Link href="/admin" className="flex items-center gap-2.5 group" onClick={onClose}>
           <StudioMark size="sm" />
           <div className="flex flex-col">
@@ -57,7 +57,7 @@ export function AdminSidebar({ isOpen, onClose }: { isOpen?: boolean; onClose?: 
               className={cn(
                 'flex items-center gap-3 rounded-lg px-3 h-9 text-xs font-medium transition-colors',
                 isActive
-                  ? 'bg-stone-200/70/80 text-stone-900 shadow-sm'
+                  ? 'bg-stone-200/70 text-stone-900 shadow-sm'
                   : 'text-stone-600 hover:bg-stone-100:bg-stone-800/50 hover:text-stone-900:text-stone-200'
               )}
               aria-current={isActive ? 'page' : undefined}

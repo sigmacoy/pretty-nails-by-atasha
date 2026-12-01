@@ -180,7 +180,7 @@ export function ReportsView({
   return (
     <div className="space-y-8 bg-[#FFF0F3][#160D12] text-foreground min-h-screen p-6 sm:p-8 lg:p-10 transition-colors selection:bg-rose-200 selection:text-rose-950">
       {/* Header and Controls */}
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 pb-6 border-b border-rose-200/80/60">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 pb-6 border-b border-rose-200/80">
         <div>
 
           <h1 className="text-3xl sm:text-4xl font-serif tracking-tight text-stone-900">
@@ -197,7 +197,7 @@ export function ReportsView({
             <div
               role="tablist"
               aria-label="Report period selection"
-              className="inline-flex items-center p-1.5 rounded-full bg-white/90/90 border border-rose-200/80/60 shadow-sm"
+              className="inline-flex items-center p-1.5 rounded-full bg-white/90 border border-rose-200/80 shadow-sm"
             >
               {PERIOD_OPTIONS.map((opt) => {
                 const isActive = period === opt.value;
@@ -221,7 +221,7 @@ export function ReportsView({
               })}
             </div>
           ) : (
-            <Badge variant="secondary" className="px-4 py-1.5 rounded-full font-mono text-xs border border-rose-200/80/60">
+            <Badge variant="secondary" className="px-4 py-1.5 rounded-full font-mono text-xs border border-rose-200/80">
               <Calendar className="w-3.5 h-3.5 mr-1.5 text-rose-700" strokeWidth={1.5} />
               {activePeriodMeta.label}
             </Badge>
@@ -236,7 +236,7 @@ export function ReportsView({
                 onClick={handleRefresh}
                 disabled={isLoading || isRefreshing}
                 aria-label="Refresh report data"
-                className="h-12 w-12 rounded-full border-rose-200/80/60 p-0 text-stone-700 hover:bg-rose-50:bg-rose-950/50"
+                className="h-12 w-12 rounded-full border-rose-200/80 p-0 text-stone-700 hover:bg-rose-50:bg-rose-950/50"
               >
                 <RefreshCw
                   className={`w-4 h-4 ${isRefreshing || isLoading ? 'animate-spin' : ''}`}
@@ -250,7 +250,7 @@ export function ReportsView({
               size="sm"
               onClick={handleExportCsv}
               disabled={isLoading || !reports}
-              className="h-12 px-6 rounded-full border border-rose-300/80/80 text-rose-950 hover:bg-rose-50:bg-rose-950/50 text-xs font-medium gap-2 shadow-2xs"
+              className="h-12 px-6 rounded-full border border-rose-300/80 text-rose-950 hover:bg-rose-50:bg-rose-950/50 text-xs font-medium gap-2 shadow-2xs"
             >
               <Download className="w-4 h-4 text-rose-800" strokeWidth={1.5} />
               <span>Export CSV</span>
@@ -262,7 +262,7 @@ export function ReportsView({
       {/* KPI Summary Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {/* Card 1: Period Earnings */}
-        <Card className="rounded-2xl border border-rose-200/80/60 bg-white/80[#1A0E15]/90 backdrop-blur-sm p-6 shadow-sm">
+        <Card className="rounded-2xl border border-rose-200/80 bg-white/80[#1A0E15]/90 backdrop-blur-sm p-6 shadow-sm">
           <div className="flex items-start justify-between">
             <div className="space-y-1">
               <p className="text-xs uppercase tracking-wider text-rose-800 font-semibold">
@@ -276,7 +276,7 @@ export function ReportsView({
                 </p>
               )}
             </div>
-            <div className="w-10 h-10 rounded-full bg-rose-50/40 border border-rose-200/60/60 flex items-center justify-center text-rose-800 shrink-0">
+            <div className="w-10 h-10 rounded-full bg-rose-50/40 border border-rose-200/60 flex items-center justify-center text-rose-800 shrink-0">
               <DollarSign className="w-5 h-5" strokeWidth={1.5} />
             </div>
           </div>
@@ -286,7 +286,7 @@ export function ReportsView({
         </Card>
 
         {/* Card 2: Completed Appointments */}
-        <Card className="rounded-2xl border border-rose-200/80/60 bg-white/80[#1A0E15]/90 backdrop-blur-sm p-6 shadow-sm">
+        <Card className="rounded-2xl border border-rose-200/80 bg-white/80[#1A0E15]/90 backdrop-blur-sm p-6 shadow-sm">
           <div className="flex items-start justify-between">
             <div className="space-y-1">
               <p className="text-xs uppercase tracking-wider text-rose-800 font-semibold">
@@ -300,7 +300,7 @@ export function ReportsView({
                 </p>
               )}
             </div>
-            <div className="w-10 h-10 rounded-full bg-rose-50/40 border border-rose-200/60/60 flex items-center justify-center text-rose-800 shrink-0">
+            <div className="w-10 h-10 rounded-full bg-rose-50/40 border border-rose-200/60 flex items-center justify-center text-rose-800 shrink-0">
               <Users className="w-5 h-5" strokeWidth={1.5} />
             </div>
           </div>
@@ -310,7 +310,7 @@ export function ReportsView({
         </Card>
 
         {/* Card 3: Top Discipline */}
-        <Card className="rounded-2xl border border-rose-200/80/60 bg-white/80[#1A0E15]/90 backdrop-blur-sm p-6 shadow-sm">
+        <Card className="rounded-2xl border border-rose-200/80 bg-white/80[#1A0E15]/90 backdrop-blur-sm p-6 shadow-sm">
           <div className="flex items-start justify-between">
             <div className="space-y-1 min-w-0 pr-2">
               <p className="text-xs uppercase tracking-wider text-rose-800 font-semibold">
@@ -324,7 +324,7 @@ export function ReportsView({
                 </p>
               )}
             </div>
-            <div className="w-10 h-10 rounded-full bg-rose-50/40 border border-rose-200/60/60 flex items-center justify-center text-rose-800 shrink-0">
+            <div className="w-10 h-10 rounded-full bg-rose-50/40 border border-rose-200/60 flex items-center justify-center text-rose-800 shrink-0">
               <TrendingUp className="w-5 h-5" strokeWidth={1.5} />
             </div>
           </div>
@@ -340,7 +340,7 @@ export function ReportsView({
         </Card>
 
         {/* Card 4: Loyalty Program Activity */}
-        <Card className="rounded-2xl border border-rose-200/80/60 bg-white/80[#1A0E15]/90 backdrop-blur-sm p-6 shadow-sm">
+        <Card className="rounded-2xl border border-rose-200/80 bg-white/80[#1A0E15]/90 backdrop-blur-sm p-6 shadow-sm">
           <div className="flex items-start justify-between">
             <div className="space-y-1">
               <p className="text-xs uppercase tracking-wider text-rose-800 font-semibold">
@@ -354,7 +354,7 @@ export function ReportsView({
                 </p>
               )}
             </div>
-            <div className="w-10 h-10 rounded-full bg-rose-50/40 border border-rose-200/60/60 flex items-center justify-center text-rose-800 shrink-0">
+            <div className="w-10 h-10 rounded-full bg-rose-50/40 border border-rose-200/60 flex items-center justify-center text-rose-800 shrink-0">
               <Award className="w-5 h-5" strokeWidth={1.5} />
             </div>
           </div>
@@ -371,7 +371,7 @@ export function ReportsView({
       </div>
 
       {/* Main Revenue Chart: Muted Rose/Burgundy Fills and Rose Hairline Axes */}
-      <Card className="rounded-2xl border border-rose-200/80/60 bg-white/80[#1A0E15]/90 backdrop-blur-sm shadow-sm">
+      <Card className="rounded-2xl border border-rose-200/80 bg-white/80[#1A0E15]/90 backdrop-blur-sm shadow-sm">
         <CardHeader className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-4">
           <div>
             <CardTitle className="font-serif text-xl text-stone-900">
@@ -386,7 +386,7 @@ export function ReportsView({
           <div
             role="group"
             aria-label="Chart metric toggle"
-            className="inline-flex items-center p-1.5 rounded-full bg-rose-50/70/60 border border-rose-200/80/60 self-start sm:self-auto"
+            className="inline-flex items-center p-1.5 rounded-full bg-rose-50/70 border border-rose-200/80 self-start sm:self-auto"
           >
             <button
               type="button"
@@ -421,7 +421,7 @@ export function ReportsView({
               <Skeleton variant="rectangular" className="h-full w-full rounded-xl" />
             </div>
           ) : !reports || chartData.length === 0 ? (
-            <div className="h-72 flex flex-col items-center justify-center text-center p-6 rounded-2xl border border-rose-200/80/60 bg-white/80/80">
+            <div className="h-72 flex flex-col items-center justify-center text-center p-6 rounded-2xl border border-rose-200/80 bg-white/80">
               <h4 className="text-base font-serif font-normal text-stone-900 mb-1">
                 No booking records recorded
               </h4>
@@ -472,7 +472,7 @@ export function ReportsView({
                       if (!active || !payload || !payload.length) return null;
                       const data = payload[0].payload as typeof chartData[0];
                       return (
-                        <div className="rounded-2xl border border-rose-200/90/90 bg-white/95[#1A0E15]/95 backdrop-blur-sm p-4 shadow-lg text-xs space-y-2 min-w-[200px]">
+                        <div className="rounded-2xl border border-rose-200/90 bg-white/95[#1A0E15]/95 backdrop-blur-sm p-4 shadow-lg text-xs space-y-2 min-w-[200px]">
                           <p className="font-serif font-medium text-stone-900 truncate text-sm">
                             {data.name}
                           </p>
@@ -488,7 +488,7 @@ export function ReportsView({
                               {formatPrice(data.revenue)}
                             </span>
                           </div>
-                          <div className="flex items-center justify-between gap-4 text-stone-600 border-t border-rose-200/60/60 pt-2">
+                          <div className="flex items-center justify-between gap-4 text-stone-600 border-t border-rose-200/60 pt-2">
                             <span>Volume share</span>
                             <span className="font-mono text-rose-900 font-semibold tabular-nums">
                               {data.share}%
@@ -515,7 +515,7 @@ export function ReportsView({
 
           {/* Chart Sub-legend */}
           {reports && chartData.length > 0 && (
-            <div className="flex flex-wrap items-center justify-between border-t border-rose-200/60/60 pt-4 mt-2 text-xs text-stone-500">
+            <div className="flex flex-wrap items-center justify-between border-t border-rose-200/60 pt-4 mt-2 text-xs text-stone-500">
               <div className="flex items-center gap-5">
                 <div className="flex items-center gap-1.5">
                   <span className="w-2.5 h-2.5 rounded-full bg-rose-900 inline-block" />
@@ -535,7 +535,7 @@ export function ReportsView({
       </Card>
 
       {/* Tabular Section 1: Revenue & Attendance Summary Table */}
-      <Card className="rounded-2xl border border-rose-200/80/60 overflow-hidden bg-white/80[#1A0E15]/90 backdrop-blur-sm shadow-sm">
+      <Card className="rounded-2xl border border-rose-200/80 overflow-hidden bg-white/80[#1A0E15]/90 backdrop-blur-sm shadow-sm">
         <CardHeader className="p-6 pb-4">
           <CardTitle className="font-serif text-xl text-stone-900">
             Revenue & Attendance Summary Table
@@ -548,14 +548,14 @@ export function ReportsView({
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead>
-                <tr className="border-y border-rose-200/80/60 bg-rose-50/70[#20111A]/90 text-[11px] font-semibold uppercase tracking-[0.18em] text-rose-800">
+                <tr className="border-y border-rose-200/80 bg-rose-50/70[#20111A]/90 text-[11px] font-semibold uppercase tracking-[0.18em] text-rose-800">
                   <th className="py-3 px-5">Period Metric</th>
                   <th className="py-3 px-5 text-right">Total Volume</th>
                   <th className="py-3 px-5 text-right">Value PHP</th>
                   <th className="py-3 px-5 text-right">Share of Revenue</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-rose-200/60/60">
+              <tbody className="divide-y divide-rose-200/60">
                 <tr className="hover:bg-rose-50/40:bg-rose-950/20 transition-colors">
                   <td className="py-3.5 px-5 font-medium text-stone-900">
                     Gross Treatment Bookings
@@ -621,7 +621,7 @@ export function ReportsView({
       {/* Two-Column Breakdown Row: Top Treatments Attendance Table & Loyalty Health Table */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
         {/* Tabular Section 2: Top Treatments Attendance Table */}
-        <Card className="rounded-2xl border border-rose-200/80/60 overflow-hidden bg-white/80[#1A0E15]/90 backdrop-blur-sm shadow-sm">
+        <Card className="rounded-2xl border border-rose-200/80 overflow-hidden bg-white/80[#1A0E15]/90 backdrop-blur-sm shadow-sm">
           <CardHeader className="p-6 pb-4">
             <div className="flex items-center justify-between">
               <div>
@@ -632,7 +632,7 @@ export function ReportsView({
                   Ranked treatment frequency and appointment contribution
                 </CardDescription>
               </div>
-              <Badge variant="outline" className="font-mono text-xs tabular-nums rounded-full px-3 py-1 border-rose-200/80/60">
+              <Badge variant="outline" className="font-mono text-xs tabular-nums rounded-full px-3 py-1 border-rose-200/80">
                 {reports?.topServices.length || 0} treatments
               </Badge>
             </div>
@@ -657,7 +657,7 @@ export function ReportsView({
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs sm:text-sm">
                   <thead>
-                    <tr className="border-y border-rose-200/80/60 bg-rose-50/70[#20111A]/90 text-[11px] font-semibold uppercase tracking-[0.18em] text-rose-800">
+                    <tr className="border-y border-rose-200/80 bg-rose-50/70[#20111A]/90 text-[11px] font-semibold uppercase tracking-[0.18em] text-rose-800">
                       <th className="py-3 px-4">Rank</th>
                       <th className="py-3 px-4">Treatment Name</th>
                       <th className="py-3 px-4 text-right">Appointment Count</th>
@@ -665,7 +665,7 @@ export function ReportsView({
                       <th className="py-3 px-4 text-right">Volume Share</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-rose-200/60/60">
+                  <tbody className="divide-y divide-rose-200/60">
                     {reports.topServices.map((service, index) => {
                       const share =
                         reports.bookingsCount > 0
@@ -708,7 +708,7 @@ export function ReportsView({
         </Card>
 
         {/* Tabular Section 3: Loyalty Circulation & Redemption Health Table */}
-        <Card className="rounded-2xl border border-rose-200/80/60 overflow-hidden bg-white/80[#1A0E15]/90 backdrop-blur-sm shadow-sm">
+        <Card className="rounded-2xl border border-rose-200/80 overflow-hidden bg-white/80[#1A0E15]/90 backdrop-blur-sm shadow-sm">
           <CardHeader className="p-6 pb-4">
             <CardTitle className="font-serif text-xl text-stone-900">
               Loyalty Circulation & Redemption Health Table
@@ -721,14 +721,14 @@ export function ReportsView({
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs sm:text-sm">
                 <thead>
-                  <tr className="border-y border-rose-200/80/60 bg-rose-50/70[#20111A]/90 text-[11px] font-semibold uppercase tracking-[0.18em] text-rose-800">
+                  <tr className="border-y border-rose-200/80 bg-rose-50/70[#20111A]/90 text-[11px] font-semibold uppercase tracking-[0.18em] text-rose-800">
                     <th className="py-3 px-4">Program Metric</th>
                     <th className="py-3 px-4 text-right">Volume</th>
                     <th className="py-3 px-4 text-right">Rate</th>
                     <th className="py-3 px-4 text-right">Benchmark Status</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-rose-200/60/60">
+                <tbody className="divide-y divide-rose-200/60">
                   <tr className="hover:bg-rose-50/40:bg-rose-950/20 transition-colors">
                     <td className="py-3.5 px-4 font-medium text-stone-900">
                       Total Stamps Issued
@@ -793,7 +793,7 @@ export function ReportsView({
       </div>
 
         {/* Gallery Views Section */}
-      <Card className="rounded-2xl border border-rose-200/80/60 overflow-hidden bg-white/80[#1A0E15]/90 backdrop-blur-sm shadow-sm">
+      <Card className="rounded-2xl border border-rose-200/80 overflow-hidden bg-white/80[#1A0E15]/90 backdrop-blur-sm shadow-sm">
         <CardHeader className="p-6 pb-4">
           <div className="flex items-center justify-between">
             <div>
@@ -804,7 +804,7 @@ export function ReportsView({
                 View counts for studio portfolio designs across all time
               </CardDescription>
             </div>
-            <Badge variant="outline" className="font-mono text-xs tabular-nums rounded-full px-3 py-1 border-rose-200/80/60">
+            <Badge variant="outline" className="font-mono text-xs tabular-nums rounded-full px-3 py-1 border-rose-200/80">
               {galleryViews.length} designs
             </Badge>
           </div>
@@ -830,7 +830,7 @@ export function ReportsView({
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs sm:text-sm">
                 <thead>
-                  <tr className="border-y border-rose-200/80/60 bg-rose-50/70[#20111A]/90 text-[11px] font-semibold uppercase tracking-[0.18em] text-rose-800">
+                  <tr className="border-y border-rose-200/80 bg-rose-50/70[#20111A]/90 text-[11px] font-semibold uppercase tracking-[0.18em] text-rose-800">
                     <th className="py-3 px-4">Rank</th>
                     <th className="py-3 px-4">Design Title</th>
                     <th className="py-3 px-4 text-right">Views</th>
@@ -838,7 +838,7 @@ export function ReportsView({
                     <th className="py-3 px-4">Status</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-rose-200/60/60">
+                <tbody className="divide-y divide-rose-200/60">
                   {galleryViews.slice(0, 10).map((gallery, index) => {
                     const share = totalGalleryViews > 0 ? ((gallery.views / totalGalleryViews) * 100).toFixed(1) : '0.0';
                     const isTopRank = index === 0;
@@ -862,8 +862,8 @@ export function ReportsView({
                         <td className="py-3.5 px-4">
                           <span className={`inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-mono font-medium ${
                             isTopRank
-                              ? 'bg-rose-100 text-rose-800/40 border border-rose-200/80/60'
-                              : 'bg-stone-100 text-stone-800/40 border border-stone-200/80/60'
+                              ? 'bg-rose-100 text-rose-800/40 border border-rose-200/80'
+                              : 'bg-stone-100 text-stone-800/40 border border-stone-200/80'
                           }`}>
                             {isTopRank ? 'Top Viewed' : 'Active'}
                           </span>
@@ -874,7 +874,7 @@ export function ReportsView({
                 </tbody>
               </table>
               {galleryViews.length > 10 && (
-                <div className="p-4 border-t border-rose-200/60/60 text-center">
+                <div className="p-4 border-t border-rose-200/60 text-center">
                   <p className="text-xs text-stone-500">
                     Showing top 10 of {galleryViews.length} designs
                   </p>
@@ -886,11 +886,11 @@ export function ReportsView({
       </Card>
 
       {/* Total Gallery Views Summary */}
-      <Card className="rounded-2xl border border-rose-200/80/60 bg-white/80[#1A0E15]/90 backdrop-blur-sm shadow-sm">
+      <Card className="rounded-2xl border border-rose-200/80 bg-white/80[#1A0E15]/90 backdrop-blur-sm shadow-sm">
         <CardContent className="p-6">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <div className="h-10 w-10 rounded-full bg-rose-50/40 border border-rose-200/70/60 flex items-center justify-center text-rose-800 shrink-0">
+              <div className="h-10 w-10 rounded-full bg-rose-50/40 border border-rose-200/70 flex items-center justify-center text-rose-800 shrink-0">
                 <Eye className="h-5 w-5" strokeWidth={1.5} />
               </div>
               <div>

@@ -52,13 +52,13 @@ interface BookingDetailsDrawerProps {
 function getRestrainedStatusBadge(status: BookingStatus) {
   switch (status) {
     case 'CONFIRMED':
-      return 'bg-emerald-50 text-emerald-800 border-emerald-200/40/60';
+      return 'bg-emerald-50 text-emerald-800 border-emerald-200/40';
     case 'PENDING':
-      return 'bg-amber-50 text-amber-800 border-amber-200/40/60';
+      return 'bg-amber-50 text-amber-800 border-amber-200/40';
     case 'COMPLETED':
       return 'bg-stone-100 text-stone-700 border-stone-200/60';
     case 'CANCELLED':
-      return 'bg-rose-50 text-rose-800 border-rose-200/40/60';
+      return 'bg-rose-50 text-rose-800 border-rose-200/40';
     case 'NO_SHOW':
       return 'bg-stone-100 text-stone-600 border-stone-200';
     default:
@@ -245,14 +245,14 @@ export function BookingDetailsDrawer({
         className={cn(
           'fixed inset-y-0 right-0 z-50 w-full max-w-xl bg-[#FFF5F7][#160D12] shadow-2xl flex flex-col',
           'transform transition-transform duration-200 ease-out',
-          'border-l border-rose-200/80/60'
+          'border-l border-rose-200/80'
         )}
         role="dialog"
         aria-modal="true"
         aria-labelledby="drawer-title"
       >
         {/* Drawer Header */}
-        <div className="flex items-center justify-between px-6 py-5 border-b border-rose-200/80/60 bg-white/90[#1A0E15]/90 backdrop-blur-sm">
+        <div className="flex items-center justify-between px-6 py-5 border-b border-rose-200/80 bg-white/90[#1A0E15]/90 backdrop-blur-sm">
           <div className="flex items-center gap-3">
             <div>
               <span className="text-[10px] uppercase tracking-[0.2em] text-rose-800 font-semibold block mb-1">
@@ -262,7 +262,7 @@ export function BookingDetailsDrawer({
                 <h2 id="drawer-title" className="text-lg font-serif font-medium text-stone-900">
                   Appointment Details
                 </h2>
-                <span className="text-xs font-mono tabular-nums px-2.5 py-0.5 rounded-full bg-rose-50/40 text-rose-900 border border-rose-200/70/60 font-semibold">
+                <span className="text-xs font-mono tabular-nums px-2.5 py-0.5 rounded-full bg-rose-50/40 text-rose-900 border border-rose-200/70 font-semibold">
                   #{booking.id.slice(-8)}
                 </span>
               </div>
@@ -293,10 +293,10 @@ export function BookingDetailsDrawer({
         {/* Drawer Scrollable Body */}
         <div className="flex-1 overflow-y-auto px-6 py-5 space-y-4">
           {/* Section 1: Customer Profile */}
-          <div className="p-5 rounded-2xl border border-rose-200/80/60 bg-white/90[#1A0E15]/90 backdrop-blur-sm space-y-3.5 shadow-xs">
-            <div className="flex items-center justify-between border-b border-rose-200/60/50 pb-3">
+          <div className="p-5 rounded-2xl border border-rose-200/80 bg-white/90[#1A0E15]/90 backdrop-blur-sm space-y-3.5 shadow-xs">
+            <div className="flex items-center justify-between border-b border-rose-200/60 pb-3">
               <div className="flex items-center gap-3">
-                <div className="h-10 w-10 rounded-full bg-rose-50/40 text-rose-800 border border-rose-200/70/60 flex items-center justify-center font-medium text-sm">
+                <div className="h-10 w-10 rounded-full bg-rose-50/40 text-rose-800 border border-rose-200/70 flex items-center justify-center font-medium text-sm">
                   {getInitials(customerName)}
                 </div>
                 <div>
@@ -349,11 +349,11 @@ export function BookingDetailsDrawer({
             </div>
 
             {customerNotes && (
-              <div className="mt-2 pt-2 border-t border-rose-200/50/40 text-xs">
+              <div className="mt-2 pt-2 border-t border-rose-200/50 text-xs">
                 <p className="font-medium text-stone-900 flex items-center gap-1.5 mb-1">
                   <FileText className="h-3.5 w-3.5 text-rose-800 stroke-[1.5]" /> Client treatment notes:
                 </p>
-                <p className="text-stone-600 bg-rose-50/50/20 p-3 rounded-xl border border-rose-200/60/40 whitespace-pre-line italic">
+                <p className="text-stone-600 bg-rose-50/50 p-3 rounded-xl border border-rose-200/60 whitespace-pre-line italic">
                   "{customerNotes}"
                 </p>
               </div>
@@ -361,18 +361,18 @@ export function BookingDetailsDrawer({
           </div>
 
           {/* Section 2: Appointment Schedule */}
-          <div className="p-5 rounded-2xl border border-rose-200/80/60 bg-white/90[#1A0E15]/90 backdrop-blur-sm space-y-3.5 shadow-xs">
+          <div className="p-5 rounded-2xl border border-rose-200/80 bg-white/90[#1A0E15]/90 backdrop-blur-sm space-y-3.5 shadow-xs">
             <h4 className="text-[11px] font-serif font-semibold uppercase tracking-[0.18em] text-rose-800 flex items-center gap-1.5">
               <Calendar className="h-4 w-4 stroke-[1.5]" /> Appointment schedule
             </h4>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-              <div className="bg-rose-50/40/20 p-3.5 rounded-xl border border-rose-200/60/40">
+              <div className="bg-rose-50/40 p-3.5 rounded-xl border border-rose-200/60">
                 <span className="text-[11px] text-stone-500 block mb-0.5">Date</span>
                 <span className="font-medium text-stone-900 tabular-nums">
                   {formatDate(booking.appointmentDate)}
                 </span>
               </div>
-              <div className="bg-rose-50/40/20 p-3.5 rounded-xl border border-rose-200/60/40">
+              <div className="bg-rose-50/40 p-3.5 rounded-xl border border-rose-200/60">
                 <span className="text-[11px] text-stone-500 block mb-0.5">Private 1-on-1 slot</span>
                 <span className="font-medium text-stone-900 flex items-center gap-1.5 tabular-nums font-mono">
                   <Clock className="h-3.5 w-3.5 text-rose-800 stroke-[1.5]" />
@@ -380,21 +380,21 @@ export function BookingDetailsDrawer({
                 </span>
               </div>
             </div>
-            <div className="pt-2 border-t border-rose-200/50/40 flex items-center gap-2 text-xs text-stone-500">
+            <div className="pt-2 border-t border-rose-200/50 flex items-center gap-2 text-xs text-stone-500">
               <ShieldCheck className="h-3.5 w-3.5 text-rose-800 stroke-[1.5]" />
               <span>Hospital-grade autoclave turnaround window reserved prior to treatment.</span>
             </div>
           </div>
 
           {/* Section 3: Services & Price Breakdown */}
-          <div className="p-5 rounded-2xl border border-rose-200/80/60 bg-white/90[#1A0E15]/90 backdrop-blur-sm space-y-3.5 shadow-xs">
+          <div className="p-5 rounded-2xl border border-rose-200/80 bg-white/90[#1A0E15]/90 backdrop-blur-sm space-y-3.5 shadow-xs">
             <div className="flex items-center justify-between">
               <h4 className="text-[11px] font-serif font-semibold uppercase tracking-[0.18em] text-rose-800 flex items-center gap-1.5">
                 <Tag className="h-4 w-4 stroke-[1.5]" /> Selected services ({booking.services?.length || 0})
               </h4>
             </div>
 
-            <div className="divide-y divide-rose-200/60/50">
+            <div className="divide-y divide-rose-200/60">
               {booking.services && booking.services.length > 0 ? (
                 booking.services.map((svc, index) => (
                   <div key={svc.id || index} className="py-3 flex items-start justify-between gap-3 text-xs">
@@ -406,7 +406,7 @@ export function BookingDetailsDrawer({
                         {svc.service?.category && (
                           <Badge
                             variant="outline"
-                            className="text-[10px] px-2 py-0.2 rounded-full font-normal text-rose-800 border-rose-200/80/60"
+                            className="text-[10px] px-2 py-0.2 rounded-full font-normal text-rose-800 border-rose-200/80"
                           >
                             {svc.service.category}
                           </Badge>
@@ -429,7 +429,7 @@ export function BookingDetailsDrawer({
             </div>
 
             {/* Price Summary Breakdown */}
-            <div className="pt-3 border-t border-rose-200/70/60 space-y-1.5 text-xs">
+            <div className="pt-3 border-t border-rose-200/70 space-y-1.5 text-xs">
               <div className="flex justify-between text-stone-600 font-sans">
                 <span>Services subtotal:</span>
                 <span className="tabular-nums font-mono">{formatPrice(booking.totalPrice)}</span>
@@ -442,7 +442,7 @@ export function BookingDetailsDrawer({
                 <span>Remaining counter balance:</span>
                 <span className="font-mono font-medium text-stone-900 tabular-nums">{formatPrice(remainingBalance)}</span>
               </div>
-              <div className="flex justify-between font-semibold text-sm pt-2 border-t border-rose-200/60/50 text-stone-900 font-serif">
+              <div className="flex justify-between font-semibold text-sm pt-2 border-t border-rose-200/60 text-stone-900 font-serif">
                 <span>Total amount:</span>
                 <span className="tabular-nums font-mono font-semibold">{formatPrice(booking.totalPrice)}</span>
               </div>
@@ -450,32 +450,32 @@ export function BookingDetailsDrawer({
           </div>
 
           {/* Section 4: Payment & Downpayment Verification */}
-          <div className="p-5 rounded-2xl border border-rose-200/80/60 bg-white/90[#1A0E15]/90 backdrop-blur-sm space-y-3.5 shadow-xs">
+          <div className="p-5 rounded-2xl border border-rose-200/80 bg-white/90[#1A0E15]/90 backdrop-blur-sm space-y-3.5 shadow-xs">
             <h4 className="text-[11px] font-serif font-semibold uppercase tracking-[0.18em] text-rose-800 flex items-center gap-1.5">
               <CreditCard className="h-4 w-4 stroke-[1.5]" /> Deposit and payment verification
             </h4>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-              <div className="bg-rose-50/40/20 p-3.5 rounded-xl border border-rose-200/60/40 space-y-1">
+              <div className="bg-rose-50/40 p-3.5 rounded-xl border border-rose-200/60 space-y-1">
                 <span className="text-[11px] text-stone-500 block">Payment method</span>
                 <div className="flex items-center gap-1.5">
-                  <Badge variant="outline" className="font-medium uppercase text-[11px] rounded-full px-2.5 py-0.5 border-rose-200/80/60">
+                  <Badge variant="outline" className="font-medium uppercase text-[11px] rounded-full px-2.5 py-0.5 border-rose-200/80">
                     {String(paymentMethod)}
                   </Badge>
                 </div>
               </div>
 
-              <div className="bg-rose-50/40/20 p-3.5 rounded-xl border border-rose-200/60/40 space-y-1">
+              <div className="bg-rose-50/40 p-3.5 rounded-xl border border-rose-200/60 space-y-1">
                 <span className="text-[11px] text-stone-500 block">Deposit status</span>
                 <Badge
                   variant="outline"
                   className={cn(
                     'text-[11px] font-medium rounded-full py-0.5 px-2.5 border tabular-nums',
                     paymentStatus === 'PAID'
-                      ? 'bg-emerald-50 text-emerald-800 border-emerald-200/40/60'
+                      ? 'bg-emerald-50 text-emerald-800 border-emerald-200/40'
                       : paymentStatus === 'PENDING_VERIFICATION'
-                      ? 'bg-amber-50 text-amber-800 border-amber-200/40/60'
-                      : 'bg-rose-50 text-rose-800 border-rose-200/40/60'
+                      ? 'bg-amber-50 text-amber-800 border-amber-200/40'
+                      : 'bg-rose-50 text-rose-800 border-rose-200/40'
                   )}
                 >
                   {paymentStatus === 'PAID' && <CheckCircle2 className="h-3 w-3 mr-1 inline stroke-[1.5]" />}
@@ -487,7 +487,7 @@ export function BookingDetailsDrawer({
             </div>
 
             {/* Reference Number */}
-            <div className="bg-rose-50/50/30 p-3.5 rounded-xl border border-rose-200/70/50">
+            <div className="bg-rose-50/50 p-3.5 rounded-xl border border-rose-200/70">
               <span className="text-[11px] text-stone-500 block mb-1">
                 GCash / Maya deposit reference number
               </span>
@@ -502,7 +502,7 @@ export function BookingDetailsDrawer({
                         variant="outline"
                         size="sm"
                         onClick={() => window.open(payment.proofImageUrl, '_blank')}
-                        className="h-8 px-3 gap-1 text-xs rounded-full border-rose-300/80/80 text-rose-900"
+                        className="h-8 px-3 gap-1 text-xs rounded-full border-rose-300/80 text-rose-900"
                       >
                         <ExternalLink className="h-3.5 w-3.5 stroke-[1.5]" />
                         <span>View Proof</span>
@@ -512,7 +512,7 @@ export function BookingDetailsDrawer({
                       variant="outline"
                       size="sm"
                       onClick={handleCopyRef}
-                      className="h-8 px-3 gap-1 text-xs rounded-full border-rose-300/80/80 text-rose-900"
+                      className="h-8 px-3 gap-1 text-xs rounded-full border-rose-300/80 text-rose-900"
                     >
                       {copiedRef ? (
                         <>
@@ -535,7 +535,7 @@ export function BookingDetailsDrawer({
               )}
             </div>
 
-            <div className="rounded-xl border border-rose-200/60/50 bg-rose-50/30/20 p-3 text-xs text-stone-600 space-y-1">
+            <div className="rounded-xl border border-rose-200/60 bg-rose-50/30 p-3 text-xs text-stone-600 space-y-1">
               <p className="font-medium text-stone-900">Manual Verification Policy:</p>
               <p className="text-[11px] text-stone-500 leading-relaxed">
                 All appointment deposits require manual staff verification against GCash or Maya merchant logs. Instant confirmation is disabled.
@@ -551,7 +551,7 @@ export function BookingDetailsDrawer({
           </div>
 
           {/* Section 5: Inspiration Photo Preview */}
-          <div className="p-5 rounded-2xl border border-rose-200/80/60 bg-white/90[#1A0E15]/90 backdrop-blur-sm space-y-3.5 shadow-xs">
+          <div className="p-5 rounded-2xl border border-rose-200/80 bg-white/90[#1A0E15]/90 backdrop-blur-sm space-y-3.5 shadow-xs">
             <h4 className="text-[11px] font-serif font-semibold uppercase tracking-[0.18em] text-rose-800 flex items-center gap-1.5">
               <Tag className="h-4 w-4 stroke-[1.5]" /> Client inspiration reference
             </h4>
@@ -559,7 +559,7 @@ export function BookingDetailsDrawer({
             {inspirationUrl ? (
               <div className="space-y-2">
                 <div
-                  className="group relative aspect-video w-full rounded-xl overflow-hidden border border-rose-200/80/60 bg-stone-100 cursor-pointer"
+                  className="group relative aspect-video w-full rounded-xl overflow-hidden border border-rose-200/80 bg-stone-100 cursor-pointer"
                   onClick={() => setIsPhotoModalOpen(true)}
                 >
                   <img
@@ -584,7 +584,7 @@ export function BookingDetailsDrawer({
                 </div>
               </div>
             ) : (
-              <div className="p-6 rounded-xl border border-rose-200/80/60 bg-white/40/40 text-center">
+              <div className="p-6 rounded-xl border border-rose-200/80 bg-white/40 text-center">
                 <p className="font-serif text-sm font-medium text-stone-900">
                   No inspiration reference
                 </p>
@@ -597,7 +597,7 @@ export function BookingDetailsDrawer({
         </div>
 
         {/* Drawer Sticky Footer with Status Transition Actions */}
-        <div className="p-5 border-t border-rose-200/80/60 bg-white/95[#1A0E15]/95 backdrop-blur-sm space-y-3">
+        <div className="p-5 border-t border-rose-200/80 bg-white/95[#1A0E15]/95 backdrop-blur-sm space-y-3">
           <div className="flex items-center justify-between text-xs text-stone-500">
             <span>Actions for {getSentenceStatusLabel(booking.status).toLowerCase()} reservation</span>
             <span className="font-mono tabular-nums">Record #{booking.id.slice(-6)}</span>
@@ -619,7 +619,7 @@ export function BookingDetailsDrawer({
                   variant="outline"
                   onClick={() => openReasonModal('CANCELLED')}
                   disabled={isUpdating}
-                  className="h-12 px-5 rounded-full gap-1.5 text-xs text-rose-800 hover:bg-rose-100/60:bg-rose-950/40 border-rose-300/80/80"
+                  className="h-12 px-5 rounded-full gap-1.5 text-xs text-rose-800 hover:bg-rose-100/60:bg-rose-950/40 border-rose-300/80"
                 >
                   <XCircle className="h-4 w-4 stroke-[1.5]" />
                   Cancel
@@ -642,7 +642,7 @@ export function BookingDetailsDrawer({
                   variant="outline"
                   onClick={() => openReasonModal('NO_SHOW')}
                   disabled={isUpdating}
-                  className="h-12 px-5 rounded-full gap-1.5 text-xs border-rose-300/80/80 text-stone-700 hover:bg-rose-100/60:bg-rose-950/40"
+                  className="h-12 px-5 rounded-full gap-1.5 text-xs border-rose-300/80 text-stone-700 hover:bg-rose-100/60:bg-rose-950/40"
                 >
                   <UserX className="h-4 w-4 stroke-[1.5]" />
                   No-show
@@ -651,7 +651,7 @@ export function BookingDetailsDrawer({
                   variant="outline"
                   onClick={() => openReasonModal('CANCELLED')}
                   disabled={isUpdating}
-                  className="h-12 px-5 rounded-full gap-1.5 text-xs text-rose-800 hover:bg-rose-100/60:bg-rose-950/40 border-rose-300/80/80"
+                  className="h-12 px-5 rounded-full gap-1.5 text-xs text-rose-800 hover:bg-rose-100/60:bg-rose-950/40 border-rose-300/80"
                 >
                   <XCircle className="h-4 w-4 stroke-[1.5]" />
                   Cancel
@@ -661,7 +661,7 @@ export function BookingDetailsDrawer({
 
             {/* When COMPLETED */}
             {booking.status === 'COMPLETED' && (
-              <div className="w-full flex items-center justify-between p-3 rounded-full bg-rose-50/60/40 border border-rose-200/80/60">
+              <div className="w-full flex items-center justify-between p-3 rounded-full bg-rose-50/60 border border-rose-200/80">
                 <span className="text-xs font-medium text-stone-900 flex items-center gap-2 pl-2">
                   <CheckCircle2 className="h-4 w-4 text-emerald-600 stroke-[1.5]" />
                   Appointment completed
@@ -671,7 +671,7 @@ export function BookingDetailsDrawer({
                     size="sm"
                     variant="outline"
                     onClick={() => onTriggerCompletionQR(booking.id)}
-                    className="h-9 px-4 text-xs gap-1.5 rounded-full border-rose-300/80/80 text-rose-900 bg-white/90/90"
+                    className="h-9 px-4 text-xs gap-1.5 rounded-full border-rose-300/80 text-rose-900 bg-white/90"
                   >
                     <QrCode className="h-3.5 w-3.5 stroke-[1.5]" />
                     Completion QR
@@ -682,7 +682,7 @@ export function BookingDetailsDrawer({
 
             {/* When CANCELLED or NO_SHOW */}
             {(booking.status === 'CANCELLED' || booking.status === 'NO_SHOW') && (
-              <div className="w-full p-3 rounded-xl bg-stone-100/80/80 text-xs text-stone-600 flex items-center gap-2 border border-stone-200/80/80">
+              <div className="w-full p-3 rounded-xl bg-stone-100/80 text-xs text-stone-600 flex items-center gap-2 border border-stone-200/80">
                 <AlertTriangle className="h-4 w-4 text-stone-500 shrink-0 stroke-[1.5]" />
                 <span>
                   This booking is {getSentenceStatusLabel(booking.status).toLowerCase()}. No further transitions can be made.
@@ -756,7 +756,7 @@ export function BookingDetailsDrawer({
                       'w-full text-left px-3.5 py-2.5 text-xs rounded-xl border transition-colors',
                       selectedReason === reason
                         ? 'border-rose-800 bg-rose-50/40 text-rose-900 font-medium'
-                        : 'border-rose-200/80/60 hover:bg-rose-50/50:bg-rose-950/20 text-stone-800'
+                        : 'border-rose-200/80 hover:bg-rose-50/50:bg-rose-950/20 text-stone-800'
                     )}
                   >
                     {reason}
@@ -775,11 +775,11 @@ export function BookingDetailsDrawer({
                 placeholder="Enter any additional context or remarks..."
                 value={customReason}
                 onChange={(e) => setCustomReason(e.target.value)}
-                className="text-xs rounded-xl border-rose-200/80/60"
+                className="text-xs rounded-xl border-rose-200/80"
               />
             </div>
 
-            <div className="flex items-center justify-end gap-2 pt-3 border-t border-rose-200/70/60">
+            <div className="flex items-center justify-end gap-2 pt-3 border-t border-rose-200/70">
               <Button
                 variant="outline"
                 size="sm"

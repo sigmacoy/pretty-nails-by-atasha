@@ -273,7 +273,7 @@ export default function AdminGalleryPage() {
     return (
       <div className="space-y-8 bg-[#FFF0F3][#160D12] text-foreground min-h-screen p-6 sm:p-8 lg:p-10 transition-colors selection:bg-rose-200 selection:text-rose-950">
         {/* Page Header */}
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 pb-6 border-b border-rose-200/80/60">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 pb-6 border-b border-rose-200/80">
           <div>
             <h1 className="text-3xl sm:text-4xl font-serif tracking-tight text-stone-900">
               Lookbook & Portfolio Curation
@@ -293,13 +293,13 @@ export default function AdminGalleryPage() {
         </div>
 
         {/* Filters Toolbar - skeleton */}
-        <div className="rounded-2xl border border-rose-200/80/60 bg-white/80/80 backdrop-blur-sm p-5 sm:p-6 shadow-sm space-y-4">
+        <div className="rounded-2xl border border-rose-200/80 bg-white/80 backdrop-blur-sm p-5 sm:p-6 shadow-sm space-y-4">
           <div className="grid gap-4 md:grid-cols-3">
             <div className="md:col-span-2">
-              <div className="h-12 w-full bg-stone-200/50/50 rounded-full animate-pulse" />
+              <div className="h-12 w-full bg-stone-200/50 rounded-full animate-pulse" />
             </div>
             <div>
-              <div className="h-12 w-full bg-stone-200/50/50 rounded-xl animate-pulse" />
+              <div className="h-12 w-full bg-stone-200/50 rounded-xl animate-pulse" />
             </div>
           </div>
         </div>
@@ -309,14 +309,14 @@ export default function AdminGalleryPage() {
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2.5">
               <ImageIcon className="h-4 w-4 text-rose-800" strokeWidth={1.5} aria-hidden="true" />
-              <div className="h-6 w-40 bg-stone-200/50/50 rounded animate-pulse" />
+              <div className="h-6 w-40 bg-stone-200/50 rounded animate-pulse" />
             </div>
           </div>
 
-          <div className="rounded-2xl border border-rose-200/80/60 bg-white/80/80 backdrop-blur-sm p-6">
+          <div className="rounded-2xl border border-rose-200/80 bg-white/80 backdrop-blur-sm p-6">
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
               {[...Array(8)].map((_, i) => (
-                <div key={i} className="aspect-square bg-stone-200/50/50 rounded-xl animate-pulse" />
+                <div key={i} className="aspect-square bg-stone-200/50 rounded-xl animate-pulse" />
               ))}
             </div>
           </div>
@@ -336,7 +336,7 @@ export default function AdminGalleryPage() {
   return (
     <div className="space-y-8 bg-[#FFF0F3][#160D12] text-foreground min-h-screen p-6 sm:p-8 lg:p-10 transition-colors selection:bg-rose-200 selection:text-rose-950">
       {/* Page Header */}
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 pb-6 border-b border-rose-200/80/60">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 pb-6 border-b border-rose-200/80">
         <div>
           <h1 className="text-3xl sm:text-4xl font-serif tracking-tight text-stone-900">
             Lookbook & Portfolio Curation
@@ -357,7 +357,7 @@ export default function AdminGalleryPage() {
       </div>
 
       {/* Filters Toolbar */}
-      <div className="rounded-2xl border border-rose-200/80/60 bg-white/80/80 backdrop-blur-sm p-5 sm:p-6 shadow-sm space-y-4">
+      <div className="rounded-2xl border border-rose-200/80 bg-white/80 backdrop-blur-sm p-5 sm:p-6 shadow-sm space-y-4">
         <div className="grid gap-4 md:grid-cols-5">
           <div className="relative md:col-span-2">
             <label htmlFor="admin-gallery-search" className="sr-only">
@@ -374,7 +374,7 @@ export default function AdminGalleryPage() {
               placeholder="Search designs by title, technique, or shade..."
               value={search}
               onChange={(e) => handleSearchChange(e.target.value)}
-              className="pl-11 h-12 rounded-full border-rose-200/80/60 bg-white/90/90 text-sm"
+              className="pl-11 h-12 rounded-full border-rose-200/80 bg-white/90 text-sm"
               aria-label="Search gallery items"
             />
           </div>
@@ -458,7 +458,7 @@ export default function AdminGalleryPage() {
               Curated portfolio works
             </h2>
             {data && (
-              <span className="font-mono text-xs text-rose-900 bg-rose-100/70/60 px-3 py-0.5 rounded-full border border-rose-200/80/60 tabular-nums">
+              <span className="font-mono text-xs text-rose-900 bg-rose-100/70 px-3 py-0.5 rounded-full border border-rose-200/80 tabular-nums">
                 {totalItems} {totalItems === 1 ? 'curated piece' : 'curated pieces'}
               </span>
             )}
@@ -477,7 +477,7 @@ export default function AdminGalleryPage() {
 
         {/* Pagination Bar */}
         {totalPages > 1 && (
-          <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-rose-200/80/60">
+          <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-rose-200/80">
             <div className="text-xs font-mono text-stone-500 tabular-nums">
               Page {currentPage + 1} of {totalPages}
             </div>
@@ -488,7 +488,7 @@ export default function AdminGalleryPage() {
                 onClick={() => setCurrentPage(currentPage - 1)}
                 disabled={currentPage === 0}
                 aria-label="Previous page"
-                className="h-10 px-4 rounded-full border-rose-200/80/60 text-xs font-medium"
+                className="h-10 px-4 rounded-full border-rose-200/80 text-xs font-medium"
               >
                 Previous
               </Button>
@@ -515,7 +515,7 @@ export default function AdminGalleryPage() {
                       'h-10 w-10 p-0 rounded-full text-xs font-mono tabular-nums',
                       currentPage === pageNum
                         ? 'bg-rose-900 text-white border-rose-800'
-                        : 'border-rose-200/80/60'
+                        : 'border-rose-200/80'
                     )}
                   >
                     {pageNum + 1}
@@ -528,7 +528,7 @@ export default function AdminGalleryPage() {
                 onClick={() => setCurrentPage(currentPage + 1)}
                 disabled={currentPage === totalPages - 1}
                 aria-label="Next page"
-                className="h-10 px-4 rounded-full border-rose-200/80/60 text-xs font-medium"
+                className="h-10 px-4 rounded-full border-rose-200/80 text-xs font-medium"
               >
                 Next
               </Button>

@@ -127,14 +127,14 @@ export default function CustomerStampHistoryPage() {
   };
 
   return (
-    <div className="space-y-8 -m-4 sm:-m-6 lg:-m-8 p-6 sm:p-8 lg:p-10 min-h-screen bg-[#FFF0F3][#160D12] text-foreground selection:bg-rose-200 selection:text-rose-950 transition-colors pb-16">
+    <div className="space-y-8 -m-4 sm:-m-6 lg:-m-8 p-6 sm:p-8 lg:p-10 min-h-screen bg-[#FFF0F3] text-stone-900 pb-16">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 pb-6 border-b border-rose-200/80/60">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 pb-6 border-b border-rose-200/80">
         <div>
           <div className="flex items-center gap-3">
             <Link
               href="/loyalty"
-              className="p-2 rounded-xl border border-rose-200/80/60 bg-white/80[#1A0E15]/80 text-rose-800 hover:bg-rose-100/60:bg-rose-950/40 transition-colors"
+              className="p-2 rounded-xl border border-rose-200/80 bg-white/80 text-rose-800 hover:bg-rose-100/60 transition-colors"
               aria-label="Back to loyalty card"
             >
               <ArrowLeft className="h-5 w-5 stroke-[1.5]" />
@@ -152,7 +152,7 @@ export default function CustomerStampHistoryPage() {
 
         <div className="flex flex-wrap items-center gap-3">
           {cardData?.data && (
-            <div className="flex items-center gap-2 px-4 py-2 rounded-full border border-rose-200/80/60 bg-white/80/80 text-sm font-medium text-rose-900">
+            <div className="flex items-center gap-2 px-4 py-2 rounded-full border border-rose-200/80 bg-white/80 text-sm font-medium text-rose-900">
               <Stamp className="h-4 w-4" />
               <span>{cardData.data.stampCount} stamps • {cardData.data.tier}</span>
             </div>
@@ -162,7 +162,7 @@ export default function CustomerStampHistoryPage() {
 
       {/* Summary Stats */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-        <Card className="rounded-2xl border border-rose-200/80/60 bg-white/80[#1A0E15]/90 backdrop-blur-sm p-5">
+        <Card className="rounded-2xl border border-rose-200/80 bg-white/80 backdrop-blur-sm p-5">
           <div className="flex items-center gap-3">
             <div className="h-10 w-10 rounded-full bg-emerald-50/30 border border-emerald-200 flex items-center justify-center">
               <Stamp className="h-5 w-5 text-emerald-700 stroke-[1.5]" />
@@ -174,7 +174,7 @@ export default function CustomerStampHistoryPage() {
           </div>
         </Card>
 
-        <Card className="rounded-2xl border border-rose-200/80/60 bg-white/80[#1A0E15]/90 backdrop-blur-sm p-5">
+        <Card className="rounded-2xl border border-rose-200/80 bg-white/80 backdrop-blur-sm p-5">
           <div className="flex items-center gap-3">
             <div className="h-10 w-10 rounded-full bg-rose-50/30 border border-rose-200 flex items-center justify-center">
               <Award className="h-5 w-5 text-rose-700 stroke-[1.5]" />
@@ -186,7 +186,7 @@ export default function CustomerStampHistoryPage() {
           </div>
         </Card>
 
-        <Card className="rounded-2xl border border-rose-200/80/60 bg-white/80[#1A0E15]/90 backdrop-blur-sm p-5">
+        <Card className="rounded-2xl border border-rose-200/80 bg-white/80 backdrop-blur-sm p-5">
           <div className="flex items-center gap-3">
             <div className="h-10 w-10 rounded-full bg-amber-50/30 border border-amber-200 flex items-center justify-center">
               <XCircle className="h-5 w-5 text-amber-700 stroke-[1.5]" />
@@ -198,7 +198,7 @@ export default function CustomerStampHistoryPage() {
           </div>
         </Card>
 
-        <Card className="rounded-2xl border border-rose-200/80/60 bg-white/80[#1A0E15]/90 backdrop-blur-sm p-5">
+        <Card className="rounded-2xl border border-rose-200/80 bg-white/80 backdrop-blur-sm p-5">
           <div className="flex items-center gap-3">
             <div className="h-10 w-10 rounded-full bg-rose-50/30 border border-rose-200 flex items-center justify-center">
               <Stamp className="h-5 w-5 text-rose-700 stroke-[1.5]" />
@@ -212,12 +212,12 @@ export default function CustomerStampHistoryPage() {
       </div>
 
       {/* Filter & Sort Controls */}
-      <Card className="rounded-2xl border border-rose-200/80/60 bg-white/80[#1A0E15]/90 backdrop-blur-sm p-4">
+      <Card className="rounded-2xl border border-rose-200/80 bg-white/80 backdrop-blur-sm p-4">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div className="flex flex-wrap items-center gap-2">
             <Filter className="h-4 w-4 text-stone-500" />
             <span className="text-xs text-stone-500 font-medium">Filter:</span>
-            <div className="flex gap-1 bg-stone-100/50/50 rounded-xl p-1">
+            <div className="flex gap-1 bg-stone-100/50 rounded-xl p-1">
               {filterOptions.map(opt => {
                 const isActive = filter === opt.value;
                 const Icon = opt.icon;
@@ -229,7 +229,7 @@ export default function CustomerStampHistoryPage() {
                     className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all duration-150 flex items-center gap-1.5 ${
                       isActive
                         ? 'bg-white shadow-sm text-rose-800'
-                        : 'text-stone-600 hover:text-stone-900:text-rose-100'
+                        : 'text-stone-600 hover:text-stone-900'
                     }`}
                   >
                     <Icon className="h-3.5 w-3.5 stroke-[1.5]" />
@@ -267,16 +267,16 @@ export default function CustomerStampHistoryPage() {
       </Card>
 
       {/* History List */}
-      <Card className="rounded-2xl border border-rose-200/80/60 bg-white/80[#1A0E15]/90 backdrop-blur-sm overflow-hidden">
+      <Card className="rounded-2xl border border-rose-200/80 bg-white/80 backdrop-blur-sm overflow-hidden">
         {isLoading ? (
           <CardContent className="p-6 space-y-4">
             {Array.from({ length: 5 }).map((_, i) => (
-              <Skeleton key={i} variant="rectangular" className="h-20 w-full rounded-xl border border-rose-200/60/40 bg-rose-50/40/20" />
+              <Skeleton key={i} variant="rectangular" className="h-20 w-full rounded-xl border border-rose-200/60 bg-rose-50/40" />
             ))}
           </CardContent>
         ) : filteredEntries.length === 0 ? (
           <CardContent className="p-12 text-center">
-            <div className="h-16 w-16 rounded-full bg-rose-50/60/30 border border-rose-200/60/40 flex items-center justify-center mx-auto mb-4">
+            <div className="h-16 w-16 rounded-full bg-rose-50/60 border border-rose-200/60 flex items-center justify-center mx-auto mb-4">
               <Stamp className="h-8 w-8 text-rose-400 stroke-[1.5]" />
             </div>
             <h3 className="text-lg font-serif font-medium text-stone-900 mb-2">
@@ -292,14 +292,14 @@ export default function CustomerStampHistoryPage() {
             )}
           </CardContent>
         ) : (
-          <div className="divide-y divide-rose-200/60/50">
+          <div className="divide-y divide-rose-200/60">
             {filteredEntries.map((entry, index) => {
               const typeBadge = getTypeBadge(entry.type);
               const stampsDisplay = getStampsDisplay(entry);
               const Icon = typeBadge.icon;
 
               return (
-                <div key={entry.id} className="p-5 hover:bg-rose-50/30:bg-rose-950/20 transition-colors">
+                <div key={entry.id} className="p-5 hover:bg-rose-50/30 transition-colors">
                   <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                     <div className="flex items-center gap-4 min-w-0 flex-1">
                       <div className={`h-12 w-12 rounded-full ${typeBadge.bg} border ${typeBadge.border} flex items-center justify-center flex-shrink-0`}>

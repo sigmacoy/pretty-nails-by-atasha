@@ -163,24 +163,24 @@ export default function ServicesPage() {
 
   if (isLoading) {
     return (
-      <div className="w-full flex-1 bg-[#FFF0F3][#160D12] text-foreground transition-colors selection:bg-rose-200 selection:text-rose-950">
+      <div className="w-full flex-1 bg-[#FFF0F3] text-stone-900 py-10 sm:py-14 px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
           <div className="mb-10 space-y-3 max-w-2xl mx-auto text-center flex flex-col items-center">
-            <Skeleton className="h-4 w-48 bg-rose-200/50/40 rounded-full" />
-            <Skeleton className="h-10 w-96 bg-rose-200/50/40 rounded-lg" />
-            <Skeleton className="h-4 w-full max-w-xl bg-rose-200/40/30 rounded-md" />
+            <Skeleton className="h-4 w-48 bg-rose-200/50 rounded-full" />
+            <Skeleton className="h-10 w-96 bg-rose-200/50 rounded-lg" />
+            <Skeleton className="h-4 w-full max-w-xl bg-rose-200/40 rounded-md" />
           </div>
           <div className="flex flex-wrap justify-center gap-2 mb-10">
             {SERVICE_CATEGORIES.map((cat) => (
-              <Skeleton key={cat.value} className="h-10 w-36 bg-rose-200/40/30 rounded-full" />
+              <Skeleton key={cat.value} className="h-10 w-36 bg-rose-200/40 rounded-full" />
             ))}
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {Array.from({ length: 6 }).map((_, i) => (
-              <div key={i} className="h-80 rounded-2xl border border-rose-200/80/60 bg-white/90/90 p-6 space-y-4">
+              <div key={i} className="h-80 rounded-2xl border border-rose-200/80 bg-white/90 p-6 space-y-4">
                 <Skeleton className="h-4 w-28 bg-rose-100/50" />
                 <Skeleton className="h-6 w-48 bg-rose-100/50" />
-                <Skeleton className="h-12 w-full bg-rose-100/60/30" />
+                <Skeleton className="h-12 w-full bg-rose-100/60" />
                 <div className="pt-8 flex justify-between items-center">
                   <Skeleton className="h-4 w-20 bg-rose-100/50" />
                   <Skeleton className="h-8 w-24 bg-rose-100/50" />
@@ -195,8 +195,8 @@ export default function ServicesPage() {
 
   if (error && rawServices.length === 0) {
     return (
-      <div className="flex-1 min-h-[calc(100vh-14rem)] flex items-center justify-center py-10 px-4 bg-[#FFF0F3][#160D12] text-foreground transition-colors selection:bg-rose-200 selection:text-rose-950">
-        <div className="rounded-2xl border border-rose-200/80/60 bg-white/90/90 p-10 sm:p-12 text-center max-w-md mx-auto shadow-card">
+      <div className="flex-1 min-h-[calc(100vh-14rem)] flex items-center justify-center py-10 px-4 bg-[#FFF0F3] text-stone-900">
+        <div className="rounded-2xl border border-rose-200/80 bg-white/90 p-10 sm:p-12 text-center max-w-md mx-auto shadow-card">
           <h2 className="text-2xl font-serif font-normal text-stone-900 mb-2">
             Unable to load services
           </h2>
@@ -226,7 +226,7 @@ export default function ServicesPage() {
   }
 
   return (
-    <div className="w-full flex-1 bg-[#FFF0F3][#160D12] text-foreground transition-colors selection:bg-rose-200 selection:text-rose-950">
+    <div className="w-full flex-1 bg-[#FFF0F3] text-stone-900 py-10 sm:py-14 px-4 sm:px-6 lg:px-8">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
         {/* Header */}
         <div className="max-w-3xl mx-auto text-center mb-12">
@@ -250,7 +250,7 @@ export default function ServicesPage() {
                 'inline-flex items-center px-4 sm:px-5 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm transition-all duration-200 select-none border',
                 activeCategory === category.value
                   ? 'bg-rose-900 text-white font-medium border-rose-900 shadow-xs'
-                  : 'bg-white/80/80 text-stone-700 hover:bg-rose-50:bg-rose-950/40 border-rose-200/80/60 font-normal'
+                  : 'bg-white/80 text-stone-700 hover:bg-rose-50 border-rose-200/80 font-normal'
               )}
             >
               {category.label}
@@ -260,7 +260,7 @@ export default function ServicesPage() {
 
         {/* Services Grid */}
         {filteredServices.length === 0 ? (
-          <div className="rounded-2xl border border-rose-200/80/60 bg-white/80/80 p-12 text-center max-w-md mx-auto shadow-card my-12">
+          <div className="rounded-2xl border border-rose-200/80 bg-white/80 p-12 text-center max-w-md mx-auto shadow-card my-12">
             <h2 className="text-xl font-serif font-normal text-stone-900 mb-2">
               No services found in this category
             </h2>
@@ -282,7 +282,7 @@ export default function ServicesPage() {
         )}
 
         {/* Bottom Reservation Invitation CTA */}
-        <div className="mt-16 sm:mt-20 rounded-2xl border border-rose-200/80/60 bg-gradient-to-br from-white via-rose-50/50 to-pink-50/30/20 p-8 sm:p-12 text-center shadow-card max-w-3xl mx-auto">
+        <div className="mt-16 sm:mt-20 rounded-2xl border border-rose-200/80 bg-gradient-to-br from-white via-rose-50/50 to-pink-50/30 p-8 sm:p-12 text-center shadow-card max-w-3xl mx-auto">
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-serif font-normal text-stone-900 tracking-tight">
             Reserve your private studio session
           </h2>
@@ -301,13 +301,13 @@ export default function ServicesPage() {
             <Link href="/availability" className="w-full sm:w-auto">
               <button
                 type="button"
-                className="w-full sm:w-auto inline-flex items-center justify-center h-14 sm:h-16 px-8 sm:px-10 rounded-full bg-white/95 hover:bg-rose-50/90:bg-rose-950/40 text-rose-950 font-medium text-base sm:text-lg border border-rose-300/80/80 shadow-xs transition-colors duration-200"
+                className="w-full sm:w-auto inline-flex items-center justify-center h-14 sm:h-16 px-8 sm:px-10 rounded-full bg-white/95 hover:bg-rose-50/90 text-rose-950 font-medium text-base sm:text-lg border border-rose-300/80 shadow-xs transition-colors duration-200"
               >
                 Check Calendar Dates
               </button>
             </Link>
           </div>
-          <p className="mt-4 text-xs text-rose-800/70/70 font-normal tracking-wide">
+          <p className="mt-4 text-xs text-rose-800/70 font-normal tracking-wide">
             GCash and Maya downpayment review
           </p>
         </div>
@@ -330,13 +330,13 @@ function ServiceCard({ service, isExpanded, onToggle }: ServiceCardProps) {
     : basePrice;
 
   return (
-    <Card className="flex flex-col justify-between h-full rounded-2xl border border-rose-200/80/60 bg-white/90/90 shadow-card hover:border-rose-300:border-rose-800 transition-all duration-200">
+    <Card className="flex flex-col justify-between h-full rounded-2xl border border-rose-200/80 bg-white/90 shadow-card hover:border-rose-300 transition-all duration-200">
       <CardContent className="p-6 sm:p-7 flex flex-col h-full justify-between">
         <div>
           {/* Header Row */}
           <div className="flex items-start justify-between gap-3 mb-3">
             <div className="space-y-1">
-              <span className="text-[11px] font-medium uppercase tracking-[0.2em] text-rose-800/80/80 block">
+              <span className="text-[11px] font-medium uppercase tracking-[0.2em] text-rose-800/80 block">
                 {getCategoryLabel(service.category)}
               </span>
               <h3 className="text-lg font-serif font-medium text-stone-900 tracking-tight leading-snug">
@@ -347,7 +347,7 @@ function ServiceCard({ service, isExpanded, onToggle }: ServiceCardProps) {
               <button
                 type="button"
                 onClick={onToggle}
-                className="p-1.5 rounded-full text-stone-400 hover:text-stone-700:text-stone-200 hover:bg-rose-50:bg-rose-950/40 transition-colors duration-150 shrink-0 border border-transparent hover:border-rose-200:border-rose-900"
+                className="p-1.5 rounded-full text-stone-400 hover:text-stone-700 hover:bg-rose-50 transition-colors duration-150 shrink-0 border border-transparent hover:border-rose-200"
                 aria-expanded={isExpanded}
                 aria-label={isExpanded ? 'Collapse length tiers' : 'Expand length tiers'}
                 title={isExpanded ? 'Collapse length tiers' : 'Expand length tiers'}
@@ -375,7 +375,7 @@ function ServiceCard({ service, isExpanded, onToggle }: ServiceCardProps) {
                   <button
                     type="button"
                     onClick={onToggle}
-                    className="w-full flex items-center justify-between text-xs text-stone-600 hover:text-rose-950:text-rose-100 py-1 transition-colors duration-150 group text-left"
+                    className="w-full flex items-center justify-between text-xs text-stone-600 hover:text-rose-950 py-1 transition-colors duration-150 group text-left"
                     aria-expanded={isExpanded}
                   >
                     <span className="flex items-center gap-1.5 font-normal">
@@ -407,7 +407,7 @@ function ServiceCard({ service, isExpanded, onToggle }: ServiceCardProps) {
                     {service.variants.map((variant) => (
                       <div
                         key={variant.id}
-                        className="flex items-center justify-between px-3 py-2 rounded-xl bg-rose-50/40/50 border border-rose-200/60/60 text-xs"
+                        className="flex items-center justify-between px-3 py-2 rounded-xl bg-rose-50/40 border border-rose-200/60 text-xs"
                       >
                         <div className="flex items-center gap-2">
                           <span className="font-medium text-stone-900">
@@ -431,7 +431,7 @@ function ServiceCard({ service, isExpanded, onToggle }: ServiceCardProps) {
           {/* Add-on Rate display when category is ADDON and has no variants */}
           {!hasVariants && service.category === 'ADDON' && (
             <div className="mb-4 pt-3 border-t border-rose-100/60">
-              <div className="flex items-center justify-between text-xs px-3 py-2 rounded-xl bg-rose-50/40/50 border border-rose-200/60/60">
+              <div className="flex items-center justify-between text-xs px-3 py-2 rounded-xl bg-rose-50/40 border border-rose-200/60">
                 <span className="text-stone-700 font-medium">Add-on rate</span>
                 <span className="font-serif font-semibold text-rose-950 tabular-nums">
                   {formatPrice(service.basePrice)}

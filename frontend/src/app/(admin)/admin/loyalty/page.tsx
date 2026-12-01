@@ -242,7 +242,7 @@ export default function AdminLoyaltyPage() {
   return (
     <div className="space-y-8 bg-[#FFF0F3][#160D12] text-foreground min-h-screen p-6 sm:p-8 lg:p-10 transition-colors selection:bg-rose-200 selection:text-rose-950">
       {/* Header & Top Action Bar */}
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 pb-6 border-b border-rose-200/80/60">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 pb-6 border-b border-rose-200/80">
         <div>
           <h1 className="text-3xl sm:text-4xl font-serif tracking-tight text-stone-900">
             Digital Stamp Administration
@@ -317,7 +317,7 @@ export default function AdminLoyaltyPage() {
                 setSearch(e.target.value);
                 setCurrentPage(0);
               }}
-              className="pl-11 h-12 rounded-full border-rose-200/80/60 bg-white/90/90 text-sm"
+              className="pl-11 h-12 rounded-full border-rose-200/80 bg-white/90 text-sm"
             />
           </div>
 
@@ -327,11 +327,11 @@ export default function AdminLoyaltyPage() {
         </div>
 
         {/* Quiet Porcelain Table Surface with Rose Hairlines */}
-        <div className="rounded-2xl border border-rose-200/80/60 overflow-hidden bg-white/80/80 backdrop-blur-sm shadow-sm">
+        <div className="rounded-2xl border border-rose-200/80 overflow-hidden bg-white/80 backdrop-blur-sm shadow-sm">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
-                <tr className="sticky top-0 bg-rose-50/70[#20111A]/90 backdrop-blur-sm border-b border-rose-200/80/60 z-10">
+                <tr className="sticky top-0 bg-rose-50/70[#20111A]/90 backdrop-blur-sm border-b border-rose-200/80 z-10">
                   <th className="py-3 px-5 font-semibold text-[11px] uppercase tracking-[0.18em] text-rose-800">
                     Customer
                   </th>
@@ -352,7 +352,7 @@ export default function AdminLoyaltyPage() {
                   </th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-rose-200/60/60">
+              <tbody className="divide-y divide-rose-200/60">
                 {isLoading ? (
                   Array.from({ length: 5 }).map((_, i) => (
                     <tr key={i} className="h-16">
@@ -428,7 +428,7 @@ export default function AdminLoyaltyPage() {
                                       'w-3.5 h-3.5 rounded-full border text-[8px] font-mono flex items-center justify-center select-none',
                                       isStamped
                                         ? 'bg-rose-900 border-rose-900 text-white shadow-2xs'
-                                        : 'bg-transparent border-rose-200/80/60 text-stone-400'
+                                        : 'bg-transparent border-rose-200/80 text-stone-400'
                                     )}
                                   >
                                     {isStamped ? '' : idx + 1}
@@ -452,7 +452,7 @@ export default function AdminLoyaltyPage() {
                           ) : (
                             <Badge
                               variant="secondary"
-                              className="text-[11px] font-normal gap-1 rounded-full px-3 py-0.5 border border-rose-200/80/60"
+                              className="text-[11px] font-normal gap-1 rounded-full px-3 py-0.5 border border-rose-200/80"
                             >
                               <Clock className="w-3 h-3 text-stone-400" strokeWidth={1.5} />
                               In progress
@@ -503,7 +503,7 @@ export default function AdminLoyaltyPage() {
                               variant="secondary"
                               size="sm"
                               onClick={() => openAdjustModal(row)}
-                              className="h-10 px-4 rounded-full text-xs font-medium border border-rose-200/80/60 text-stone-800 hover:bg-rose-100/60:bg-rose-950/50"
+                              className="h-10 px-4 rounded-full text-xs font-medium border border-rose-200/80 text-stone-800 hover:bg-rose-100/60:bg-rose-950/50"
                             >
                               <SlidersHorizontal className="w-3.5 h-3.5 mr-1" strokeWidth={1.5} />
                               Adjust
@@ -520,7 +520,7 @@ export default function AdminLoyaltyPage() {
 
           {/* Table pagination footer */}
           {totalPages > 1 && (
-            <div className="px-5 py-4 border-t border-rose-200/80/60 flex items-center justify-between text-xs text-stone-500">
+            <div className="px-5 py-4 border-t border-rose-200/80 flex items-center justify-between text-xs text-stone-500">
               <span className="font-mono tabular-nums">
                 Page {currentPage + 1} of {totalPages}
               </span>
@@ -530,7 +530,7 @@ export default function AdminLoyaltyPage() {
                   size="sm"
                   onClick={() => setCurrentPage((p) => Math.max(0, p - 1))}
                   disabled={currentPage === 0}
-                  className="h-10 px-5 rounded-full border border-rose-200/80/60 text-xs font-medium"
+                  className="h-10 px-5 rounded-full border border-rose-200/80 text-xs font-medium"
                 >
                   <ChevronLeft className="w-3.5 h-3.5 mr-1" strokeWidth={1.5} />
                   Previous
@@ -540,7 +540,7 @@ export default function AdminLoyaltyPage() {
                   size="sm"
                   onClick={() => setCurrentPage((p) => Math.min(totalPages - 1, p + 1))}
                   disabled={currentPage >= totalPages - 1}
-                  className="h-10 px-5 rounded-full border border-rose-200/80/60 text-xs font-medium"
+                  className="h-10 px-5 rounded-full border border-rose-200/80 text-xs font-medium"
                 >
                   Next
                 </Button>
@@ -555,7 +555,7 @@ export default function AdminLoyaltyPage() {
       {activeTab === 'tiers' && (
         <div className="space-y-6 mt-4">
           {/* Tiers Header */}
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-4 border-b border-rose-200/80/60">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-4 border-b border-rose-200/80">
             <div>
               <h2 className="text-xl sm:text-2xl font-serif font-medium text-stone-900">
                 Loyalty Tiers Configuration
@@ -580,11 +580,11 @@ export default function AdminLoyaltyPage() {
           </div>
 
           {/* Tiers List */}
-          <div className="rounded-2xl border border-rose-200/80/60 overflow-hidden bg-white/80/80 backdrop-blur-sm shadow-sm">
+          <div className="rounded-2xl border border-rose-200/80 overflow-hidden bg-white/80 backdrop-blur-sm shadow-sm">
             {tiersLoading ? (
               <div className="p-8 space-y-4">
                 {Array.from({ length: 3 }).map((_, i) => (
-                  <div key={i} className="animate-pulse flex items-center gap-4 p-4 border-b border-rose-200/60/60">
+                  <div key={i} className="animate-pulse flex items-center gap-4 p-4 border-b border-rose-200/60">
                     <Skeleton variant="circular" width={48} height={48} className="shrink-0" />
                     <div className="flex-1 space-y-2">
                       <Skeleton variant="text" width={120} />
@@ -605,7 +605,7 @@ export default function AdminLoyaltyPage() {
                 </p>
               </div>
             ) : (
-              <div className="divide-y divide-rose-200/60/60">
+              <div className="divide-y divide-rose-200/60">
                 {tiers.map((tier) => (
                   <div key={tier.name} className="p-4 sm:p-6 hover:bg-rose-50/40:bg-rose-950/20 transition-colors">
                     <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
@@ -647,7 +647,7 @@ export default function AdminLoyaltyPage() {
                               });
                               setTiersModalOpen(true);
                             }}
-                            className="h-8 px-3 rounded-full text-xs font-medium border border-rose-200/80/60 text-stone-700 hover:bg-rose-100/60:bg-rose-950/50"
+                            className="h-8 px-3 rounded-full text-xs font-medium border border-rose-200/80 text-stone-700 hover:bg-rose-100/60:bg-rose-950/50"
                             disabled={isTiersLoading}
                           >
                             <Edit2 className="w-3.5 h-3.5 mr-1" strokeWidth={1.5} />
@@ -706,7 +706,7 @@ export default function AdminLoyaltyPage() {
       >
         {selectedCard && (
           <div className="space-y-4 pt-2">
-            <div className="p-4 rounded-xl border border-rose-200/80/60 bg-rose-50/50[#1A0E15]/90">
+            <div className="p-4 rounded-xl border border-rose-200/80 bg-rose-50/50[#1A0E15]/90">
               <div className="flex items-center justify-between">
                 <div>
                   <p className="text-sm font-medium text-stone-900">
@@ -737,7 +737,7 @@ export default function AdminLoyaltyPage() {
                     'h-11 justify-between text-xs rounded-xl border',
                     quickIssueAmount === 1
                       ? 'border-rose-900 bg-rose-900/10 text-rose-950'
-                      : 'border-rose-200/80/60'
+                      : 'border-rose-200/80'
                   )}
                 >
                   <span>PHP 500 rule</span>
@@ -752,7 +752,7 @@ export default function AdminLoyaltyPage() {
                     'h-11 justify-between text-xs rounded-xl border',
                     quickIssueAmount === 2
                       ? 'border-rose-900 bg-rose-900/10 text-rose-950'
-                      : 'border-rose-200/80/60'
+                      : 'border-rose-200/80'
                   )}
                 >
                   <span>PHP 1,000 rule</span>
@@ -771,7 +771,7 @@ export default function AdminLoyaltyPage() {
                   type="button"
                   onClick={() => setQuickIssueAmount(Math.max(1, quickIssueAmount - 1))}
                   disabled={quickIssueAmount <= 1 || isActionLoading}
-                  className="w-10 h-10 rounded-full border border-rose-200/80/60 flex items-center justify-center text-stone-700 hover:bg-rose-100/60:bg-rose-950/50 disabled:opacity-40 transition-colors"
+                  className="w-10 h-10 rounded-full border border-rose-200/80 flex items-center justify-center text-stone-700 hover:bg-rose-100/60:bg-rose-950/50 disabled:opacity-40 transition-colors"
                 >
                   <Minus className="w-4 h-4" strokeWidth={1.5} />
                 </button>
@@ -782,14 +782,14 @@ export default function AdminLoyaltyPage() {
                   type="button"
                   onClick={() => setQuickIssueAmount(Math.min(10, quickIssueAmount + 1))}
                   disabled={quickIssueAmount >= 10 || isActionLoading}
-                  className="w-10 h-10 rounded-full border border-rose-200/80/60 flex items-center justify-center text-stone-700 hover:bg-rose-100/60:bg-rose-950/50 disabled:opacity-40 transition-colors"
+                  className="w-10 h-10 rounded-full border border-rose-200/80 flex items-center justify-center text-stone-700 hover:bg-rose-100/60:bg-rose-950/50 disabled:opacity-40 transition-colors"
                 >
                   <Plus className="w-4 h-4" strokeWidth={1.5} />
                 </button>
               </div>
             </div>
 
-            <div className="flex justify-end gap-3 pt-4 border-t border-rose-200/60/60">
+            <div className="flex justify-end gap-3 pt-4 border-t border-rose-200/60">
               <Button
                 variant="ghost"
                 size="sm"
@@ -833,7 +833,7 @@ export default function AdminLoyaltyPage() {
       >
         {selectedCard && (
           <div className="space-y-4 pt-2">
-            <div className="p-4 rounded-xl border border-rose-200/80/60 bg-rose-50/50[#1A0E15]/90">
+            <div className="p-4 rounded-xl border border-rose-200/80 bg-rose-50/50[#1A0E15]/90">
               <div className="flex items-center justify-between text-xs">
                 <div>
                   <p className="font-medium text-stone-900 text-sm">
@@ -866,7 +866,7 @@ export default function AdminLoyaltyPage() {
                     'p-3 rounded-xl border text-left text-xs transition-colors',
                     actionType === 'ADD_STAMP'
                       ? 'border-rose-900 bg-rose-900/10 text-stone-900'
-                      : 'border-rose-200/80/60 text-stone-600 hover:bg-rose-50/50:bg-rose-950/30'
+                      : 'border-rose-200/80 text-stone-600 hover:bg-rose-50/50:bg-rose-950/30'
                   )}
                 >
                   <p className="font-medium">Add stamps</p>
@@ -883,7 +883,7 @@ export default function AdminLoyaltyPage() {
                     'p-3 rounded-xl border text-left text-xs transition-colors',
                     actionType === 'REMOVE_STAMP'
                       ? 'border-rose-900 bg-rose-900/10 text-stone-900'
-                      : 'border-rose-200/80/60 text-stone-600 hover:bg-rose-50/50:bg-rose-950/30'
+                      : 'border-rose-200/80 text-stone-600 hover:bg-rose-50/50:bg-rose-950/30'
                   )}
                 >
                   <p className="font-medium">Remove stamps</p>
@@ -900,7 +900,7 @@ export default function AdminLoyaltyPage() {
                     'p-3 rounded-xl border text-left text-xs transition-colors',
                     actionType === 'EXTEND'
                       ? 'border-rose-900 bg-rose-900/10 text-stone-900'
-                      : 'border-rose-200/80/60 text-stone-600 hover:bg-rose-50/50:bg-rose-950/30'
+                      : 'border-rose-200/80 text-stone-600 hover:bg-rose-50/50:bg-rose-950/30'
                   )}
                 >
                   <p className="font-medium">Extend validity</p>
@@ -917,7 +917,7 @@ export default function AdminLoyaltyPage() {
                     'p-3 rounded-xl border text-left text-xs transition-colors',
                     actionType === 'RESET'
                       ? 'border-destructive bg-destructive/10 text-destructive'
-                      : 'border-rose-200/80/60 text-stone-600 hover:bg-rose-50/50:bg-rose-950/30'
+                      : 'border-rose-200/80 text-stone-600 hover:bg-rose-50/50:bg-rose-950/30'
                   )}
                 >
                   <p className="font-medium">Reset card</p>
@@ -935,7 +935,7 @@ export default function AdminLoyaltyPage() {
                 onChange={(e) => setActionAmount(parseInt(e.target.value) || 1)}
                 min={1}
                 max={24}
-                className="h-10 text-xs rounded-xl border-rose-200/80/60"
+                className="h-10 text-xs rounded-xl border-rose-200/80"
               />
             )}
 
@@ -947,17 +947,17 @@ export default function AdminLoyaltyPage() {
                 onChange={(e) => setActionAmount(parseInt(e.target.value) || 1)}
                 min={1}
                 max={10}
-                className="h-10 text-xs rounded-xl border-rose-200/80/60"
+                className="h-10 text-xs rounded-xl border-rose-200/80"
               />
             )}
 
             {actionType === 'RESET' && (
-              <p className="text-xs text-stone-600 p-4 rounded-xl bg-rose-50/50/60 border border-rose-200/60/60 leading-relaxed">
+              <p className="text-xs text-stone-600 p-4 rounded-xl bg-rose-50/50 border border-rose-200/60 leading-relaxed">
                 This will reset the member stamp balance to 0 and reset the expiry clock.
               </p>
             )}
 
-            <div className="flex justify-end gap-3 pt-4 border-t border-rose-200/60/60">
+            <div className="flex justify-end gap-3 pt-4 border-t border-rose-200/60">
               <Button
                 variant="ghost"
                 size="sm"
@@ -1013,7 +1013,7 @@ export default function AdminLoyaltyPage() {
                   { value: 'PLATINUM', label: 'Platinum' },
                 ]}
                 placeholder="Select tier"
-                className="h-10 text-xs rounded-xl border-rose-200/80/60 bg-white/90/90"
+                className="h-10 text-xs rounded-xl border-rose-200/80 bg-white/90"
                 disabled={editingTier !== null && isTiersLoading}
               />
             </div>
@@ -1026,7 +1026,7 @@ export default function AdminLoyaltyPage() {
                 onChange={(e) => setTierFormData({ ...tierFormData, minStamps: parseInt(e.target.value) || 0 })}
                 min={0}
                 max={1000}
-                className="h-10 text-xs rounded-xl border-rose-200/80/60"
+                className="h-10 text-xs rounded-xl border-rose-200/80"
               />
               <Input
                 label="Maximum stamps (optional)"
@@ -1036,7 +1036,7 @@ export default function AdminLoyaltyPage() {
                 min={0}
                 max={1000}
                 placeholder="No limit"
-                className="h-10 text-xs rounded-xl border-rose-200/80/60"
+                className="h-10 text-xs rounded-xl border-rose-200/80"
               />
             </div>
 
@@ -1048,7 +1048,7 @@ export default function AdminLoyaltyPage() {
                 type="color"
                 value={tierFormData.color || '#BE185D'}
                 onChange={(e) => setTierFormData({ ...tierFormData, color: e.target.value })}
-                className="h-12 w-20 rounded-xl border-rose-200/80/60 bg-white/90/90 cursor-pointer"
+                className="h-12 w-20 rounded-xl border-rose-200/80 bg-white/90 cursor-pointer"
               />
             </div>
 
@@ -1068,7 +1068,7 @@ export default function AdminLoyaltyPage() {
                         setTierFormData({ ...tierFormData, rewards: newRewards });
                       }}
                       placeholder="e.g., Free gel manicure"
-                      className="h-10 text-xs rounded-xl border-rose-200/80/60 flex-1"
+                      className="h-10 text-xs rounded-xl border-rose-200/80 flex-1"
                     />
                     {tierFormData.rewards.length > 1 && (
                       <button
@@ -1077,7 +1077,7 @@ export default function AdminLoyaltyPage() {
                           const newRewards = tierFormData.rewards.filter((_, i) => i !== index);
                           setTierFormData({ ...tierFormData, rewards: newRewards });
                         }}
-                        className="w-10 h-10 rounded-full border border-rose-200/80/60 flex items-center justify-center text-rose-500 hover:bg-rose-100/60:bg-rose-950/50 transition-colors"
+                        className="w-10 h-10 rounded-full border border-rose-200/80 flex items-center justify-center text-rose-500 hover:bg-rose-100/60:bg-rose-950/50 transition-colors"
                       >
                         <Minus className="w-4 h-4" strokeWidth={1.5} />
                       </button>
@@ -1087,7 +1087,7 @@ export default function AdminLoyaltyPage() {
                 <button
                   type="button"
                   onClick={() => setTierFormData({ ...tierFormData, rewards: [...tierFormData.rewards, ''] })}
-                  className="w-full h-10 text-xs rounded-xl border border-dashed border-rose-300/60/60 text-stone-600 hover:bg-rose-50/50:bg-rose-950/30 transition-colors flex items-center justify-center gap-1.5"
+                  className="w-full h-10 text-xs rounded-xl border border-dashed border-rose-300/60 text-stone-600 hover:bg-rose-50/50:bg-rose-950/30 transition-colors flex items-center justify-center gap-1.5"
                 >
                   <Plus className="w-3.5 h-3.5" strokeWidth={1.5} />
                   Add reward
@@ -1096,7 +1096,7 @@ export default function AdminLoyaltyPage() {
             </div>
           </div>
 
-          <div className="flex justify-end gap-3 pt-4 border-t border-rose-200/60/60">
+          <div className="flex justify-end gap-3 pt-4 border-t border-rose-200/60">
             <Button
               variant="ghost"
               size="sm"

@@ -149,7 +149,7 @@ export function CustomerNoteModal({
     >
       <div className="space-y-4">
         {customer && (
-          <div className="rounded-lg border border-stone-200/70/70 bg-stone-50/60/40 p-3.5 space-y-3">
+          <div className="rounded-lg border border-stone-200/70 bg-stone-50/60 p-3.5 space-y-3">
             <div className="flex items-center gap-3">
               <div className="h-9 w-9 rounded-full bg-primary/10 text-primary flex items-center justify-center font-medium text-xs select-none shrink-0">
                 {getInitials(customer.name)}
@@ -176,7 +176,7 @@ export function CustomerNoteModal({
               </div>
             </div>
 
-            <div className="grid grid-cols-3 gap-2 pt-2.5 border-t border-stone-200/60/60 text-xs">
+            <div className="grid grid-cols-3 gap-2 pt-2.5 border-t border-stone-200/60 text-xs">
               <div>
                 <span className="block text-[11px] text-stone-500">Visit count</span>
                 <span className="font-semibold text-stone-900 tabular-nums">
@@ -213,7 +213,7 @@ export function CustomerNoteModal({
           {isLoadingNotes ? (
             <div className="space-y-2">
               {[1, 2, 3].map((i) => (
-                <div key={i} className="h-16 animate-pulse bg-stone-100 rounded-lg border border-stone-200/60/60" />
+                <div key={i} className="h-16 animate-pulse bg-stone-100 rounded-lg border border-stone-200/60" />
               ))}
             </div>
           ) : notes.length === 0 ? (
@@ -225,7 +225,7 @@ export function CustomerNoteModal({
               {notes.map((noteItem) => (
                 <div
                   key={noteItem.id}
-                  className="relative rounded-lg border border-stone-200/70/70 bg-white p-3 space-y-2"
+                  className="relative rounded-lg border border-stone-200/70 bg-white p-3 space-y-2"
                 >
                   <div className="flex items-start justify-between gap-2">
                     <div className="flex-1 min-w-0">
@@ -234,7 +234,7 @@ export function CustomerNoteModal({
                           value={editingNote.content}
                           onChange={(e) => setEditingNote({ ...editingNote, content: e.target.value })}
                           rows={3}
-                          className="text-xs resize-none border-rose-200/80/60 bg-rose-50/50/20 focus:ring-rose-800/30 focus:border-rose-800/40"
+                          className="text-xs resize-none border-rose-200/80 bg-rose-50/50 focus:ring-rose-800/30 focus:border-rose-800/40"
                           autoFocus
                         />
                       ) : (
@@ -317,7 +317,7 @@ export function CustomerNoteModal({
         </div>
 
         {/* Add New Note Form */}
-        <div className="border-t border-stone-200/60/60 pt-4 space-y-4">
+        <div className="border-t border-stone-200/60 pt-4 space-y-4">
           <div className="flex items-center justify-between">
             <h3 className="text-xs font-semibold text-stone-700 uppercase tracking-wider">
               Add New Note

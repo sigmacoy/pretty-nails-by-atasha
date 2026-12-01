@@ -54,13 +54,13 @@ export default function MyBookingsPage() {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-[#FFF0F3][#160D12] text-foreground py-12 sm:py-16 px-4 sm:px-6 lg:px-8 transition-colors selection:bg-rose-200 selection:text-rose-950">
+      <div className="min-h-screen bg-[#FFF0F3] text-stone-900 py-12 sm:py-16 px-4 sm:px-6 lg:px-8">
         <div className="max-w-5xl mx-auto space-y-8">
           <div className="space-y-3">
             <div className="h-9 w-64 bg-stone-200/70 rounded-xl animate-pulse" />
-            <div className="h-4 w-96 bg-stone-200/50/60 rounded-md animate-pulse" />
+            <div className="h-4 w-96 bg-stone-200/50 rounded-md animate-pulse" />
           </div>
-          <div className="h-14 w-full bg-white/70/60 rounded-2xl border border-rose-200/80/60 animate-pulse" />
+          <div className="h-14 w-full bg-white/70 rounded-2xl border border-rose-200/80 animate-pulse" />
           <BookingSkeleton count={3} />
         </div>
       </div>
@@ -69,9 +69,9 @@ export default function MyBookingsPage() {
 
   if (error) {
     return (
-      <div className="min-h-screen bg-[#FFF0F3][#160D12] text-foreground py-12 sm:py-16 px-4 sm:px-6 lg:px-8 transition-colors selection:bg-rose-200 selection:text-rose-950">
+      <div className="min-h-screen bg-[#FFF0F3] text-stone-900 py-12 sm:py-16 px-4 sm:px-6 lg:px-8">
         <div className="max-w-5xl mx-auto">
-          <div className="rounded-2xl border border-rose-200/80/60 bg-white/80/80 p-10 sm:p-14 text-center shadow-card backdrop-blur-sm">
+          <div className="rounded-2xl border border-rose-200/80 bg-white/80 p-10 sm:p-14 text-center shadow-card">
             <h2 className="text-xl sm:text-2xl font-serif text-stone-900 font-normal mb-2">
               Unable to Retrieve Appointments
             </h2>
@@ -82,7 +82,7 @@ export default function MyBookingsPage() {
               variant="outline"
               size="md"
               onClick={() => window.location.reload()}
-              className="rounded-full px-6 gap-2 border-rose-200/80/60"
+              className="rounded-full px-6 gap-2 border-rose-200/80"
             >
               <RotateCcw className="h-4 w-4 stroke-[1.5]" />
               Retry Connection
@@ -96,7 +96,7 @@ export default function MyBookingsPage() {
   const hasActiveFilter = activeFilter !== 'all' || showPast;
 
   return (
-    <div className="min-h-screen bg-[#FFF0F3][#160D12] text-foreground py-12 sm:py-16 px-4 sm:px-6 lg:px-8 transition-colors selection:bg-rose-200 selection:text-rose-950">
+    <div className="min-h-screen bg-[#FFF0F3] text-stone-900 py-12 sm:py-16 px-4 sm:px-6 lg:px-8">
       <div className="max-w-5xl mx-auto space-y-10">
         {/* Editorial Page Header */}
         <div>
@@ -109,7 +109,7 @@ export default function MyBookingsPage() {
         </div>
 
         {/* Filters Bar: 4px rhythm, clean pill styling */}
-        <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-3 p-2 bg-white/85/85 rounded-2xl border border-rose-200/80/60 shadow-xs backdrop-blur-sm">
+        <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-3 p-2 bg-white/85 rounded-2xl border border-rose-200/80 shadow-xs backdrop-blur-sm">
           <div
             className="flex items-center gap-1.5 overflow-x-auto max-w-full p-0.5 font-sans"
             role="tablist"
@@ -126,7 +126,7 @@ export default function MyBookingsPage() {
                   className={`h-9 px-4 rounded-full text-xs sm:text-sm font-medium transition-colors duration-150 inline-flex items-center whitespace-nowrap ${
                     isActive
                       ? 'bg-rose-900 text-white shadow-xs'
-                      : 'text-stone-600 hover:text-stone-900:text-stone-100 hover:bg-rose-50/70:bg-rose-950/30'
+                      : 'text-stone-600 hover:text-stone-900 hover:bg-rose-50/70'
                   }`}
                 >
                   {filter.label}
@@ -141,8 +141,8 @@ export default function MyBookingsPage() {
               onClick={() => setShowPast(!showPast)}
               className={`h-9 px-4 rounded-full text-xs font-medium inline-flex items-center gap-1.5 transition-colors border ${
                 showPast
-                  ? 'bg-rose-100/60 text-rose-950 border-rose-300/80/80'
-                  : 'bg-white text-stone-700 border-rose-200/80/60 hover:bg-rose-50:bg-rose-950/40'
+                  ? 'bg-rose-100/60 text-rose-950 border-rose-300/80'
+                  : 'bg-white text-stone-700 border-rose-200/80 hover:bg-rose-50'
               }`}
             >
               <Archive className="h-3.5 w-3.5 stroke-[1.5]" />
@@ -156,7 +156,7 @@ export default function MyBookingsPage() {
                   setActiveFilter('all');
                   setShowPast(false);
                 }}
-                className="h-9 px-3.5 rounded-full text-xs font-medium inline-flex items-center gap-1 text-stone-500 hover:text-stone-900:text-stone-100 transition-colors"
+                className="h-9 px-3.5 rounded-full text-xs font-medium inline-flex items-center gap-1 text-stone-500 hover:text-stone-900 transition-colors"
               >
                 <X className="h-3.5 w-3.5 stroke-[1.5]" />
                 Clear
@@ -173,7 +173,7 @@ export default function MyBookingsPage() {
               <h2 id="upcoming-heading" className="text-xl sm:text-2xl font-serif text-stone-900 font-normal">
                 Upcoming Appointments
               </h2>
-              <span className="text-xs font-mono tabular-nums px-2.5 py-0.5 rounded-full bg-rose-100/70/70 text-rose-900 border border-rose-200/80/60 ml-1">
+              <span className="text-xs font-mono tabular-nums px-2.5 py-0.5 rounded-full bg-rose-100/70 text-rose-900 border border-rose-200/80 ml-1">
                 {upcomingBookings.length}
               </span>
             </div>
@@ -199,7 +199,7 @@ export default function MyBookingsPage() {
                 Past Studio Visits
               </h2>
               {pastBookings.length > 0 && (
-                <span className="text-xs font-mono tabular-nums px-2.5 py-0.5 rounded-full bg-rose-100/70/70 text-rose-900 border border-rose-200/80/60 ml-1">
+                <span className="text-xs font-mono tabular-nums px-2.5 py-0.5 rounded-full bg-rose-100/70 text-rose-900 border border-rose-200/80 ml-1">
                   {pastBookings.length}
                 </span>
               )}
@@ -216,7 +216,7 @@ export default function MyBookingsPage() {
                 ))}
               </div>
             ) : (
-              <Card className="rounded-2xl border border-rose-200/80/60 bg-white/95/95 shadow-card">
+              <Card className="rounded-2xl border border-rose-200/80 bg-white/95 shadow-card">
                 <CardContent className="p-8 sm:p-10 text-center font-sans">
                   <h3 className="text-lg font-serif text-stone-900 font-normal mb-1">
                     No past visits recorded
@@ -232,7 +232,7 @@ export default function MyBookingsPage() {
 
         {/* Empty State when zero total filtered appointments */}
         {filteredBookings.length === 0 && !isLoading && (
-          <div className="rounded-3xl border border-rose-200/80/60 bg-white/80/80 shadow-card p-10 sm:p-14 text-center backdrop-blur-sm">
+          <div className="rounded-3xl border border-rose-200/80 bg-white/80 shadow-card p-10 sm:p-14 text-center">
             <h2 className="text-2xl sm:text-3xl font-serif text-stone-900 font-normal mb-2">
               No Appointments Scheduled
             </h2>

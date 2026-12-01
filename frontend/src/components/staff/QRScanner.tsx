@@ -159,7 +159,7 @@ export function QRScanner({ onScanSuccess, onScanError }: QRScannerProps) {
 
   if (!hasPermission) {
     return (
-      <div className="flex flex-col items-center justify-center min-h-[400px] bg-stone-50 rounded-2xl border border-rose-200/80/60 p-8">
+      <div className="flex flex-col items-center justify-center min-h-[400px] bg-stone-50 rounded-2xl border border-rose-200/80 p-8">
         {error ? (
           <>
             <XCircle className="h-16 w-16 text-rose-500 mb-4" />
@@ -216,7 +216,7 @@ export function QRScanner({ onScanSuccess, onScanError }: QRScannerProps) {
       </div>
 
       {/* Scan frame guide */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[250px] h-[250px] border-2 border-rose-300/50/50 rounded-xl pointer-events-none overflow-hidden">
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[250px] h-[250px] border-2 border-rose-300/50 rounded-xl pointer-events-none overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-br from-transparent via-rose-200/10 to-transparent" />
         {/* Corner indicators */}
         <div className="absolute -top-2 -left-2 w-6 h-6 border-t-4 border-l-4 border-rose-400 rounded-tl-xl" />

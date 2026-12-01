@@ -58,7 +58,7 @@ export function GalleryGrid({
 
   if (items.length === 0) {
     return (
-      <div className="rounded-2xl border border-rose-200/80/60 bg-white/80/80 backdrop-blur-sm p-8 sm:p-12 text-center shadow-sm">
+      <div className="rounded-2xl border border-rose-200/80 bg-white/80 backdrop-blur-sm p-8 sm:p-12 text-center shadow-sm">
         <h3 className="text-xl font-serif font-normal text-stone-900 mb-2">
           {emptyMessage}
         </h3>
@@ -91,7 +91,7 @@ export function GalleryGrid({
           <button
             type="button"
             onClick={onAdd}
-            className="group relative flex flex-col items-center justify-center rounded-2xl border border-rose-200/80/60 hover:border-rose-300:border-rose-800 bg-white/40[#1A0E15]/40 hover:bg-white/80:bg-[#1A0E15]/80 p-6 min-h-[300px] transition-all duration-200 text-center focus:outline-none focus:ring-1 focus:ring-rose-800/30 focus:border-rose-800/40"
+            className="group relative flex flex-col items-center justify-center rounded-2xl border border-rose-200/80 hover:border-rose-300:border-rose-800 bg-white/40[#1A0E15]/40 hover:bg-white/80:bg-[#1A0E15]/80 p-6 min-h-[300px] transition-all duration-200 text-center focus:outline-none focus:ring-1 focus:ring-rose-800/30 focus:border-rose-800/40"
           >
             <span className="font-serif text-lg font-medium text-stone-900 group-hover:text-rose-900:text-rose-200 transition-colors">
               Upload design
@@ -128,7 +128,7 @@ export function GalleryGrid({
       >
         {previewItem && (
           <div className="space-y-4">
-            <div className="aspect-[4/3] w-full rounded-2xl overflow-hidden bg-stone-950 border border-rose-200/80/60">
+            <div className="aspect-[4/3] w-full rounded-2xl overflow-hidden bg-stone-950 border border-rose-200/80">
               <img
                 src={previewItem.imageUrl}
                 alt={previewItem.title}
@@ -136,7 +136,7 @@ export function GalleryGrid({
               />
             </div>
 
-            <div className="grid grid-cols-2 gap-3 text-xs p-4 rounded-xl bg-white/60/60 border border-rose-200/70/60">
+            <div className="grid grid-cols-2 gap-3 text-xs p-4 rounded-xl bg-white/60 border border-rose-200/70">
               <div>
                 <span className="text-stone-500 font-normal block mb-1">
                   Studio discipline
@@ -173,7 +173,7 @@ export function GalleryGrid({
             </div>
 
             {previewItem.description && (
-              <div className="space-y-1.5 p-4 rounded-xl bg-white/40/40 border border-rose-200/60/60">
+              <div className="space-y-1.5 p-4 rounded-xl bg-white/40 border border-rose-200/60">
                 <span className="text-xs font-semibold uppercase tracking-wider text-rose-800">
                   Technique & notes
                 </span>
@@ -183,12 +183,12 @@ export function GalleryGrid({
               </div>
             )}
 
-            <div className="flex items-center justify-end gap-3 pt-4 border-t border-rose-200/60/60">
+            <div className="flex items-center justify-end gap-3 pt-4 border-t border-rose-200/60">
               <Button
                 variant="outline"
                 size="sm"
                 onClick={() => setPreviewItem(null)}
-                className="h-10 px-5 rounded-full border-rose-200/80/60 text-xs font-medium"
+                className="h-10 px-5 rounded-full border-rose-200/80 text-xs font-medium"
               >
                 Close
               </Button>
@@ -226,7 +226,7 @@ function GalleryCard({
   return (
     <div
       className={cn(
-        'group relative rounded-2xl border border-rose-200/80/60 overflow-hidden bg-white/80[#1A0E15]/90 backdrop-blur-sm shadow-sm transition-all duration-200 hover:border-rose-300:border-rose-800 flex flex-col justify-between',
+        'group relative rounded-2xl border border-rose-200/80 overflow-hidden bg-white/80[#1A0E15]/90 backdrop-blur-sm shadow-sm transition-all duration-200 hover:border-rose-300:border-rose-800 flex flex-col justify-between',
         !item.isActive && 'opacity-75'
       )}
     >
@@ -291,7 +291,7 @@ function GalleryCard({
 
           {item.category && (
             <div className="mb-2">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-rose-50/50 border border-rose-200/80/60 text-rose-800 text-[11px] font-medium px-2.5 py-0.5">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-rose-50/50 border border-rose-200/80 text-rose-800 text-[11px] font-medium px-2.5 py-0.5">
                 <Tag className="w-3 h-3 text-rose-600" strokeWidth={1.5} />
                 {formatCategory(item.category)}
               </span>
@@ -319,17 +319,17 @@ function GalleryCard({
 
 function SkeletonCard() {
   return (
-    <div className="rounded-2xl border border-rose-200/80/60 overflow-hidden bg-white/60[#1A0E15]/60 shadow-sm">
-      <div className="aspect-[4/3] bg-rose-100/50/60" />
+    <div className="rounded-2xl border border-rose-200/80 overflow-hidden bg-white/60[#1A0E15]/60 shadow-sm">
+      <div className="aspect-[4/3] bg-rose-100/50" />
       <div className="p-5 space-y-3">
         <div className="flex justify-between items-center gap-2">
-          <div className="h-4 w-1/2 bg-rose-200/50/60 rounded-md" />
-          <div className="h-4 w-16 bg-rose-200/50/60 rounded-full" />
+          <div className="h-4 w-1/2 bg-rose-200/50 rounded-md" />
+          <div className="h-4 w-16 bg-rose-200/50 rounded-full" />
         </div>
-        <div className="h-3 w-4/5 bg-rose-100/60/40 rounded" />
+        <div className="h-3 w-4/5 bg-rose-100/60 rounded" />
         <div className="flex justify-between items-center pt-3 border-t border-rose-100/60">
-          <div className="h-3 w-16 bg-rose-100/60/40 rounded" />
-          <div className="h-3 w-14 bg-rose-100/60/40 rounded-full" />
+          <div className="h-3 w-16 bg-rose-100/60 rounded" />
+          <div className="h-3 w-14 bg-rose-100/60 rounded-full" />
         </div>
       </div>
     </div>

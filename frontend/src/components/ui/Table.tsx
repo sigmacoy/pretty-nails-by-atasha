@@ -38,11 +38,11 @@ export function Table<T>({
 }: TableProps<T>) {
   if (isLoading) {
     return (
-      <div className={cn('rounded-xl border border-stone-200/80/80 overflow-hidden bg-card', className)}>
+      <div className={cn('rounded-xl border border-stone-200/80 overflow-hidden bg-card', className)}>
         <div className="overflow-x-auto">
           <table className="w-full text-left">
             <thead>
-              <tr className="border-b border-stone-200/80/80 bg-stone-50/80/60">
+              <tr className="border-b border-stone-200/80 bg-stone-50/80">
                 {columns.map((col) => (
                   <th key={col.key} className={cn('px-4 py-2.5 text-xs font-medium text-stone-600', col.headerClassName)}>
                     <Skeleton variant="text" width={col.header.length * 8} />
@@ -55,9 +55,9 @@ export function Table<T>({
                 )}
               </tr>
             </thead>
-            <tbody className="divide-y divide-stone-200/60/60">
+            <tbody className="divide-y divide-stone-200/60">
               {Array.from({ length: 5 }).map((_, i) => (
-                <tr key={i} className={cn(striped && i % 2 === 0 && 'bg-stone-50/40/20')}>
+                <tr key={i} className={cn(striped && i % 2 === 0 && 'bg-stone-50/40')}>
                   {columns.map((col) => (
                     <td key={col.key} className={cn('px-4 py-3', col.className)}>
                       <Skeleton variant="text" width={80} />
@@ -79,7 +79,7 @@ export function Table<T>({
 
   if (data.length === 0) {
     return (
-      <div className={cn('rounded-2xl border border-rose-200/80/60 p-12 text-center bg-white/80[#1A0E15]/90 backdrop-blur-sm shadow-card', className)}>
+      <div className={cn('rounded-2xl border border-rose-200/80 p-12 text-center bg-white/80[#1A0E15]/90 backdrop-blur-sm shadow-card', className)}>
         <h3 className="font-serif text-lg font-medium text-stone-900 mb-1">
           {emptyMessage}
         </h3>
@@ -91,11 +91,11 @@ export function Table<T>({
   }
 
   return (
-    <div className={cn('rounded-xl border border-rose-200/80/60 overflow-hidden bg-card', className)}>
+    <div className={cn('rounded-xl border border-rose-200/80 overflow-hidden bg-card', className)}>
       <div className="overflow-x-auto">
         <table className="w-full text-left">
           <thead>
-            <tr className="border-b border-rose-200/80/60 bg-stone-50/80/60">
+            <tr className="border-b border-rose-200/80 bg-stone-50/80">
               {columns.map((col) => (
                 <th
                   key={col.key}
@@ -114,13 +114,13 @@ export function Table<T>({
               )}
             </tr>
           </thead>
-          <tbody className="divide-y divide-stone-200/60/60">
+          <tbody className="divide-y divide-stone-200/60">
             {data.map((row, rowIndex) => (
               <tr
                 key={keyExtractor(row)}
                 className={cn(
                   'transition-colors',
-                  striped && rowIndex % 2 === 0 && 'bg-stone-50/40/20',
+                  striped && rowIndex % 2 === 0 && 'bg-stone-50/40',
                   hoverable && 'hover:bg-stone-50/80:bg-stone-850/60'
                 )}
               >

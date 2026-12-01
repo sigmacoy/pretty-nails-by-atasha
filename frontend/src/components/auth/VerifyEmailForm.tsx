@@ -102,7 +102,7 @@ export function VerifyEmailForm() {
             Verify Email
           </h1>
         </div>
-        <div className="rounded-3xl bg-white/95/95 border border-rose-200/80/60 p-7 sm:p-9 shadow-card backdrop-blur-sm">
+        <div className="rounded-3xl bg-white/95 border border-rose-200/80 p-7 sm:p-9 shadow-card backdrop-blur-sm">
           <div className="text-center py-8">
             <div className="mx-auto mb-4 h-12 w-12 rounded-full bg-rose-100/30 flex items-center justify-center">
               <AlertCircle className="h-6 w-6 text-rose-600" strokeWidth={1.5} />
@@ -117,7 +117,7 @@ export function VerifyEmailForm() {
                 placeholder="maria@example.com"
                 value={resendEmail}
                 onChange={(e) => setResendEmail(e.target.value)}
-                className="rounded-xl border-rose-200/80/60 focus:ring-1 focus:ring-rose-800/30 focus:border-rose-800/40"
+                className="rounded-xl border-rose-200/80 focus:ring-1 focus:ring-rose-800/30 focus:border-rose-800/40"
                 disabled={isResending}
               />
               <button
@@ -159,7 +159,7 @@ export function VerifyEmailForm() {
       </div>
 
       {/* Warm Editorial Salon Sheet */}
-      <div className="rounded-3xl bg-white/95/95 border border-rose-200/80/60 p-7 sm:p-9 shadow-card backdrop-blur-sm">
+      <div className="rounded-3xl bg-white/95 border border-rose-200/80 p-7 sm:p-9 shadow-card backdrop-blur-sm">
         <div className="text-center py-8">
           {status === 'verifying' && (
             <>
@@ -203,7 +203,7 @@ export function VerifyEmailForm() {
                   placeholder="maria@example.com"
                   value={resendEmail}
                   onChange={(e) => setResendEmail(e.target.value)}
-                  className="rounded-xl border-rose-200/80/60 focus:ring-1 focus:ring-rose-800/30 focus:border-rose-800/40"
+                  className="rounded-xl border-rose-200/80 focus:ring-1 focus:ring-rose-800/30 focus:border-rose-800/40"
                   disabled={isResending}
                 />
                 <button
