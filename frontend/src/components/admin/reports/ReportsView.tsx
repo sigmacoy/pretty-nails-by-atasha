@@ -178,15 +178,15 @@ export function ReportsView({
   }, [reports]);
 
   return (
-    <div className="space-y-8 bg-[#FFF0F3] dark:bg-[#160D12] text-foreground min-h-screen p-6 sm:p-8 lg:p-10 transition-colors selection:bg-rose-200 selection:text-rose-950">
+    <div className="space-y-8 bg-[#FFF0F3][#160D12] text-foreground min-h-screen p-6 sm:p-8 lg:p-10 transition-colors selection:bg-rose-200 selection:text-rose-950">
       {/* Header and Controls */}
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 pb-6 border-b border-rose-200/80 dark:border-rose-950/60">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 pb-6 border-b border-rose-200/80/60">
         <div>
 
-          <h1 className="text-3xl sm:text-4xl font-serif tracking-tight text-stone-900 dark:text-rose-50">
+          <h1 className="text-3xl sm:text-4xl font-serif tracking-tight text-stone-900">
             Studio Revenue & Attendance Reports
           </h1>
-          <p className="mt-2 text-sm text-stone-600 dark:text-stone-300 max-w-2xl font-normal leading-relaxed">
+          <p className="mt-2 text-sm text-stone-600 max-w-2xl font-normal leading-relaxed">
             Comprehensive earnings reports, service attendance breakdown, and loyalty program retention metrics.
           </p>
         </div>
@@ -197,7 +197,7 @@ export function ReportsView({
             <div
               role="tablist"
               aria-label="Report period selection"
-              className="inline-flex items-center p-1.5 rounded-full bg-white/90 dark:bg-stone-900/90 border border-rose-200/80 dark:border-rose-950/60 shadow-sm"
+              className="inline-flex items-center p-1.5 rounded-full bg-white/90/90 border border-rose-200/80/60 shadow-sm"
             >
               {PERIOD_OPTIONS.map((opt) => {
                 const isActive = period === opt.value;
@@ -212,7 +212,7 @@ export function ReportsView({
                       'px-4 py-2 text-xs font-medium rounded-full transition-all duration-150 select-none whitespace-nowrap',
                       isActive
                         ? 'bg-rose-900 text-white shadow-xs'
-                        : 'text-stone-600 dark:text-rose-200 hover:text-stone-950 dark:hover:text-white'
+                        : 'text-stone-600 hover:text-stone-950:text-white'
                     )}
                   >
                     {opt.label}
@@ -221,8 +221,8 @@ export function ReportsView({
               })}
             </div>
           ) : (
-            <Badge variant="secondary" className="px-4 py-1.5 rounded-full font-mono text-xs border border-rose-200/80 dark:border-rose-900/60">
-              <Calendar className="w-3.5 h-3.5 mr-1.5 text-rose-700 dark:text-rose-400" strokeWidth={1.5} />
+            <Badge variant="secondary" className="px-4 py-1.5 rounded-full font-mono text-xs border border-rose-200/80/60">
+              <Calendar className="w-3.5 h-3.5 mr-1.5 text-rose-700" strokeWidth={1.5} />
               {activePeriodMeta.label}
             </Badge>
           )}
@@ -236,7 +236,7 @@ export function ReportsView({
                 onClick={handleRefresh}
                 disabled={isLoading || isRefreshing}
                 aria-label="Refresh report data"
-                className="h-12 w-12 rounded-full border-rose-200/80 dark:border-rose-800/60 p-0 text-stone-700 dark:text-rose-200 hover:bg-rose-50 dark:hover:bg-rose-950/50"
+                className="h-12 w-12 rounded-full border-rose-200/80/60 p-0 text-stone-700 hover:bg-rose-50:bg-rose-950/50"
               >
                 <RefreshCw
                   className={`w-4 h-4 ${isRefreshing || isLoading ? 'animate-spin' : ''}`}
@@ -250,9 +250,9 @@ export function ReportsView({
               size="sm"
               onClick={handleExportCsv}
               disabled={isLoading || !reports}
-              className="h-12 px-6 rounded-full border border-rose-300/80 dark:border-rose-800/80 text-rose-950 dark:text-rose-100 hover:bg-rose-50 dark:hover:bg-rose-950/50 text-xs font-medium gap-2 shadow-2xs"
+              className="h-12 px-6 rounded-full border border-rose-300/80/80 text-rose-950 hover:bg-rose-50:bg-rose-950/50 text-xs font-medium gap-2 shadow-2xs"
             >
-              <Download className="w-4 h-4 text-rose-800 dark:text-rose-300" strokeWidth={1.5} />
+              <Download className="w-4 h-4 text-rose-800" strokeWidth={1.5} />
               <span>Export CSV</span>
             </Button>
           </div>
@@ -262,73 +262,73 @@ export function ReportsView({
       {/* KPI Summary Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {/* Card 1: Period Earnings */}
-        <Card className="rounded-2xl border border-rose-200/80 dark:border-rose-950/60 bg-white/80 dark:bg-[#1A0E15]/90 backdrop-blur-sm p-6 shadow-sm">
+        <Card className="rounded-2xl border border-rose-200/80/60 bg-white/80[#1A0E15]/90 backdrop-blur-sm p-6 shadow-sm">
           <div className="flex items-start justify-between">
             <div className="space-y-1">
-              <p className="text-xs uppercase tracking-wider text-rose-800 dark:text-rose-300 font-semibold">
+              <p className="text-xs uppercase tracking-wider text-rose-800 font-semibold">
                 Period earnings
               </p>
               {isLoading ? (
                 <Skeleton variant="text" width={110} className="h-8 mt-1" />
               ) : (
-                <p className="text-2xl sm:text-3xl font-serif font-medium tracking-tight text-stone-900 dark:text-rose-50 tabular-nums">
+                <p className="text-2xl sm:text-3xl font-serif font-medium tracking-tight text-stone-900 tabular-nums">
                   {reports ? formatPrice(reports.revenue) : '—'}
                 </p>
               )}
             </div>
-            <div className="w-10 h-10 rounded-full bg-rose-50 dark:bg-rose-950/40 border border-rose-200/60 dark:border-rose-900/60 flex items-center justify-center text-rose-800 dark:text-rose-300 shrink-0">
+            <div className="w-10 h-10 rounded-full bg-rose-50/40 border border-rose-200/60/60 flex items-center justify-center text-rose-800 shrink-0">
               <DollarSign className="w-5 h-5" strokeWidth={1.5} />
             </div>
           </div>
-          <p className="text-xs text-stone-500 dark:text-stone-400 mt-3 font-normal">
+          <p className="text-xs text-stone-500 mt-3 font-normal">
             Gross studio booking revenue
           </p>
         </Card>
 
         {/* Card 2: Completed Appointments */}
-        <Card className="rounded-2xl border border-rose-200/80 dark:border-rose-950/60 bg-white/80 dark:bg-[#1A0E15]/90 backdrop-blur-sm p-6 shadow-sm">
+        <Card className="rounded-2xl border border-rose-200/80/60 bg-white/80[#1A0E15]/90 backdrop-blur-sm p-6 shadow-sm">
           <div className="flex items-start justify-between">
             <div className="space-y-1">
-              <p className="text-xs uppercase tracking-wider text-rose-800 dark:text-rose-300 font-semibold">
+              <p className="text-xs uppercase tracking-wider text-rose-800 font-semibold">
                 Client appointments
               </p>
               {isLoading ? (
                 <Skeleton variant="text" width={80} className="h-8 mt-1" />
               ) : (
-                <p className="text-2xl sm:text-3xl font-serif font-medium tracking-tight text-stone-900 dark:text-rose-50 tabular-nums">
+                <p className="text-2xl sm:text-3xl font-serif font-medium tracking-tight text-stone-900 tabular-nums">
                   {reports ? reports.bookingsCount.toLocaleString() : '—'}
                 </p>
               )}
             </div>
-            <div className="w-10 h-10 rounded-full bg-rose-50 dark:bg-rose-950/40 border border-rose-200/60 dark:border-rose-900/60 flex items-center justify-center text-rose-800 dark:text-rose-300 shrink-0">
+            <div className="w-10 h-10 rounded-full bg-rose-50/40 border border-rose-200/60/60 flex items-center justify-center text-rose-800 shrink-0">
               <Users className="w-5 h-5" strokeWidth={1.5} />
             </div>
           </div>
-          <p className="text-xs text-stone-500 dark:text-stone-400 mt-3 font-normal">
+          <p className="text-xs text-stone-500 mt-3 font-normal">
             Completed private 1-on-1 treatments
           </p>
         </Card>
 
         {/* Card 3: Top Discipline */}
-        <Card className="rounded-2xl border border-rose-200/80 dark:border-rose-950/60 bg-white/80 dark:bg-[#1A0E15]/90 backdrop-blur-sm p-6 shadow-sm">
+        <Card className="rounded-2xl border border-rose-200/80/60 bg-white/80[#1A0E15]/90 backdrop-blur-sm p-6 shadow-sm">
           <div className="flex items-start justify-between">
             <div className="space-y-1 min-w-0 pr-2">
-              <p className="text-xs uppercase tracking-wider text-rose-800 dark:text-rose-300 font-semibold">
+              <p className="text-xs uppercase tracking-wider text-rose-800 font-semibold">
                 Lead discipline
               </p>
               {isLoading ? (
                 <Skeleton variant="text" width={120} className="h-8 mt-1" />
               ) : (
-                <p className="text-xl sm:text-2xl font-serif font-medium tracking-tight text-stone-900 dark:text-rose-50 truncate">
+                <p className="text-xl sm:text-2xl font-serif font-medium tracking-tight text-stone-900 truncate">
                   {reports?.topServices[0]?.serviceName || 'No records'}
                 </p>
               )}
             </div>
-            <div className="w-10 h-10 rounded-full bg-rose-50 dark:bg-rose-950/40 border border-rose-200/60 dark:border-rose-900/60 flex items-center justify-center text-rose-800 dark:text-rose-300 shrink-0">
+            <div className="w-10 h-10 rounded-full bg-rose-50/40 border border-rose-200/60/60 flex items-center justify-center text-rose-800 shrink-0">
               <TrendingUp className="w-5 h-5" strokeWidth={1.5} />
             </div>
           </div>
-          <p className="text-xs text-stone-500 dark:text-stone-400 mt-3 font-normal">
+          <p className="text-xs text-stone-500 mt-3 font-normal">
             {reports?.topServices[0] ? (
               <span className="font-mono tabular-nums">
                 {reports.topServices[0].count} bookings this period
@@ -340,25 +340,25 @@ export function ReportsView({
         </Card>
 
         {/* Card 4: Loyalty Program Activity */}
-        <Card className="rounded-2xl border border-rose-200/80 dark:border-rose-950/60 bg-white/80 dark:bg-[#1A0E15]/90 backdrop-blur-sm p-6 shadow-sm">
+        <Card className="rounded-2xl border border-rose-200/80/60 bg-white/80[#1A0E15]/90 backdrop-blur-sm p-6 shadow-sm">
           <div className="flex items-start justify-between">
             <div className="space-y-1">
-              <p className="text-xs uppercase tracking-wider text-rose-800 dark:text-rose-300 font-semibold">
+              <p className="text-xs uppercase tracking-wider text-rose-800 font-semibold">
                 Loyalty circulation
               </p>
               {isLoading ? (
                 <Skeleton variant="text" width={90} className="h-8 mt-1" />
               ) : (
-                <p className="text-2xl sm:text-3xl font-serif font-medium tracking-tight text-stone-900 dark:text-rose-50 tabular-nums">
+                <p className="text-2xl sm:text-3xl font-serif font-medium tracking-tight text-stone-900 tabular-nums">
                   {reports ? `${loyaltyMetrics.issued} / ${loyaltyMetrics.redeemed}` : '—'}
                 </p>
               )}
             </div>
-            <div className="w-10 h-10 rounded-full bg-rose-50 dark:bg-rose-950/40 border border-rose-200/60 dark:border-rose-900/60 flex items-center justify-center text-rose-800 dark:text-rose-300 shrink-0">
+            <div className="w-10 h-10 rounded-full bg-rose-50/40 border border-rose-200/60/60 flex items-center justify-center text-rose-800 shrink-0">
               <Award className="w-5 h-5" strokeWidth={1.5} />
             </div>
           </div>
-          <p className="text-xs text-stone-500 dark:text-stone-400 mt-3 font-normal">
+          <p className="text-xs text-stone-500 mt-3 font-normal">
             {reports ? (
               <span className="font-mono tabular-nums">
                 {loyaltyMetrics.redemptionRate}% redemption conversion
@@ -371,13 +371,13 @@ export function ReportsView({
       </div>
 
       {/* Main Revenue Chart: Muted Rose/Burgundy Fills and Rose Hairline Axes */}
-      <Card className="rounded-2xl border border-rose-200/80 dark:border-rose-950/60 bg-white/80 dark:bg-[#1A0E15]/90 backdrop-blur-sm shadow-sm">
+      <Card className="rounded-2xl border border-rose-200/80/60 bg-white/80[#1A0E15]/90 backdrop-blur-sm shadow-sm">
         <CardHeader className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-4">
           <div>
-            <CardTitle className="font-serif text-xl text-stone-900 dark:text-rose-50">
+            <CardTitle className="font-serif text-xl text-stone-900">
               Treatment revenue distribution
             </CardTitle>
-            <CardDescription className="text-xs text-stone-500 dark:text-stone-400 mt-1">
+            <CardDescription className="text-xs text-stone-500 mt-1">
               Service booking distribution and estimated treatment earnings for {activePeriodMeta.periodPhrase}
             </CardDescription>
           </div>
@@ -386,7 +386,7 @@ export function ReportsView({
           <div
             role="group"
             aria-label="Chart metric toggle"
-            className="inline-flex items-center p-1.5 rounded-full bg-rose-50/70 dark:bg-stone-900/60 border border-rose-200/80 dark:border-rose-900/60 self-start sm:self-auto"
+            className="inline-flex items-center p-1.5 rounded-full bg-rose-50/70/60 border border-rose-200/80/60 self-start sm:self-auto"
           >
             <button
               type="button"
@@ -395,7 +395,7 @@ export function ReportsView({
                 'px-4 py-1.5 text-xs font-medium rounded-full transition-all duration-150',
                 metricView === 'bookings'
                   ? 'bg-rose-900 text-white shadow-xs'
-                  : 'text-stone-600 dark:text-rose-200 hover:text-stone-900'
+                  : 'text-stone-600 hover:text-stone-900'
               )}
             >
               Bookings volume
@@ -407,7 +407,7 @@ export function ReportsView({
                 'px-4 py-1.5 text-xs font-medium rounded-full transition-all duration-150',
                 metricView === 'revenue'
                   ? 'bg-rose-900 text-white shadow-xs'
-                  : 'text-stone-600 dark:text-rose-200 hover:text-stone-900'
+                  : 'text-stone-600 hover:text-stone-900'
               )}
             >
               Estimated revenue
@@ -421,11 +421,11 @@ export function ReportsView({
               <Skeleton variant="rectangular" className="h-full w-full rounded-xl" />
             </div>
           ) : !reports || chartData.length === 0 ? (
-            <div className="h-72 flex flex-col items-center justify-center text-center p-6 rounded-2xl border border-rose-200/80 dark:border-rose-950/60 bg-white/80 dark:bg-black/80">
-              <h4 className="text-base font-serif font-normal text-stone-900 dark:text-rose-50 mb-1">
+            <div className="h-72 flex flex-col items-center justify-center text-center p-6 rounded-2xl border border-rose-200/80/60 bg-white/80/80">
+              <h4 className="text-base font-serif font-normal text-stone-900 mb-1">
                 No booking records recorded
               </h4>
-              <p className="text-xs text-stone-500 dark:text-stone-400 max-w-sm font-sans">
+              <p className="text-xs text-stone-500 max-w-sm font-sans">
                 There are no completed or active appointments recorded for {activePeriodMeta.periodPhrase}.
               </p>
             </div>
@@ -472,25 +472,25 @@ export function ReportsView({
                       if (!active || !payload || !payload.length) return null;
                       const data = payload[0].payload as typeof chartData[0];
                       return (
-                        <div className="rounded-2xl border border-rose-200/90 dark:border-rose-950/90 bg-white/95 dark:bg-[#1A0E15]/95 backdrop-blur-sm p-4 shadow-lg text-xs space-y-2 min-w-[200px]">
-                          <p className="font-serif font-medium text-stone-900 dark:text-rose-50 truncate text-sm">
+                        <div className="rounded-2xl border border-rose-200/90/90 bg-white/95[#1A0E15]/95 backdrop-blur-sm p-4 shadow-lg text-xs space-y-2 min-w-[200px]">
+                          <p className="font-serif font-medium text-stone-900 truncate text-sm">
                             {data.name}
                           </p>
-                          <div className="flex items-center justify-between gap-4 text-stone-600 dark:text-stone-300">
+                          <div className="flex items-center justify-between gap-4 text-stone-600">
                             <span>Bookings</span>
-                            <span className="font-mono font-medium text-stone-900 dark:text-rose-50 tabular-nums">
+                            <span className="font-mono font-medium text-stone-900 tabular-nums">
                               {data.bookings}
                             </span>
                           </div>
-                          <div className="flex items-center justify-between gap-4 text-stone-600 dark:text-stone-300">
+                          <div className="flex items-center justify-between gap-4 text-stone-600">
                             <span>Est. revenue</span>
-                            <span className="font-mono font-medium text-stone-900 dark:text-rose-50 tabular-nums">
+                            <span className="font-mono font-medium text-stone-900 tabular-nums">
                               {formatPrice(data.revenue)}
                             </span>
                           </div>
-                          <div className="flex items-center justify-between gap-4 text-stone-600 dark:text-stone-300 border-t border-rose-200/60 dark:border-rose-950/60 pt-2">
+                          <div className="flex items-center justify-between gap-4 text-stone-600 border-t border-rose-200/60/60 pt-2">
                             <span>Volume share</span>
-                            <span className="font-mono text-rose-900 dark:text-rose-300 font-semibold tabular-nums">
+                            <span className="font-mono text-rose-900 font-semibold tabular-nums">
                               {data.share}%
                             </span>
                           </div>
@@ -515,7 +515,7 @@ export function ReportsView({
 
           {/* Chart Sub-legend */}
           {reports && chartData.length > 0 && (
-            <div className="flex flex-wrap items-center justify-between border-t border-rose-200/60 dark:border-rose-950/60 pt-4 mt-2 text-xs text-stone-500 dark:text-stone-400">
+            <div className="flex flex-wrap items-center justify-between border-t border-rose-200/60/60 pt-4 mt-2 text-xs text-stone-500">
               <div className="flex items-center gap-5">
                 <div className="flex items-center gap-1.5">
                   <span className="w-2.5 h-2.5 rounded-full bg-rose-900 inline-block" />
@@ -535,12 +535,12 @@ export function ReportsView({
       </Card>
 
       {/* Tabular Section 1: Revenue & Attendance Summary Table */}
-      <Card className="rounded-2xl border border-rose-200/80 dark:border-rose-950/60 overflow-hidden bg-white/80 dark:bg-[#1A0E15]/90 backdrop-blur-sm shadow-sm">
+      <Card className="rounded-2xl border border-rose-200/80/60 overflow-hidden bg-white/80[#1A0E15]/90 backdrop-blur-sm shadow-sm">
         <CardHeader className="p-6 pb-4">
-          <CardTitle className="font-serif text-xl text-stone-900 dark:text-rose-50">
+          <CardTitle className="font-serif text-xl text-stone-900">
             Revenue & Attendance Summary Table
           </CardTitle>
-          <CardDescription className="text-xs text-stone-500 dark:text-stone-400 mt-1">
+          <CardDescription className="text-xs text-stone-500 mt-1">
             Aggregated period metrics, appointment attendance volume, and gross billing valuation
           </CardDescription>
         </CardHeader>
@@ -548,64 +548,64 @@ export function ReportsView({
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead>
-                <tr className="border-y border-rose-200/80 dark:border-rose-950/60 bg-rose-50/70 dark:bg-[#20111A]/90 text-[11px] font-semibold uppercase tracking-[0.18em] text-rose-800 dark:text-rose-300">
+                <tr className="border-y border-rose-200/80/60 bg-rose-50/70[#20111A]/90 text-[11px] font-semibold uppercase tracking-[0.18em] text-rose-800">
                   <th className="py-3 px-5">Period Metric</th>
                   <th className="py-3 px-5 text-right">Total Volume</th>
                   <th className="py-3 px-5 text-right">Value PHP</th>
                   <th className="py-3 px-5 text-right">Share of Revenue</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-rose-200/60 dark:divide-rose-950/60">
-                <tr className="hover:bg-rose-50/40 dark:hover:bg-rose-950/20 transition-colors">
-                  <td className="py-3.5 px-5 font-medium text-stone-900 dark:text-rose-50">
+              <tbody className="divide-y divide-rose-200/60/60">
+                <tr className="hover:bg-rose-50/40:bg-rose-950/20 transition-colors">
+                  <td className="py-3.5 px-5 font-medium text-stone-900">
                     Gross Treatment Bookings
                   </td>
-                  <td className="py-3.5 px-5 font-mono text-right tabular-nums text-stone-800 dark:text-stone-200">
+                  <td className="py-3.5 px-5 font-mono text-right tabular-nums text-stone-800">
                     {reports?.bookingsCount ?? 0}
                   </td>
-                  <td className="py-3.5 px-5 font-mono text-right tabular-nums font-semibold text-rose-950 dark:text-rose-100">
+                  <td className="py-3.5 px-5 font-mono text-right tabular-nums font-semibold text-rose-950">
                     {reports ? formatPrice(reports.revenue) : '—'}
                   </td>
-                  <td className="py-3.5 px-5 font-mono text-right tabular-nums text-rose-900 dark:text-rose-300">
+                  <td className="py-3.5 px-5 font-mono text-right tabular-nums text-rose-900">
                     100.0%
                   </td>
                 </tr>
-                <tr className="hover:bg-rose-50/40 dark:hover:bg-rose-950/20 transition-colors">
-                  <td className="py-3.5 px-5 font-medium text-stone-900 dark:text-rose-50">
+                <tr className="hover:bg-rose-50/40:bg-rose-950/20 transition-colors">
+                  <td className="py-3.5 px-5 font-medium text-stone-900">
                     Average Value per Appointment
                   </td>
-                  <td className="py-3.5 px-5 font-mono text-right tabular-nums text-stone-800 dark:text-stone-200">
+                  <td className="py-3.5 px-5 font-mono text-right tabular-nums text-stone-800">
                     1 treatment
                   </td>
-                  <td className="py-3.5 px-5 font-mono text-right tabular-nums text-stone-800 dark:text-stone-200">
+                  <td className="py-3.5 px-5 font-mono text-right tabular-nums text-stone-800">
                     {reports ? formatPrice(loyaltyMetrics.avgPerBooking) : '—'}
                   </td>
                   <td className="py-3.5 px-5 font-mono text-right tabular-nums text-stone-400">
                     —
                   </td>
                 </tr>
-                <tr className="hover:bg-rose-50/40 dark:hover:bg-rose-950/20 transition-colors">
-                  <td className="py-3.5 px-5 font-medium text-stone-900 dark:text-rose-50">
+                <tr className="hover:bg-rose-50/40:bg-rose-950/20 transition-colors">
+                  <td className="py-3.5 px-5 font-medium text-stone-900">
                     Complimentary Reward Treatments Claimed
                   </td>
-                  <td className="py-3.5 px-5 font-mono text-right tabular-nums text-stone-800 dark:text-stone-200">
+                  <td className="py-3.5 px-5 font-mono text-right tabular-nums text-stone-800">
                     {loyaltyMetrics.redeemed}
                   </td>
-                  <td className="py-3.5 px-5 font-mono text-right tabular-nums text-stone-800 dark:text-stone-200">
+                  <td className="py-3.5 px-5 font-mono text-right tabular-nums text-stone-800">
                     {formatPrice(loyaltyMetrics.redeemed * (loyaltyMetrics.avgPerBooking || 150000))}
                   </td>
                   <td className="py-3.5 px-5 font-mono text-right tabular-nums text-stone-400">
                     —
                   </td>
                 </tr>
-                <tr className="hover:bg-rose-50/40 dark:hover:bg-rose-950/20 transition-colors">
-                  <td className="py-3.5 px-5 font-medium text-stone-900 dark:text-rose-50">
+                <tr className="hover:bg-rose-50/40:bg-rose-950/20 transition-colors">
+                  <td className="py-3.5 px-5 font-medium text-stone-900">
                     Active Client Loyalty Stamps in Circulation
                   </td>
-                  <td className="py-3.5 px-5 font-mono text-right tabular-nums text-stone-800 dark:text-stone-200">
+                  <td className="py-3.5 px-5 font-mono text-right tabular-nums text-stone-800">
                     {loyaltyMetrics.active} stamps
                   </td>
-                  <td className="py-3.5 px-5 font-mono text-right tabular-nums text-stone-800 dark:text-stone-200">
+                  <td className="py-3.5 px-5 font-mono text-right tabular-nums text-stone-800">
                     —
                   </td>
                   <td className="py-3.5 px-5 font-mono text-right tabular-nums text-stone-400">
@@ -621,18 +621,18 @@ export function ReportsView({
       {/* Two-Column Breakdown Row: Top Treatments Attendance Table & Loyalty Health Table */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
         {/* Tabular Section 2: Top Treatments Attendance Table */}
-        <Card className="rounded-2xl border border-rose-200/80 dark:border-rose-950/60 overflow-hidden bg-white/80 dark:bg-[#1A0E15]/90 backdrop-blur-sm shadow-sm">
+        <Card className="rounded-2xl border border-rose-200/80/60 overflow-hidden bg-white/80[#1A0E15]/90 backdrop-blur-sm shadow-sm">
           <CardHeader className="p-6 pb-4">
             <div className="flex items-center justify-between">
               <div>
-                <CardTitle className="font-serif text-xl text-stone-900 dark:text-rose-50">
+                <CardTitle className="font-serif text-xl text-stone-900">
                   Top Treatments Attendance Table
                 </CardTitle>
-                <CardDescription className="text-xs text-stone-500 dark:text-stone-400 mt-1">
+                <CardDescription className="text-xs text-stone-500 mt-1">
                   Ranked treatment frequency and appointment contribution
                 </CardDescription>
               </div>
-              <Badge variant="outline" className="font-mono text-xs tabular-nums rounded-full px-3 py-1 border-rose-200/80 dark:border-rose-800/60">
+              <Badge variant="outline" className="font-mono text-xs tabular-nums rounded-full px-3 py-1 border-rose-200/80/60">
                 {reports?.topServices.length || 0} treatments
               </Badge>
             </div>
@@ -646,10 +646,10 @@ export function ReportsView({
               </div>
             ) : !reports || reports.topServices.length === 0 ? (
               <div className="py-14 text-center px-4">
-                <h4 className="text-base font-serif font-normal text-stone-900 dark:text-rose-50 mb-1">
+                <h4 className="text-base font-serif font-normal text-stone-900 mb-1">
                   No treatment records found
                 </h4>
-                <p className="text-xs text-stone-500 dark:text-stone-400 font-sans max-w-sm mx-auto">
+                <p className="text-xs text-stone-500 font-sans max-w-sm mx-auto">
                   No services have been recorded for {activePeriodMeta.periodPhrase}.
                 </p>
               </div>
@@ -657,7 +657,7 @@ export function ReportsView({
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs sm:text-sm">
                   <thead>
-                    <tr className="border-y border-rose-200/80 dark:border-rose-950/60 bg-rose-50/70 dark:bg-[#20111A]/90 text-[11px] font-semibold uppercase tracking-[0.18em] text-rose-800 dark:text-rose-300">
+                    <tr className="border-y border-rose-200/80/60 bg-rose-50/70[#20111A]/90 text-[11px] font-semibold uppercase tracking-[0.18em] text-rose-800">
                       <th className="py-3 px-4">Rank</th>
                       <th className="py-3 px-4">Treatment Name</th>
                       <th className="py-3 px-4 text-right">Appointment Count</th>
@@ -665,7 +665,7 @@ export function ReportsView({
                       <th className="py-3 px-4 text-right">Volume Share</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-rose-200/60 dark:divide-rose-950/60">
+                  <tbody className="divide-y divide-rose-200/60/60">
                     {reports.topServices.map((service, index) => {
                       const share =
                         reports.bookingsCount > 0
@@ -680,21 +680,21 @@ export function ReportsView({
                       return (
                         <tr
                           key={service.serviceName}
-                          className="hover:bg-rose-50/40 dark:hover:bg-rose-950/20 transition-colors"
+                          className="hover:bg-rose-50/40:bg-rose-950/20 transition-colors"
                         >
-                          <td className="py-3.5 px-4 font-mono font-semibold tabular-nums text-xs text-rose-900 dark:text-rose-300">
+                          <td className="py-3.5 px-4 font-mono font-semibold tabular-nums text-xs text-rose-900">
                             {String(index + 1).padStart(2, '0')}
                           </td>
-                          <td className="py-3.5 px-4 font-medium text-stone-900 dark:text-rose-50">
+                          <td className="py-3.5 px-4 font-medium text-stone-900">
                             {service.serviceName}
                           </td>
-                          <td className="py-3.5 px-4 font-mono text-right tabular-nums text-stone-800 dark:text-stone-200">
+                          <td className="py-3.5 px-4 font-mono text-right tabular-nums text-stone-800">
                             {service.count}
                           </td>
-                          <td className="py-3.5 px-4 font-mono text-right tabular-nums text-stone-800 dark:text-stone-200">
+                          <td className="py-3.5 px-4 font-mono text-right tabular-nums text-stone-800">
                             {formatPrice(estRev)}
                           </td>
-                          <td className="py-3.5 px-4 font-mono text-right tabular-nums font-semibold text-rose-900 dark:text-rose-300">
+                          <td className="py-3.5 px-4 font-mono text-right tabular-nums font-semibold text-rose-900">
                             {share}%
                           </td>
                         </tr>
@@ -708,12 +708,12 @@ export function ReportsView({
         </Card>
 
         {/* Tabular Section 3: Loyalty Circulation & Redemption Health Table */}
-        <Card className="rounded-2xl border border-rose-200/80 dark:border-rose-950/60 overflow-hidden bg-white/80 dark:bg-[#1A0E15]/90 backdrop-blur-sm shadow-sm">
+        <Card className="rounded-2xl border border-rose-200/80/60 overflow-hidden bg-white/80[#1A0E15]/90 backdrop-blur-sm shadow-sm">
           <CardHeader className="p-6 pb-4">
-            <CardTitle className="font-serif text-xl text-stone-900 dark:text-rose-50">
+            <CardTitle className="font-serif text-xl text-stone-900">
               Loyalty Circulation & Redemption Health Table
             </CardTitle>
-            <CardDescription className="text-xs text-stone-500 dark:text-stone-400 mt-1">
+            <CardDescription className="text-xs text-stone-500 mt-1">
               Stamp card circulation, rewards claimed, and member retention benchmarks
             </CardDescription>
           </CardHeader>
@@ -721,67 +721,67 @@ export function ReportsView({
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs sm:text-sm">
                 <thead>
-                  <tr className="border-y border-rose-200/80 dark:border-rose-950/60 bg-rose-50/70 dark:bg-[#20111A]/90 text-[11px] font-semibold uppercase tracking-[0.18em] text-rose-800 dark:text-rose-300">
+                  <tr className="border-y border-rose-200/80/60 bg-rose-50/70[#20111A]/90 text-[11px] font-semibold uppercase tracking-[0.18em] text-rose-800">
                     <th className="py-3 px-4">Program Metric</th>
                     <th className="py-3 px-4 text-right">Volume</th>
                     <th className="py-3 px-4 text-right">Rate</th>
                     <th className="py-3 px-4 text-right">Benchmark Status</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-rose-200/60 dark:divide-rose-950/60">
-                  <tr className="hover:bg-rose-50/40 dark:hover:bg-rose-950/20 transition-colors">
-                    <td className="py-3.5 px-4 font-medium text-stone-900 dark:text-rose-50">
+                <tbody className="divide-y divide-rose-200/60/60">
+                  <tr className="hover:bg-rose-50/40:bg-rose-950/20 transition-colors">
+                    <td className="py-3.5 px-4 font-medium text-stone-900">
                       Total Stamps Issued
                     </td>
-                    <td className="py-3.5 px-4 font-mono text-right tabular-nums text-stone-800 dark:text-stone-200">
+                    <td className="py-3.5 px-4 font-mono text-right tabular-nums text-stone-800">
                       {loyaltyMetrics.issued}
                     </td>
-                    <td className="py-3.5 px-4 font-mono text-right tabular-nums text-stone-600 dark:text-stone-400">
+                    <td className="py-3.5 px-4 font-mono text-right tabular-nums text-stone-600">
                       100.0%
                     </td>
-                    <td className="py-3.5 px-4 font-mono text-right text-xs text-stone-700 dark:text-stone-300">
+                    <td className="py-3.5 px-4 font-mono text-right text-xs text-stone-700">
                       Active issuance
                     </td>
                   </tr>
-                  <tr className="hover:bg-rose-50/40 dark:hover:bg-rose-950/20 transition-colors">
-                    <td className="py-3.5 px-4 font-medium text-stone-900 dark:text-rose-50">
+                  <tr className="hover:bg-rose-50/40:bg-rose-950/20 transition-colors">
+                    <td className="py-3.5 px-4 font-medium text-stone-900">
                       Free Treatments Redeemed
                     </td>
-                    <td className="py-3.5 px-4 font-mono text-right tabular-nums text-stone-800 dark:text-stone-200">
+                    <td className="py-3.5 px-4 font-mono text-right tabular-nums text-stone-800">
                       {loyaltyMetrics.redeemed}
                     </td>
-                    <td className="py-3.5 px-4 font-mono text-right tabular-nums font-semibold text-rose-900 dark:text-rose-300">
+                    <td className="py-3.5 px-4 font-mono text-right tabular-nums font-semibold text-rose-900">
                       {loyaltyMetrics.redemptionRate}%
                     </td>
-                    <td className="py-3.5 px-4 font-mono text-right text-xs text-emerald-700 dark:text-emerald-400">
+                    <td className="py-3.5 px-4 font-mono text-right text-xs text-emerald-700">
                       Reward healthy
                     </td>
                   </tr>
-                  <tr className="hover:bg-rose-50/40 dark:hover:bg-rose-950/20 transition-colors">
-                    <td className="py-3.5 px-4 font-medium text-stone-900 dark:text-rose-50">
+                  <tr className="hover:bg-rose-50/40:bg-rose-950/20 transition-colors">
+                    <td className="py-3.5 px-4 font-medium text-stone-900">
                       Active Stamp Balance
                     </td>
-                    <td className="py-3.5 px-4 font-mono text-right tabular-nums text-stone-800 dark:text-stone-200">
+                    <td className="py-3.5 px-4 font-mono text-right tabular-nums text-stone-800">
                       {loyaltyMetrics.active}
                     </td>
-                    <td className="py-3.5 px-4 font-mono text-right tabular-nums text-stone-600 dark:text-stone-400">
+                    <td className="py-3.5 px-4 font-mono text-right tabular-nums text-stone-600">
                       {loyaltyMetrics.issued > 0 ? (100 - loyaltyMetrics.redemptionRate).toFixed(0) : 0}%
                     </td>
-                    <td className="py-3.5 px-4 font-mono text-right text-xs text-stone-700 dark:text-stone-300">
+                    <td className="py-3.5 px-4 font-mono text-right text-xs text-stone-700">
                       In circulation
                     </td>
                   </tr>
-                  <tr className="hover:bg-rose-50/40 dark:hover:bg-rose-950/20 transition-colors">
-                    <td className="py-3.5 px-4 font-medium text-stone-900 dark:text-rose-50">
+                  <tr className="hover:bg-rose-50/40:bg-rose-950/20 transition-colors">
+                    <td className="py-3.5 px-4 font-medium text-stone-900">
                       Average Ticket Value
                     </td>
-                    <td className="py-3.5 px-4 font-mono text-right tabular-nums text-stone-800 dark:text-stone-200">
+                    <td className="py-3.5 px-4 font-mono text-right tabular-nums text-stone-800">
                       {formatPrice(loyaltyMetrics.avgPerBooking)}
                     </td>
                     <td className="py-3.5 px-4 font-mono text-right tabular-nums text-stone-400">
                       —
                     </td>
-                    <td className="py-3.5 px-4 font-mono text-right text-xs text-stone-700 dark:text-stone-300">
+                    <td className="py-3.5 px-4 font-mono text-right text-xs text-stone-700">
                       Private studio standard
                     </td>
                   </tr>
@@ -793,18 +793,18 @@ export function ReportsView({
       </div>
 
         {/* Gallery Views Section */}
-      <Card className="rounded-2xl border border-rose-200/80 dark:border-rose-950/60 overflow-hidden bg-white/80 dark:bg-[#1A0E15]/90 backdrop-blur-sm shadow-sm">
+      <Card className="rounded-2xl border border-rose-200/80/60 overflow-hidden bg-white/80[#1A0E15]/90 backdrop-blur-sm shadow-sm">
         <CardHeader className="p-6 pb-4">
           <div className="flex items-center justify-between">
             <div>
-              <CardTitle className="font-serif text-xl text-stone-900 dark:text-rose-50">
+              <CardTitle className="font-serif text-xl text-stone-900">
                 Gallery Lookbook Performance
               </CardTitle>
-              <CardDescription className="text-xs text-stone-500 dark:text-stone-400 mt-1">
+              <CardDescription className="text-xs text-stone-500 mt-1">
                 View counts for studio portfolio designs across all time
               </CardDescription>
             </div>
-            <Badge variant="outline" className="font-mono text-xs tabular-nums rounded-full px-3 py-1 border-rose-200/80 dark:border-rose-800/60">
+            <Badge variant="outline" className="font-mono text-xs tabular-nums rounded-full px-3 py-1 border-rose-200/80/60">
               {galleryViews.length} designs
             </Badge>
           </div>
@@ -818,11 +818,11 @@ export function ReportsView({
             </div>
           ) : galleryViews.length === 0 ? (
             <div className="py-14 text-center px-4">
-              <Eye className="h-12 w-12 text-stone-300 dark:text-stone-600 mx-auto mb-3 stroke-[1]" />
-              <h4 className="text-base font-serif font-normal text-stone-900 dark:text-rose-50 mb-1">
+              <Eye className="h-12 w-12 text-stone-300 mx-auto mb-3 stroke-[1]" />
+              <h4 className="text-base font-serif font-normal text-stone-900 mb-1">
                 No gallery designs found
               </h4>
-              <p className="text-xs text-stone-500 dark:text-stone-400 font-sans max-w-sm mx-auto">
+              <p className="text-xs text-stone-500 font-sans max-w-sm mx-auto">
                 Upload designs to the studio lookbook to start tracking views.
               </p>
             </div>
@@ -830,7 +830,7 @@ export function ReportsView({
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs sm:text-sm">
                 <thead>
-                  <tr className="border-y border-rose-200/80 dark:border-rose-950/60 bg-rose-50/70 dark:bg-[#20111A]/90 text-[11px] font-semibold uppercase tracking-[0.18em] text-rose-800 dark:text-rose-300">
+                  <tr className="border-y border-rose-200/80/60 bg-rose-50/70[#20111A]/90 text-[11px] font-semibold uppercase tracking-[0.18em] text-rose-800">
                     <th className="py-3 px-4">Rank</th>
                     <th className="py-3 px-4">Design Title</th>
                     <th className="py-3 px-4 text-right">Views</th>
@@ -838,32 +838,32 @@ export function ReportsView({
                     <th className="py-3 px-4">Status</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-rose-200/60 dark:divide-rose-950/60">
+                <tbody className="divide-y divide-rose-200/60/60">
                   {galleryViews.slice(0, 10).map((gallery, index) => {
                     const share = totalGalleryViews > 0 ? ((gallery.views / totalGalleryViews) * 100).toFixed(1) : '0.0';
                     const isTopRank = index === 0;
                     return (
                       <tr
                         key={gallery.galleryId}
-                        className="hover:bg-rose-50/40 dark:hover:bg-rose-950/20 transition-colors"
+                        className="hover:bg-rose-50/40:bg-rose-950/20 transition-colors"
                       >
-                        <td className="py-3.5 px-4 font-mono font-semibold tabular-nums text-xs text-rose-900 dark:text-rose-300">
+                        <td className="py-3.5 px-4 font-mono font-semibold tabular-nums text-xs text-rose-900">
                           {String(index + 1).padStart(2, '0')}
                         </td>
-                        <td className="py-3.5 px-4 font-medium text-stone-900 dark:text-rose-50">
+                        <td className="py-3.5 px-4 font-medium text-stone-900">
                           {gallery.title}
                         </td>
-                        <td className="py-3.5 px-4 font-mono text-right tabular-nums text-stone-800 dark:text-stone-200">
+                        <td className="py-3.5 px-4 font-mono text-right tabular-nums text-stone-800">
                           {gallery.views?.toLocaleString() ?? 0}
                         </td>
-                        <td className="py-3.5 px-4 font-mono text-right tabular-nums font-semibold text-rose-900 dark:text-rose-300">
+                        <td className="py-3.5 px-4 font-mono text-right tabular-nums font-semibold text-rose-900">
                           {share}%
                         </td>
                         <td className="py-3.5 px-4">
                           <span className={`inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-mono font-medium ${
                             isTopRank
-                              ? 'bg-rose-100 text-rose-800 dark:bg-rose-950/40 dark:text-rose-300 border border-rose-200/80 dark:border-rose-900/60'
-                              : 'bg-stone-100 text-stone-800 dark:bg-stone-800/40 dark:text-stone-200 border border-stone-200/80 dark:border-stone-700/60'
+                              ? 'bg-rose-100 text-rose-800/40 border border-rose-200/80/60'
+                              : 'bg-stone-100 text-stone-800/40 border border-stone-200/80/60'
                           }`}>
                             {isTopRank ? 'Top Viewed' : 'Active'}
                           </span>
@@ -874,8 +874,8 @@ export function ReportsView({
                 </tbody>
               </table>
               {galleryViews.length > 10 && (
-                <div className="p-4 border-t border-rose-200/60 dark:border-rose-950/60 text-center">
-                  <p className="text-xs text-stone-500 dark:text-stone-400">
+                <div className="p-4 border-t border-rose-200/60/60 text-center">
+                  <p className="text-xs text-stone-500">
                     Showing top 10 of {galleryViews.length} designs
                   </p>
                 </div>
@@ -886,27 +886,27 @@ export function ReportsView({
       </Card>
 
       {/* Total Gallery Views Summary */}
-      <Card className="rounded-2xl border border-rose-200/80 dark:border-rose-950/60 bg-white/80 dark:bg-[#1A0E15]/90 backdrop-blur-sm shadow-sm">
+      <Card className="rounded-2xl border border-rose-200/80/60 bg-white/80[#1A0E15]/90 backdrop-blur-sm shadow-sm">
         <CardContent className="p-6">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <div className="h-10 w-10 rounded-full bg-rose-50 dark:bg-rose-950/40 border border-rose-200/70 dark:border-rose-900/60 flex items-center justify-center text-rose-800 dark:text-rose-300 shrink-0">
+              <div className="h-10 w-10 rounded-full bg-rose-50/40 border border-rose-200/70/60 flex items-center justify-center text-rose-800 shrink-0">
                 <Eye className="h-5 w-5" strokeWidth={1.5} />
               </div>
               <div>
-                <p className="text-xs uppercase tracking-wider text-rose-800 dark:text-rose-300 font-semibold">
+                <p className="text-xs uppercase tracking-wider text-rose-800 font-semibold">
                   Total Lookbook Views
                 </p>
-                <p className="text-2xl font-serif font-medium tracking-tight text-stone-900 dark:text-rose-50 tabular-nums">
+                <p className="text-2xl font-serif font-medium tracking-tight text-stone-900 tabular-nums">
                   {totalGalleryViews.toLocaleString()}
                 </p>
               </div>
             </div>
             <div className="text-right">
-              <p className="text-xs text-stone-500 dark:text-stone-400 font-sans">
+              <p className="text-xs text-stone-500 font-sans">
                 Across {galleryViews.length} curated design{galleryViews.length !== 1 ? 's' : ''}
               </p>
-              <p className="text-xs font-mono text-rose-900 dark:text-rose-300 tabular-nums mt-0.5">
+              <p className="text-xs font-mono text-rose-900 tabular-nums mt-0.5">
                 Avg {galleryViews.length > 0 ? Math.round(totalGalleryViews / galleryViews.length) : 0} views/design
               </p>
             </div>

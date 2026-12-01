@@ -50,19 +50,19 @@ export function LoyaltyCard({
   }
 
   return (
-    <div className="relative rounded-2xl border border-stone-200/90 dark:border-stone-800/80 bg-[#FDFBF7] dark:bg-[#1E1C1A] text-stone-900 dark:text-stone-100 shadow-[0_1px_3px_rgba(28,25,23,0.04)] overflow-hidden">
+    <div className="relative rounded-2xl border border-stone-200/90/80 bg-[#FDFBF7][#1E1C1A] text-stone-900 shadow-[0_1px_3px_rgba(28,25,23,0.04)] overflow-hidden">
       <div className="p-6 sm:p-8 space-y-6">
         {/* Studio Card Header */}
-        <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 pb-5 border-b border-rose-200/80 dark:border-rose-950/60">
+        <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 pb-5 border-b border-rose-200/80/60">
           <div className="space-y-1">
-            <div className="flex items-center gap-1.5 text-xs font-medium text-stone-500 dark:text-stone-400">
+            <div className="flex items-center gap-1.5 text-xs font-medium text-stone-500">
               <LacquerDropMark className="h-3.5 w-3.5 text-primary shrink-0" />
               <span>Pretty Nails by Atasha</span>
             </div>
-            <h2 className="text-xl sm:text-2xl font-serif font-semibold tracking-tight text-stone-900 dark:text-stone-100">
+            <h2 className="text-xl sm:text-2xl font-serif font-semibold tracking-tight text-stone-900">
               Loyalty Stamp Card
             </h2>
-            <p className="text-xs sm:text-sm text-stone-600 dark:text-stone-400">
+            <p className="text-xs sm:text-sm text-stone-600">
               {isComplete
                 ? '10 of 10 stamps earned'
                 : `${stampCount} of ${maxStamps} stamps earned`}
@@ -101,13 +101,13 @@ export function LoyaltyCard({
 
           {/* Progress bar */}
           <div className="space-y-1.5 max-w-sm mx-auto w-full pt-1">
-            <div className="flex justify-between text-xs text-stone-500 dark:text-stone-400 tabular-nums">
+            <div className="flex justify-between text-xs text-stone-500 tabular-nums">
               <span>Card progress</span>
-              <span className="font-medium text-stone-800 dark:text-stone-200">
+              <span className="font-medium text-stone-800">
                 {stampCount}/{maxStamps} ({percentage}%)
               </span>
             </div>
-            <div className="h-1.5 bg-stone-200/80 dark:bg-stone-800 rounded-full overflow-hidden">
+            <div className="h-1.5 bg-stone-200/80 rounded-full overflow-hidden">
               <div
                 className="h-full bg-primary rounded-full transition-all duration-300 ease-out"
                 style={{ width: `${percentage}%` }}
@@ -148,15 +148,15 @@ export function LoyaltyCard({
 
         {/* Reward Unlocked Notice */}
         {isComplete && (
-          <div className="p-4 rounded-xl bg-stone-100/80 dark:bg-stone-900/80 border border-stone-200 dark:border-stone-800 flex items-start gap-3">
+          <div className="p-4 rounded-xl bg-stone-100/80/80 border border-stone-200 flex items-start gap-3">
             <div className="p-2 rounded-lg bg-primary/10 text-primary shrink-0">
               <Gift className="h-4 w-4 stroke-[1.5]" />
             </div>
             <div className="space-y-0.5 text-xs">
-              <p className="font-medium text-stone-900 dark:text-stone-100">
+              <p className="font-medium text-stone-900">
                 Free service unlocked
               </p>
-              <p className="text-stone-600 dark:text-stone-400 leading-relaxed">
+              <p className="text-stone-600 leading-relaxed">
                 You have earned a complimentary gel service. Present your member QR or card ID at your next appointment to redeem.
               </p>
             </div>
@@ -164,12 +164,12 @@ export function LoyaltyCard({
         )}
 
         {/* Card Details Footer */}
-        <div className="grid grid-cols-2 gap-3 pt-4 border-t border-stone-200/80 dark:border-stone-800/80 text-xs">
-          <div className="flex items-center gap-2.5 p-2.5 rounded-lg bg-stone-100/60 dark:bg-stone-900/40 border border-stone-200/60 dark:border-stone-800/60">
-            <Clock className="h-4 w-4 stroke-[1.5] text-stone-500 dark:text-stone-400 shrink-0" />
+        <div className="grid grid-cols-2 gap-3 pt-4 border-t border-stone-200/80/80 text-xs">
+          <div className="flex items-center gap-2.5 p-2.5 rounded-lg bg-stone-100/60/40 border border-stone-200/60/60">
+            <Clock className="h-4 w-4 stroke-[1.5] text-stone-500 shrink-0" />
             <div className="min-w-0">
-              <p className="text-[11px] text-stone-500 dark:text-stone-400">Expires</p>
-              <p className="font-medium text-stone-800 dark:text-stone-200 truncate tabular-nums">
+              <p className="text-[11px] text-stone-500">Expires</p>
+              <p className="font-medium text-stone-800 truncate tabular-nums">
                 {formatDate(data.expiresAt, {
                   weekday: 'short',
                   month: 'short',
@@ -180,11 +180,11 @@ export function LoyaltyCard({
             </div>
           </div>
 
-          <div className="flex items-center gap-2.5 p-2.5 rounded-lg bg-stone-100/60 dark:bg-stone-900/40 border border-stone-200/60 dark:border-stone-800/60">
-            <Check className="h-4 w-4 stroke-[1.5] text-stone-500 dark:text-stone-400 shrink-0" />
+          <div className="flex items-center gap-2.5 p-2.5 rounded-lg bg-stone-100/60/40 border border-stone-200/60/60">
+            <Check className="h-4 w-4 stroke-[1.5] text-stone-500 shrink-0" />
             <div className="min-w-0">
-              <p className="text-[11px] text-stone-500 dark:text-stone-400">Last visit</p>
-              <p className="font-medium text-stone-800 dark:text-stone-200 truncate tabular-nums">
+              <p className="text-[11px] text-stone-500">Last visit</p>
+              <p className="font-medium text-stone-800 truncate tabular-nums">
                 {data.lastStampAt
                   ? formatDate(data.lastStampAt, {
                       weekday: 'short',
@@ -222,21 +222,21 @@ function StampWell({
           'relative w-10 h-10 sm:w-11 sm:h-11 rounded-full flex items-center justify-center transition-colors duration-150',
           isStamped
             ? 'bg-[#BE185D] text-white shadow-sm ring-1 ring-[#BE185D]/30'
-            : 'bg-stone-100/90 dark:bg-stone-900/60 border border-stone-200/90 dark:border-stone-800 text-stone-400 dark:text-stone-500 shadow-[inset_0_1.5px_2px_rgba(28,25,23,0.06)] dark:shadow-[inset_0_1.5px_2px_rgba(0,0,0,0.35)]'
+            : 'bg-stone-100/90/60 border border-stone-200/90 text-stone-400 shadow-[inset_0_1.5px_2px_rgba(28,25,23,0.06)][inset_0_1.5px_2px_rgba(0,0,0,0.35)]'
         )}
         title={isStamped ? `Stamp ${index} recorded` : `Stamp ${index}`}
       >
         {isStamped ? (
           <LacquerDropMark className="h-4 w-4 text-white drop-shadow-[0_1px_1px_rgba(0,0,0,0.2)]" />
         ) : isReward ? (
-          <Gift className="h-4 w-4 stroke-[1.5] text-stone-400 dark:text-stone-500" />
+          <Gift className="h-4 w-4 stroke-[1.5] text-stone-400" />
         ) : (
-          <span className="text-xs font-medium tabular-nums text-stone-400 dark:text-stone-500">
+          <span className="text-xs font-medium tabular-nums text-stone-400">
             {index}
           </span>
         )}
       </div>
-      <span className="text-[10px] font-medium text-stone-500 dark:text-stone-400 tabular-nums">
+      <span className="text-[10px] font-medium text-stone-500 tabular-nums">
         {isStamped ? 'Stamped' : isReward ? 'Reward' : `${index}`}
       </span>
     </div>
@@ -245,32 +245,32 @@ function StampWell({
 
 function LoyaltyCardSkeleton() {
   return (
-    <div className="rounded-2xl border border-stone-200/80 dark:border-stone-800/80 bg-[#FDFBF7] dark:bg-[#1E1C1A] p-6 sm:p-8 space-y-6">
-      <div className="flex justify-between items-start gap-4 pb-5 border-b border-stone-200/80 dark:border-stone-800/80">
+    <div className="rounded-2xl border border-stone-200/80/80 bg-[#FDFBF7][#1E1C1A] p-6 sm:p-8 space-y-6">
+      <div className="flex justify-between items-start gap-4 pb-5 border-b border-stone-200/80/80">
         <div className="space-y-2">
-          <div className="h-3 w-28 bg-stone-200/80 dark:bg-stone-800 rounded animate-pulse" />
-          <div className="h-6 w-44 bg-stone-200/80 dark:bg-stone-800 rounded animate-pulse" />
-          <div className="h-3.5 w-32 bg-stone-200/80 dark:bg-stone-800 rounded animate-pulse" />
+          <div className="h-3 w-28 bg-stone-200/80 rounded animate-pulse" />
+          <div className="h-6 w-44 bg-stone-200/80 rounded animate-pulse" />
+          <div className="h-3.5 w-32 bg-stone-200/80 rounded animate-pulse" />
         </div>
-        <div className="h-6 w-24 bg-stone-200/80 dark:bg-stone-800 rounded-full animate-pulse" />
+        <div className="h-6 w-24 bg-stone-200/80 rounded-full animate-pulse" />
       </div>
 
       <div className="space-y-4">
         <div className="grid grid-cols-5 gap-2.5 sm:gap-3 justify-items-center max-w-sm mx-auto">
           {Array.from({ length: 10 }).map((_, i) => (
             <div key={i} className="flex flex-col items-center gap-1.5">
-              <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-stone-200/80 dark:bg-stone-800 animate-pulse" />
-              <div className="h-2 w-4 bg-stone-200/80 dark:bg-stone-800 rounded animate-pulse" />
+              <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-stone-200/80 animate-pulse" />
+              <div className="h-2 w-4 bg-stone-200/80 rounded animate-pulse" />
             </div>
           ))}
         </div>
 
-        <div className="h-1.5 max-w-sm mx-auto w-full bg-stone-200/80 dark:bg-stone-800 rounded-full animate-pulse" />
+        <div className="h-1.5 max-w-sm mx-auto w-full bg-stone-200/80 rounded-full animate-pulse" />
       </div>
 
-      <div className="grid grid-cols-2 gap-3 pt-4 border-t border-stone-200/80 dark:border-stone-800/80">
-        <div className="h-12 bg-stone-200/80 dark:bg-stone-800 rounded-lg animate-pulse" />
-        <div className="h-12 bg-stone-200/80 dark:bg-stone-800 rounded-lg animate-pulse" />
+      <div className="grid grid-cols-2 gap-3 pt-4 border-t border-stone-200/80/80">
+        <div className="h-12 bg-stone-200/80 rounded-lg animate-pulse" />
+        <div className="h-12 bg-stone-200/80 rounded-lg animate-pulse" />
       </div>
     </div>
   );

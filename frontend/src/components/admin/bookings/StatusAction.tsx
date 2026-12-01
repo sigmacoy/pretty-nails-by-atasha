@@ -33,15 +33,15 @@ const STATUS_OPTIONS: { value: BookingStatus; label: string }[] = [
 function getStatusBadgeStyle(status: BookingStatus) {
   switch (status) {
     case 'CONFIRMED':
-      return 'bg-emerald-50 text-emerald-800 border-emerald-200 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800/60';
+      return 'bg-emerald-50 text-emerald-800 border-emerald-200/40/60';
     case 'PENDING':
-      return 'bg-amber-50 text-amber-800 border-amber-200 dark:bg-amber-950/40 dark:text-amber-300 dark:border-amber-800/60';
+      return 'bg-amber-50 text-amber-800 border-amber-200/40/60';
     case 'COMPLETED':
-      return 'bg-stone-100 text-stone-700 border-stone-200 dark:bg-stone-850 dark:text-stone-300 dark:border-stone-700/60';
+      return 'bg-stone-100 text-stone-700 border-stone-200/60';
     case 'CANCELLED':
-      return 'bg-rose-50 text-rose-800 border-rose-200 dark:bg-rose-950/40 dark:text-rose-300 dark:border-rose-800/60';
+      return 'bg-rose-50 text-rose-800 border-rose-200/40/60';
     case 'NO_SHOW':
-      return 'bg-stone-100 text-stone-600 border-stone-200 dark:bg-stone-850 dark:text-stone-400 dark:border-stone-800';
+      return 'bg-stone-100 text-stone-600 border-stone-200';
     default:
       return 'bg-stone-100 text-stone-700 border-stone-200';
   }
@@ -312,7 +312,7 @@ export function StatusAction({ bookingId, userId, currentStatus, onStatusChange,
                   )}
                 >
                   <span className="flex items-center gap-2">
-                    <Calendar className="h-3.5 w-3.5 text-rose-800 dark:text-rose-300" />
+                    <Calendar className="h-3.5 w-3.5 text-rose-800" />
                     <span>Reschedule</span>
                   </span>
                 </button>
@@ -331,7 +331,7 @@ export function StatusAction({ bookingId, userId, currentStatus, onStatusChange,
                   )}
                 >
                   <span className="flex items-center gap-2">
-                    <Bell className="h-3.5 w-3.5 text-rose-800 dark:text-rose-300" />
+                    <Bell className="h-3.5 w-3.5 text-rose-800" />
                     <span>Notify Customer</span>
                   </span>
                 </button>
@@ -449,8 +449,8 @@ export function StatusAction({ bookingId, userId, currentStatus, onStatusChange,
             className="space-y-4 pt-2 font-sans"
           >
             <div className="space-y-1.5">
-              <label className="block text-xs sm:text-sm font-medium text-stone-900 dark:text-stone-100">
-                New date <span className="text-rose-700 dark:text-rose-400">*</span>
+              <label className="block text-xs sm:text-sm font-medium text-stone-900">
+                New date <span className="text-rose-700">*</span>
               </label>
               <input
                 type="date"
@@ -461,14 +461,14 @@ export function StatusAction({ bookingId, userId, currentStatus, onStatusChange,
                   setAvailableSlots([]);
                 }}
                 min={new Date().toISOString().split('T')[0]}
-                className="w-full h-11 pl-4 pr-4 border border-rose-200/80 dark:border-rose-950/60 rounded-xl bg-white dark:bg-stone-900 text-foreground text-sm focus:outline-none focus:ring-1 focus:ring-rose-800/30 focus:border-rose-800/40"
+                className="w-full h-11 pl-4 pr-4 border border-rose-200/80/60 rounded-xl bg-white text-foreground text-sm focus:outline-none focus:ring-1 focus:ring-rose-800/30 focus:border-rose-800/40"
                 required
               />
             </div>
 
             <div className="space-y-1.5">
-              <label className="block text-xs sm:text-sm font-medium text-stone-900 dark:text-stone-100">
-                New time <span className="text-rose-700 dark:text-rose-400">*</span>
+              <label className="block text-xs sm:text-sm font-medium text-stone-900">
+                New time <span className="text-rose-700">*</span>
               </label>
               <div className="relative">
                 <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-stone-400">
@@ -478,7 +478,7 @@ export function StatusAction({ bookingId, userId, currentStatus, onStatusChange,
                   value={rescheduleTime}
                   onChange={(e) => setRescheduleTime(e.target.value)}
                   disabled={!rescheduleDate || isLoadingSlots}
-                  className="w-full h-11 pl-10 pr-4 border border-rose-200/80 dark:border-rose-950/60 rounded-xl bg-white dark:bg-stone-900 text-foreground text-sm focus:outline-none focus:ring-1 focus:ring-rose-800/30 focus:border-rose-800/40 disabled:opacity-50"
+                  className="w-full h-11 pl-10 pr-4 border border-rose-200/80/60 rounded-xl bg-white text-foreground text-sm focus:outline-none focus:ring-1 focus:ring-rose-800/30 focus:border-rose-800/40 disabled:opacity-50"
                   required
                 >
                   <option value="">Select a time slot</option>
@@ -490,19 +490,19 @@ export function StatusAction({ bookingId, userId, currentStatus, onStatusChange,
                 </select>
               </div>
               {isLoadingSlots && (
-                <p className="text-xs text-rose-800 dark:text-rose-300 flex items-center gap-1.5">
+                <p className="text-xs text-rose-800 flex items-center gap-1.5">
                   <span className="h-3.5 w-3.5 animate-spin border-2 border-rose-800 border-t-transparent rounded-full" />
                   Loading available slots...
                 </p>
               )}
               {availableSlots.length === 0 && rescheduleDate && !isLoadingSlots && (
-                <p className="text-xs text-amber-800 dark:text-amber-300">
+                <p className="text-xs text-amber-800">
                   No available slots for this date. Please select another date.
                 </p>
               )}
             </div>
 
-            <div className="flex justify-end gap-3 pt-3 border-t border-rose-200/80 dark:border-rose-950/60">
+            <div className="flex justify-end gap-3 pt-3 border-t border-rose-200/80/60">
               <Button
                 type="button"
                 variant="outline"
@@ -557,8 +557,8 @@ export function StatusAction({ bookingId, userId, currentStatus, onStatusChange,
             className="space-y-4 pt-2 font-sans"
           >
             <div className="space-y-1.5">
-              <label className="block text-xs sm:text-sm font-medium text-stone-900 dark:text-stone-100">
-                Message <span className="text-rose-700 dark:text-rose-400">*</span>
+              <label className="block text-xs sm:text-sm font-medium text-stone-900">
+                Message <span className="text-rose-700">*</span>
               </label>
               <Textarea
                 id="notify-message"
@@ -566,12 +566,12 @@ export function StatusAction({ bookingId, userId, currentStatus, onStatusChange,
                 placeholder="Enter your message to the customer..."
                 value={notifyMessage}
                 onChange={(e) => setNotifyMessage(e.target.value)}
-                className="text-xs rounded-md border-rose-200/80 dark:border-rose-950/60 bg-white dark:bg-stone-900 focus:ring-rose-800/30 focus:border-rose-800/40"
+                className="text-xs rounded-md border-rose-200/80/60 bg-white focus:ring-rose-800/30 focus:border-rose-800/40"
                 required
               />
             </div>
 
-            <div className="flex justify-end gap-3 pt-3 border-t border-rose-200/80 dark:border-rose-950/60">
+            <div className="flex justify-end gap-3 pt-3 border-t border-rose-200/80/60">
               <Button
                 type="button"
                 variant="outline"

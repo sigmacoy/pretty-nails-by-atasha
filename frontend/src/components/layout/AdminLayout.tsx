@@ -13,7 +13,7 @@ export function AdminLayout({ children }: AdminLayoutProps) {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
 
   return (
-    <div className="flex min-h-screen bg-stone-50/50 dark:bg-[#0F0F10]">
+    <div className="flex min-h-screen bg-stone-50/50[#0F0F10]">
       {/* Mobile sidebar backdrop */}
       {isSidebarOpen && (
         <div
@@ -30,7 +30,7 @@ export function AdminLayout({ children }: AdminLayoutProps) {
       <div className="flex-1 flex flex-col min-w-0 lg:ml-60">
         {/* Mobile sidebar toggle button */}
         <button
-          className="lg:hidden fixed top-4 left-4 z-50 p-2 rounded-lg bg-white/90 dark:bg-stone-900/90 border border-stone-200/80 dark:border-stone-800/80 shadow-md"
+          className="lg:hidden fixed top-4 left-4 z-50 p-2 rounded-lg bg-white/90/90 border border-stone-200/80/80 shadow-md"
           onClick={() => setIsSidebarOpen(true)}
           aria-label="Open sidebar menu"
           aria-expanded={isSidebarOpen}

@@ -163,27 +163,27 @@ export default function ServicesPage() {
 
   if (isLoading) {
     return (
-      <div className="w-full flex-1 bg-[#FFF0F3] dark:bg-[#160D12] text-foreground transition-colors selection:bg-rose-200 selection:text-rose-950">
+      <div className="w-full flex-1 bg-[#FFF0F3][#160D12] text-foreground transition-colors selection:bg-rose-200 selection:text-rose-950">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
           <div className="mb-10 space-y-3 max-w-2xl mx-auto text-center flex flex-col items-center">
-            <Skeleton className="h-4 w-48 bg-rose-200/50 dark:bg-rose-950/40 rounded-full" />
-            <Skeleton className="h-10 w-96 bg-rose-200/50 dark:bg-rose-950/40 rounded-lg" />
-            <Skeleton className="h-4 w-full max-w-xl bg-rose-200/40 dark:bg-rose-950/30 rounded-md" />
+            <Skeleton className="h-4 w-48 bg-rose-200/50/40 rounded-full" />
+            <Skeleton className="h-10 w-96 bg-rose-200/50/40 rounded-lg" />
+            <Skeleton className="h-4 w-full max-w-xl bg-rose-200/40/30 rounded-md" />
           </div>
           <div className="flex flex-wrap justify-center gap-2 mb-10">
             {SERVICE_CATEGORIES.map((cat) => (
-              <Skeleton key={cat.value} className="h-10 w-36 bg-rose-200/40 dark:bg-rose-950/30 rounded-full" />
+              <Skeleton key={cat.value} className="h-10 w-36 bg-rose-200/40/30 rounded-full" />
             ))}
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {Array.from({ length: 6 }).map((_, i) => (
-              <div key={i} className="h-80 rounded-2xl border border-rose-200/80 dark:border-rose-950/60 bg-white/90 dark:bg-stone-900/90 p-6 space-y-4">
-                <Skeleton className="h-4 w-28 bg-rose-100 dark:bg-rose-950/50" />
-                <Skeleton className="h-6 w-48 bg-rose-100 dark:bg-rose-950/50" />
-                <Skeleton className="h-12 w-full bg-rose-100/60 dark:bg-rose-950/30" />
+              <div key={i} className="h-80 rounded-2xl border border-rose-200/80/60 bg-white/90/90 p-6 space-y-4">
+                <Skeleton className="h-4 w-28 bg-rose-100/50" />
+                <Skeleton className="h-6 w-48 bg-rose-100/50" />
+                <Skeleton className="h-12 w-full bg-rose-100/60/30" />
                 <div className="pt-8 flex justify-between items-center">
-                  <Skeleton className="h-4 w-20 bg-rose-100 dark:bg-rose-950/50" />
-                  <Skeleton className="h-8 w-24 bg-rose-100 dark:bg-rose-950/50" />
+                  <Skeleton className="h-4 w-20 bg-rose-100/50" />
+                  <Skeleton className="h-8 w-24 bg-rose-100/50" />
                 </div>
               </div>
             ))}
@@ -195,18 +195,18 @@ export default function ServicesPage() {
 
   if (error && rawServices.length === 0) {
     return (
-      <div className="flex-1 min-h-[calc(100vh-14rem)] flex items-center justify-center py-10 px-4 bg-[#FFF0F3] dark:bg-[#160D12] text-foreground transition-colors selection:bg-rose-200 selection:text-rose-950">
-        <div className="rounded-2xl border border-rose-200/80 dark:border-rose-950/60 bg-white/90 dark:bg-stone-900/90 p-10 sm:p-12 text-center max-w-md mx-auto shadow-card">
-          <h2 className="text-2xl font-serif font-normal text-stone-900 dark:text-rose-50 mb-2">
+      <div className="flex-1 min-h-[calc(100vh-14rem)] flex items-center justify-center py-10 px-4 bg-[#FFF0F3][#160D12] text-foreground transition-colors selection:bg-rose-200 selection:text-rose-950">
+        <div className="rounded-2xl border border-rose-200/80/60 bg-white/90/90 p-10 sm:p-12 text-center max-w-md mx-auto shadow-card">
+          <h2 className="text-2xl font-serif font-normal text-stone-900 mb-2">
             Unable to load services
           </h2>
-          <p className="text-xs sm:text-sm text-stone-600 dark:text-stone-300 mb-6 font-sans leading-relaxed">
+          <p className="text-xs sm:text-sm text-stone-600 mb-6 font-sans leading-relaxed">
             We could not retrieve live updates from the service catalog. You can reload or continue to booking.
           </p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
             <Button
               variant="outline"
-              className="rounded-full px-6 border-rose-300/80 hover:bg-rose-50 dark:border-rose-800"
+              className="rounded-full px-6 border-rose-300/80 hover:bg-rose-50"
               onClick={() => window.location.reload()}
             >
               Reload Catalog
@@ -226,14 +226,14 @@ export default function ServicesPage() {
   }
 
   return (
-    <div className="w-full flex-1 bg-[#FFF0F3] dark:bg-[#160D12] text-foreground transition-colors selection:bg-rose-200 selection:text-rose-950">
+    <div className="w-full flex-1 bg-[#FFF0F3][#160D12] text-foreground transition-colors selection:bg-rose-200 selection:text-rose-950">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
         {/* Header */}
         <div className="max-w-3xl mx-auto text-center mb-12">
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-normal tracking-tight text-stone-900 dark:text-rose-50 leading-[1.08]">
+          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-normal tracking-tight text-stone-900 leading-[1.08]">
             Curated Services & Treatment Rates
           </h1>
-          <p className="mt-4 text-sm sm:text-base text-stone-600 dark:text-stone-300 max-w-2xl mx-auto font-normal leading-relaxed">
+          <p className="mt-4 text-sm sm:text-base text-stone-600 max-w-2xl mx-auto font-normal leading-relaxed">
             Structured BIAB gel overlays, Japanese apex gel architecture, soft gel extensions, and hospital-grade dry cuticle prep. Every treatment is private, unhurried, and dedicated to natural nail plate preservation.
           </p>
         </div>
@@ -250,7 +250,7 @@ export default function ServicesPage() {
                 'inline-flex items-center px-4 sm:px-5 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm transition-all duration-200 select-none border',
                 activeCategory === category.value
                   ? 'bg-rose-900 text-white font-medium border-rose-900 shadow-xs'
-                  : 'bg-white/80 dark:bg-stone-900/80 text-stone-700 dark:text-stone-300 hover:bg-rose-50 dark:hover:bg-rose-950/40 border-rose-200/80 dark:border-rose-950/60 font-normal'
+                  : 'bg-white/80/80 text-stone-700 hover:bg-rose-50:bg-rose-950/40 border-rose-200/80/60 font-normal'
               )}
             >
               {category.label}
@@ -260,11 +260,11 @@ export default function ServicesPage() {
 
         {/* Services Grid */}
         {filteredServices.length === 0 ? (
-          <div className="rounded-2xl border border-rose-200/80 dark:border-rose-950/60 bg-white/80 dark:bg-black/80 p-12 text-center max-w-md mx-auto shadow-card my-12">
-            <h2 className="text-xl font-serif font-normal text-stone-900 dark:text-rose-50 mb-2">
+          <div className="rounded-2xl border border-rose-200/80/60 bg-white/80/80 p-12 text-center max-w-md mx-auto shadow-card my-12">
+            <h2 className="text-xl font-serif font-normal text-stone-900 mb-2">
               No services found in this category
             </h2>
-            <p className="text-xs sm:text-sm text-stone-600 dark:text-stone-400 font-sans leading-relaxed">
+            <p className="text-xs sm:text-sm text-stone-600 font-sans leading-relaxed">
               No treatments are currently available under this specific category. Select another category above to view services.
             </p>
           </div>
@@ -282,11 +282,11 @@ export default function ServicesPage() {
         )}
 
         {/* Bottom Reservation Invitation CTA */}
-        <div className="mt-16 sm:mt-20 rounded-2xl border border-rose-200/80 dark:border-rose-950/60 bg-gradient-to-br from-white via-rose-50/50 to-pink-50/30 dark:from-stone-900 dark:via-rose-950/20 dark:to-stone-900 p-8 sm:p-12 text-center shadow-card max-w-3xl mx-auto">
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-serif font-normal text-stone-900 dark:text-rose-50 tracking-tight">
+        <div className="mt-16 sm:mt-20 rounded-2xl border border-rose-200/80/60 bg-gradient-to-br from-white via-rose-50/50 to-pink-50/30/20 p-8 sm:p-12 text-center shadow-card max-w-3xl mx-auto">
+          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-serif font-normal text-stone-900 tracking-tight">
             Reserve your private studio session
           </h2>
-          <p className="mt-3 text-xs sm:text-sm text-stone-600 dark:text-stone-300 font-normal max-w-lg mx-auto leading-relaxed">
+          <p className="mt-3 text-xs sm:text-sm text-stone-600 font-normal max-w-lg mx-auto leading-relaxed">
             A reservation deposit via GCash or Maya guarantees your exclusive appointment slot. Atasha manually verifies each deposit before confirming your appointment. Rescheduling is available up to 24 hours in advance via your client portal.
           </p>
           <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
@@ -301,13 +301,13 @@ export default function ServicesPage() {
             <Link href="/availability" className="w-full sm:w-auto">
               <button
                 type="button"
-                className="w-full sm:w-auto inline-flex items-center justify-center h-14 sm:h-16 px-8 sm:px-10 rounded-full bg-white/95 hover:bg-rose-50 dark:bg-stone-900/90 dark:hover:bg-rose-950/40 text-rose-950 dark:text-rose-100 font-medium text-base sm:text-lg border border-rose-300/80 dark:border-rose-800/80 shadow-xs transition-colors duration-200"
+                className="w-full sm:w-auto inline-flex items-center justify-center h-14 sm:h-16 px-8 sm:px-10 rounded-full bg-white/95 hover:bg-rose-50/90:bg-rose-950/40 text-rose-950 font-medium text-base sm:text-lg border border-rose-300/80/80 shadow-xs transition-colors duration-200"
               >
                 Check Calendar Dates
               </button>
             </Link>
           </div>
-          <p className="mt-4 text-xs text-rose-800/70 dark:text-rose-300/70 font-normal tracking-wide">
+          <p className="mt-4 text-xs text-rose-800/70/70 font-normal tracking-wide">
             GCash and Maya downpayment review
           </p>
         </div>
@@ -330,16 +330,16 @@ function ServiceCard({ service, isExpanded, onToggle }: ServiceCardProps) {
     : basePrice;
 
   return (
-    <Card className="flex flex-col justify-between h-full rounded-2xl border border-rose-200/80 dark:border-rose-950/60 bg-white/90 dark:bg-stone-900/90 shadow-card hover:border-rose-300 dark:hover:border-rose-800 transition-all duration-200">
+    <Card className="flex flex-col justify-between h-full rounded-2xl border border-rose-200/80/60 bg-white/90/90 shadow-card hover:border-rose-300:border-rose-800 transition-all duration-200">
       <CardContent className="p-6 sm:p-7 flex flex-col h-full justify-between">
         <div>
           {/* Header Row */}
           <div className="flex items-start justify-between gap-3 mb-3">
             <div className="space-y-1">
-              <span className="text-[11px] font-medium uppercase tracking-[0.2em] text-rose-800/80 dark:text-rose-300/80 block">
+              <span className="text-[11px] font-medium uppercase tracking-[0.2em] text-rose-800/80/80 block">
                 {getCategoryLabel(service.category)}
               </span>
-              <h3 className="text-lg font-serif font-medium text-stone-900 dark:text-rose-50 tracking-tight leading-snug">
+              <h3 className="text-lg font-serif font-medium text-stone-900 tracking-tight leading-snug">
                 {service.name}
               </h3>
             </div>
@@ -347,7 +347,7 @@ function ServiceCard({ service, isExpanded, onToggle }: ServiceCardProps) {
               <button
                 type="button"
                 onClick={onToggle}
-                className="p-1.5 rounded-full text-stone-400 hover:text-stone-700 dark:hover:text-stone-200 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition-colors duration-150 shrink-0 border border-transparent hover:border-rose-200 dark:hover:border-rose-900"
+                className="p-1.5 rounded-full text-stone-400 hover:text-stone-700:text-stone-200 hover:bg-rose-50:bg-rose-950/40 transition-colors duration-150 shrink-0 border border-transparent hover:border-rose-200:border-rose-900"
                 aria-expanded={isExpanded}
                 aria-label={isExpanded ? 'Collapse length tiers' : 'Expand length tiers'}
                 title={isExpanded ? 'Collapse length tiers' : 'Expand length tiers'}
@@ -362,7 +362,7 @@ function ServiceCard({ service, isExpanded, onToggle }: ServiceCardProps) {
 
           {/* Description */}
           {service.description && (
-            <p className="text-xs sm:text-sm text-stone-600 dark:text-stone-300 font-normal leading-relaxed line-clamp-3 mb-4">
+            <p className="text-xs sm:text-sm text-stone-600 font-normal leading-relaxed line-clamp-3 mb-4">
               {service.description}
             </p>
           )}
@@ -371,34 +371,34 @@ function ServiceCard({ service, isExpanded, onToggle }: ServiceCardProps) {
           {hasVariants && (
             <div className="mb-4">
               {!isExpanded ? (
-                <div className="pt-3 border-t border-rose-100 dark:border-rose-950/60">
+                <div className="pt-3 border-t border-rose-100/60">
                   <button
                     type="button"
                     onClick={onToggle}
-                    className="w-full flex items-center justify-between text-xs text-stone-600 dark:text-stone-300 hover:text-rose-950 dark:hover:text-rose-100 py-1 transition-colors duration-150 group text-left"
+                    className="w-full flex items-center justify-between text-xs text-stone-600 hover:text-rose-950:text-rose-100 py-1 transition-colors duration-150 group text-left"
                     aria-expanded={isExpanded}
                   >
                     <span className="flex items-center gap-1.5 font-normal">
-                      <span className="font-medium text-stone-900 dark:text-stone-100">
+                      <span className="font-medium text-stone-900">
                         {service.variants.length} length tiers:
                       </span>{' '}
                       {service.variants.map((v) => getVariantLabel(v.name)).join(' · ')}
                     </span>
-                    <span className="text-[11px] text-rose-700 dark:text-rose-400 group-hover:underline shrink-0">
+                    <span className="text-[11px] text-rose-700 group-hover:underline shrink-0">
                       View rates
                     </span>
                   </button>
                 </div>
               ) : (
-                <div className="pt-3 border-t border-rose-100 dark:border-rose-950/60 space-y-2">
+                <div className="pt-3 border-t border-rose-100/60 space-y-2">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-medium text-stone-800 dark:text-stone-200">
+                    <span className="text-xs font-medium text-stone-800">
                       Length tiers & rates
                     </span>
                     <button
                       type="button"
                       onClick={onToggle}
-                      className="text-[11px] text-rose-700 dark:text-rose-400 hover:underline transition-colors duration-150"
+                      className="text-[11px] text-rose-700 hover:underline transition-colors duration-150"
                     >
                       Hide
                     </button>
@@ -407,17 +407,17 @@ function ServiceCard({ service, isExpanded, onToggle }: ServiceCardProps) {
                     {service.variants.map((variant) => (
                       <div
                         key={variant.id}
-                        className="flex items-center justify-between px-3 py-2 rounded-xl bg-rose-50/40 dark:bg-stone-900/50 border border-rose-200/60 dark:border-rose-950/60 text-xs"
+                        className="flex items-center justify-between px-3 py-2 rounded-xl bg-rose-50/40/50 border border-rose-200/60/60 text-xs"
                       >
                         <div className="flex items-center gap-2">
-                          <span className="font-medium text-stone-900 dark:text-stone-100">
+                          <span className="font-medium text-stone-900">
                             {getVariantLabel(variant.name)}
                           </span>
-                          <span className="text-[11px] text-stone-400 dark:text-stone-500 tabular-nums">
+                          <span className="text-[11px] text-stone-400 tabular-nums">
                             · {service.duration} mins
                           </span>
                         </div>
-                        <span className="font-serif font-semibold text-rose-950 dark:text-rose-200 tabular-nums">
+                        <span className="font-serif font-semibold text-rose-950 tabular-nums">
                           {formatPrice(variant.price)}
                         </span>
                       </div>
@@ -430,10 +430,10 @@ function ServiceCard({ service, isExpanded, onToggle }: ServiceCardProps) {
 
           {/* Add-on Rate display when category is ADDON and has no variants */}
           {!hasVariants && service.category === 'ADDON' && (
-            <div className="mb-4 pt-3 border-t border-rose-100 dark:border-rose-950/60">
-              <div className="flex items-center justify-between text-xs px-3 py-2 rounded-xl bg-rose-50/40 dark:bg-stone-900/50 border border-rose-200/60 dark:border-rose-950/60">
-                <span className="text-stone-700 dark:text-stone-300 font-medium">Add-on rate</span>
-                <span className="font-serif font-semibold text-rose-950 dark:text-rose-200 tabular-nums">
+            <div className="mb-4 pt-3 border-t border-rose-100/60">
+              <div className="flex items-center justify-between text-xs px-3 py-2 rounded-xl bg-rose-50/40/50 border border-rose-200/60/60">
+                <span className="text-stone-700 font-medium">Add-on rate</span>
+                <span className="font-serif font-semibold text-rose-950 tabular-nums">
                   {formatPrice(service.basePrice)}
                 </span>
               </div>
@@ -443,20 +443,20 @@ function ServiceCard({ service, isExpanded, onToggle }: ServiceCardProps) {
 
         {/* Pricing, Duration & Action Footer */}
         <div>
-          <div className="pt-4 border-t border-rose-100 dark:border-rose-950/60 flex items-center justify-between">
-            <div className="text-xs text-stone-500 dark:text-stone-400">
+          <div className="pt-4 border-t border-rose-100/60 flex items-center justify-between">
+            <div className="text-xs text-stone-500">
               <span className="tabular-nums">{service.duration} mins</span>
             </div>
             <div className="text-right">
               <div className="flex items-baseline justify-end gap-1">
                 {hasVariants && (
-                  <span className="text-xs text-stone-500 dark:text-stone-400 font-normal">from</span>
+                  <span className="text-xs text-stone-500 font-normal">from</span>
                 )}
-                <span className="text-lg sm:text-xl font-serif font-semibold text-rose-950 dark:text-rose-200 tabular-nums">
+                <span className="text-lg sm:text-xl font-serif font-semibold text-rose-950 tabular-nums">
                   {formatPrice(hasVariants ? minVariantPrice : basePrice)}
                 </span>
               </div>
-              <span className="text-[11px] text-stone-400 dark:text-stone-500 font-normal">
+              <span className="text-[11px] text-stone-400 font-normal">
                 {hasVariants ? 'starting rate' : service.category === 'ADDON' ? 'add-on rate' : 'standard rate'}
               </span>
             </div>

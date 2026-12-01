@@ -33,10 +33,10 @@ export function PaymentQRCode({ method, amount = 10000, compact = false }: Payme
   const formattedAmount = `₱${(amount / 100).toFixed(2)}`;
 
   return (
-    <div className="rounded-[12px] border border-stone-200/80 dark:border-stone-800 bg-stone-50/70 dark:bg-stone-900/40 p-4 sm:p-5 transition-colors">
+    <div className="rounded-[12px] border border-stone-200/80 bg-stone-50/70/40 p-4 sm:p-5 transition-colors">
       <div className={`flex ${compact ? 'flex-col items-center gap-3 text-center' : 'flex-col sm:flex-row items-center sm:items-start gap-5'}`}>
         {/* QR Code Container */}
-        <div className="relative flex-shrink-0 bg-white p-3 rounded-[8px] border border-stone-200/90 dark:border-stone-700 shadow-xs">
+        <div className="relative flex-shrink-0 bg-white p-3 rounded-[8px] border border-stone-200/90 shadow-xs">
           <svg
             className={compact ? 'h-32 w-32' : 'h-36 w-36'}
             viewBox="0 0 100 100"
@@ -126,7 +126,7 @@ export function PaymentQRCode({ method, amount = 10000, compact = false }: Payme
           </svg>
 
           <div className="absolute -bottom-2 left-1/2 -translate-x-1/2">
-            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-[6px] text-[10px] font-medium tracking-wide bg-stone-900 text-stone-100 dark:bg-stone-100 dark:text-stone-900">
+            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-[6px] text-[10px] font-medium tracking-wide bg-stone-900 text-stone-100">
               <QrCode className="h-2.5 w-2.5 stroke-[1.5]" />
               Scan QR
             </span>
@@ -136,34 +136,34 @@ export function PaymentQRCode({ method, amount = 10000, compact = false }: Payme
         {/* Account Details */}
         <div className={`flex-1 space-y-3 ${compact ? 'text-center' : 'text-center sm:text-left'}`}>
           <div className="flex items-center justify-center sm:justify-start gap-2">
-            <span className="font-medium text-base text-stone-900 dark:text-stone-100">{brandName} official account</span>
+            <span className="font-medium text-base text-stone-900">{brandName} official account</span>
           </div>
 
           <div className="space-y-1.5 text-xs">
-            <div className="text-stone-500 dark:text-stone-400">
-              Account name: <span className="font-medium text-stone-900 dark:text-stone-100">{accountName}</span>
+            <div className="text-stone-500">
+              Account name: <span className="font-medium text-stone-900">{accountName}</span>
             </div>
             <div className="flex items-center justify-center sm:justify-start gap-2">
-              <span className="text-stone-500 dark:text-stone-400">Account no:</span>
-              <span className="px-2 py-0.5 rounded-[6px] border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-950 font-mono font-medium text-stone-900 dark:text-stone-100 text-xs tabular-nums">
+              <span className="text-stone-500">Account no:</span>
+              <span className="px-2 py-0.5 rounded-[6px] border border-stone-200 bg-white font-mono font-medium text-stone-900 text-xs tabular-nums">
                 {accountNumber}
               </span>
               <button
                 type="button"
                 onClick={copyToClipboard}
-                className="h-6 w-6 inline-flex items-center justify-center rounded-[6px] text-stone-500 hover:text-stone-900 dark:hover:text-stone-100 hover:bg-stone-200/60 dark:hover:bg-stone-800 transition-colors"
+                className="h-6 w-6 inline-flex items-center justify-center rounded-[6px] text-stone-500 hover:text-stone-900:text-stone-100 hover:bg-stone-200/60:bg-stone-800 transition-colors"
                 title={`Copy ${brandName} number`}
                 aria-label={`Copy ${brandName} number`}
               >
-                {copied ? <Check className="h-3.5 w-3.5 text-rose-700 dark:text-rose-400 stroke-[1.5]" /> : <Copy className="h-3.5 w-3.5 stroke-[1.5]" />}
+                {copied ? <Check className="h-3.5 w-3.5 text-rose-700 stroke-[1.5]" /> : <Copy className="h-3.5 w-3.5 stroke-[1.5]" />}
               </button>
             </div>
-            <div className="text-stone-500 dark:text-stone-400 pt-0.5">
-              Downpayment fee: <span className="font-medium text-stone-900 dark:text-stone-100 tabular-nums">{formattedAmount}</span>
+            <div className="text-stone-500 pt-0.5">
+              Downpayment fee: <span className="font-medium text-stone-900 tabular-nums">{formattedAmount}</span>
             </div>
           </div>
 
-          <div className="text-xs text-stone-600 dark:text-stone-400 bg-stone-100/80 dark:bg-stone-800/60 p-2.5 rounded-[8px] border border-stone-200/60 dark:border-stone-700/60 leading-relaxed">
+          <div className="text-xs text-stone-600 bg-stone-100/80/60 p-2.5 rounded-[8px] border border-stone-200/60/60 leading-relaxed">
             Scan the QR code or send payment to the number above, then enter your reference number below to secure your appointment.
           </div>
         </div>

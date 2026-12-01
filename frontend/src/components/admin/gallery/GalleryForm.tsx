@@ -209,13 +209,13 @@ export function GalleryForm({
             error={errors.title}
             required
             maxLength={100}
-            className="rounded-xl border-rose-200/80 dark:border-rose-900/60 bg-white/90 dark:bg-stone-900/90"
+            className="rounded-xl border-rose-200/80/60 bg-white/90/90"
           />
         </div>
 
         {/* Discipline Tags */}
         <div>
-          <label className="block text-xs font-semibold uppercase tracking-wider text-rose-800 dark:text-rose-300 mb-2">
+          <label className="block text-xs font-semibold uppercase tracking-wider text-rose-800 mb-2">
             Studio discipline
           </label>
           <div className="flex flex-wrap gap-2">
@@ -230,7 +230,7 @@ export function GalleryForm({
                     'inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-medium transition-all duration-150',
                     isSelected
                       ? 'bg-rose-900 text-white border border-rose-800 shadow-sm'
-                      : 'bg-white/80 dark:bg-stone-900/80 text-stone-700 dark:text-rose-200 border border-rose-200/80 dark:border-rose-900/60 hover:bg-rose-50 dark:hover:bg-rose-950/50'
+                      : 'bg-white/80/80 text-stone-700 border border-rose-200/80/60 hover:bg-rose-50:bg-rose-950/50'
                   )}
                 >
                   <Tag className="w-3.5 h-3.5" strokeWidth={1.5} />
@@ -250,7 +250,7 @@ export function GalleryForm({
         {/* Style, Color, Shape Tags */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <div>
-            <label className="block text-xs font-semibold uppercase tracking-wider text-rose-800 dark:text-rose-300 mb-2">
+            <label className="block text-xs font-semibold uppercase tracking-wider text-rose-800 mb-2">
               Style
             </label>
             <div className="flex flex-wrap gap-2 max-h-40 overflow-y-auto">
@@ -268,7 +268,7 @@ export function GalleryForm({
                       'inline-flex items-center px-3 py-1.5 rounded-full text-xs font-medium transition-all duration-150',
                       isSelected
                         ? 'bg-rose-900 text-white border border-rose-800 shadow-sm'
-                        : 'bg-white/80 dark:bg-stone-900/80 text-stone-700 dark:text-rose-200 border border-rose-200/80 dark:border-rose-900/60 hover:bg-rose-50 dark:hover:bg-rose-950/50'
+                        : 'bg-white/80/80 text-stone-700 border border-rose-200/80/60 hover:bg-rose-50:bg-rose-950/50'
                     )}
                   >
                     <span>{opt.label}</span>
@@ -279,7 +279,7 @@ export function GalleryForm({
           </div>
 
           <div>
-            <label className="block text-xs font-semibold uppercase tracking-wider text-rose-800 dark:text-rose-300 mb-2">
+            <label className="block text-xs font-semibold uppercase tracking-wider text-rose-800 mb-2">
               Color
             </label>
             <div className="flex flex-wrap gap-2 max-h-40 overflow-y-auto">
@@ -297,7 +297,7 @@ export function GalleryForm({
                       'inline-flex items-center px-3 py-1.5 rounded-full text-xs font-medium transition-all duration-150',
                       isSelected
                         ? 'bg-rose-900 text-white border border-rose-800 shadow-sm'
-                        : 'bg-white/80 dark:bg-stone-900/80 text-stone-700 dark:text-rose-200 border border-rose-200/80 dark:border-rose-900/60 hover:bg-rose-50 dark:hover:bg-rose-950/50'
+                        : 'bg-white/80/80 text-stone-700 border border-rose-200/80/60 hover:bg-rose-50:bg-rose-950/50'
                     )}
                   >
                     <span>{opt.label}</span>
@@ -308,7 +308,7 @@ export function GalleryForm({
           </div>
 
           <div>
-            <label className="block text-xs font-semibold uppercase tracking-wider text-rose-800 dark:text-rose-300 mb-2">
+            <label className="block text-xs font-semibold uppercase tracking-wider text-rose-800 mb-2">
               Shape
             </label>
             <div className="flex flex-wrap gap-2 max-h-40 overflow-y-auto">
@@ -326,7 +326,7 @@ export function GalleryForm({
                       'inline-flex items-center px-3 py-1.5 rounded-full text-xs font-medium transition-all duration-150',
                       isSelected
                         ? 'bg-rose-900 text-white border border-rose-800 shadow-sm'
-                        : 'bg-white/80 dark:bg-stone-900/80 text-stone-700 dark:text-rose-200 border border-rose-200/80 dark:border-rose-900/60 hover:bg-rose-50 dark:hover:bg-rose-950/50'
+                        : 'bg-white/80/80 text-stone-700 border border-rose-200/80/60 hover:bg-rose-50:bg-rose-950/50'
                     )}
                   >
                     <span>{opt.label}</span>
@@ -338,13 +338,13 @@ export function GalleryForm({
         </div>
 
         {/* Photo Upload Zone: Editorial Framed Card */}
-        <div className="rounded-2xl border border-rose-200/80 dark:border-rose-950/60 p-5 bg-white/60 dark:bg-[#1A0E15]/60 space-y-3">
-          <label className="block text-xs font-semibold uppercase tracking-wider text-rose-800 dark:text-rose-300 mb-1">
+        <div className="rounded-2xl border border-rose-200/80/60 p-5 bg-white/60[#1A0E15]/60 space-y-3">
+          <label className="block text-xs font-semibold uppercase tracking-wider text-rose-800 mb-1">
             Design photography
           </label>
 
           {imagePreview ? (
-            <div className="relative aspect-[16/10] rounded-xl overflow-hidden border border-rose-200/80 dark:border-rose-950/60 bg-stone-950 group transition-opacity duration-200">
+            <div className="relative aspect-[16/10] rounded-xl overflow-hidden border border-rose-200/80/60 bg-stone-950 group transition-opacity duration-200">
               <img
                 src={imagePreview}
                 alt="Upload preview"
@@ -389,7 +389,7 @@ export function GalleryForm({
                 <button
                   type="button"
                   onClick={() => setShowUrlInput(!showUrlInput)}
-                  className="inline-flex items-center gap-1.5 text-rose-900 dark:text-rose-300 hover:underline font-medium"
+                  className="inline-flex items-center gap-1.5 text-rose-900 hover:underline font-medium"
                 >
                   <LinkIcon className="w-3.5 h-3.5" strokeWidth={1.5} />
                   <span>{showUrlInput ? 'Hide direct image URL field' : 'Or enter direct image link'}</span>
@@ -407,7 +407,7 @@ export function GalleryForm({
                     placeholder="https://example.com/studio-design.jpg"
                     error={errors.imageUrl}
                     helperText="Direct URL to external image asset"
-                    className="rounded-xl border-rose-200/80 dark:border-rose-900/60 bg-white/90 dark:bg-stone-900/90"
+                    className="rounded-xl border-rose-200/80/60 bg-white/90/90"
                   />
                 </div>
               )}
@@ -426,12 +426,12 @@ export function GalleryForm({
             rows={3}
             maxLength={500}
             helperText="Optional technical notes displayed when clients open the lookbook design."
-            className="rounded-xl border-rose-200/80 dark:border-rose-900/60 bg-white/90 dark:bg-stone-900/90"
+            className="rounded-xl border-rose-200/80/60 bg-white/90/90"
           />
         </div>
 
         {/* Visibility Toggle */}
-        <div className="rounded-xl border border-rose-200/80 dark:border-rose-950/60 p-4 bg-white/60 dark:bg-[#1A0E15]/60 flex items-start gap-3.5">
+        <div className="rounded-xl border border-rose-200/80/60 p-4 bg-white/60[#1A0E15]/60 flex items-start gap-3.5">
           <input
             type="checkbox"
             id="isActive"
@@ -443,24 +443,24 @@ export function GalleryForm({
           <div>
             <label
               htmlFor="isActive"
-              className="text-xs font-medium text-stone-900 dark:text-rose-100 block cursor-pointer"
+              className="text-xs font-medium text-stone-900 block cursor-pointer"
             >
               Publish to public lookbook
             </label>
-            <p className="text-xs text-stone-600 dark:text-stone-400 font-normal mt-0.5 leading-relaxed">
+            <p className="text-xs text-stone-600 font-normal mt-0.5 leading-relaxed">
               When enabled, clients can browse this design in the Pretty Nails by Atasha public lookbook.
             </p>
           </div>
         </div>
 
         {/* Action Buttons */}
-        <div className="flex items-center justify-end gap-3 pt-4 border-t border-rose-200/60 dark:border-rose-950/60">
+        <div className="flex items-center justify-end gap-3 pt-4 border-t border-rose-200/60/60">
           <Button
             type="button"
             variant="outline"
             onClick={onClose}
             disabled={isPending}
-            className="h-12 px-6 rounded-full border-rose-200/80 dark:border-rose-800/60 text-xs font-medium text-stone-700 dark:text-rose-200"
+            className="h-12 px-6 rounded-full border-rose-200/80/60 text-xs font-medium text-stone-700"
           >
             Cancel
           </Button>

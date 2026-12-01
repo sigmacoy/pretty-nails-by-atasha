@@ -60,14 +60,14 @@ export function StatusBadge({ status }: { status: BookingStatus }) {
       );
     case 'PENDING':
       return (
-        <Badge variant="warning" className="gap-1.5 rounded-full text-xs font-medium py-1 px-3 bg-amber-50 dark:bg-amber-950/40 text-amber-800 dark:text-amber-200 border border-amber-200 dark:border-amber-900">
+        <Badge variant="warning" className="gap-1.5 rounded-full text-xs font-medium py-1 px-3 bg-amber-50/40 text-amber-800 border border-amber-200">
           <Clock className="h-3.5 w-3.5 stroke-[1.5]" />
           Pending Studio Review
         </Badge>
       );
     case 'COMPLETED':
       return (
-        <Badge variant="secondary" className="gap-1.5 rounded-full text-xs font-medium py-1 px-3 bg-stone-100 dark:bg-stone-800 text-stone-700 dark:text-stone-300 border border-stone-200/80 dark:border-stone-700/80">
+        <Badge variant="secondary" className="gap-1.5 rounded-full text-xs font-medium py-1 px-3 bg-stone-100 text-stone-700 border border-stone-200/80/80">
           <CheckCircle2 className="h-3.5 w-3.5 stroke-[1.5]" />
           Completed
         </Badge>
@@ -82,7 +82,7 @@ export function StatusBadge({ status }: { status: BookingStatus }) {
     case 'NO_SHOW':
     default:
       return (
-        <Badge variant="secondary" className="gap-1.5 rounded-full text-xs font-medium py-1 px-3 text-stone-600 dark:text-stone-400">
+        <Badge variant="secondary" className="gap-1.5 rounded-full text-xs font-medium py-1 px-3 text-stone-600">
           <AlertCircle className="h-3.5 w-3.5 stroke-[1.5]" />
           No show
         </Badge>
@@ -101,7 +101,7 @@ export function DownpaymentBadge({ status }: { status: DownpaymentStatus }) {
       );
     case 'PENDING_VERIFICATION':
       return (
-        <Badge variant="warning" className="gap-1.5 rounded-full text-xs font-medium py-1 px-3 bg-rose-50 dark:bg-rose-950/40 text-rose-800 dark:text-rose-200 border border-rose-200 dark:border-rose-900">
+        <Badge variant="warning" className="gap-1.5 rounded-full text-xs font-medium py-1 px-3 bg-rose-50/40 text-rose-800 border border-rose-200">
           <Clock className="h-3.5 w-3.5 stroke-[1.5]" />
           Deposit review pending
         </Badge>
@@ -123,22 +123,22 @@ function ServiceList({ services }: { services: BookingDto['services'] }) {
       {services.map((bookingService) => (
         <div key={bookingService.id} className="flex items-center justify-between text-xs sm:text-sm">
           <div className="flex items-center gap-2.5 min-w-0">
-            <span className="h-1.5 w-1.5 rounded-full bg-rose-800 dark:bg-rose-300 shrink-0" aria-hidden="true" />
-            <span className="font-medium text-stone-900 dark:text-rose-50 truncate">
+            <span className="h-1.5 w-1.5 rounded-full bg-rose-800 shrink-0" aria-hidden="true" />
+            <span className="font-medium text-stone-900 truncate">
               {bookingService.service?.name || 'Salon service'}
             </span>
             {bookingService.variantId && (
-              <span className="text-xs text-stone-500 dark:text-stone-400 shrink-0">
+              <span className="text-xs text-stone-500 shrink-0">
                 ({bookingService.variantId})
               </span>
             )}
             {bookingService.quantity > 1 && (
-              <span className="text-xs font-mono tabular-nums text-stone-500 dark:text-stone-400 shrink-0">
+              <span className="text-xs font-mono tabular-nums text-stone-500 shrink-0">
                 x{bookingService.quantity}
               </span>
             )}
           </div>
-          <span className="text-xs sm:text-sm font-serif font-medium tabular-nums text-stone-900 dark:text-rose-100 shrink-0 ml-4">
+          <span className="text-xs sm:text-sm font-serif font-medium tabular-nums text-stone-900 shrink-0 ml-4">
             {formatPrice(bookingService.price)}
           </span>
         </div>
@@ -297,7 +297,7 @@ export function BookingCard({ booking, onCancel, onPaymentSubmitted }: BookingCa
 
   return (
     <>
-      <div className="rounded-2xl border border-rose-200/80 dark:border-rose-950/60 bg-white/95 dark:bg-stone-900/95 text-stone-900 dark:text-stone-100 shadow-card overflow-hidden transition-colors duration-150 p-5 sm:p-6 lg:p-7 backdrop-blur-sm">
+      <div className="rounded-2xl border border-rose-200/80/60 bg-white/95/95 text-stone-900 shadow-card overflow-hidden transition-colors duration-150 p-5 sm:p-6 lg:p-7 backdrop-blur-sm">
         {/* Header row: Thumbnail, Service Name, Status Badges, Total Fee */}
         <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 mb-4">
           <div className="flex items-start gap-3 sm:gap-4 flex-1 min-w-0">
@@ -305,7 +305,7 @@ export function BookingCard({ booking, onCancel, onPaymentSubmitted }: BookingCa
               <button
                 type="button"
                 onClick={() => setShowInspirationModal(true)}
-                className="relative h-14 w-14 rounded-xl overflow-hidden border border-rose-200/80 dark:border-rose-950/60 bg-stone-100 dark:bg-stone-800 shrink-0 group focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-rose-800/30 focus-visible:border-rose-800/40"
+                className="relative h-14 w-14 rounded-xl overflow-hidden border border-rose-200/80/60 bg-stone-100 shrink-0 group focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-rose-800/30 focus-visible:border-rose-800/40"
                 title="View inspiration reference"
                 aria-label="View inspiration photo"
               >
@@ -320,7 +320,7 @@ export function BookingCard({ booking, onCancel, onPaymentSubmitted }: BookingCa
               </button>
             ) : (
               <div
-                className="h-14 w-14 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200/80 dark:border-rose-950/60 flex items-center justify-center shrink-0 text-rose-800 dark:text-rose-300"
+                className="h-14 w-14 rounded-xl bg-rose-50/40 border border-rose-200/80/60 flex items-center justify-center shrink-0 text-rose-800"
                 aria-hidden="true"
               >
                 <span className="font-serif italic font-normal text-lg">PN</span>
@@ -329,7 +329,7 @@ export function BookingCard({ booking, onCancel, onPaymentSubmitted }: BookingCa
 
             <div className="min-w-0 flex-1">
               <div className="flex items-center gap-2 flex-wrap mb-2">
-                <h3 className="text-lg sm:text-xl font-serif text-stone-900 dark:text-rose-50 truncate">
+                <h3 className="text-lg sm:text-xl font-serif text-stone-900 truncate">
                   {booking.services.length === 1
                     ? booking.services[0].service?.name || 'Salon service'
                     : `${booking.services.length} services`}
@@ -337,45 +337,45 @@ export function BookingCard({ booking, onCancel, onPaymentSubmitted }: BookingCa
                 <StatusBadge status={booking.status} />
                 <DownpaymentBadge status={downpaymentStatus} />
               </div>
-              <p className="text-xs text-stone-500 dark:text-stone-400 tabular-nums font-sans">
+              <p className="text-xs text-stone-500 tabular-nums font-sans">
                 Booked on {formatDate(booking.createdAt)}
               </p>
             </div>
           </div>
 
           <div className="text-left sm:text-right shrink-0">
-            <div className="text-xl sm:text-2xl font-serif font-medium tabular-nums text-stone-900 dark:text-rose-50">
+            <div className="text-xl sm:text-2xl font-serif font-medium tabular-nums text-stone-900">
               {formatPrice(booking.totalPrice)}
             </div>
-            <p className="text-xs text-stone-500 dark:text-stone-400 font-sans">Total service fee</p>
+            <p className="text-xs text-stone-500 font-sans">Total service fee</p>
           </div>
         </div>
 
         {/* Itemized Services Breakdown */}
-        <div className="border-t border-b border-rose-200/70 dark:border-rose-950/60 py-4 my-4">
+        <div className="border-t border-b border-rose-200/70/60 py-4 my-4">
           <ServiceList services={booking.services} />
         </div>
 
         {/* Metadata Strip & Action Buttons */}
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 font-sans">
-          <div className="flex flex-wrap items-center gap-3 sm:gap-5 text-xs sm:text-sm text-stone-600 dark:text-stone-400">
+          <div className="flex flex-wrap items-center gap-3 sm:gap-5 text-xs sm:text-sm text-stone-600">
             <div className="flex items-center gap-1.5">
-              <Calendar className="h-4 w-4 stroke-[1.5] text-rose-800 dark:text-rose-300 shrink-0" />
+              <Calendar className="h-4 w-4 stroke-[1.5] text-rose-800 shrink-0" />
               <span className="tabular-nums">{formatDate(booking.appointmentDate)}</span>
             </div>
             <div className="flex items-center gap-1.5">
-              <Clock className="h-4 w-4 stroke-[1.5] text-rose-800 dark:text-rose-300 shrink-0" />
+              <Clock className="h-4 w-4 stroke-[1.5] text-rose-800 shrink-0" />
               <span className="font-mono tabular-nums text-xs sm:text-sm">
                 {formatTime(booking.startTime)} - {formatTime(booking.endTime)}
               </span>
             </div>
             <div className="flex items-center gap-1.5">
-              <Receipt className="h-4 w-4 stroke-[1.5] text-rose-800 dark:text-rose-300 shrink-0" />
-              <span className="font-medium text-stone-800 dark:text-stone-200 tabular-nums">
+              <Receipt className="h-4 w-4 stroke-[1.5] text-rose-800 shrink-0" />
+              <span className="font-medium text-stone-800 tabular-nums">
                 Deposit: {formatPrice(booking.downpayment || 10000)}
               </span>
               {booking.payment?.reference && (
-                <span className="text-xs font-mono tabular-nums bg-rose-50 dark:bg-rose-950/50 px-2 py-0.5 rounded-md border border-rose-200/80 dark:border-rose-950/60 text-rose-900 dark:text-rose-200">
+                <span className="text-xs font-mono tabular-nums bg-rose-50/50 px-2 py-0.5 rounded-md border border-rose-200/80/60 text-rose-900">
                   Ref: {booking.payment.reference}
                 </span>
               )}
@@ -387,7 +387,7 @@ export function BookingCard({ booking, onCancel, onPaymentSubmitted }: BookingCa
               <button
                 type="button"
                 onClick={() => setShowInspirationModal(true)}
-                className="inline-flex items-center justify-center h-10 px-4 rounded-full border border-rose-200/80 dark:border-rose-950/60 bg-white dark:bg-stone-800 hover:bg-rose-50 dark:hover:bg-rose-950/40 text-stone-700 dark:text-stone-200 text-xs font-medium gap-1.5 transition-colors"
+                className="inline-flex items-center justify-center h-10 px-4 rounded-full border border-rose-200/80/60 bg-white hover:bg-rose-50:bg-rose-950/40 text-stone-700 text-xs font-medium gap-1.5 transition-colors"
               >
                 <ImageIcon className="h-3.5 w-3.5 stroke-[1.5]" />
                 Inspiration
@@ -410,7 +410,7 @@ export function BookingCard({ booking, onCancel, onPaymentSubmitted }: BookingCa
                 type="button"
                 onClick={handleCancel}
                 disabled={isCancelling || within24Hours}
-                className="inline-flex items-center justify-center h-10 px-5 rounded-full border border-rose-300 dark:border-rose-900 text-rose-800 dark:text-rose-300 hover:bg-rose-50 dark:hover:bg-rose-950/40 text-xs font-medium gap-1.5 transition-colors disabled:opacity-50"
+                className="inline-flex items-center justify-center h-10 px-5 rounded-full border border-rose-300 text-rose-800 hover:bg-rose-50:bg-rose-950/40 text-xs font-medium gap-1.5 transition-colors disabled:opacity-50"
                 title={within24Hours ? 'Cancellation requires at least 24 hours notice' : ''}
               >
                 <XCircle className="h-3.5 w-3.5 stroke-[1.5]" />
@@ -428,7 +428,7 @@ export function BookingCard({ booking, onCancel, onPaymentSubmitted }: BookingCa
                   setShowRescheduleModal(true);
                 }}
                 disabled={isRescheduling || within24Hours}
-                className="inline-flex items-center justify-center h-10 px-5 rounded-full border border-rose-300 dark:border-rose-900 text-rose-800 dark:text-rose-300 hover:bg-rose-50 dark:hover:bg-rose-950/40 text-xs font-medium gap-1.5 transition-colors disabled:opacity-50"
+                className="inline-flex items-center justify-center h-10 px-5 rounded-full border border-rose-300 text-rose-800 hover:bg-rose-50:bg-rose-950/40 text-xs font-medium gap-1.5 transition-colors disabled:opacity-50"
                 title={within24Hours ? 'Rescheduling requires at least 24 hours notice' : ''}
               >
                 <RotateCcw className="h-3.5 w-3.5 stroke-[1.5]" />
@@ -437,14 +437,14 @@ export function BookingCard({ booking, onCancel, onPaymentSubmitted }: BookingCa
             )}
 
             {within24Hours && !isPastBooking && (canCancel || canReschedule) && (
-              <span className="inline-flex items-center h-10 px-4 rounded-full bg-amber-50 dark:bg-amber-950/40 text-xs text-amber-800 dark:text-amber-200 font-medium gap-1.5 border border-amber-200 dark:border-amber-900">
+              <span className="inline-flex items-center h-10 px-4 rounded-full bg-amber-50/40 text-xs text-amber-800 font-medium gap-1.5 border border-amber-200">
                 <AlertCircle className="h-3.5 w-3.5 stroke-[1.5]" />
                 Within 24 hours - changes not allowed
               </span>
             )}
 
             {isPastBooking && booking.status !== 'CANCELLED' && booking.status !== 'NO_SHOW' && (
-              <span className="inline-flex items-center h-10 px-4 rounded-full bg-stone-100 dark:bg-stone-800 text-xs text-stone-600 dark:text-stone-300 font-medium gap-1.5 border border-rose-200/60 dark:border-rose-950/50">
+              <span className="inline-flex items-center h-10 px-4 rounded-full bg-stone-100 text-xs text-stone-600 font-medium gap-1.5 border border-rose-200/60/50">
                 <CheckCircle2 className="h-3.5 w-3.5 stroke-[1.5]" />
                 Completed
               </span>
@@ -453,13 +453,13 @@ export function BookingCard({ booking, onCancel, onPaymentSubmitted }: BookingCa
         </div>
 
         {/* Manual Review Clarification & Booking Notes */}
-        <div className="mt-4 pt-3.5 border-t border-rose-200/60 dark:border-rose-950/50 text-xs font-sans text-stone-500 dark:text-stone-400 space-y-1.5">
+        <div className="mt-4 pt-3.5 border-t border-rose-200/60/50 text-xs font-sans text-stone-500 space-y-1.5">
           <p>
-            <span className="font-medium text-rose-900 dark:text-rose-300">Studio deposit policy:</span> All reservations require a deposit via GCash or Maya. Studio staff manually reviews and verifies payment references before confirming your studio appointment slot.
+            <span className="font-medium text-rose-900">Studio deposit policy:</span> All reservations require a deposit via GCash or Maya. Studio staff manually reviews and verifies payment references before confirming your studio appointment slot.
           </p>
           {booking.notes && (
             <p>
-              <span className="font-medium text-stone-700 dark:text-stone-300">Client notes:</span> {booking.notes}
+              <span className="font-medium text-stone-700">Client notes:</span> {booking.notes}
             </p>
           )}
         </div>
@@ -479,14 +479,14 @@ export function BookingCard({ booking, onCancel, onPaymentSubmitted }: BookingCa
       >
         <form className="space-y-4 pt-2 font-sans">
           {/* Method selector tabs: 36px height, 4px gap */}
-          <div className="flex gap-1.5 p-1 bg-rose-50/80 dark:bg-stone-900 rounded-full border border-rose-200/80 dark:border-rose-950/60">
+          <div className="flex gap-1.5 p-1 bg-rose-50/80 rounded-full border border-rose-200/80/60">
             <button
               type="button"
               onClick={() => setPaymentMethod('GCASH')}
               className={`flex-1 h-9 text-xs sm:text-sm font-medium rounded-full transition-colors duration-150 ${
                 paymentMethod === 'GCASH'
                   ? 'bg-rose-900 text-white shadow-xs'
-                  : 'text-stone-600 dark:text-stone-400 hover:text-stone-900 dark:hover:text-stone-100'
+                  : 'text-stone-600 hover:text-stone-900:text-stone-100'
               }`}
             >
               GCash
@@ -497,7 +497,7 @@ export function BookingCard({ booking, onCancel, onPaymentSubmitted }: BookingCa
               className={`flex-1 h-9 text-xs sm:text-sm font-medium rounded-full transition-colors duration-150 ${
                 paymentMethod === 'MAYA'
                   ? 'bg-rose-900 text-white shadow-xs'
-                  : 'text-stone-600 dark:text-stone-400 hover:text-stone-900 dark:hover:text-stone-100'
+                  : 'text-stone-600 hover:text-stone-900:text-stone-100'
               }`}
             >
               Maya
@@ -509,8 +509,8 @@ export function BookingCard({ booking, onCancel, onPaymentSubmitted }: BookingCa
 
           {/* Reference Input */}
           <div className="space-y-1.5">
-            <label className="block text-xs sm:text-sm font-medium text-stone-900 dark:text-stone-100">
-              Transaction reference number <span className="text-rose-700 dark:text-rose-400">(optional if uploading proof)</span>
+            <label className="block text-xs sm:text-sm font-medium text-stone-900">
+              Transaction reference number <span className="text-rose-700">(optional if uploading proof)</span>
             </label>
             <div className="relative">
               <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-stone-400">
@@ -521,29 +521,29 @@ export function BookingCard({ booking, onCancel, onPaymentSubmitted }: BookingCa
                 value={reference}
                 onChange={(e) => setReference(e.target.value)}
                 placeholder="e.g. 1002 9384 1928 or Ref #"
-                className="w-full pl-10 pr-4 h-11 border border-rose-200/80 dark:border-rose-950/60 rounded-xl bg-white dark:bg-stone-900 text-foreground text-sm font-mono tabular-nums focus:outline-none focus:ring-1 focus:ring-rose-800/30 focus:border-rose-800/40"
+                className="w-full pl-10 pr-4 h-11 border border-rose-200/80/60 rounded-xl bg-white text-foreground text-sm font-mono tabular-nums focus:outline-none focus:ring-1 focus:ring-rose-800/30 focus:border-rose-800/40"
                 autoFocus
               />
             </div>
-            <p className="text-xs text-stone-500 dark:text-stone-400">
+            <p className="text-xs text-stone-500">
               Our studio staff manually reviews this reference number to confirm your private appointment slot.
             </p>
           </div>
 
           {/* Proof Image Upload */}
           <div className="space-y-1.5">
-            <label className="block text-xs sm:text-sm font-medium text-stone-900 dark:text-stone-100">
-              Payment proof screenshot <span className="text-rose-700 dark:text-rose-400">(optional if entering reference)</span>
+            <label className="block text-xs sm:text-sm font-medium text-stone-900">
+              Payment proof screenshot <span className="text-rose-700">(optional if entering reference)</span>
             </label>
             {!proofPreview ? (
-              <label className="rounded-2xl border-2 border-dashed border-rose-200/80 dark:border-rose-950/60 hover:border-rose-400 dark:hover:border-rose-800 p-6 flex flex-col items-center justify-center cursor-pointer transition-colors bg-[#FFF0F3] dark:bg-[#160D12] shadow-xs">
-                <div className="rounded-xl border border-rose-200/80 dark:border-rose-900/60 bg-rose-50/80 dark:bg-stone-800/80 p-3 text-rose-800 dark:text-rose-300 mb-2">
+              <label className="rounded-2xl border-2 border-dashed border-rose-200/80/60 hover:border-rose-400:border-rose-800 p-6 flex flex-col items-center justify-center cursor-pointer transition-colors bg-[#FFF0F3][#160D12] shadow-xs">
+                <div className="rounded-xl border border-rose-200/80/60 bg-rose-50/80/80 p-3 text-rose-800 mb-2">
                   <Upload className="h-5 w-5 stroke-[1.5]" />
                 </div>
-                <span className="text-xs font-medium text-stone-800 dark:text-stone-200 font-sans">
+                <span className="text-xs font-medium text-stone-800 font-sans">
                   Upload payment receipt screenshot
                 </span>
-                <span className="text-[11px] text-stone-500 dark:text-stone-400 mt-0.5 font-sans">
+                <span className="text-[11px] text-stone-500 mt-0.5 font-sans">
                   JPG or PNG, maximum 5MB
                 </span>
                 <input
@@ -568,8 +568,8 @@ export function BookingCard({ booking, onCancel, onPaymentSubmitted }: BookingCa
                 />
               </label>
             ) : (
-              <div className="flex items-center gap-4 p-4 sm:p-5 rounded-2xl border border-rose-200/80 dark:border-rose-950/60 bg-[#FFF0F3] dark:bg-[#160D12] shadow-xs">
-                <div className="relative h-20 w-20 sm:h-24 sm:w-24 flex-shrink-0 overflow-hidden rounded-xl border border-rose-200/80 dark:border-rose-900 bg-stone-100 dark:bg-stone-800">
+              <div className="flex items-center gap-4 p-4 sm:p-5 rounded-2xl border border-rose-200/80/60 bg-[#FFF0F3][#160D12] shadow-xs">
+                <div className="relative h-20 w-20 sm:h-24 sm:w-24 flex-shrink-0 overflow-hidden rounded-xl border border-rose-200/80 bg-stone-100">
                   <img
                     src={proofPreview}
                     alt="Payment proof preview"
@@ -577,15 +577,15 @@ export function BookingCard({ booking, onCancel, onPaymentSubmitted }: BookingCa
                   />
                 </div>
                 <div className="flex-1 min-w-0 font-sans">
-                  <p className="text-xs sm:text-sm font-medium text-stone-900 dark:text-stone-100 truncate">
+                  <p className="text-xs sm:text-sm font-medium text-stone-900 truncate">
                     {proofFile?.name || 'receipt-attachment.jpg'}
                   </p>
-                  <p className="text-[11px] text-rose-800 dark:text-rose-300 flex items-center gap-1 mt-1 font-medium">
+                  <p className="text-[11px] text-rose-800 flex items-center gap-1 mt-1 font-medium">
                     <CheckCircle2 className="h-3.5 w-3.5 text-rose-600 stroke-[1.5]" />
                     Proof attached for manual verification by studio
                   </p>
                   <div className="mt-2.5 flex items-center space-x-3 text-xs">
-                    <label className="font-medium text-rose-900 dark:text-rose-300 hover:underline cursor-pointer">
+                    <label className="font-medium text-rose-900 hover:underline cursor-pointer">
                       Replace proof
                       <input
                         type="file"
@@ -608,14 +608,14 @@ export function BookingCard({ booking, onCancel, onPaymentSubmitted }: BookingCa
                         }}
                       />
                     </label>
-                    <span className="text-stone-300 dark:text-stone-700">•</span>
+                    <span className="text-stone-300">•</span>
                     <button
                       type="button"
                       onClick={() => {
                         setProofFile(null);
                         setProofPreview(null);
                       }}
-                      className="font-medium text-stone-500 dark:text-stone-400 hover:text-rose-900 dark:hover:text-rose-300 hover:underline"
+                      className="font-medium text-stone-500 hover:text-rose-900:text-rose-300 hover:underline"
                     >
                       Remove
                     </button>
@@ -627,7 +627,7 @@ export function BookingCard({ booking, onCancel, onPaymentSubmitted }: BookingCa
                     setProofFile(null);
                     setProofPreview(null);
                   }}
-                  className="p-1.5 rounded-full text-stone-400 hover:bg-rose-50 dark:hover:bg-stone-800 hover:text-stone-700 dark:hover:text-stone-200 transition-colors"
+                  className="p-1.5 rounded-full text-stone-400 hover:bg-rose-50:bg-stone-800 hover:text-stone-700:text-stone-200 transition-colors"
                   aria-label="Remove proof attachment"
                 >
                   <X className="h-4 w-4 stroke-[1.5]" />
@@ -636,11 +636,11 @@ export function BookingCard({ booking, onCancel, onPaymentSubmitted }: BookingCa
             )}
           </div>
 
-          <p className="text-xs text-stone-500 dark:text-stone-400 text-center border-t border-rose-200/60 dark:border-rose-950/50 pt-3">
+          <p className="text-xs text-stone-500 text-center border-t border-rose-200/60/50 pt-3">
             Provide either the transaction reference OR upload a proof screenshot (or both). Studio staff will manually verify your deposit.
           </p>
 
-          <div className="flex justify-end gap-3 pt-3 border-t border-rose-200/80 dark:border-rose-950/60">
+          <div className="flex justify-end gap-3 pt-3 border-t border-rose-200/80/60">
             <Button
               type="button"
               variant="outline"
@@ -702,20 +702,20 @@ export function BookingCard({ booking, onCancel, onPaymentSubmitted }: BookingCa
           size="lg"
         >
           <div className="space-y-4 pt-2 font-sans">
-            <div className="relative max-h-[65vh] flex items-center justify-center bg-stone-900/90 rounded-2xl overflow-hidden p-2 border border-rose-200/60 dark:border-rose-950/50">
+            <div className="relative max-h-[65vh] flex items-center justify-center bg-stone-900/90 rounded-2xl overflow-hidden p-2 border border-rose-200/60/50">
               <img
                 src={inspirationUrl}
                 alt="Inspiration reference design"
                 className="max-h-[60vh] w-auto max-w-full object-contain rounded-xl"
               />
             </div>
-            <div className="flex items-center justify-between text-xs text-stone-500 dark:text-stone-400 pt-1">
+            <div className="flex items-center justify-between text-xs text-stone-500 pt-1">
               <span>Appointment date: {formatDate(booking.appointmentDate)}</span>
               <a
                 href={inspirationUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-1 text-rose-800 dark:text-rose-300 hover:underline"
+                className="inline-flex items-center gap-1 text-rose-800 hover:underline"
               >
                 Open original image <ExternalLink className="h-3 w-3 stroke-[1.5]" />
               </a>
@@ -753,8 +753,8 @@ export function BookingCard({ booking, onCancel, onPaymentSubmitted }: BookingCa
             className="space-y-4 pt-2 font-sans"
           >
             <div className="space-y-1.5">
-              <label className="block text-xs sm:text-sm font-medium text-stone-900 dark:text-stone-100">
-                New date <span className="text-rose-700 dark:text-rose-400">*</span>
+              <label className="block text-xs sm:text-sm font-medium text-stone-900">
+                New date <span className="text-rose-700">*</span>
               </label>
               <input
                 type="date"
@@ -765,14 +765,14 @@ export function BookingCard({ booking, onCancel, onPaymentSubmitted }: BookingCa
                   setAvailableSlots([]);
                 }}
                 min={new Date().toISOString().split('T')[0]}
-                className="w-full h-11 pl-4 pr-4 border border-rose-200/80 dark:border-rose-950/60 rounded-xl bg-white dark:bg-stone-900 text-foreground text-sm focus:outline-none focus:ring-1 focus:ring-rose-800/30 focus:border-rose-800/40"
+                className="w-full h-11 pl-4 pr-4 border border-rose-200/80/60 rounded-xl bg-white text-foreground text-sm focus:outline-none focus:ring-1 focus:ring-rose-800/30 focus:border-rose-800/40"
                 required
               />
             </div>
 
             <div className="space-y-1.5">
-              <label className="block text-xs sm:text-sm font-medium text-stone-900 dark:text-stone-100">
-                New time <span className="text-rose-700 dark:text-rose-400">*</span>
+              <label className="block text-xs sm:text-sm font-medium text-stone-900">
+                New time <span className="text-rose-700">*</span>
               </label>
               <div className="relative">
                 <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-stone-400">
@@ -782,7 +782,7 @@ export function BookingCard({ booking, onCancel, onPaymentSubmitted }: BookingCa
                   value={rescheduleTime}
                   onChange={(e) => setRescheduleTime(e.target.value)}
                   disabled={!rescheduleDate || isLoadingSlots}
-                  className="w-full h-11 pl-10 pr-4 border border-rose-200/80 dark:border-rose-950/60 rounded-xl bg-white dark:bg-stone-900 text-foreground text-sm focus:outline-none focus:ring-1 focus:ring-rose-800/30 focus:border-rose-800/40 disabled:opacity-50"
+                  className="w-full h-11 pl-10 pr-4 border border-rose-200/80/60 rounded-xl bg-white text-foreground text-sm focus:outline-none focus:ring-1 focus:ring-rose-800/30 focus:border-rose-800/40 disabled:opacity-50"
                   required
                 >
                   <option value="">Select a time slot</option>
@@ -799,19 +799,19 @@ export function BookingCard({ booking, onCancel, onPaymentSubmitted }: BookingCa
                 </select>
               </div>
               {isLoadingSlots && (
-                <p className="text-xs text-rose-800 dark:text-rose-300 flex items-center gap-1.5">
+                <p className="text-xs text-rose-800 flex items-center gap-1.5">
                   <Loader2 className="h-3.5 w-3.5 animate-spin" />
                   Loading available slots...
                 </p>
               )}
               {availableSlots.length === 0 && rescheduleDate && !isLoadingSlots && (
-                <p className="text-xs text-amber-800 dark:text-amber-300">
+                <p className="text-xs text-amber-800">
                   No available slots for this date. Please select another date.
                 </p>
               )}
             </div>
 
-            <div className="flex justify-end gap-3 pt-3 border-t border-rose-200/80 dark:border-rose-950/60">
+            <div className="flex justify-end gap-3 pt-3 border-t border-rose-200/80/60">
               <Button
                 type="button"
                 variant="outline"
@@ -859,23 +859,23 @@ export function BookingSkeleton({ count = 3 }: BookingSkeletonProps) {
       {Array.from({ length: count }).map((_, i) => (
         <div
           key={i}
-          className="rounded-2xl border border-rose-200/80 dark:border-rose-950/60 bg-white/95 dark:bg-stone-900/95 p-5 sm:p-6 lg:p-7 animate-pulse space-y-4"
+          className="rounded-2xl border border-rose-200/80/60 bg-white/95/95 p-5 sm:p-6 lg:p-7 animate-pulse space-y-4"
         >
           <div className="flex items-start gap-4">
-            <div className="h-14 w-14 rounded-xl bg-stone-200/70 dark:bg-stone-800 shrink-0" />
+            <div className="h-14 w-14 rounded-xl bg-stone-200/70 shrink-0" />
             <div className="flex-1 space-y-2">
-              <div className="h-5 w-48 bg-stone-200/70 dark:bg-stone-800 rounded-md" />
-              <div className="h-3.5 w-32 bg-stone-200/50 dark:bg-stone-800/70 rounded-md" />
+              <div className="h-5 w-48 bg-stone-200/70 rounded-md" />
+              <div className="h-3.5 w-32 bg-stone-200/50/70 rounded-md" />
             </div>
-            <div className="h-6 w-20 bg-stone-200/70 dark:bg-stone-800 rounded-full shrink-0" />
+            <div className="h-6 w-20 bg-stone-200/70 rounded-full shrink-0" />
           </div>
-          <div className="border-t border-b border-rose-200/60 dark:border-rose-950/60 py-3 space-y-2">
-            <div className="h-3.5 w-full bg-stone-200/50 dark:bg-stone-800/60 rounded-md" />
-            <div className="h-3.5 w-2/3 bg-stone-200/50 dark:bg-stone-800/60 rounded-md" />
+          <div className="border-t border-b border-rose-200/60/60 py-3 space-y-2">
+            <div className="h-3.5 w-full bg-stone-200/50/60 rounded-md" />
+            <div className="h-3.5 w-2/3 bg-stone-200/50/60 rounded-md" />
           </div>
           <div className="flex items-center justify-between gap-4">
-            <div className="h-4 w-48 bg-stone-200/60 dark:bg-stone-800/60 rounded-md" />
-            <div className="h-9 w-28 bg-stone-200/70 dark:bg-stone-800 rounded-full" />
+            <div className="h-4 w-48 bg-stone-200/60/60 rounded-md" />
+            <div className="h-9 w-28 bg-stone-200/70 rounded-full" />
           </div>
         </div>
       ))}

@@ -58,8 +58,7 @@ export function AdminErrorBanner({ autoDismissDelay = DEFAULT_AUTO_DISMISS_DELAY
             key={error.id}
             className={cn(
               'relative flex items-start gap-3 rounded-xl border bg-rose-600/95 text-white shadow-[0_8px_24px_-4px_rgba(225,29,72,0.3)] backdrop-blur-sm',
-              'animate-in slide-in-from-top-2 duration-300 ease-studio',
-              'dark:bg-rose-700/95'
+              'animate-in slide-in-from-top-2 duration-300 ease-studio'
             )}
           >
             <div className="flex-shrink-0 mt-0.5 flex items-center justify-center pl-3.5 py-3.5">

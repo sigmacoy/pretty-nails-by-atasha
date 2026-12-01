@@ -37,20 +37,20 @@ export default function ProfilePage() {
 
   if (authLoading || isLoading) {
     return (
-      <div className="flex-1 min-h-[calc(100vh-14rem)] flex items-center justify-center py-10 px-4 bg-[#FFF0F3] dark:bg-[#160D12]">
-        <Loader2 className="h-7 w-7 animate-spin text-rose-800 dark:text-rose-300" strokeWidth={1.5} />
+      <div className="flex-1 min-h-[calc(100vh-14rem)] flex items-center justify-center py-10 px-4 bg-[#FFF0F3][#160D12]">
+        <Loader2 className="h-7 w-7 animate-spin text-rose-800" strokeWidth={1.5} />
       </div>
     );
   }
 
   if (!userData) {
     return (
-      <div className="flex-1 min-h-[calc(100vh-14rem)] flex items-center justify-center py-10 px-4 bg-[#FFF0F3] dark:bg-[#160D12]">
-        <div className="max-w-md w-full rounded-2xl border border-rose-200/80 dark:border-rose-950/60 bg-white/80 dark:bg-black/80 p-10 text-center shadow-card backdrop-blur-sm">
-          <h2 className="text-xl font-serif text-stone-900 dark:text-rose-50 font-normal">
+      <div className="flex-1 min-h-[calc(100vh-14rem)] flex items-center justify-center py-10 px-4 bg-[#FFF0F3][#160D12]">
+        <div className="max-w-md w-full rounded-2xl border border-rose-200/80/60 bg-white/80/80 p-10 text-center shadow-card backdrop-blur-sm">
+          <h2 className="text-xl font-serif text-stone-900 font-normal">
             Unable to Load Profile
           </h2>
-          <p className="mt-2 text-xs sm:text-sm text-stone-600 dark:text-stone-300 font-sans">
+          <p className="mt-2 text-xs sm:text-sm text-stone-600 font-sans">
             Please refresh the page or sign in again to view your record.
           </p>
         </div>
@@ -61,14 +61,14 @@ export default function ProfilePage() {
   const isStaff = userData.role === 'ADMIN';
 
   return (
-    <div className="w-full flex-1 bg-[#FFF0F3] dark:bg-[#160D12] text-foreground py-10 sm:py-14 px-4 sm:px-6 lg:px-8 transition-colors selection:bg-rose-200 selection:text-rose-950">
+    <div className="w-full flex-1 bg-[#FFF0F3][#160D12] text-foreground py-10 sm:py-14 px-4 sm:px-6 lg:px-8 transition-colors selection:bg-rose-200 selection:text-rose-950">
       <div className="max-w-5xl mx-auto space-y-10">
         {/* Page Header */}
         <div className="max-w-2xl mx-auto text-center mb-10">
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-serif text-stone-900 dark:text-rose-50 font-normal tracking-tight">
+          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-serif text-stone-900 font-normal tracking-tight">
             Client Profile Record
           </h1>
-          <p className="mt-2.5 text-sm sm:text-base text-stone-600 dark:text-stone-300 font-sans leading-relaxed">
+          <p className="mt-2.5 text-sm sm:text-base text-stone-600 font-sans leading-relaxed">
             Manage your personal record sheet, contact details, and studio reservation credentials.
           </p>
         </div>
@@ -76,28 +76,28 @@ export default function ProfilePage() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Member Record Sheet */}
           <div className="lg:col-span-5 space-y-6">
-            <div className="rounded-2xl bg-white/95 dark:bg-stone-900/95 border border-rose-200/80 dark:border-rose-950/60 p-6 sm:p-7 shadow-card backdrop-blur-sm">
-              <div className="flex items-center gap-4 pb-5 border-b border-rose-200/70 dark:border-rose-950/60">
+            <div className="rounded-2xl bg-white/95/95 border border-rose-200/80/60 p-6 sm:p-7 shadow-card backdrop-blur-sm">
+              <div className="flex items-center gap-4 pb-5 border-b border-rose-200/70/60">
                 <div className="relative shrink-0">
-                  <div className="p-1 rounded-full ring-1 ring-rose-200 dark:ring-rose-900 bg-rose-50 dark:bg-stone-900">
+                  <div className="p-1 rounded-full ring-1 ring-rose-200 bg-rose-50">
                     <Avatar
                       name={userData.name}
                       size="xl"
                       src={userData.image}
                       alt={userData.name}
-                      className="ring-2 ring-rose-900/20 dark:ring-rose-400/20"
+                      className="ring-2 ring-rose-900/20/20"
                     />
                   </div>
                 </div>
                 <div className="min-w-0 flex-1">
-                  <h3 className="text-lg sm:text-xl font-serif text-stone-900 dark:text-rose-50 font-normal truncate">
+                  <h3 className="text-lg sm:text-xl font-serif text-stone-900 font-normal truncate">
                     {userData.name}
                   </h3>
-                  <p className={cn('text-xs text-stone-500 dark:text-stone-400 truncate font-sans', isStaff && 'mb-2')}>
+                  <p className={cn('text-xs text-stone-500 truncate font-sans', isStaff && 'mb-2')}>
                     {userData.email}
                   </p>
                   {isStaff && (
-                    <span className="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium font-sans bg-rose-100 text-rose-900 border border-rose-300/80 dark:bg-rose-950/60 dark:text-rose-200 dark:border-rose-800/60">
+                    <span className="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium font-sans bg-rose-100 text-rose-900 border border-rose-300/80/60/60">
                       Studio Administrator
                     </span>
                   )}
@@ -106,47 +106,47 @@ export default function ProfilePage() {
 
               {/* Account Details Stack */}
               <div className="mt-5 space-y-3 font-sans">
-                <div className="flex items-center gap-3 p-3.5 rounded-xl bg-stone-50/80 dark:bg-stone-900/40 border border-rose-200/60 dark:border-rose-950/50">
-                  <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-rose-50 dark:bg-rose-950/50 shrink-0 text-rose-800 dark:text-rose-300">
+                <div className="flex items-center gap-3 p-3.5 rounded-xl bg-stone-50/80/40 border border-rose-200/60/50">
+                  <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-rose-50/50 shrink-0 text-rose-800">
                     <Mail className="h-4 w-4" strokeWidth={1.5} />
                   </div>
                   <div className="min-w-0 flex-1">
-                    <p className="text-xs text-stone-500 dark:text-stone-400 font-normal">Email address</p>
-                    <p className="text-sm font-medium text-stone-900 dark:text-stone-100 truncate">{userData.email}</p>
+                    <p className="text-xs text-stone-500 font-normal">Email address</p>
+                    <p className="text-sm font-medium text-stone-900 truncate">{userData.email}</p>
                   </div>
                 </div>
 
-                <div className="flex items-center gap-3 p-3.5 rounded-xl bg-stone-50/80 dark:bg-stone-900/40 border border-rose-200/60 dark:border-rose-950/50">
-                  <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-rose-50 dark:bg-rose-950/50 shrink-0 text-rose-800 dark:text-rose-300">
+                <div className="flex items-center gap-3 p-3.5 rounded-xl bg-stone-50/80/40 border border-rose-200/60/50">
+                  <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-rose-50/50 shrink-0 text-rose-800">
                     <Phone className="h-4 w-4" strokeWidth={1.5} />
                   </div>
                   <div className="min-w-0 flex-1">
-                    <p className="text-xs text-stone-500 dark:text-stone-400 font-normal">Phone number</p>
-                    <p className={cn('text-sm tabular-nums', userData.phone ? 'font-medium text-stone-900 dark:text-stone-100' : 'text-stone-400 dark:text-stone-500 font-normal')}>
+                    <p className="text-xs text-stone-500 font-normal">Phone number</p>
+                    <p className={cn('text-sm tabular-nums', userData.phone ? 'font-medium text-stone-900' : 'text-stone-400 font-normal')}>
                       {userData.phone || 'Not recorded'}
                     </p>
                   </div>
                 </div>
 
                 {userData.nickname && (
-                  <div className="flex items-center gap-3 p-3.5 rounded-xl bg-stone-50/80 dark:bg-stone-900/40 border border-rose-200/60 dark:border-rose-950/50">
-                    <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-rose-50 dark:bg-rose-950/50 shrink-0 text-rose-800 dark:text-rose-300">
+                  <div className="flex items-center gap-3 p-3.5 rounded-xl bg-stone-50/80/40 border border-rose-200/60/50">
+                    <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-rose-50/50 shrink-0 text-rose-800">
                       <Shield className="h-4 w-4" strokeWidth={1.5} />
                     </div>
                     <div className="min-w-0 flex-1">
-                      <p className="text-xs text-stone-500 dark:text-stone-400 font-normal">Preferred name</p>
-                      <p className="text-sm font-medium text-stone-900 dark:text-stone-100 truncate">{userData.nickname}</p>
+                      <p className="text-xs text-stone-500 font-normal">Preferred name</p>
+                      <p className="text-sm font-medium text-stone-900 truncate">{userData.nickname}</p>
                     </div>
                   </div>
                 )}
 
-                <div className="flex items-center gap-3 p-3.5 rounded-xl bg-stone-50/80 dark:bg-stone-900/40 border border-rose-200/60 dark:border-rose-950/50">
-                  <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-rose-50 dark:bg-rose-950/50 shrink-0 text-rose-800 dark:text-rose-300">
+                <div className="flex items-center gap-3 p-3.5 rounded-xl bg-stone-50/80/40 border border-rose-200/60/50">
+                  <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-rose-50/50 shrink-0 text-rose-800">
                     <Calendar className="h-4 w-4" strokeWidth={1.5} />
                   </div>
                   <div className="min-w-0 flex-1">
-                    <p className="text-xs text-stone-500 dark:text-stone-400 font-normal">Member since</p>
-                    <p className="text-sm font-medium text-stone-900 dark:text-stone-100 tabular-nums">{formatDate(userData.createdAt)}</p>
+                    <p className="text-xs text-stone-500 font-normal">Member since</p>
+                    <p className="text-sm font-medium text-stone-900 tabular-nums">{formatDate(userData.createdAt)}</p>
                   </div>
                 </div>
               </div>

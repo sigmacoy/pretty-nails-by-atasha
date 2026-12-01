@@ -68,15 +68,15 @@ export function formatMemberCardId(id: string): string {
 export function getStatusColor(status: string): string {
   switch (status) {
     case 'PENDING':
-      return 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-200';
+      return 'bg-yellow-100 text-yellow-800';
     case 'CONFIRMED':
-      return 'bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200';
+      return 'bg-blue-100 text-blue-800';
     case 'COMPLETED':
-      return 'bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200';
+      return 'bg-green-100 text-green-800';
     case 'CANCELLED':
-      return 'bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-200';
+      return 'bg-red-100 text-red-800';
     case 'NO_SHOW':
-      return 'bg-gray-100 text-gray-800 dark:bg-gray-900 dark:text-gray-200';
+      return 'bg-gray-100 text-gray-800';
     default:
       return 'bg-gray-100 text-gray-800';
   }
@@ -94,15 +94,15 @@ export function getStatusLabel(status: string): string {
 export function getCategoryColor(category: string): string {
   switch (category) {
     case 'GEL':
-      return 'bg-rose-100 text-rose-800 dark:bg-rose-950/60 dark:text-rose-200';
+      return 'bg-rose-100 text-rose-800';
     case 'EXTENSION':
-      return 'bg-pink-100 text-pink-800 dark:bg-pink-900 dark:text-pink-200';
+      return 'bg-pink-100 text-pink-800';
     case 'PEDICURE':
-      return 'bg-teal-100 text-teal-800 dark:bg-teal-900 dark:text-teal-200';
+      return 'bg-teal-100 text-teal-800';
     case 'ADDON':
-      return 'bg-orange-100 text-orange-800 dark:bg-orange-900 dark:text-orange-200';
+      return 'bg-orange-100 text-orange-800';
     case 'NAIL_ART':
-      return 'bg-rose-100 text-rose-800 dark:bg-rose-900 dark:text-rose-200';
+      return 'bg-rose-100 text-rose-800';
     default:
       return 'bg-gray-100 text-gray-800';
   }

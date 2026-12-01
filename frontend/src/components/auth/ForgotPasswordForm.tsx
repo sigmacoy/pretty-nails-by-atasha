@@ -67,26 +67,26 @@ export function ForgotPasswordForm() {
         >
           <StudioMark size="lg" />
         </Link>
-        <span className="text-[11px] uppercase tracking-[0.24em] text-rose-800 dark:text-rose-300 font-semibold mb-2">
+        <span className="text-[11px] uppercase tracking-[0.24em] text-rose-800 font-semibold mb-2">
           Pretty Nails by Atasha · Cebu City
         </span>
-        <h1 className="text-2xl sm:text-3xl font-serif text-stone-900 dark:text-rose-50 font-normal tracking-tight">
+        <h1 className="text-2xl sm:text-3xl font-serif text-stone-900 font-normal tracking-tight">
           Reset Password
         </h1>
-        <p className="mt-2 text-xs sm:text-sm text-stone-600 dark:text-stone-300 font-sans max-w-sm">
+        <p className="mt-2 text-xs sm:text-sm text-stone-600 font-sans max-w-sm">
           Enter your email address and we&apos;ll send you a link to reset your password.
         </p>
       </div>
 
       {/* Warm Editorial Salon Sheet */}
-      <div className="rounded-3xl bg-white/95 dark:bg-stone-900/95 border border-rose-200/80 dark:border-rose-950/60 p-7 sm:p-9 shadow-card backdrop-blur-sm">
+      <div className="rounded-3xl bg-white/95/95 border border-rose-200/80/60 p-7 sm:p-9 shadow-card backdrop-blur-sm">
         {/* OAuth Buttons */}
         <div className="grid grid-cols-2 gap-3 mb-6">
           <button
             type="button"
             onClick={() => handleOAuthLogin(OAUTH_GOOGLE_URL)}
             disabled={isSubmitting}
-            className="inline-flex items-center justify-center gap-2 h-12 px-4 rounded-xl border border-rose-200/80 dark:border-rose-950/60 bg-white/90 dark:bg-stone-800/90 text-stone-700 dark:text-stone-200 font-medium text-sm hover:bg-rose-50/50 dark:hover:bg-rose-950/20 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+            className="inline-flex items-center justify-center gap-2 h-12 px-4 rounded-xl border border-rose-200/80/60 bg-white/90/90 text-stone-700 font-medium text-sm hover:bg-rose-50/50:bg-rose-950/20 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
             aria-label="Continue with Google"
           >
             <Chrome className="h-5 w-5" />
@@ -96,7 +96,7 @@ export function ForgotPasswordForm() {
             type="button"
             onClick={() => handleOAuthLogin(OAUTH_FACEBOOK_URL)}
             disabled={isSubmitting}
-            className="inline-flex items-center justify-center gap-2 h-12 px-4 rounded-xl border border-rose-200/80 dark:border-rose-950/60 bg-white/90 dark:bg-stone-800/90 text-stone-700 dark:text-stone-200 font-medium text-sm hover:bg-rose-50/50 dark:hover:bg-rose-950/20 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+            className="inline-flex items-center justify-center gap-2 h-12 px-4 rounded-xl border border-rose-200/80/60 bg-white/90/90 text-stone-700 font-medium text-sm hover:bg-rose-50/50:bg-rose-950/20 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
             aria-label="Continue with Facebook"
           >
             <Facebook className="h-5 w-5" />
@@ -107,10 +107,10 @@ export function ForgotPasswordForm() {
         {/* Divider */}
         <div className="relative mb-6">
           <div className="absolute inset-0 flex items-center">
-            <div className="w-full border-t border-rose-200/80 dark:border-rose-950/60" />
+            <div className="w-full border-t border-rose-200/80/60" />
           </div>
           <div className="relative flex justify-center text-xs">
-            <span className="bg-white/95 dark:bg-stone-900/95 px-4 text-stone-500 dark:text-stone-400">Or reset with email</span>
+            <span className="bg-white/95/95 px-4 text-stone-500">Or reset with email</span>
           </div>
         </div>
 
@@ -123,7 +123,7 @@ export function ForgotPasswordForm() {
             {...register('email')}
             error={errors.email?.message}
             disabled={isSubmitting}
-            className="rounded-xl border-rose-200/80 dark:border-rose-950/60 focus:ring-1 focus:ring-rose-800/30 focus:border-rose-800/40"
+            className="rounded-xl border-rose-200/80/60 focus:ring-1 focus:ring-rose-800/30 focus:border-rose-800/40"
           />
 
           <div className="pt-2">
@@ -136,11 +136,11 @@ export function ForgotPasswordForm() {
             </button>
           </div>
 
-          <p className="text-center text-xs text-stone-500 dark:text-stone-400 pt-2 font-sans">
+          <p className="text-center text-xs text-stone-500 pt-2 font-sans">
             Remember your password?{' '}
             <Link
               href="/login"
-              className="text-rose-800 dark:text-rose-300 hover:underline font-medium transition-colors"
+              className="text-rose-800 hover:underline font-medium transition-colors"
             >
               Sign in
             </Link>

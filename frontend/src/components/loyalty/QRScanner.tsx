@@ -261,13 +261,13 @@ export function QRScanner({ onScanSuccess, onClose, isOpen }: QRScannerProps) {
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
-      <div className="relative w-full max-w-md bg-white dark:bg-[#1A0E15] rounded-2xl overflow-hidden shadow-2xl border border-rose-200/80 dark:border-rose-950/60">
+      <div className="relative w-full max-w-md bg-white[#1A0E15] rounded-2xl overflow-hidden shadow-2xl border border-rose-200/80/60">
         {/* Header */}
-        <div className="flex items-center justify-between p-4 border-b border-rose-200/80 dark:border-rose-950/60">
-          <h3 className="font-serif text-lg font-medium text-stone-900 dark:text-stone-100">Scan QR Code</h3>
+        <div className="flex items-center justify-between p-4 border-b border-rose-200/80/60">
+          <h3 className="font-serif text-lg font-medium text-stone-900">Scan QR Code</h3>
           <button
             onClick={onClose}
-            className="p-2 rounded-lg text-stone-500 hover:text-stone-700 dark:text-stone-400 dark:hover:text-stone-200 hover:bg-rose-50 dark:hover:bg-stone-800 transition-colors"
+            className="p-2 rounded-lg text-stone-500 hover:text-stone-700:text-stone-200 hover:bg-rose-50:bg-stone-800 transition-colors"
             aria-label="Close scanner"
           >
             <X className="h-5 w-5" />
@@ -280,7 +280,7 @@ export function QRScanner({ onScanSuccess, onClose, isOpen }: QRScannerProps) {
           {!showManual ? (
             <div className="relative">
               {/* Camera feed */}
-              <div className="relative aspect-square rounded-xl overflow-hidden bg-stone-100 dark:bg-stone-900">
+              <div className="relative aspect-square rounded-xl overflow-hidden bg-stone-100">
                 <video
                   ref={videoRef}
                   className={`w-full h-full object-cover ${hasPermission ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}
@@ -290,7 +290,7 @@ export function QRScanner({ onScanSuccess, onClose, isOpen }: QRScannerProps) {
                 />
                 <canvas ref={canvasRef} className="hidden" />
                 {!hasPermission && (
-                  <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 text-stone-500 dark:text-stone-400 z-10">
+                  <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 text-stone-500 z-10">
                     <Camera className="h-12 w-12 opacity-50" />
                     <p className="text-center px-4">
                       {error || 'Starting camera...'}
@@ -334,10 +334,10 @@ export function QRScanner({ onScanSuccess, onClose, isOpen }: QRScannerProps) {
 
               {/* Instructions */}
               <div className="mt-4 text-center">
-                <p className="text-sm text-stone-600 dark:text-stone-400">
+                <p className="text-sm text-stone-600">
                   Position the QR code within the frame
                 </p>
-                <p className="text-xs text-stone-500 dark:text-stone-400 mt-1">
+                <p className="text-xs text-stone-500 mt-1">
                   Ask your nail technician for the QR code after your service
                 </p>
               </div>
@@ -354,11 +354,11 @@ export function QRScanner({ onScanSuccess, onClose, isOpen }: QRScannerProps) {
           ) : (
             /* Manual entry form */
             <div className="space-y-4">
-              <div className="p-4 rounded-xl border border-rose-200/80 dark:border-rose-950/60 bg-white/40 dark:bg-stone-900/40 text-center">
-                <h4 className="font-serif text-base font-medium text-stone-900 dark:text-stone-100">
+              <div className="p-4 rounded-xl border border-rose-200/80/60 bg-white/40/40 text-center">
+                <h4 className="font-serif text-base font-medium text-stone-900">
                   Manual Code Verification
                 </h4>
-                <p className="text-xs text-stone-500 dark:text-stone-400 mt-1 font-sans">
+                <p className="text-xs text-stone-500 mt-1 font-sans">
                   Type or paste the code from your receipt
                 </p>
               </div>
@@ -402,12 +402,12 @@ export function QRScanner({ onScanSuccess, onClose, isOpen }: QRScannerProps) {
 
           {/* Error message */}
           {error && !scanResult?.success && (
-            <div className="flex items-center gap-2 p-3 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-lg">
-              <AlertCircle className="h-5 w-5 text-red-600 dark:text-red-400 flex-shrink-0" />
-              <p className="text-sm text-red-700 dark:text-red-300 flex-1">{error}</p>
+            <div className="flex items-center gap-2 p-3 bg-red-50/20 border border-red-200 rounded-lg">
+              <AlertCircle className="h-5 w-5 text-red-600 flex-shrink-0" />
+              <p className="text-sm text-red-700 flex-1">{error}</p>
               <button
                 onClick={() => setError(null)}
-                className="text-red-600 dark:text-red-400 hover:text-red-800 dark:hover:text-red-200"
+                className="text-red-600 hover:text-red-800:text-red-200"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -415,7 +415,7 @@ export function QRScanner({ onScanSuccess, onClose, isOpen }: QRScannerProps) {
           )}
 
           {/* Supported formats info */}
-          <div className="flex items-center justify-center gap-2 text-xs text-stone-500 dark:text-stone-400 pt-2">
+          <div className="flex items-center justify-center gap-2 text-xs text-stone-500 pt-2">
             <Badge variant="outline" className="text-xs">QR Code</Badge>
             <span>•</span>
             <Badge variant="outline" className="text-xs">Alphanumeric</Badge>

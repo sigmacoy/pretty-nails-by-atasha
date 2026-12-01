@@ -187,13 +187,13 @@ export default function LoyaltyPage() {
 
   if (!isAuthenticated) {
     return (
-      <div className="flex-1 min-h-[calc(100vh-14rem)] flex items-center justify-center py-10 px-4 bg-[#FFF0F3] dark:bg-[#160D12] text-foreground transition-colors selection:bg-rose-200 selection:text-rose-950">
-        <div className="max-w-md w-full rounded-2xl border border-rose-200/80 dark:border-rose-950/60 bg-white/80 dark:bg-black/80 p-8 sm:p-10 text-center space-y-6 shadow-card backdrop-blur-sm">
+      <div className="flex-1 min-h-[calc(100vh-14rem)] flex items-center justify-center py-10 px-4 bg-[#FFF0F3][#160D12] text-foreground transition-colors selection:bg-rose-200 selection:text-rose-950">
+        <div className="max-w-md w-full rounded-2xl border border-rose-200/80/60 bg-white/80/80 p-8 sm:p-10 text-center space-y-6 shadow-card backdrop-blur-sm">
           <div className="space-y-2">
-            <h2 className="text-2xl font-serif text-stone-900 dark:text-rose-50 font-normal">
+            <h2 className="text-2xl font-serif text-stone-900 font-normal">
               Client Loyalty Card
             </h2>
-            <p className="text-xs sm:text-sm text-stone-600 dark:text-stone-300 font-sans leading-relaxed">
+            <p className="text-xs sm:text-sm text-stone-600 font-sans leading-relaxed">
               Sign in to view your digital stamp card and collect stamps toward your complimentary gel manicure.
             </p>
           </div>
@@ -209,7 +209,7 @@ export default function LoyaltyPage() {
             <Link href="/register?redirect=/loyalty">
               <button
                 type="button"
-                className="w-full inline-flex items-center justify-center h-14 px-8 rounded-full border border-rose-300/80 dark:border-rose-800 bg-white/90 dark:bg-stone-800 text-stone-900 dark:text-rose-100 hover:bg-rose-50 dark:hover:bg-rose-950/40 font-medium text-base transition-colors"
+                className="w-full inline-flex items-center justify-center h-14 px-8 rounded-full border border-rose-300/80 bg-white/90 text-stone-900 hover:bg-rose-50:bg-rose-950/40 font-medium text-base transition-colors"
               >
                 Create Account
               </button>
@@ -222,17 +222,17 @@ export default function LoyaltyPage() {
 
   if (isLoading) {
     return (
-      <div className="w-full flex-1 bg-[#FFF0F3] dark:bg-[#160D12] text-foreground py-10 sm:py-14 px-4 sm:px-6 lg:px-8 transition-colors selection:bg-rose-200 selection:text-rose-950">
+      <div className="w-full flex-1 bg-[#FFF0F3][#160D12] text-foreground py-10 sm:py-14 px-4 sm:px-6 lg:px-8 transition-colors selection:bg-rose-200 selection:text-rose-950">
         <div className="max-w-2xl mx-auto space-y-6">
           <LoyaltyCard
             data={{} as LoyaltyCardDto}
             maxStamps={MAX_STAMPS}
             isLoading={true}
           />
-          <div className="rounded-2xl border border-rose-200/80 dark:border-rose-950/60 bg-white/95 dark:bg-stone-900/95 p-6 animate-pulse space-y-3">
-            <div className="h-4 w-40 bg-rose-200/60 dark:bg-rose-950/60 rounded-full" />
-            <div className="h-3 w-64 bg-stone-200/70 dark:bg-stone-800 rounded-md" />
-            <div className="h-16 bg-stone-100 dark:bg-stone-800/50 rounded-xl" />
+          <div className="rounded-2xl border border-rose-200/80/60 bg-white/95/95 p-6 animate-pulse space-y-3">
+            <div className="h-4 w-40 bg-rose-200/60/60 rounded-full" />
+            <div className="h-3 w-64 bg-stone-200/70 rounded-md" />
+            <div className="h-16 bg-stone-100/50 rounded-xl" />
           </div>
         </div>
       </div>
@@ -241,20 +241,20 @@ export default function LoyaltyPage() {
 
   if (error || !loyaltyCard) {
     return (
-      <div className="flex-1 min-h-[calc(100vh-14rem)] flex items-center justify-center py-10 px-4 bg-[#FFF0F3] dark:bg-[#160D12] text-foreground transition-colors selection:bg-rose-200 selection:text-rose-950">
-        <div className="max-w-md w-full rounded-2xl border border-rose-200/80 dark:border-rose-950/60 bg-white/80 dark:bg-black/80 p-8 sm:p-10 text-center space-y-4 shadow-card backdrop-blur-sm">
+      <div className="flex-1 min-h-[calc(100vh-14rem)] flex items-center justify-center py-10 px-4 bg-[#FFF0F3][#160D12] text-foreground transition-colors selection:bg-rose-200 selection:text-rose-950">
+        <div className="max-w-md w-full rounded-2xl border border-rose-200/80/60 bg-white/80/80 p-8 sm:p-10 text-center space-y-4 shadow-card backdrop-blur-sm">
           <div className="space-y-1">
-            <h2 className="text-xl font-serif text-stone-900 dark:text-rose-50 font-normal">
+            <h2 className="text-xl font-serif text-stone-900 font-normal">
               Unable to Load Loyalty Card
             </h2>
-            <p className="text-xs sm:text-sm text-stone-600 dark:text-stone-300 font-sans">
+            <p className="text-xs sm:text-sm text-stone-600 font-sans">
               Please check your connection and try again or contact studio staff.
             </p>
           </div>
           <button
             type="button"
             onClick={() => refetch()}
-            className="inline-flex items-center justify-center h-10 px-6 rounded-full border border-rose-300 dark:border-rose-800 text-rose-900 dark:text-rose-200 hover:bg-rose-50 dark:hover:bg-rose-950/40 text-xs font-medium transition-colors"
+            className="inline-flex items-center justify-center h-10 px-6 rounded-full border border-rose-300 text-rose-900 hover:bg-rose-50:bg-rose-950/40 text-xs font-medium transition-colors"
           >
             Retry Connection
           </button>
@@ -264,14 +264,14 @@ export default function LoyaltyPage() {
   }
 
   return (
-    <div className="w-full flex-1 bg-[#FFF0F3] dark:bg-[#160D12] text-foreground py-10 sm:py-14 px-4 sm:px-6 lg:px-8 transition-colors selection:bg-rose-200 selection:text-rose-950">
+    <div className="w-full flex-1 bg-[#FFF0F3][#160D12] text-foreground py-10 sm:py-14 px-4 sm:px-6 lg:px-8 transition-colors selection:bg-rose-200 selection:text-rose-950">
       <div className="max-w-2xl mx-auto space-y-8">
         {/* Editorial Page Header */}
         <div className="max-w-2xl mx-auto text-center mb-10">
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-serif text-stone-900 dark:text-rose-50 font-normal tracking-tight">
+          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-serif text-stone-900 font-normal tracking-tight">
             Studio Loyalty Card
           </h1>
-          <p className="mt-2 text-sm sm:text-base text-stone-600 dark:text-stone-300 font-sans leading-relaxed">
+          <p className="mt-2 text-sm sm:text-base text-stone-600 font-sans leading-relaxed">
             Every completed salon appointment stamps your digital card. 10 stamps unlock a complimentary gel manicure or structured BIAB overlay.
           </p>
         </div>
@@ -287,11 +287,11 @@ export default function LoyaltyPage() {
         />
 
         {/* Voucher Redemption Card */}
-        <div className="rounded-2xl border border-rose-200/80 dark:border-rose-950/60 bg-white/95 dark:bg-stone-900/95 p-6 sm:p-7 shadow-card backdrop-blur-sm space-y-4 font-sans">
-          <div className="flex items-center justify-between pb-3 border-b border-rose-200/70 dark:border-rose-950/60">
+        <div className="rounded-2xl border border-rose-200/80/60 bg-white/95/95 p-6 sm:p-7 shadow-card backdrop-blur-sm space-y-4 font-sans">
+          <div className="flex items-center justify-between pb-3 border-b border-rose-200/70/60">
             <div className="flex items-center gap-2">
-              <Gift className="h-4 w-4 stroke-[1.5] text-rose-800 dark:text-rose-300" />
-              <h2 className="text-lg sm:text-xl font-serif text-stone-900 dark:text-rose-50 font-normal">
+              <Gift className="h-4 w-4 stroke-[1.5] text-rose-800" />
+              <h2 className="text-lg sm:text-xl font-serif text-stone-900 font-normal">
                 Voucher Redemption
               </h2>
             </div>
@@ -300,35 +300,35 @@ export default function LoyaltyPage() {
                 Voucher Ready
               </Badge>
             ) : (
-              <span className="text-xs font-sans font-medium px-3 py-1 rounded-full bg-rose-50 dark:bg-rose-950/60 text-rose-900 dark:text-rose-200 border border-rose-200/80 dark:border-rose-900/60 tabular-nums">
+              <span className="text-xs font-sans font-medium px-3 py-1 rounded-full bg-rose-50/60 text-rose-900 border border-rose-200/80/60 tabular-nums">
                 {stampCount} / {MAX_STAMPS} stamps
               </span>
             )}
           </div>
 
-          <p className="text-xs sm:text-sm text-stone-600 dark:text-stone-300">
+          <p className="text-xs sm:text-sm text-stone-600">
             {isComplete
               ? 'Your complimentary service voucher is unlocked and ready to use for your next session.'
               : `Earn ${MAX_STAMPS - stampCount} more stamps to unlock your complimentary structured BIAB or gel manicure treatment.`}
           </p>
 
           {isComplete ? (
-            <div className="space-y-3 p-4 rounded-xl bg-rose-50/70 dark:bg-stone-900/60 border border-rose-200/80 dark:border-rose-950/60">
+            <div className="space-y-3 p-4 rounded-xl bg-rose-50/70/60 border border-rose-200/80/60">
               <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
                 <div>
-                  <p className="text-[11px] text-stone-500 dark:text-stone-400">Voucher code</p>
+                  <p className="text-[11px] text-stone-500">Voucher code</p>
                   <div className="flex items-center gap-2 mt-0.5">
-                    <span className="font-mono text-base font-semibold tracking-wider text-rose-950 dark:text-rose-100 tabular-nums">
+                    <span className="font-mono text-base font-semibold tracking-wider text-rose-950 tabular-nums">
                       {voucherCode}
                     </span>
                     <button
                       type="button"
                       onClick={handleCopyVoucher}
-                      className="p-1 rounded text-stone-400 hover:text-stone-700 dark:hover:text-stone-200 transition-colors"
+                      className="p-1 rounded text-stone-400 hover:text-stone-700:text-stone-200 transition-colors"
                       title="Copy voucher code"
                     >
                       {hasCopiedVoucher ? (
-                        <Check className="h-4 w-4 stroke-[1.5] text-emerald-600 dark:text-emerald-400" />
+                        <Check className="h-4 w-4 stroke-[1.5] text-emerald-600" />
                       ) : (
                         <Copy className="h-4 w-4 stroke-[1.5]" />
                       )}
@@ -338,33 +338,33 @@ export default function LoyaltyPage() {
                 <button
                   type="button"
                   onClick={() => setIsCustomerQROpen(true)}
-                  className="inline-flex items-center justify-center h-10 px-5 rounded-full border border-rose-200/80 dark:border-rose-950/60 bg-white dark:bg-stone-800 hover:bg-rose-50 dark:hover:bg-rose-950/40 text-stone-800 dark:text-stone-200 text-xs font-medium gap-1.5 transition-colors shadow-xs"
+                  className="inline-flex items-center justify-center h-10 px-5 rounded-full border border-rose-200/80/60 bg-white hover:bg-rose-50:bg-rose-950/40 text-stone-800 text-xs font-medium gap-1.5 transition-colors shadow-xs"
                 >
                   <QrCode className="h-3.5 w-3.5 stroke-[1.5]" />
                   Present Voucher QR
                 </button>
               </div>
-              <p className="text-xs text-stone-600 dark:text-stone-400 leading-relaxed border-t border-rose-200/60 dark:border-rose-950/50 pt-2.5">
+              <p className="text-xs text-stone-600 leading-relaxed border-t border-rose-200/60/50 pt-2.5">
                 Redeemable for one complimentary gel manicure or structured BIAB treatment. Present this card or voucher QR to your nail artist during checkout.
               </p>
             </div>
           ) : (
-            <div className="space-y-2.5 p-4 rounded-xl bg-stone-50/80 dark:bg-stone-900/40 border border-rose-200/60 dark:border-rose-950/50 text-xs">
+            <div className="space-y-2.5 p-4 rounded-xl bg-stone-50/80/40 border border-rose-200/60/50 text-xs">
               <div className="flex justify-between items-center">
-                <span className="text-stone-500 dark:text-stone-400">Reward tier</span>
-                <span className="font-medium text-stone-900 dark:text-stone-100">
+                <span className="text-stone-500">Reward tier</span>
+                <span className="font-medium text-stone-900">
                   Complimentary gel set or BIAB overlay
                 </span>
               </div>
               <div className="flex justify-between items-center">
-                <span className="text-stone-500 dark:text-stone-400">Stamps required</span>
-                <span className="font-medium text-stone-900 dark:text-stone-100 tabular-nums">
+                <span className="text-stone-500">Stamps required</span>
+                <span className="font-medium text-stone-900 tabular-nums">
                   {MAX_STAMPS} stamps
                 </span>
               </div>
               <div className="flex justify-between items-center">
-                <span className="text-stone-500 dark:text-stone-400">Current balance</span>
-                <span className="font-medium text-rose-800 dark:text-rose-300 tabular-nums">
+                <span className="text-stone-500">Current balance</span>
+                <span className="font-medium text-rose-800 tabular-nums">
                   {stampCount} / {MAX_STAMPS} stamps earned
                 </span>
               </div>
@@ -373,30 +373,30 @@ export default function LoyaltyPage() {
         </div>
 
         {/* Card Details & Visit Activity */}
-        <div className="rounded-2xl border border-rose-200/80 dark:border-rose-950/60 bg-white/95 dark:bg-stone-900/95 p-6 sm:p-7 shadow-card backdrop-blur-sm space-y-4 font-sans">
-          <div className="pb-3 border-b border-rose-200/70 dark:border-rose-950/60">
+        <div className="rounded-2xl border border-rose-200/80/60 bg-white/95/95 p-6 sm:p-7 shadow-card backdrop-blur-sm space-y-4 font-sans">
+          <div className="pb-3 border-b border-rose-200/70/60">
             <div className="flex items-center gap-2">
-              <Clock className="h-4 w-4 stroke-[1.5] text-rose-800 dark:text-rose-300" />
-              <h2 className="text-lg sm:text-xl font-serif text-stone-900 dark:text-rose-50 font-normal">
+              <Clock className="h-4 w-4 stroke-[1.5] text-rose-800" />
+              <h2 className="text-lg sm:text-xl font-serif text-stone-900 font-normal">
                 Card Details & Activity
               </h2>
             </div>
-            <p className="mt-1 text-xs text-stone-500 dark:text-stone-400">
+            <p className="mt-1 text-xs text-stone-500">
               Membership card identifiers and appointment visit history.
             </p>
           </div>
 
           <div className="space-y-2.5">
-            <div className="flex items-center justify-between p-3 rounded-xl bg-stone-50/80 dark:bg-stone-900/40 border border-rose-200/60 dark:border-rose-950/50 text-xs">
-              <span className="text-stone-500 dark:text-stone-400">Member card ID</span>
-              <span className="font-mono text-stone-800 dark:text-stone-200 tabular-nums">
+            <div className="flex items-center justify-between p-3 rounded-xl bg-stone-50/80/40 border border-rose-200/60/50 text-xs">
+              <span className="text-stone-500">Member card ID</span>
+              <span className="font-mono text-stone-800 tabular-nums">
                 {formatMemberCardId(loyaltyCard.id)}
               </span>
             </div>
 
-            <div className="flex items-center justify-between p-3 rounded-xl bg-stone-50/80 dark:bg-stone-900/40 border border-rose-200/60 dark:border-rose-950/50 text-xs">
-              <span className="text-stone-500 dark:text-stone-400">Last visit stamp</span>
-              <span className="font-medium text-stone-800 dark:text-stone-200 tabular-nums">
+            <div className="flex items-center justify-between p-3 rounded-xl bg-stone-50/80/40 border border-rose-200/60/50 text-xs">
+              <span className="text-stone-500">Last visit stamp</span>
+              <span className="font-medium text-stone-800 tabular-nums">
                 {loyaltyCard.lastStampAt
                   ? formatDate(loyaltyCard.lastStampAt, {
                       weekday: 'short',
@@ -408,9 +408,9 @@ export default function LoyaltyPage() {
               </span>
             </div>
 
-            <div className="flex items-center justify-between p-3 rounded-xl bg-stone-50/80 dark:bg-stone-900/40 border border-rose-200/60 dark:border-rose-950/50 text-xs">
-              <span className="text-stone-500 dark:text-stone-400">Card expiration</span>
-              <span className="font-medium text-stone-800 dark:text-stone-200 tabular-nums">
+            <div className="flex items-center justify-between p-3 rounded-xl bg-stone-50/80/40 border border-rose-200/60/50 text-xs">
+              <span className="text-stone-500">Card expiration</span>
+              <span className="font-medium text-stone-800 tabular-nums">
                 {formatDate(loyaltyCard.expiresAt, {
                   weekday: 'short',
                   month: 'short',
@@ -423,52 +423,52 @@ export default function LoyaltyPage() {
         </div>
 
         {/* How It Works */}
-        <div className="rounded-2xl border border-rose-200/80 dark:border-rose-950/60 bg-white/95 dark:bg-stone-900/95 p-6 sm:p-7 shadow-card backdrop-blur-sm space-y-4 font-sans">
-          <div className="pb-3 border-b border-rose-200/70 dark:border-rose-950/60">
+        <div className="rounded-2xl border border-rose-200/80/60 bg-white/95/95 p-6 sm:p-7 shadow-card backdrop-blur-sm space-y-4 font-sans">
+          <div className="pb-3 border-b border-rose-200/70/60">
             <div className="flex items-center gap-2">
-              <Info className="h-4 w-4 stroke-[1.5] text-rose-800 dark:text-rose-300" />
-              <h2 className="text-lg sm:text-xl font-serif text-stone-900 dark:text-rose-50 font-normal">
+              <Info className="h-4 w-4 stroke-[1.5] text-rose-800" />
+              <h2 className="text-lg sm:text-xl font-serif text-stone-900 font-normal">
                 How It Works
               </h2>
             </div>
-            <p className="mt-1 text-xs text-stone-500 dark:text-stone-400">
+            <p className="mt-1 text-xs text-stone-500">
               Three simple steps to earn studio loyalty rewards.
             </p>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
-            <div className="p-4 rounded-xl bg-stone-50/80 dark:bg-stone-900/40 border border-rose-200/60 dark:border-rose-950/50 space-y-2">
-              <div className="w-8 h-8 rounded-full bg-rose-100 dark:bg-rose-950/70 flex items-center justify-center text-rose-900 dark:text-rose-200 border border-rose-200/80 dark:border-rose-900/60">
+            <div className="p-4 rounded-xl bg-stone-50/80/40 border border-rose-200/60/50 space-y-2">
+              <div className="w-8 h-8 rounded-full bg-rose-100/70 flex items-center justify-center text-rose-900 border border-rose-200/80/60">
                 <span className="text-xs font-serif font-semibold tabular-nums">1</span>
               </div>
-              <p className="text-xs font-medium text-stone-900 dark:text-rose-50">
+              <p className="text-xs font-medium text-stone-900">
                 Visit for session
               </p>
-              <p className="text-[11px] text-stone-500 dark:text-stone-400 leading-normal">
+              <p className="text-[11px] text-stone-500 leading-normal">
                 Receive 1 stamp for each completed private salon appointment visit.
               </p>
             </div>
 
-            <div className="p-4 rounded-xl bg-stone-50/80 dark:bg-stone-900/40 border border-rose-200/60 dark:border-rose-950/50 space-y-2">
-              <div className="w-8 h-8 rounded-full bg-rose-100 dark:bg-rose-950/70 flex items-center justify-center text-rose-900 dark:text-rose-200 border border-rose-200/80 dark:border-rose-900/60">
+            <div className="p-4 rounded-xl bg-stone-50/80/40 border border-rose-200/60/50 space-y-2">
+              <div className="w-8 h-8 rounded-full bg-rose-100/70 flex items-center justify-center text-rose-900 border border-rose-200/80/60">
                 <span className="text-xs font-serif font-semibold tabular-nums">2</span>
               </div>
-              <p className="text-xs font-medium text-stone-900 dark:text-rose-50">
+              <p className="text-xs font-medium text-stone-900">
                 Collect 10 stamps
               </p>
-              <p className="text-[11px] text-stone-500 dark:text-stone-400 leading-normal">
+              <p className="text-[11px] text-stone-500 leading-normal">
                 Fill the 10 tactile debossed stamp card wells on your digital member card.
               </p>
             </div>
 
-            <div className="p-4 rounded-xl bg-stone-50/80 dark:bg-stone-900/40 border border-rose-200/60 dark:border-rose-950/50 space-y-2">
-              <div className="w-8 h-8 rounded-full bg-rose-100 dark:bg-rose-950/70 flex items-center justify-center text-rose-900 dark:text-rose-200 border border-rose-200/80 dark:border-rose-900/60">
+            <div className="p-4 rounded-xl bg-stone-50/80/40 border border-rose-200/60/50 space-y-2">
+              <div className="w-8 h-8 rounded-full bg-rose-100/70 flex items-center justify-center text-rose-900 border border-rose-200/80/60">
                 <span className="text-xs font-serif font-semibold tabular-nums">3</span>
               </div>
-              <p className="text-xs font-medium text-stone-900 dark:text-rose-50">
+              <p className="text-xs font-medium text-stone-900">
                 Redeem reward
               </p>
-              <p className="text-[11px] text-stone-500 dark:text-stone-400 leading-normal">
+              <p className="text-[11px] text-stone-500 leading-normal">
                 Enjoy a complimentary gel manicure set or BIAB overlay on your next visit.
               </p>
             </div>
@@ -477,29 +477,29 @@ export default function LoyaltyPage() {
 
         {/* Stamp History Tab */}
         {activeTab === 'history' && (
-          <div className="rounded-2xl border border-rose-200/80 dark:border-rose-950/60 bg-white/95 dark:bg-stone-900/95 p-6 sm:p-7 shadow-card backdrop-blur-sm space-y-4 font-sans">
-            <div className="pb-3 border-b border-rose-200/70 dark:border-rose-950/60">
+          <div className="rounded-2xl border border-rose-200/80/60 bg-white/95/95 p-6 sm:p-7 shadow-card backdrop-blur-sm space-y-4 font-sans">
+            <div className="pb-3 border-b border-rose-200/70/60">
               <div className="flex items-center gap-2">
-                <History className="h-4 w-4 stroke-[1.5] text-rose-800 dark:text-rose-300" />
-                <h2 className="text-lg sm:text-xl font-serif text-stone-900 dark:text-rose-50 font-normal">
+                <History className="h-4 w-4 stroke-[1.5] text-rose-800" />
+                <h2 className="text-lg sm:text-xl font-serif text-stone-900 font-normal">
                   Stamp History
                 </h2>
               </div>
-              <p className="mt-1 text-xs text-stone-500 dark:text-stone-400">
+              <p className="mt-1 text-xs text-stone-500">
                 Complete record of stamps earned, redeemed, and adjusted.
               </p>
             </div>
 
             {/* Filter by type */}
             <div className="flex items-center gap-2">
-              <label htmlFor="history-filter" className="text-xs text-stone-500 dark:text-stone-400 font-sans">
+              <label htmlFor="history-filter" className="text-xs text-stone-500 font-sans">
                 Filter by type:
               </label>
               <select
                 id="history-filter"
                 value={historyFilter}
                 onChange={(e) => setHistoryFilter(e.target.value as HistoryFilter)}
-                className="h-9 px-3 text-xs rounded-xl border border-rose-200/80 dark:border-rose-950/60 bg-white/90 dark:bg-stone-900/90 text-stone-900 dark:text-stone-100 focus:outline-none focus:ring-1 focus:ring-rose-800/30"
+                className="h-9 px-3 text-xs rounded-xl border border-rose-200/80/60 bg-white/90/90 text-stone-900 focus:outline-none focus:ring-1 focus:ring-rose-800/30"
               >
                 <option value="all">All types</option>
                 <option value="EARNED">Earned</option>
@@ -516,7 +516,7 @@ export default function LoyaltyPage() {
                 .map((entry, index) => (
                   <div
                     key={entry.id || index}
-                    className="flex items-start gap-4 p-4 rounded-xl border border-rose-200/60 dark:border-rose-950/50 bg-stone-50/50 dark:bg-stone-900/30"
+                    className="flex items-start gap-4 p-4 rounded-xl border border-rose-200/60/50 bg-stone-50/50/30"
                   >
                     <div
                       className={`flex-shrink-0 w-10 h-10 rounded-full flex items-center justify-center ${getEntryIcon(entry.type)}`}
@@ -525,21 +525,21 @@ export default function LoyaltyPage() {
                     </div>
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center justify-between gap-2">
-                        <p className="text-sm font-medium text-stone-900 dark:text-stone-100">
+                        <p className="text-sm font-medium text-stone-900">
                           {entry.description}
                         </p>
                         <span
                           className={`font-mono text-xs font-semibold tabular-nums px-2 py-0.5 rounded-full ${
-                            entry.type === 'EARNED' ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300' :
-                            entry.type === 'REDEEMED' ? 'bg-rose-100 text-rose-800 dark:bg-rose-950/40 dark:text-rose-300' :
-                            entry.type === 'EXPIRED' ? 'bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300' :
-                            'bg-stone-100 text-stone-800 dark:bg-stone-800/40 dark:text-stone-200'
+                            entry.type === 'EARNED' ? 'bg-emerald-100 text-emerald-800/40' :
+                            entry.type === 'REDEEMED' ? 'bg-rose-100 text-rose-800/40' :
+                            entry.type === 'EXPIRED' ? 'bg-amber-100 text-amber-800/40' :
+                            'bg-stone-100 text-stone-800/40'
                           }`}
                         >
                           {entry.type === 'REDEEMED' ? '-' : '+'}{entry.stamps} stamp{entry.stamps !== 1 ? 's' : ''}
                         </span>
                       </div>
-                      <p className="text-xs text-stone-500 dark:text-stone-400 mt-0.5">
+                      <p className="text-xs text-stone-500 mt-0.5">
                         {formatDate(entry.timestamp, {
                           weekday: 'short',
                           month: 'short',
@@ -556,19 +556,19 @@ export default function LoyaltyPage() {
               </div>
             ) : (
               <div className="text-center py-10">
-                <History className="h-12 w-12 text-stone-300 dark:text-stone-600 mx-auto mb-3 stroke-[1.5]" />
-                <p className="text-stone-600 dark:text-stone-400 text-sm">No stamp history yet</p>
-                <p className="text-xs text-stone-500 dark:text-stone-500 mt-1">
+                <History className="h-12 w-12 text-stone-300 mx-auto mb-3 stroke-[1.5]" />
+                <p className="text-stone-600 text-sm">No stamp history yet</p>
+                <p className="text-xs text-stone-500 mt-1">
                   Your stamp activity will appear here after completed appointments.
                 </p>
               </div>
             )}
 
             {stampHistory && (
-              <div className="pt-4 border-t border-rose-200/70 dark:border-rose-950/60">
+              <div className="pt-4 border-t border-rose-200/70/60">
                 <div className="flex items-center justify-between text-xs">
-                  <span className="text-stone-500 dark:text-stone-400">Total stamps earned</span>
-                  <span className="font-mono font-semibold text-stone-900 dark:text-stone-100 tabular-nums">
+                  <span className="text-stone-500">Total stamps earned</span>
+                  <span className="font-mono font-semibold text-stone-900 tabular-nums">
                     {stampHistory.totalStamps}
                   </span>
                 </div>
@@ -579,15 +579,15 @@ export default function LoyaltyPage() {
 
         {/* Tiers Tab */}
         {activeTab === 'tiers' && (
-          <div className="rounded-2xl border border-rose-200/80 dark:border-rose-950/60 bg-white/95 dark:bg-stone-900/95 p-6 sm:p-7 shadow-card backdrop-blur-sm space-y-6 font-sans">
-            <div className="pb-3 border-b border-rose-200/70 dark:border-rose-950/60">
+          <div className="rounded-2xl border border-rose-200/80/60 bg-white/95/95 p-6 sm:p-7 shadow-card backdrop-blur-sm space-y-6 font-sans">
+            <div className="pb-3 border-b border-rose-200/70/60">
               <div className="flex items-center gap-2">
-                <Award className="h-4 w-4 stroke-[1.5] text-rose-800 dark:text-rose-300" />
-                <h2 className="text-lg sm:text-xl font-serif text-stone-900 dark:text-rose-50 font-normal">
+                <Award className="h-4 w-4 stroke-[1.5] text-rose-800" />
+                <h2 className="text-lg sm:text-xl font-serif text-stone-900 font-normal">
                   Loyalty Tiers
                 </h2>
               </div>
-              <p className="mt-1 text-xs text-stone-500 dark:text-stone-400">
+              <p className="mt-1 text-xs text-stone-500">
                 Progress through tiers to unlock enhanced studio benefits.
               </p>
             </div>
@@ -606,14 +606,14 @@ export default function LoyaltyPage() {
               </div>
             ) : (
               <div className="text-center py-10">
-                <Award className="h-12 w-12 text-stone-300 dark:text-stone-600 mx-auto mb-3 stroke-[1.5]" />
-                <p className="text-stone-600 dark:text-stone-400 text-sm">Tier information loading...</p>
+                <Award className="h-12 w-12 text-stone-300 mx-auto mb-3 stroke-[1.5]" />
+                <p className="text-stone-600 text-sm">Tier information loading...</p>
               </div>
             )}
 
             {/* Tier progression indicator */}
-            <div className="pt-4 border-t border-rose-200/70 dark:border-rose-950/60">
-              <p className="text-xs text-stone-500 dark:text-stone-400 text-center mb-3">
+            <div className="pt-4 border-t border-rose-200/70/60">
+              <p className="text-xs text-stone-500 text-center mb-3">
                 Your current progress toward next tier
               </p>
               <div className="flex items-center justify-center gap-4 text-xs">
@@ -635,8 +635,8 @@ export default function LoyaltyPage() {
                             isReached
                               ? 'bg-rose-900 border-rose-900 text-white'
                               : isNext
-                              ? 'bg-white border-rose-400 text-rose-600 dark:bg-stone-800 dark:border-rose-500 dark:text-rose-400'
-                              : 'bg-white border-stone-200 text-stone-400 dark:bg-stone-800 dark:border-stone-700 dark:text-stone-500'
+                              ? 'bg-white border-rose-400 text-rose-600'
+                              : 'bg-white border-stone-200 text-stone-400'
                           }`}
                         >
                           {tier.name === 'SILVER' ? (
@@ -645,10 +645,10 @@ export default function LoyaltyPage() {
                             <span className="text-lg font-bold">{isReached ? '✓' : '★'}</span>
                           ) : null}
                         </div>
-                        <span className={`font-medium ${isReached ? 'text-rose-800 dark:text-rose-300' : isNext ? 'text-rose-600 dark:text-rose-400' : 'text-stone-500 dark:text-stone-400'}`}>
+                        <span className={`font-medium ${isReached ? 'text-rose-800' : isNext ? 'text-rose-600' : 'text-stone-500'}`}>
                           {tier.name}
                         </span>
-                        <span className="text-[10px] text-stone-400 dark:text-stone-500">
+                        <span className="text-[10px] text-stone-400">
                           {tierStamps} stamps
                         </span>
                       </div>
@@ -667,7 +667,7 @@ export default function LoyaltyPage() {
             className={`px-4 py-2 rounded-full text-xs font-medium transition-colors ${
               activeTab === 'card'
                 ? 'bg-rose-900 text-white shadow-xs'
-                : 'bg-white dark:bg-stone-800 text-stone-600 dark:text-stone-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 border border-rose-200/80 dark:border-rose-950/60'
+                : 'bg-white text-stone-600 hover:bg-rose-50:bg-rose-950/40 border border-rose-200/80/60'
             }`}
           >
             My Card
@@ -678,7 +678,7 @@ export default function LoyaltyPage() {
             className={`px-4 py-2 rounded-full text-xs font-medium transition-colors ${
               activeTab === 'history'
                 ? 'bg-rose-900 text-white shadow-xs'
-                : 'bg-white dark:bg-stone-800 text-stone-600 dark:text-stone-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 border border-rose-200/80 dark:border-rose-950/60'
+                : 'bg-white text-stone-600 hover:bg-rose-50:bg-rose-950/40 border border-rose-200/80/60'
             }`}
           >
             <History className="h-3.5 w-3.5 stroke-[1.5] inline-block mr-1" />
@@ -690,7 +690,7 @@ export default function LoyaltyPage() {
             className={`px-4 py-2 rounded-full text-xs font-medium transition-colors ${
               activeTab === 'tiers'
                 ? 'bg-rose-900 text-white shadow-xs'
-                : 'bg-white dark:bg-stone-800 text-stone-600 dark:text-stone-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 border border-rose-200/80 dark:border-rose-950/60'
+                : 'bg-white text-stone-600 hover:bg-rose-50:bg-rose-950/40 border border-rose-200/80/60'
             }`}
           >
             <Award className="h-3.5 w-3.5 stroke-[1.5] inline-block mr-1" />
@@ -718,10 +718,10 @@ export default function LoyaltyPage() {
             </div>
 
             <div className="text-center space-y-1">
-              <p className="text-[11px] font-mono text-stone-500 dark:text-stone-400 tabular-nums">
+              <p className="text-[11px] font-mono text-stone-500 tabular-nums">
                 Card ID: {loyaltyCard.id}
               </p>
-              <p className="text-xs text-stone-600 dark:text-stone-300">
+              <p className="text-xs text-stone-600">
                 Staff scans this QR code to issue stamps or verify reward redemption.
               </p>
             </div>
@@ -750,26 +750,26 @@ export default function LoyaltyPage() {
 function getEntryIcon(type: string): string {
   switch (type) {
     case 'EARNED':
-      return 'bg-emerald-100 dark:bg-emerald-900/40';
+      return 'bg-emerald-100/40';
     case 'REDEEMED':
-      return 'bg-rose-100 dark:bg-rose-950/40';
+      return 'bg-rose-100/40';
     case 'EXPIRED':
-      return 'bg-amber-100 dark:bg-amber-900/40';
+      return 'bg-amber-100/40';
     default:
-      return 'bg-stone-100 dark:bg-stone-800/40';
+      return 'bg-stone-100/40';
   }
 }
 
 function getEntryIconComponent(type: string) {
   switch (type) {
     case 'EARNED':
-      return <Check className="h-5 w-5 stroke-[1.5] text-emerald-700 dark:text-emerald-400" />;
+      return <Check className="h-5 w-5 stroke-[1.5] text-emerald-700" />;
     case 'REDEEMED':
-      return <Gift className="h-5 w-5 stroke-[1.5] text-rose-700 dark:text-rose-400" />;
+      return <Gift className="h-5 w-5 stroke-[1.5] text-rose-700" />;
     case 'EXPIRED':
-      return <Clock className="h-5 w-5 stroke-[1.5] text-amber-700 dark:text-amber-400" />;
+      return <Clock className="h-5 w-5 stroke-[1.5] text-amber-700" />;
     default:
-      return <AlertCircle className="h-5 w-5 stroke-[1.5] text-stone-600 dark:text-stone-400" />;
+      return <AlertCircle className="h-5 w-5 stroke-[1.5] text-stone-600" />;
   }
 }
 
@@ -784,24 +784,24 @@ function TierCard({ tier, isCurrent, currentStamps, maxStamps }: TierCardProps) 
   const tierConfig: Record<string, { color: string; bg: string; border: string; text: string; iconColor: string }> = {
     BRONZE: {
       color: '#CD7F32',
-      bg: 'bg-amber-50 dark:bg-amber-950/40',
-      border: 'border-amber-200 dark:border-amber-800',
-      text: 'text-amber-900 dark:text-amber-200',
-      iconColor: 'text-amber-700 dark:text-amber-400',
+      bg: 'bg-amber-50/40',
+      border: 'border-amber-200',
+      text: 'text-amber-900',
+      iconColor: 'text-amber-700',
     },
     SILVER: {
       color: '#C0C0C0',
-      bg: 'bg-slate-50 dark:bg-slate-900/40',
-      border: 'border-slate-200 dark:border-slate-700',
-      text: 'text-slate-900 dark:text-slate-200',
-      iconColor: 'text-slate-700 dark:text-slate-400',
+      bg: 'bg-slate-50/40',
+      border: 'border-slate-200',
+      text: 'text-slate-900',
+      iconColor: 'text-slate-700',
     },
     GOLD: {
       color: '#FFD700',
-      bg: 'bg-yellow-50 dark:bg-yellow-950/40',
-      border: 'border-yellow-200 dark:border-yellow-800',
-      text: 'text-yellow-900 dark:text-yellow-200',
-      iconColor: 'text-yellow-700 dark:text-yellow-400',
+      bg: 'bg-yellow-50/40',
+      border: 'border-yellow-200',
+      text: 'text-yellow-900',
+      iconColor: 'text-yellow-700',
     },
   };
 
@@ -815,11 +815,11 @@ function TierCard({ tier, isCurrent, currentStamps, maxStamps }: TierCardProps) 
           ? `${config.border} ${config.bg} ring-2 ring-rose-800/30 shadow-[0_0_0_2px_rgba(136,19,55,0.15)]`
           : isReached
           ? `${config.border} ${config.bg}`
-          : 'border-rose-200/60 dark:border-rose-950/50 bg-white/80 dark:bg-stone-900/80'
+          : 'border-rose-200/60/50 bg-white/80/80'
       }`}
     >
       {isCurrent && (
-        <div className="absolute top-3 right-3 px-2 py-0.5 rounded-full bg-rose-100 dark:bg-rose-900/60 text-rose-800 dark:text-rose-200 text-[10px] font-semibold">
+        <div className="absolute top-3 right-3 px-2 py-0.5 rounded-full bg-rose-100/60 text-rose-800 text-[10px] font-semibold">
           CURRENT
         </div>
       )}
@@ -839,13 +839,13 @@ function TierCard({ tier, isCurrent, currentStamps, maxStamps }: TierCardProps) 
           <div className="flex items-center justify-between gap-2">
             <h3 className={`font-serif text-lg ${config.text}`}>{tier.name} Tier</h3>
             {isReached && (
-              <span className="flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-900/40 text-emerald-800 dark:text-emerald-300 text-[10px] font-medium">
+              <span className="flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-100/40 text-emerald-800 text-[10px] font-medium">
                 <Check className="h-3 w-3 stroke-[1.5]" />
                 Unlocked
               </span>
             )}
           </div>
-          <p className="text-xs text-stone-500 dark:text-stone-400 mt-1">
+          <p className="text-xs text-stone-500 mt-1">
             Requires {tier.minStamps} stamps {tier.maxStamps ? `· Up to ${tier.maxStamps} stamps` : ''}
           </p>
           <div className="mt-3 flex flex-wrap gap-1.5">
@@ -860,7 +860,7 @@ function TierCard({ tier, isCurrent, currentStamps, maxStamps }: TierCardProps) 
             ))}
           </div>
           {!isReached && !isCurrent && currentStamps < tier.minStamps && (
-            <p className="mt-2 text-xs text-rose-700 dark:text-rose-400 font-medium">
+            <p className="mt-2 text-xs text-rose-700 font-medium">
               {tier.minStamps - currentStamps} more stamp{tier.minStamps - currentStamps !== 1 ? 's' : ''} to unlock
             </p>
           )}

@@ -159,11 +159,11 @@ export function QRScanner({ onScanSuccess, onScanError }: QRScannerProps) {
 
   if (!hasPermission) {
     return (
-      <div className="flex flex-col items-center justify-center min-h-[400px] bg-stone-50 dark:bg-stone-900 rounded-2xl border border-rose-200/80 dark:border-rose-950/60 p-8">
+      <div className="flex flex-col items-center justify-center min-h-[400px] bg-stone-50 rounded-2xl border border-rose-200/80/60 p-8">
         {error ? (
           <>
             <XCircle className="h-16 w-16 text-rose-500 mb-4" />
-            <p className="text-center text-stone-600 dark:text-stone-300 mb-4">{error}</p>
+            <p className="text-center text-stone-600 mb-4">{error}</p>
             <button
               onClick={() => window.location.reload()}
               className="px-6 py-2 bg-rose-900 hover:bg-rose-950 text-white rounded-full text-sm font-medium transition-colors"
@@ -173,8 +173,8 @@ export function QRScanner({ onScanSuccess, onScanError }: QRScannerProps) {
           </>
         ) : (
           <>
-            <Loader2 className="h-16 w-16 animate-spin text-rose-800 dark:text-rose-300 mb-4" />
-            <p className="text-center text-stone-600 dark:text-stone-300">Initializing camera...</p>
+            <Loader2 className="h-16 w-16 animate-spin text-rose-800 mb-4" />
+            <p className="text-center text-stone-600">Initializing camera...</p>
           </>
         )}
       </div>
@@ -207,7 +207,7 @@ export function QRScanner({ onScanSuccess, onScanError }: QRScannerProps) {
             className={`px-6 py-3 rounded-full text-base font-medium transition-all ${
               isScanning
                 ? 'bg-rose-600 hover:bg-rose-700 text-white'
-                : 'bg-white/90 hover:bg-white dark:bg-stone-800/90 dark:hover:bg-stone-700 text-stone-900 dark:text-stone-100'
+                : 'bg-white/90 hover:bg-white/90:bg-stone-700 text-stone-900'
             } disabled:opacity-50 disabled:cursor-not-allowed shadow-lg`}
           >
             {isScanning ? 'Stop Scanning' : 'Start Scanning'}
@@ -216,13 +216,13 @@ export function QRScanner({ onScanSuccess, onScanError }: QRScannerProps) {
       </div>
 
       {/* Scan frame guide */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[250px] h-[250px] border-2 border-rose-300/50 dark:border-rose-700/50 rounded-xl pointer-events-none overflow-hidden">
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[250px] h-[250px] border-2 border-rose-300/50/50 rounded-xl pointer-events-none overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-br from-transparent via-rose-200/10 to-transparent" />
         {/* Corner indicators */}
-        <div className="absolute -top-2 -left-2 w-6 h-6 border-t-4 border-l-4 border-rose-400 dark:border-rose-500 rounded-tl-xl" />
-        <div className="absolute -top-2 -right-2 w-6 h-6 border-t-4 border-r-4 border-rose-400 dark:border-rose-500 rounded-tr-xl" />
-        <div className="absolute -bottom-2 -left-2 w-6 h-6 border-b-4 border-l-4 border-rose-400 dark:border-rose-500 rounded-bl-xl" />
-        <div className="absolute -bottom-2 -right-2 w-6 h-6 border-b-4 border-r-4 border-rose-400 dark:border-rose-500 rounded-br-xl" />
+        <div className="absolute -top-2 -left-2 w-6 h-6 border-t-4 border-l-4 border-rose-400 rounded-tl-xl" />
+        <div className="absolute -top-2 -right-2 w-6 h-6 border-t-4 border-r-4 border-rose-400 rounded-tr-xl" />
+        <div className="absolute -bottom-2 -left-2 w-6 h-6 border-b-4 border-l-4 border-rose-400 rounded-bl-xl" />
+        <div className="absolute -bottom-2 -right-2 w-6 h-6 border-b-4 border-r-4 border-rose-400 rounded-br-xl" />
       </div>
     </div>
   );

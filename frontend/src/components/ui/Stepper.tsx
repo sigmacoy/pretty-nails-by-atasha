@@ -22,7 +22,7 @@ export function Stepper({ steps, currentStep, className }: StepperProps) {
       <div className="relative">
         {/* Connecting background line */}
         <div
-          className="absolute top-4 left-6 right-6 h-0.5 bg-stone-200 dark:bg-stone-800 -z-0"
+          className="absolute top-4 left-6 right-6 h-0.5 bg-stone-200 -z-0"
           aria-hidden="true"
         />
 
@@ -41,7 +41,7 @@ export function Stepper({ steps, currentStep, className }: StepperProps) {
                       ? 'bg-primary text-primary-foreground shadow-sm'
                       : isCurrent
                       ? 'bg-background border-2 border-primary text-primary ring-2 ring-primary/15 shadow-sm'
-                      : 'bg-stone-100 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 text-stone-400 dark:text-stone-500'
+                      : 'bg-stone-100 border border-stone-200 text-stone-400'
                   )}
                   aria-current={isCurrent ? 'step' : undefined}
                 >
@@ -57,10 +57,10 @@ export function Stepper({ steps, currentStep, className }: StepperProps) {
                   className={cn(
                     'mt-2 text-xs text-center max-w-[90px] leading-tight',
                     isCurrent
-                      ? 'text-stone-900 dark:text-stone-100 font-medium'
+                      ? 'text-stone-900 font-medium'
                       : isCompleted
-                      ? 'text-stone-700 dark:text-stone-300 font-normal'
-                      : 'text-stone-400 dark:text-stone-500 font-normal'
+                      ? 'text-stone-700 font-normal'
+                      : 'text-stone-400 font-normal'
                   )}
                 >
                   {step.title}

@@ -189,15 +189,15 @@ export default function HomePage() {
   }, [servicesData?.data]);
 
   return (
-    <div className="flex flex-col bg-[#FFF0F3] dark:bg-[#160D12] text-foreground transition-colors selection:bg-rose-200 selection:text-rose-950">
+    <div className="flex flex-col bg-[#FFF0F3][#160D12] text-foreground transition-colors selection:bg-rose-200 selection:text-rose-950">
       {/* ========================================================================= */}
       {/* SECTION 1: THE PRIVATE ATELIER HERO                                       */}
       {/* ========================================================================= */}
-      <section className="relative overflow-hidden border-b border-rose-200/70 dark:border-rose-950/60 pt-16 pb-20 sm:pt-20 sm:pb-24 lg:pt-24 lg:pb-32 bg-gradient-to-b from-[#FFF5F7] via-[#FFF0F3] to-[#FFF0F3] dark:from-[#1A0E15] dark:via-[#160D12] dark:to-[#160D12]">
+      <section className="relative overflow-hidden border-b border-rose-200/70/60 pt-16 pb-20 sm:pt-20 sm:pb-24 lg:pt-24 lg:pb-32 bg-gradient-to-b from-[#FFF5F7] via-[#FFF0F3] to-[#FFF0F3][#1A0E15][#160D12][#160D12]">
         {/* Soft Ambient Rose Silk Radiance */}
         <div
           aria-hidden="true"
-          className="absolute -top-32 left-1/2 -translate-x-1/2 w-[900px] h-[500px] bg-gradient-to-b from-rose-300/30 via-primary-200/15 to-transparent dark:from-rose-950/40 dark:via-transparent blur-3xl pointer-events-none -z-10"
+          className="absolute -top-32 left-1/2 -translate-x-1/2 w-[900px] h-[500px] bg-gradient-to-b from-rose-300/30 via-primary-200/15 to-transparent/40 blur-3xl pointer-events-none -z-10"
         />
 
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -205,16 +205,16 @@ export default function HomePage() {
             {/* Left Column: Haute Editorial Typography & Actions */}
             <div className="lg:col-span-7 flex flex-col items-start text-left">
               {/* Display Headline with High-Contrast Serif Styling */}
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-serif tracking-tight text-stone-900 dark:text-rose-50 leading-[1.04]">
+              <h1 className="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-serif tracking-tight text-stone-900 leading-[1.04]">
                 Life is too short to have{' '}
-                <span className="italic font-normal text-rose-700 dark:text-rose-300">
+                <span className="italic font-normal text-rose-700">
                   naked nails
                 </span>
                 .
               </h1>
 
               {/* Elevated Narrative Copy */}
-              <p className="mt-6 text-base sm:text-lg text-stone-600 dark:text-stone-300 max-w-xl font-normal leading-relaxed">
+              <p className="mt-6 text-base sm:text-lg text-stone-600 max-w-xl font-normal leading-relaxed">
                 Pretty Nails by Atasha is a private, appointment-only studio sanctuary dedicated to
                 natural nail preservation, Japanese apex gel architecture, and bespoke hand-painted
                 finishes. Every treatment is conducted in an unhurried, hygienic setting.
@@ -233,7 +233,7 @@ export default function HomePage() {
                 <Link href="/services" className="w-full sm:w-auto">
                   <button
                     type="button"
-                    className="w-full sm:w-auto inline-flex items-center justify-center h-14 sm:h-16 px-10 rounded-full bg-white/95 hover:bg-rose-50 dark:bg-stone-900/90 dark:hover:bg-rose-950/40 text-rose-950 dark:text-rose-100 font-medium text-base sm:text-lg border border-rose-300/80 dark:border-rose-800/80 shadow-xs transition-colors duration-200"
+                    className="w-full sm:w-auto inline-flex items-center justify-center h-14 sm:h-16 px-10 rounded-full bg-white/95 hover:bg-rose-50/90:bg-rose-950/40 text-rose-950 font-medium text-base sm:text-lg border border-rose-300/80/80 shadow-xs transition-colors duration-200"
                   >
                     Explore Service Catalog
                   </button>
@@ -244,7 +244,7 @@ export default function HomePage() {
 
             {/* Right Column: Clean Editorial Framed Portrait */}
             <div className="lg:col-span-5 w-full">
-              <div className="relative aspect-[3/4] sm:aspect-[4/5] rounded-3xl overflow-hidden border border-rose-200/90 dark:border-rose-900/60 shadow-[0_20px_50px_-12px_rgba(244,114,182,0.22)] bg-stone-100 dark:bg-stone-950">
+              <div className="relative aspect-[3/4] sm:aspect-[4/5] rounded-3xl overflow-hidden border border-rose-200/90/60 shadow-[0_20px_50px_-12px_rgba(244,114,182,0.22)] bg-stone-100">
                 <img
                   src={heroImage}
                   alt="Pretty Nails by Atasha signature structured BIAB manicure"
@@ -260,21 +260,21 @@ export default function HomePage() {
       {/* ========================================================================= */}
       {/* SECTION 2: THE SERVICE MENU (Clean Haute Atelier Rate Card)               */}
       {/* ========================================================================= */}
-      <section className="py-20 lg:py-28 border-b border-rose-200/70 dark:border-rose-950/60 bg-gradient-to-b from-transparent via-rose-50/30 to-transparent dark:via-rose-950/20">
+      <section className="py-20 lg:py-28 border-b border-rose-200/70/60 bg-gradient-to-b from-transparent via-rose-50/30 to-transparent/20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 text-left">
             <div>
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-serif tracking-tight text-stone-900 dark:text-rose-50">
+              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-serif tracking-tight text-stone-900">
                 Selected Studio Treatments
               </h2>
-              <p className="mt-2 text-sm text-stone-500 dark:text-stone-400 max-w-xl font-normal leading-relaxed">
+              <p className="mt-2 text-sm text-stone-500 max-w-xl font-normal leading-relaxed">
                 Structured overlays, Russian dry cuticle prep, and bespoke hand-painted artwork.
                 Each tier includes complete hygienic consultation.
               </p>
             </div>
             <Link
               href="/services"
-              className="inline-flex items-center justify-center px-5 py-2.5 rounded-full border border-rose-300/80 bg-white/80 dark:bg-stone-900/80 text-rose-950 dark:text-rose-200 text-xs font-medium hover:bg-rose-50 transition-colors shadow-xs"
+              className="inline-flex items-center justify-center px-5 py-2.5 rounded-full border border-rose-300/80 bg-white/80/80 text-rose-950 text-xs font-medium hover:bg-rose-50 transition-colors shadow-xs"
             >
               View Full Menu & Pricing
             </Link>
@@ -282,57 +282,57 @@ export default function HomePage() {
 
           {/* Clean Hairline Typographic Table (No chip-cloud tags) */}
           {servicesLoading ? (
-            <div className="divide-y divide-rose-200/60 dark:divide-rose-950/60 border-y border-rose-200/70 dark:border-rose-950/70">
+            <div className="divide-y divide-rose-200/60/60 border-y border-rose-200/70/70">
               {Array.from({ length: 4 }).map((_, i) => (
                 <div key={i} className="py-6 flex items-center justify-between">
                   <div className="space-y-2">
-                    <Skeleton className="h-3 w-24 bg-rose-100/60 dark:bg-rose-950/40" />
-                    <Skeleton className="h-5 w-56 bg-rose-100/60 dark:bg-rose-950/40" />
+                    <Skeleton className="h-3 w-24 bg-rose-100/60/40" />
+                    <Skeleton className="h-5 w-56 bg-rose-100/60/40" />
                   </div>
                   <div className="flex items-center gap-6">
-                    <Skeleton className="h-4 w-16 bg-rose-100/60 dark:bg-rose-950/40" />
-                    <Skeleton className="h-6 w-24 bg-rose-100/60 dark:bg-rose-950/40" />
+                    <Skeleton className="h-4 w-16 bg-rose-100/60/40" />
+                    <Skeleton className="h-6 w-24 bg-rose-100/60/40" />
                   </div>
                 </div>
               ))}
             </div>
           ) : (
-            <div className="divide-y divide-rose-200/60 dark:divide-rose-950/60 border-y border-rose-200/70 dark:border-rose-950/70">
+            <div className="divide-y divide-rose-200/60/60 border-y border-rose-200/70/70">
               {displayedServices.map((service: ServiceDto) => (
                 <Link
                   key={service.id}
                   href={`/services#${service.id}`}
-                  className="group block py-6 px-4 -mx-4 rounded-xl transition-all duration-200 ease-out hover:bg-white/90 dark:hover:bg-rose-950/30 hover:shadow-xs"
+                  className="group block py-6 px-4 -mx-4 rounded-xl transition-all duration-200 ease-out hover:bg-white/90:bg-rose-950/30 hover:shadow-xs"
                 >
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-left">
                     <div className="flex items-start sm:items-center gap-4 sm:gap-6">
                       {/* Quiet Typographic Category Column (No rounded pill chip) */}
-                      <span className="text-[11px] font-medium uppercase tracking-[0.2em] text-rose-800/80 dark:text-rose-300/80 w-28 shrink-0">
+                      <span className="text-[11px] font-medium uppercase tracking-[0.2em] text-rose-800/80/80 w-28 shrink-0">
                         {service.category.toLowerCase().replace('_', ' ')}
                       </span>
                       <div>
-                        <h3 className="text-base sm:text-lg font-serif font-medium text-stone-900 dark:text-rose-50 group-hover:text-primary transition-colors duration-200">
+                        <h3 className="text-base sm:text-lg font-serif font-medium text-stone-900 group-hover:text-primary transition-colors duration-200">
                           {service.name}
                         </h3>
                         {service.variants && service.variants.length > 1 ? (
-                          <p className="text-xs text-stone-500 dark:text-stone-400 mt-0.5 tabular-nums">
+                          <p className="text-xs text-stone-500 mt-0.5 tabular-nums">
                             {service.variants.length} length tiers available · Reinforced apex
                           </p>
                         ) : (
-                          <p className="text-xs text-stone-500 dark:text-stone-400 mt-0.5">
+                          <p className="text-xs text-stone-500 mt-0.5">
                             Standard studio session · Includes prep & cuticle finish
                           </p>
                         )}
                       </div>
                     </div>
 
-                    <div className="flex items-center justify-between sm:justify-end gap-6 sm:gap-8 pt-2 sm:pt-0 border-t sm:border-t-0 border-rose-100 dark:border-rose-950/60">
-                      <span className="flex items-center gap-1.5 text-xs text-stone-500 dark:text-stone-400 tabular-nums font-normal">
+                    <div className="flex items-center justify-between sm:justify-end gap-6 sm:gap-8 pt-2 sm:pt-0 border-t sm:border-t-0 border-rose-100/60">
+                      <span className="flex items-center gap-1.5 text-xs text-stone-500 tabular-nums font-normal">
                         <Clock className="h-3.5 w-3.5 text-rose-500" strokeWidth={1.5} />
                         {service.duration} min
                       </span>
                       <div className="flex items-center gap-3">
-                        <span className="text-lg sm:text-xl font-serif font-semibold text-rose-950 dark:text-rose-200 tabular-nums">
+                        <span className="text-lg sm:text-xl font-serif font-semibold text-rose-950 tabular-nums">
                           {formatPrice(service.basePrice)}
                         </span>
                         <ArrowUpRight
@@ -348,13 +348,13 @@ export default function HomePage() {
           )}
 
           {/* Editorial Rate Card Notice & Full Menu Link */}
-          <div className="mt-8 pt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-left border-t border-rose-100 dark:border-rose-950/60">
-            <p className="text-xs text-stone-500 dark:text-stone-400 font-normal max-w-2xl leading-relaxed">
+          <div className="mt-8 pt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-left border-t border-rose-100/60">
+            <p className="text-xs text-stone-500 font-normal max-w-2xl leading-relaxed">
               Base rates include hospital-grade autoclave sterilization, single-use file implements, and thorough Russian dry cuticle refinement.
             </p>
             <Link
               href="/services"
-              className="inline-flex items-center text-xs font-semibold uppercase tracking-[0.14em] text-rose-900 dark:text-rose-300 hover:text-rose-950 dark:hover:text-rose-200 shrink-0 transition-colors"
+              className="inline-flex items-center text-xs font-semibold uppercase tracking-[0.14em] text-rose-900 hover:text-rose-950:text-rose-200 shrink-0 transition-colors"
             >
               Explore All Tiers & Pricing
             </Link>
@@ -365,18 +365,18 @@ export default function HomePage() {
       {/* ========================================================================= */}
       {/* SECTION 3: LOOKBOOK ARCHIVE & MASTERWORK FINISHES                         */}
       {/* ========================================================================= */}
-      <section className="py-20 lg:py-28 border-b border-rose-200/70 dark:border-rose-950/60">
+      <section className="py-20 lg:py-28 border-b border-rose-200/70/60">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           {/* Header */}
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 text-left">
             <div>
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-serif tracking-tight text-stone-900 dark:text-rose-50">
+              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-serif tracking-tight text-stone-900">
                 Recent Studio Finishes
               </h2>
             </div>
             <Link
               href="/gallery"
-              className="inline-flex items-center justify-center px-5 py-2.5 rounded-full border border-rose-300/80 bg-white/80 dark:bg-stone-900/80 text-rose-950 dark:text-rose-200 text-xs font-medium hover:bg-rose-50 transition-colors shadow-xs"
+              className="inline-flex items-center justify-center px-5 py-2.5 rounded-full border border-rose-300/80 bg-white/80/80 text-rose-950 text-xs font-medium hover:bg-rose-50 transition-colors shadow-xs"
             >
               View Complete Gallery
             </Link>
@@ -388,9 +388,9 @@ export default function HomePage() {
               {Array.from({ length: 4 }).map((_, i) => (
                 <div
                   key={i}
-                  className="aspect-[4/5] rounded-2xl overflow-hidden border border-rose-200/80 dark:border-rose-900/60 bg-white dark:bg-stone-900"
+                  className="aspect-[4/5] rounded-2xl overflow-hidden border border-rose-200/80/60 bg-white"
                 >
-                  <Skeleton className="h-full w-full bg-rose-100/60 dark:bg-rose-950/40" />
+                  <Skeleton className="h-full w-full bg-rose-100/60/40" />
                 </div>
               ))}
             </div>
@@ -399,7 +399,7 @@ export default function HomePage() {
               {galleryItems.map((item: GalleryDto) => (
                 <div
                   key={item.id}
-                  className="group relative aspect-[4/5] rounded-2xl overflow-hidden border border-rose-200/80 dark:border-rose-900/60 bg-white dark:bg-stone-900 shadow-card hover:shadow-[0_8px_28px_-6px_rgba(244,114,182,0.22)] transition-all duration-300 text-left"
+                  className="group relative aspect-[4/5] rounded-2xl overflow-hidden border border-rose-200/80/60 bg-white shadow-card hover:shadow-[0_8px_28px_-6px_rgba(244,114,182,0.22)] transition-all duration-300 text-left"
                 >
                   <img
                     src={item.imageUrl}
@@ -423,14 +423,14 @@ export default function HomePage() {
           {/* ========================================================================= */}
           {/* THE ATELIER PHILOSOPHY & ATASHA'S STATEMENT                               */}
           {/* ========================================================================= */}
-          <div className="mt-20 sm:mt-28 pt-16 border-t border-rose-200/70 dark:border-rose-950/70 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+          <div className="mt-20 sm:mt-28 pt-16 border-t border-rose-200/70/70 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
             {/* Left: Founder's Quote Card */}
             <div className="lg:col-span-5 text-left">
-              <div className="p-8 sm:p-10 rounded-3xl bg-gradient-to-br from-white via-rose-50/70 to-pink-50/50 dark:from-stone-900 dark:via-rose-950/30 dark:to-stone-900 border border-rose-200/90 dark:border-rose-900/60 shadow-card">
-                <h3 className="text-2xl sm:text-3xl font-serif tracking-tight text-stone-900 dark:text-rose-50 leading-tight">
-                  Natural nail health, <span className="italic font-normal text-rose-700 dark:text-rose-300">unrushed patience</span>, & precision.
+              <div className="p-8 sm:p-10 rounded-3xl bg-gradient-to-br from-white via-rose-50/70 to-pink-50/50/30 border border-rose-200/90/60 shadow-card">
+                <h3 className="text-2xl sm:text-3xl font-serif tracking-tight text-stone-900 leading-tight">
+                  Natural nail health, <span className="italic font-normal text-rose-700">unrushed patience</span>, & precision.
                 </h3>
-                <blockquote className="mt-6 text-sm font-serif text-stone-600 dark:text-stone-300 leading-relaxed font-normal space-y-4">
+                <blockquote className="mt-6 text-sm font-serif text-stone-600 leading-relaxed font-normal space-y-4">
                   <p>
                     &ldquo;Every appointment at Pretty Nails is a private, one-on-one session where your
                     natural nail bed is nurtured, never degraded. I specialize in BIAB (Builder in a Bottle)
@@ -442,12 +442,12 @@ export default function HomePage() {
                     pouches unsealed in your presence, and files are single-use for each client.&rdquo;
                   </p>
                 </blockquote>
-                <div className="mt-8 pt-5 border-t border-rose-200/70 dark:border-rose-900/60 flex items-center justify-between">
+                <div className="mt-8 pt-5 border-t border-rose-200/70/60 flex items-center justify-between">
                   <div>
-                    <div className="text-stone-900 dark:text-rose-100 font-serif font-medium text-base">
+                    <div className="text-stone-900 font-serif font-medium text-base">
                       Atasha
                     </div>
-                    <div className="text-rose-700 dark:text-rose-400 text-xs tracking-wider uppercase font-semibold mt-0.5">
+                    <div className="text-rose-700 text-xs tracking-wider uppercase font-semibold mt-0.5">
                       Pretty Nails by Atasha · Cebu City
                     </div>
                   </div>
@@ -458,52 +458,52 @@ export default function HomePage() {
 
             {/* Right: Studio Standards & Concierge Cards */}
             <div className="lg:col-span-7 space-y-6 text-left">
-              <div className="p-6 sm:p-7 rounded-2xl bg-white dark:bg-stone-900/90 border border-rose-200/80 dark:border-rose-900/50 shadow-card">
+              <div className="p-6 sm:p-7 rounded-2xl bg-white/90 border border-rose-200/80/50 shadow-card">
                 <div className="flex items-center gap-3">
-                  <div className="h-8 w-8 rounded-full bg-rose-100 dark:bg-rose-950/80 text-primary flex items-center justify-center border border-rose-200 dark:border-rose-800">
+                  <div className="h-8 w-8 rounded-full bg-rose-100/80 text-primary flex items-center justify-center border border-rose-200">
                     <Check className="h-4 w-4" strokeWidth={2} />
                   </div>
-                  <h4 className="text-base font-serif font-medium text-stone-900 dark:text-rose-50">
+                  <h4 className="text-base font-serif font-medium text-stone-900">
                     Hospital-Grade Autoclave Sterilization
                   </h4>
                 </div>
-                <p className="mt-3 text-sm text-stone-600 dark:text-stone-300 leading-relaxed font-normal">
+                <p className="mt-3 text-sm text-stone-600 leading-relaxed font-normal">
                   All cuticle nippers, pushers, and carbide bits undergo ultrasonic cleansing followed
                   by high-temperature medical autoclave cycles. Sealed indicator pouches are inspected
                   and unsealed directly before your treatment begins.
                 </p>
               </div>
 
-              <div className="p-6 sm:p-7 rounded-2xl bg-white dark:bg-stone-900/90 border border-rose-200/80 dark:border-rose-900/50 shadow-card">
+              <div className="p-6 sm:p-7 rounded-2xl bg-white/90 border border-rose-200/80/50 shadow-card">
                 <div className="flex items-center gap-3">
-                  <div className="h-8 w-8 rounded-full bg-rose-100 dark:bg-rose-950/80 text-primary flex items-center justify-center border border-rose-200 dark:border-rose-800">
+                  <div className="h-8 w-8 rounded-full bg-rose-100/80 text-primary flex items-center justify-center border border-rose-200">
                     <Check className="h-4 w-4" strokeWidth={2} />
                   </div>
-                  <h4 className="text-base font-serif font-medium text-stone-900 dark:text-rose-50">
+                  <h4 className="text-base font-serif font-medium text-stone-900">
                     Direct Calendar Reservation & Flexible Reschedule
                   </h4>
                 </div>
-                <p className="mt-3 text-sm text-stone-600 dark:text-stone-300 leading-relaxed font-normal">
+                <p className="mt-3 text-sm text-stone-600 leading-relaxed font-normal">
                   A reservation deposit via GCash or Maya guarantees your exclusive appointment slot.
                   Need to change your time? Appointments may be rescheduled up to 24 hours in advance
                   directly from your personal client portal without losing your deposit.
                 </p>
               </div>
 
-              <div className="p-6 sm:p-7 rounded-2xl bg-white dark:bg-stone-900/90 border border-rose-200/80 dark:border-rose-900/50 shadow-card">
+              <div className="p-6 sm:p-7 rounded-2xl bg-white/90 border border-rose-200/80/50 shadow-card">
                 <div className="flex items-center gap-3">
-                  <div className="h-8 w-8 rounded-full bg-rose-100 dark:bg-rose-950/80 text-primary flex items-center justify-center border border-rose-200 dark:border-rose-800">
+                  <div className="h-8 w-8 rounded-full bg-rose-100/80 text-primary flex items-center justify-center border border-rose-200">
                     <Check className="h-4 w-4" strokeWidth={2} />
                   </div>
-                  <h4 className="text-base font-serif font-medium text-stone-900 dark:text-rose-50">
+                  <h4 className="text-base font-serif font-medium text-stone-900">
                     Digital Client Loyalty Card
                   </h4>
                 </div>
-                <p className="mt-3 text-sm text-stone-600 dark:text-stone-300 leading-relaxed font-normal">
+                <p className="mt-3 text-sm text-stone-600 leading-relaxed font-normal">
                   Every completed appointment automatically stamps your digital card. Unlock complimentary
                   apex infills, cuticle oil pens, and bespoke nail art tier rewards.
                 </p>
-                <div className="mt-4 pt-3 border-t border-rose-100 dark:border-rose-950/80">
+                <div className="mt-4 pt-3 border-t border-rose-100/80">
                   <Link
                     href="/loyalty"
                     className="inline-flex items-center text-xs font-semibold text-primary hover:text-rose-700 hover:underline transition-colors"
@@ -520,7 +520,7 @@ export default function HomePage() {
       {/* ========================================================================= */}
       {/* SECTION 4: FINAL PRIVATE BOOKING INVITATION                               */}
       {/* ========================================================================= */}
-      <section className="relative overflow-hidden py-24 lg:py-36 bg-gradient-to-b from-transparent via-[#FFEBF0]/70 to-[#FFF0F3] dark:via-rose-950/25 dark:to-[#160D12]">
+      <section className="relative overflow-hidden py-24 lg:py-36 bg-gradient-to-b from-transparent via-[#FFEBF0]/70 to-[#FFF0F3]/25[#160D12]">
         {/* Soft Ambient Rose Background Glow */}
         <div
           aria-hidden="true"
@@ -528,11 +528,11 @@ export default function HomePage() {
         />
 
         <div className="relative mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-4xl sm:text-5xl lg:text-6xl font-serif font-normal tracking-tight text-stone-900 dark:text-rose-50 leading-[1.08]">
+          <h2 className="text-4xl sm:text-5xl lg:text-6xl font-serif font-normal tracking-tight text-stone-900 leading-[1.08]">
             Reserve your studio appointment
           </h2>
 
-          <p className="mt-5 text-base sm:text-lg text-stone-600 dark:text-stone-300 max-w-xl mx-auto leading-relaxed font-normal">
+          <p className="mt-5 text-base sm:text-lg text-stone-600 max-w-xl mx-auto leading-relaxed font-normal">
             Step into our calm Cebu atelier. Select your preferred service, choose an available date,
             and enjoy an unhurried, private 1-on-1 experience.
           </p>
@@ -550,14 +550,14 @@ export default function HomePage() {
             <Link href="/availability" className="w-full sm:w-auto">
               <button
                 type="button"
-                className="w-full sm:w-auto inline-flex items-center justify-center h-14 sm:h-16 px-8 sm:px-10 rounded-full bg-white/95 hover:bg-rose-50 dark:bg-stone-900/90 dark:hover:bg-rose-950/40 text-rose-950 dark:text-rose-100 font-medium text-base sm:text-lg border border-rose-300/80 dark:border-rose-800/80 shadow-xs transition-colors duration-200"
+                className="w-full sm:w-auto inline-flex items-center justify-center h-14 sm:h-16 px-8 sm:px-10 rounded-full bg-white/95 hover:bg-rose-50/90:bg-rose-950/40 text-rose-950 font-medium text-base sm:text-lg border border-rose-300/80/80 shadow-xs transition-colors duration-200"
               >
                 Check Live Availability
               </button>
             </Link>
           </div>
 
-          <p className="mt-6 text-xs text-rose-800/70 dark:text-rose-300/70 tracking-wide font-normal">
+          <p className="mt-6 text-xs text-rose-800/70/70 tracking-wide font-normal">
             GCash & Maya reservation deposits · Confirmed by studio upon deposit review · 12-hr advance rescheduling
           </p>
         </div>

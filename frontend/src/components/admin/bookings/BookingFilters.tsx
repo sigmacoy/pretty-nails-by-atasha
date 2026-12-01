@@ -63,7 +63,7 @@ export function BookingFilters({
       {/* Search and Date Range Row */}
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         <div className="sm:col-span-2">
-          <label htmlFor="search-bookings" className="block text-xs font-medium text-stone-700 dark:text-stone-300 mb-1 font-sans">
+          <label htmlFor="search-bookings" className="block text-xs font-medium text-stone-700 mb-1 font-sans">
             Search bookings
           </label>
           <div className="relative">
@@ -84,7 +84,7 @@ export function BookingFilters({
         </div>
 
         <div>
-          <label htmlFor="start-date" className="block text-xs font-medium text-stone-700 dark:text-stone-300 mb-1 font-sans">
+          <label htmlFor="start-date" className="block text-xs font-medium text-stone-700 mb-1 font-sans">
             Start date
           </label>
           <div className="relative">
@@ -101,7 +101,7 @@ export function BookingFilters({
         </div>
 
         <div>
-          <label htmlFor="end-date" className="block text-xs font-medium text-stone-700 dark:text-stone-300 mb-1 font-sans">
+          <label htmlFor="end-date" className="block text-xs font-medium text-stone-700 mb-1 font-sans">
             End date
           </label>
           <div className="relative">
@@ -133,7 +133,7 @@ export function BookingFilters({
                 className={cn(
                   'h-7 px-2.5 text-[11px] font-medium rounded-sm border transition-colors select-none',
                   isSelected
-                    ? 'bg-foreground text-background border-foreground dark:bg-stone-100 dark:text-stone-900 dark:border-stone-100'
+                    ? 'bg-foreground text-background border-foreground'
                     : 'bg-background border-border text-muted-foreground hover:bg-muted hover:text-foreground'
                 )}
               >

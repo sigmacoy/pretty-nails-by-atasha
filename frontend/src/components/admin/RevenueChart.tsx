@@ -36,7 +36,7 @@ function RevenueCustomTooltip({ active, payload, label }: CustomTooltipProps) {
   if (active && payload && payload.length) {
     const data = payload[0];
     return (
-      <div className="rounded-md border border-stone-200/80 dark:border-stone-800/80 bg-card px-3 py-2 shadow-card text-xs">
+      <div className="rounded-md border border-stone-200/80/80 bg-card px-3 py-2 shadow-card text-xs">
         <p className="font-medium text-foreground">{data.payload.label}</p>
         <p className="mt-1 font-mono tabular-nums text-sm font-medium text-primary">
           {formatPrice(data.value)}
@@ -64,7 +64,7 @@ export function RevenueChart({
 
   if (isLoading) {
     return (
-      <div className="rounded-xl border border-stone-200/80 dark:border-stone-800/80 bg-card p-6 shadow-card h-full flex flex-col justify-between">
+      <div className="rounded-xl border border-stone-200/80/80 bg-card p-6 shadow-card h-full flex flex-col justify-between">
         <div className="flex items-start justify-between pb-6">
           <div className="space-y-1">
             <Skeleton variant="text" width={140} height={20} />
@@ -81,19 +81,19 @@ export function RevenueChart({
 
   if (chartData.length === 0) {
     return (
-      <div className="rounded-2xl border border-rose-200/80 dark:border-rose-950/60 bg-white/80 dark:bg-black/80 p-6 shadow-card h-full flex flex-col justify-between">
+      <div className="rounded-2xl border border-rose-200/80/60 bg-white/80/80 p-6 shadow-card h-full flex flex-col justify-between">
         <div className="flex items-start justify-between pb-6">
           <div>
-            <h3 className="text-base font-serif font-medium text-stone-900 dark:text-rose-50 tracking-tight">{title}</h3>
-            {description && <p className="text-xs text-stone-500 dark:text-stone-400 font-sans mt-0.5">{description}</p>}
+            <h3 className="text-base font-serif font-medium text-stone-900 tracking-tight">{title}</h3>
+            {description && <p className="text-xs text-stone-500 font-sans mt-0.5">{description}</p>}
           </div>
           {action}
         </div>
-        <div className="h-64 flex flex-col items-center justify-center border border-rose-200/80 dark:border-rose-950/60 rounded-xl text-center p-6 bg-white/80 dark:bg-black/80">
-          <h4 className="text-base font-serif font-normal text-stone-900 dark:text-rose-50 mb-1">
+        <div className="h-64 flex flex-col items-center justify-center border border-rose-200/80/60 rounded-xl text-center p-6 bg-white/80/80">
+          <h4 className="text-base font-serif font-normal text-stone-900 mb-1">
             No revenue data recorded
           </h4>
-          <p className="text-xs text-stone-500 dark:text-stone-400 font-sans max-w-xs">
+          <p className="text-xs text-stone-500 font-sans max-w-xs">
             Revenue figures populate automatically as appointments are marked completed in the studio queue.
           </p>
         </div>
@@ -111,7 +111,7 @@ export function RevenueChart({
     : chartData.length - 1;
 
   return (
-    <div className="rounded-xl border border-rose-200/80 dark:border-rose-950/60 bg-card p-6 shadow-card h-full flex flex-col justify-between">
+    <div className="rounded-xl border border-rose-200/80/60 bg-card p-6 shadow-card h-full flex flex-col justify-between">
       {/* Header */}
       <div className="flex items-start justify-between pb-4">
         <div>
@@ -189,7 +189,7 @@ export function RevenueChart({
       </div>
 
       {/* Legend & Meta */}
-      <div className="pt-4 border-t border-stone-200/60 dark:border-stone-800/60 flex items-center justify-between text-xs font-mono text-muted-foreground">
+      <div className="pt-4 border-t border-stone-200/60/60 flex items-center justify-between text-xs font-mono text-muted-foreground">
         <div className="flex items-center gap-4">
           <span className="flex items-center gap-1.5">
             <span className="w-2 h-2 rounded-sm bg-muted-foreground/25" />

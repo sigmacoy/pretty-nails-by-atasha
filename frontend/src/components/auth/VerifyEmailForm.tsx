@@ -95,20 +95,20 @@ export function VerifyEmailForm() {
           >
             <StudioMark size="lg" />
           </Link>
-          <span className="text-[11px] uppercase tracking-[0.24em] text-rose-800 dark:text-rose-300 font-semibold mb-2">
+          <span className="text-[11px] uppercase tracking-[0.24em] text-rose-800 font-semibold mb-2">
             Pretty Nails by Atasha · Cebu City
           </span>
-          <h1 className="text-2xl sm:text-3xl font-serif text-stone-900 dark:text-rose-50 font-normal tracking-tight">
+          <h1 className="text-2xl sm:text-3xl font-serif text-stone-900 font-normal tracking-tight">
             Verify Email
           </h1>
         </div>
-        <div className="rounded-3xl bg-white/95 dark:bg-stone-900/95 border border-rose-200/80 dark:border-rose-950/60 p-7 sm:p-9 shadow-card backdrop-blur-sm">
+        <div className="rounded-3xl bg-white/95/95 border border-rose-200/80/60 p-7 sm:p-9 shadow-card backdrop-blur-sm">
           <div className="text-center py-8">
-            <div className="mx-auto mb-4 h-12 w-12 rounded-full bg-rose-100 dark:bg-rose-900/30 flex items-center justify-center">
-              <AlertCircle className="h-6 w-6 text-rose-600 dark:text-rose-400" strokeWidth={1.5} />
+            <div className="mx-auto mb-4 h-12 w-12 rounded-full bg-rose-100/30 flex items-center justify-center">
+              <AlertCircle className="h-6 w-6 text-rose-600" strokeWidth={1.5} />
             </div>
-            <h2 className="text-lg font-medium text-stone-900 dark:text-stone-100 mb-2">Missing Verification Token</h2>
-            <p className="text-sm text-stone-600 dark:text-stone-400 mb-6">{message}</p>
+            <h2 className="text-lg font-medium text-stone-900 mb-2">Missing Verification Token</h2>
+            <p className="text-sm text-stone-600 mb-6">{message}</p>
             <form onSubmit={handleResend} className="space-y-3">
               <Input
                 label="Email address"
@@ -117,7 +117,7 @@ export function VerifyEmailForm() {
                 placeholder="maria@example.com"
                 value={resendEmail}
                 onChange={(e) => setResendEmail(e.target.value)}
-                className="rounded-xl border-rose-200/80 dark:border-rose-950/60 focus:ring-1 focus:ring-rose-800/30 focus:border-rose-800/40"
+                className="rounded-xl border-rose-200/80/60 focus:ring-1 focus:ring-rose-800/30 focus:border-rose-800/40"
                 disabled={isResending}
               />
               <button
@@ -128,8 +128,8 @@ export function VerifyEmailForm() {
                 {isResending ? 'Sending...' : 'Resend Verification Email'}
               </button>
             </form>
-            <p className="mt-4 text-xs text-stone-500 dark:text-stone-400">
-              <Link href="/login" className="text-rose-800 dark:text-rose-300 hover:underline font-medium">
+            <p className="mt-4 text-xs text-stone-500">
+              <Link href="/login" className="text-rose-800 hover:underline font-medium">
                 Back to Sign In
               </Link>
             </p>
@@ -150,34 +150,34 @@ export function VerifyEmailForm() {
         >
           <StudioMark size="lg" />
         </Link>
-        <span className="text-[11px] uppercase tracking-[0.24em] text-rose-800 dark:text-rose-300 font-semibold mb-2">
+        <span className="text-[11px] uppercase tracking-[0.24em] text-rose-800 font-semibold mb-2">
           Pretty Nails by Atasha · Cebu City
         </span>
-        <h1 className="text-2xl sm:text-3xl font-serif text-stone-900 dark:text-rose-50 font-normal tracking-tight">
+        <h1 className="text-2xl sm:text-3xl font-serif text-stone-900 font-normal tracking-tight">
           Verify Email
         </h1>
       </div>
 
       {/* Warm Editorial Salon Sheet */}
-      <div className="rounded-3xl bg-white/95 dark:bg-stone-900/95 border border-rose-200/80 dark:border-rose-950/60 p-7 sm:p-9 shadow-card backdrop-blur-sm">
+      <div className="rounded-3xl bg-white/95/95 border border-rose-200/80/60 p-7 sm:p-9 shadow-card backdrop-blur-sm">
         <div className="text-center py-8">
           {status === 'verifying' && (
             <>
-              <div className="mx-auto mb-4 h-12 w-12 rounded-full bg-rose-100 dark:bg-rose-900/30 flex items-center justify-center">
-                <Loader2 className="h-6 w-6 text-rose-600 dark:text-rose-400 animate-spin" strokeWidth={1.5} />
+              <div className="mx-auto mb-4 h-12 w-12 rounded-full bg-rose-100/30 flex items-center justify-center">
+                <Loader2 className="h-6 w-6 text-rose-600 animate-spin" strokeWidth={1.5} />
               </div>
-              <h2 className="text-lg font-medium text-stone-900 dark:text-stone-100 mb-2">Verifying Your Email</h2>
-              <p className="text-sm text-stone-600 dark:text-stone-400">Please wait while we verify your email address...</p>
+              <h2 className="text-lg font-medium text-stone-900 mb-2">Verifying Your Email</h2>
+              <p className="text-sm text-stone-600">Please wait while we verify your email address...</p>
             </>
           )}
 
           {status === 'success' && (
             <>
-              <div className="mx-auto mb-4 h-12 w-12 rounded-full bg-green-100 dark:bg-green-900/30 flex items-center justify-center">
-                <CheckCircle className="h-6 w-6 text-green-600 dark:text-green-400" strokeWidth={1.5} />
+              <div className="mx-auto mb-4 h-12 w-12 rounded-full bg-green-100/30 flex items-center justify-center">
+                <CheckCircle className="h-6 w-6 text-green-600" strokeWidth={1.5} />
               </div>
-              <h2 className="text-lg font-medium text-stone-900 dark:text-stone-100 mb-2">Email Verified Successfully</h2>
-              <p className="text-sm text-stone-600 dark:text-stone-400 mb-6">{message}</p>
+              <h2 className="text-lg font-medium text-stone-900 mb-2">Email Verified Successfully</h2>
+              <p className="text-sm text-stone-600 mb-6">{message}</p>
               <Link
                 href="/login"
                 className="inline-flex items-center justify-center h-12 px-6 rounded-full bg-rose-900 hover:bg-rose-950 text-white font-medium text-base tracking-normal shadow-[0_6px_24px_rgba(76,5,25,0.28)] hover:shadow-[0_8px_32px_rgba(76,5,25,0.4)] border border-rose-800/80 transition-all duration-300 hover:scale-[1.01]"
@@ -189,13 +189,13 @@ export function VerifyEmailForm() {
 
           {status === 'error' && (
             <>
-              <div className="mx-auto mb-4 h-12 w-12 rounded-full bg-rose-100 dark:bg-rose-900/30 flex items-center justify-center">
-                <XCircle className="h-6 w-6 text-rose-600 dark:text-rose-400" strokeWidth={1.5} />
+              <div className="mx-auto mb-4 h-12 w-12 rounded-full bg-rose-100/30 flex items-center justify-center">
+                <XCircle className="h-6 w-6 text-rose-600" strokeWidth={1.5} />
               </div>
-              <h2 className="text-lg font-medium text-stone-900 dark:text-stone-100 mb-2">Verification Failed</h2>
-              <p className="text-sm text-stone-600 dark:text-stone-400 mb-6">{message}</p>
+              <h2 className="text-lg font-medium text-stone-900 mb-2">Verification Failed</h2>
+              <p className="text-sm text-stone-600 mb-6">{message}</p>
               <form onSubmit={handleResend} className="space-y-3 mb-4">
-                <p className="text-xs text-stone-500 dark:text-stone-400">Request a new verification link:</p>
+                <p className="text-xs text-stone-500">Request a new verification link:</p>
                 <Input
                   label="Email address"
                   type="email"
@@ -203,7 +203,7 @@ export function VerifyEmailForm() {
                   placeholder="maria@example.com"
                   value={resendEmail}
                   onChange={(e) => setResendEmail(e.target.value)}
-                  className="rounded-xl border-rose-200/80 dark:border-rose-950/60 focus:ring-1 focus:ring-rose-800/30 focus:border-rose-800/40"
+                  className="rounded-xl border-rose-200/80/60 focus:ring-1 focus:ring-rose-800/30 focus:border-rose-800/40"
                   disabled={isResending}
                 />
                 <button
@@ -214,8 +214,8 @@ export function VerifyEmailForm() {
                   {isResending ? 'Sending...' : 'Resend Verification Email'}
                 </button>
               </form>
-              <p className="text-xs text-stone-500 dark:text-stone-400">
-                <Link href="/login" className="text-rose-800 dark:text-rose-300 hover:underline font-medium">
+              <p className="text-xs text-stone-500">
+                <Link href="/login" className="text-rose-800 hover:underline font-medium">
                   Back to Sign In
                 </Link>
               </p>

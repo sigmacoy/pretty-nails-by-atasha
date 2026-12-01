@@ -18,11 +18,11 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       primary:
         'bg-primary text-primary-foreground hover:bg-primary/90 shadow-[0_1px_2px_rgba(0,0,0,0.06)] border border-transparent',
       secondary:
-        'bg-stone-100 dark:bg-stone-800 text-stone-900 dark:text-stone-100 hover:bg-stone-200/70 dark:hover:bg-stone-700/70 border border-stone-200/80 dark:border-stone-700/80 shadow-[0_1px_2px_rgba(0,0,0,0.02)]',
+        'bg-stone-100 text-stone-900 hover:bg-stone-200/70:bg-stone-700/70 border border-stone-200/80/80 shadow-[0_1px_2px_rgba(0,0,0,0.02)]',
       outline:
-        'border border-stone-200 dark:border-stone-700 bg-transparent text-stone-800 dark:text-stone-200 hover:bg-stone-100 dark:hover:bg-stone-800 hover:text-stone-900 dark:hover:text-stone-100',
+        'border border-stone-200 bg-transparent text-stone-800 hover:bg-stone-100:bg-stone-800 hover:text-stone-900:text-stone-100',
       ghost:
-        'text-stone-700 dark:text-stone-300 hover:bg-stone-100 dark:hover:bg-stone-800/60 hover:text-stone-900 dark:hover:text-stone-100',
+        'text-stone-700 hover:bg-stone-100:bg-stone-800/60 hover:text-stone-900:text-stone-100',
       destructive:
         'bg-destructive text-destructive-foreground hover:bg-destructive/90 shadow-[0_1px_2px_rgba(0,0,0,0.06)]',
     };

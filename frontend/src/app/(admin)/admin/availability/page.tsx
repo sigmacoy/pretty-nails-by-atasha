@@ -336,15 +336,15 @@ export default function AdminAvailabilityPage() {
   const openCount = availabilities.filter((a) => a.isAvailable).length;
 
   return (
-    <div className="space-y-8 bg-[#FFF0F3] dark:bg-[#160D12] text-foreground min-h-screen p-6 sm:p-8 lg:p-10 transition-colors selection:bg-rose-200 selection:text-rose-950">
+    <div className="space-y-8 bg-[#FFF0F3][#160D12] text-foreground min-h-screen p-6 sm:p-8 lg:p-10 transition-colors selection:bg-rose-200 selection:text-rose-950">
       {/* Page Header */}
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 pb-6 border-b border-rose-200/80 dark:border-rose-950/60">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 pb-6 border-b border-rose-200/80/60">
         <div>
 
-          <h1 className="text-3xl sm:text-4xl font-serif tracking-tight text-stone-900 dark:text-rose-50">
+          <h1 className="text-3xl sm:text-4xl font-serif tracking-tight text-stone-900">
             Private Studio Availability Schedule
           </h1>
-          <p className="mt-2 text-sm text-stone-600 dark:text-stone-300 max-w-2xl font-normal leading-relaxed">
+          <p className="mt-2 text-sm text-stone-600 max-w-2xl font-normal leading-relaxed">
             Manage weekly operating hours, private 1-on-1 appointment buffer intervals, and holiday blackout periods.
           </p>
         </div>
@@ -364,18 +364,18 @@ export default function AdminAvailabilityPage() {
       {/* Split Layout: Weekly Working Hours (Left) vs Holiday & Blackout Manager (Right) */}
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-8 items-start">
         {/* Left Column: Weekly Working Hours Schedule */}
-        <Card className="xl:col-span-5 rounded-2xl border border-rose-200/80 dark:border-rose-950/60 bg-white/80 dark:bg-[#1A0E15]/90 backdrop-blur-sm shadow-sm">
+        <Card className="xl:col-span-5 rounded-2xl border border-rose-200/80/60 bg-white/80[#1A0E15]/90 backdrop-blur-sm shadow-sm">
           <CardHeader className="p-6 pb-4">
             <div className="flex items-center justify-between">
               <div>
-                <CardTitle className="font-serif text-lg text-stone-900 dark:text-rose-50">
+                <CardTitle className="font-serif text-lg text-stone-900">
                   Working hours
                 </CardTitle>
-                <CardDescription className="text-xs text-stone-500 dark:text-stone-400 mt-0.5">
+                <CardDescription className="text-xs text-stone-500 mt-0.5">
                   Default weekly operating schedule for appointment bookings
                 </CardDescription>
               </div>
-              <div className="h-9 w-9 rounded-full bg-rose-50 dark:bg-rose-950/40 border border-rose-200/60 dark:border-rose-900/60 flex items-center justify-center text-rose-800 dark:text-rose-300">
+              <div className="h-9 w-9 rounded-full bg-rose-50/40 border border-rose-200/60/60 flex items-center justify-center text-rose-800">
                 <Clock className="h-4 w-4" strokeWidth={1.5} />
               </div>
             </div>
@@ -386,11 +386,11 @@ export default function AdminAvailabilityPage() {
               {weeklySchedule.map((day) => (
                 <div
                   key={day.dayOfWeek}
-                  className="h-12 px-4 flex items-center justify-between rounded-xl border border-rose-200/60 dark:border-rose-900/40 bg-white/60 dark:bg-stone-900/40 text-xs sm:text-sm"
+                  className="h-12 px-4 flex items-center justify-between rounded-xl border border-rose-200/60/40 bg-white/60/40 text-xs sm:text-sm"
                 >
                   {/* Left: Day & Toggle */}
                   <div className="flex items-center gap-3">
-                    <span className="w-12 font-medium text-stone-800 dark:text-rose-200">
+                    <span className="w-12 font-medium text-stone-800">
                       {day.shortName}
                     </span>
                     <button
@@ -401,7 +401,7 @@ export default function AdminAvailabilityPage() {
                       aria-label={`Toggle ${day.name}`}
                       className={cn(
                         'relative inline-flex h-5 w-9 shrink-0 cursor-pointer rounded-full p-0.5 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-1.5 focus-visible:ring-rose-800',
-                        day.isOpen ? 'bg-rose-900' : 'bg-stone-200 dark:bg-stone-700'
+                        day.isOpen ? 'bg-rose-900' : 'bg-stone-200'
                       )}
                     >
                       <span
@@ -415,8 +415,8 @@ export default function AdminAvailabilityPage() {
                       className={cn(
                         'text-xs font-normal',
                         day.isOpen
-                          ? 'text-stone-700 dark:text-stone-300'
-                          : 'text-stone-400 dark:text-stone-500'
+                          ? 'text-stone-700'
+                          : 'text-stone-400'
                       )}
                     >
                       {day.isOpen ? 'Open' : 'Closed'}
@@ -431,18 +431,18 @@ export default function AdminAvailabilityPage() {
                           type="time"
                           value={day.startTime}
                           onChange={(e) => handleUpdateTime(day.dayOfWeek, 'startTime', e.target.value)}
-                          className="h-8 w-22 rounded-lg border border-rose-200/80 dark:border-rose-900/60 bg-white/90 dark:bg-stone-900/90 px-1.5 text-xs text-stone-900 dark:text-rose-100 focus:outline-none focus:ring-1 focus:ring-rose-800/30 focus:border-rose-800/40"
+                          className="h-8 w-22 rounded-lg border border-rose-200/80/60 bg-white/90/90 px-1.5 text-xs text-stone-900 focus:outline-none focus:ring-1 focus:ring-rose-800/30 focus:border-rose-800/40"
                         />
                         <span className="text-stone-400">–</span>
                         <input
                           type="time"
                           value={day.endTime}
                           onChange={(e) => handleUpdateTime(day.dayOfWeek, 'endTime', e.target.value)}
-                          className="h-8 w-22 rounded-lg border border-rose-200/80 dark:border-rose-900/60 bg-white/90 dark:bg-stone-900/90 px-1.5 text-xs text-stone-900 dark:text-rose-100 focus:outline-none focus:ring-1 focus:ring-rose-800/30 focus:border-rose-800/40"
+                          className="h-8 w-22 rounded-lg border border-rose-200/80/60 bg-white/90/90 px-1.5 text-xs text-stone-900 focus:outline-none focus:ring-1 focus:ring-rose-800/30 focus:border-rose-800/40"
                         />
                       </div>
                     ) : (
-                      <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-mono text-stone-500 dark:text-stone-400 bg-rose-50/50 dark:bg-rose-950/30 border border-rose-200/60 dark:border-rose-900/40">
+                      <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-mono text-stone-500 bg-rose-50/50/30 border border-rose-200/60/40">
                         Closed
                       </span>
                     )}
@@ -458,7 +458,7 @@ export default function AdminAvailabilityPage() {
                 size="sm"
                 onClick={handleApplyScheduleToMonth}
                 disabled={isSyncing}
-                className="text-xs h-12 px-6 rounded-full border-rose-200/80 dark:border-rose-800/60 text-stone-700 dark:text-rose-200 hover:bg-rose-50 dark:hover:bg-rose-950/50 font-medium"
+                className="text-xs h-12 px-6 rounded-full border-rose-200/80/60 text-stone-700 hover:bg-rose-50:bg-rose-950/50 font-medium"
               >
                 <span>{isSyncing ? 'Syncing...' : 'Sync with calendar'}</span>
               </Button>
@@ -475,13 +475,13 @@ export default function AdminAvailabilityPage() {
         </Card>
 
         {/* Right Column: Holiday and Blackout Slots Calendar */}
-        <Card className="xl:col-span-7 rounded-2xl border border-rose-200/80 dark:border-rose-950/60 bg-white/80 dark:bg-[#1A0E15]/90 backdrop-blur-sm shadow-sm">
+        <Card className="xl:col-span-7 rounded-2xl border border-rose-200/80/60 bg-white/80[#1A0E15]/90 backdrop-blur-sm shadow-sm">
           <CardHeader className="p-6 pb-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
             <div>
-              <CardTitle className="font-serif text-lg text-stone-900 dark:text-rose-50">
+              <CardTitle className="font-serif text-lg text-stone-900">
                 Holiday and blackout slots
               </CardTitle>
-              <CardDescription className="text-xs text-stone-500 dark:text-stone-400 mt-0.5">
+              <CardDescription className="text-xs text-stone-500 mt-0.5">
                 Calendar overrides, holiday closures, and blocked time slots
               </CardDescription>
             </div>
@@ -493,11 +493,11 @@ export default function AdminAvailabilityPage() {
                 size="icon"
                 onClick={prevMonth}
                 aria-label="Previous month"
-                className="h-10 w-10 rounded-full border-rose-200/80 dark:border-rose-800/60 text-stone-700 dark:text-rose-200 hover:bg-rose-50 dark:hover:bg-rose-950/50"
+                className="h-10 w-10 rounded-full border-rose-200/80/60 text-stone-700 hover:bg-rose-50:bg-rose-950/50"
               >
                 <ChevronLeft className="h-4 w-4" strokeWidth={1.5} />
               </Button>
-              <span className="text-sm font-serif font-medium min-w-[140px] text-center text-stone-900 dark:text-rose-50 tabular-nums">
+              <span className="text-sm font-serif font-medium min-w-[140px] text-center text-stone-900 tabular-nums">
                 {format(currentMonth, 'MMMM yyyy')}
               </span>
               <Button
@@ -505,7 +505,7 @@ export default function AdminAvailabilityPage() {
                 size="icon"
                 onClick={nextMonth}
                 aria-label="Next month"
-                className="h-10 w-10 rounded-full border-rose-200/80 dark:border-rose-800/60 text-stone-700 dark:text-rose-200 hover:bg-rose-50 dark:hover:bg-rose-950/50"
+                className="h-10 w-10 rounded-full border-rose-200/80/60 text-stone-700 hover:bg-rose-50:bg-rose-950/50"
               >
                 <ChevronRight className="h-4 w-4" strokeWidth={1.5} />
               </Button>
@@ -514,11 +514,11 @@ export default function AdminAvailabilityPage() {
 
           <CardContent className="p-6 pt-0">
             {/* Weekday Headers */}
-            <div className="grid grid-cols-7 gap-1 border-b border-rose-200/60 dark:border-rose-950/60 pb-2 mb-2">
+            <div className="grid grid-cols-7 gap-1 border-b border-rose-200/60/60 pb-2 mb-2">
               {['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map((day) => (
                 <div
                   key={day}
-                  className="text-center text-xs font-semibold uppercase tracking-wider text-rose-800 dark:text-rose-300 py-1"
+                  className="text-center text-xs font-semibold uppercase tracking-wider text-rose-800 py-1"
                 >
                   {day}
                 </div>
@@ -554,16 +554,16 @@ export default function AdminAvailabilityPage() {
                     className={cn(
                       'min-h-[58px] sm:min-h-[66px] p-2 rounded-xl border flex flex-col justify-between text-left transition-colors duration-150 relative group',
                       !isCurrentMonthDay
-                        ? 'border-transparent text-stone-300 dark:text-stone-700 bg-white/20 dark:bg-stone-900/10'
-                        : 'border-rose-200/60 dark:border-rose-950/60 bg-white/70 dark:bg-stone-900/40 hover:bg-rose-50/50 dark:hover:bg-rose-950/30',
+                        ? 'border-transparent text-stone-300 bg-white/20/10'
+                        : 'border-rose-200/60/60 bg-white/70/40 hover:bg-rose-50/50:bg-rose-950/30',
                       today && 'ring-1.5 ring-rose-800',
                       isSelected && 'ring-2 ring-rose-900',
                       isOverrideBlackout &&
-                        'bg-rose-100/70 dark:bg-rose-950/40 border-rose-300/80 dark:border-rose-900/70',
+                        'bg-rose-100/70/40 border-rose-300/80/70',
                       isOverrideOpen &&
-                        'bg-emerald-50/60 dark:bg-emerald-950/30 border-emerald-300/70 dark:border-emerald-800/60',
-                      defaultClosed && !hasOverride && isCurrentMonthDay && 'bg-stone-50/40 dark:bg-stone-900/20',
-                      hasBookings && isCurrentMonthDay && 'border-rose-300/80 dark:border-rose-800/60'
+                        'bg-emerald-50/60/30 border-emerald-300/70/60',
+                      defaultClosed && !hasOverride && isCurrentMonthDay && 'bg-stone-50/40/20',
+                      hasBookings && isCurrentMonthDay && 'border-rose-300/80/60'
                     )}
                   >
                     <div className="flex items-center justify-between">
@@ -571,14 +571,14 @@ export default function AdminAvailabilityPage() {
                         className={cn(
                           'tabular-nums text-xs font-mono font-medium',
                           !isCurrentMonthDay
-                            ? 'text-stone-300 dark:text-stone-700'
-                            : 'text-stone-800 dark:text-rose-100'
+                            ? 'text-stone-300'
+                            : 'text-stone-800'
                         )}
                       >
                         {format(day, 'd')}
                       </span>
                       {isOverrideBlackout && (
-                        <Lock className="h-3 w-3 text-rose-800 dark:text-rose-300 shrink-0" strokeWidth={1.5} />
+                        <Lock className="h-3 w-3 text-rose-800 shrink-0" strokeWidth={1.5} />
                       )}
                       {hasBookings && !isOverrideBlackout && (
                         <span className="h-2 w-2 rounded-full bg-rose-600 shrink-0" title={`${activeBookings.length} reserved slot${activeBookings.length !== 1 ? 's' : ''}`} />
@@ -589,15 +589,15 @@ export default function AdminAvailabilityPage() {
                     {isCurrentMonthDay && (
                       <div className="mt-1 space-y-1">
                         {isOverrideBlackout ? (
-                          <span className="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-mono bg-rose-200/80 dark:bg-rose-900/60 text-rose-950 dark:text-rose-100">
+                          <span className="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-mono bg-rose-200/80/60 text-rose-950">
                             Blackout
                           </span>
                         ) : isOverrideOpen ? (
                           <div className="flex flex-col space-y-1">
-                            <span className="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-mono bg-emerald-100/80 dark:bg-emerald-900/50 text-emerald-900 dark:text-emerald-200">
+                            <span className="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-mono bg-emerald-100/80/50 text-emerald-900">
                               Open
                             </span>
-                            <span className="text-[10px] text-stone-500 dark:text-stone-400 tabular-nums font-mono truncate">
+                            <span className="text-[10px] text-stone-500 tabular-nums font-mono truncate">
                               {avail.startTime}
                             </span>
                             {hasBookings && (
@@ -605,14 +605,14 @@ export default function AdminAvailabilityPage() {
                                 {activeBookings.slice(0, 3).map((booking) => (
                                   <span
                                     key={booking.id}
-                                    className="inline-flex items-center px-1.5 py-0.5 rounded-full text-[9px] font-mono bg-rose-100/80 dark:bg-rose-900/60 text-rose-900 dark:text-rose-300 border border-rose-200/60 dark:border-rose-900/50"
+                                    className="inline-flex items-center px-1.5 py-0.5 rounded-full text-[9px] font-mono bg-rose-100/80/60 text-rose-900 border border-rose-200/60/50"
                                     title={`Booking: ${booking.services.map(s => s.service.name).join(', ')}`}
                                   >
                                     {formatTime(booking.startTime)}
                                   </span>
                                 ))}
                                 {activeBookings.length > 3 && (
-                                  <span className="inline-flex items-center px-1.5 py-0.5 rounded-full text-[9px] font-mono bg-stone-100 dark:bg-stone-800 text-stone-600 dark:text-stone-400 border border-stone-200/60 dark:border-stone-700">
+                                  <span className="inline-flex items-center px-1.5 py-0.5 rounded-full text-[9px] font-mono bg-stone-100 text-stone-600 border border-stone-200/60">
                                     +{activeBookings.length - 3}
                                   </span>
                                 )}
@@ -620,7 +620,7 @@ export default function AdminAvailabilityPage() {
                             )}
                           </div>
                         ) : defaultClosed ? (
-                          <span className="inline-block text-[10px] text-stone-400 dark:text-stone-500 font-normal">
+                          <span className="inline-block text-[10px] text-stone-400 font-normal">
                             Closed
                           </span>
                         ) : hasBookings ? (
@@ -628,14 +628,14 @@ export default function AdminAvailabilityPage() {
                             {activeBookings.slice(0, 3).map((booking) => (
                               <span
                                 key={booking.id}
-                                className="inline-flex items-center px-1.5 py-0.5 rounded-full text-[9px] font-mono bg-rose-100/80 dark:bg-rose-900/60 text-rose-900 dark:text-rose-300 border border-rose-200/60 dark:border-rose-900/50"
+                                className="inline-flex items-center px-1.5 py-0.5 rounded-full text-[9px] font-mono bg-rose-100/80/60 text-rose-900 border border-rose-200/60/50"
                                 title={`Booking: ${booking.services.map(s => s.service.name).join(', ')}`}
                               >
                                 {formatTime(booking.startTime)}
                               </span>
                             ))}
                             {activeBookings.length > 3 && (
-                              <span className="inline-flex items-center px-1.5 py-0.5 rounded-full text-[9px] font-mono bg-stone-100 dark:bg-stone-800 text-stone-600 dark:text-stone-400 border border-stone-200/60 dark:border-stone-700">
+                              <span className="inline-flex items-center px-1.5 py-0.5 rounded-full text-[9px] font-mono bg-stone-100 text-stone-600 border border-stone-200/60">
                                 +{activeBookings.length - 3}
                               </span>
                             )}
@@ -644,7 +644,7 @@ export default function AdminAvailabilityPage() {
 
                         {/* Book button for open days */}
                         {(!isOverrideBlackout && !defaultClosed) && (
-                          <div className="mt-1.5 pt-1.5 border-t border-rose-200/60 dark:border-rose-950/60">
+                          <div className="mt-1.5 pt-1.5 border-t border-rose-200/60/60">
                             <button
                               type="button"
                               onClick={(e) => {
@@ -669,17 +669,17 @@ export default function AdminAvailabilityPage() {
             </div>
 
             {/* Legend */}
-            <div className="mt-4 pt-4 border-t border-rose-200/60 dark:border-rose-950/60 flex flex-wrap items-center justify-center gap-5 text-xs text-stone-500 dark:text-stone-400">
+            <div className="mt-4 pt-4 border-t border-rose-200/60/60 flex flex-wrap items-center justify-center gap-5 text-xs text-stone-500">
               <div className="flex items-center gap-1.5">
-                <span className="h-2.5 w-2.5 rounded-sm bg-emerald-100 dark:bg-emerald-900/60 border border-emerald-300 dark:border-emerald-700" />
+                <span className="h-2.5 w-2.5 rounded-sm bg-emerald-100/60 border border-emerald-300" />
                 <span>Open slot</span>
               </div>
               <div className="flex items-center gap-1.5">
-                <span className="h-2.5 w-2.5 rounded-sm bg-rose-200 dark:bg-rose-900/60 border border-rose-300 dark:border-rose-700" />
+                <span className="h-2.5 w-2.5 rounded-sm bg-rose-200/60 border border-rose-300" />
                 <span>Blackout date</span>
               </div>
               <div className="flex items-center gap-1.5">
-                <span className="h-2.5 w-2.5 rounded-sm bg-stone-100 dark:bg-stone-800 border border-rose-200/60 dark:border-stone-700" />
+                <span className="h-2.5 w-2.5 rounded-sm bg-stone-100 border border-rose-200/60" />
                 <span>Default weekly</span>
               </div>
               <div className="flex items-center gap-1.5">
@@ -692,13 +692,13 @@ export default function AdminAvailabilityPage() {
       </div>
 
       {/* Scheduled Date Overrides Table Card */}
-      <Card className="rounded-2xl border border-rose-200/80 dark:border-rose-950/60 bg-white/80 dark:bg-black/80 backdrop-blur-sm shadow-sm">
+      <Card className="rounded-2xl border border-rose-200/80/60 bg-white/80/80 backdrop-blur-sm shadow-sm">
         <CardHeader className="p-6 pb-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div>
-            <CardTitle className="font-serif text-lg text-stone-900 dark:text-rose-50">
+            <CardTitle className="font-serif text-lg text-stone-900">
               Scheduled date overrides
             </CardTitle>
-            <CardDescription className="text-xs text-stone-500 dark:text-stone-400 mt-0.5">
+            <CardDescription className="text-xs text-stone-500 mt-0.5">
               Review all active holiday closures, blackout slots, and custom date adjustments
             </CardDescription>
           </div>
@@ -712,7 +712,7 @@ export default function AdminAvailabilityPage() {
                 'px-4 py-1.5 rounded-full text-xs font-medium transition-colors border',
                 filterType === 'all'
                   ? 'bg-rose-900 text-white border-rose-800'
-                  : 'border-rose-200/80 dark:border-rose-900/60 text-stone-700 dark:text-rose-200 hover:bg-rose-50 dark:hover:bg-rose-950/50'
+                  : 'border-rose-200/80/60 text-stone-700 hover:bg-rose-50:bg-rose-950/50'
               )}
             >
               All ({availabilities.length})
@@ -724,7 +724,7 @@ export default function AdminAvailabilityPage() {
                 'px-4 py-1.5 rounded-full text-xs font-medium transition-colors border',
                 filterType === 'blackout'
                   ? 'bg-rose-900 text-white border-rose-800'
-                  : 'border-rose-200/80 dark:border-rose-900/60 text-stone-700 dark:text-rose-200 hover:bg-rose-50 dark:hover:bg-rose-950/50'
+                  : 'border-rose-200/80/60 text-stone-700 hover:bg-rose-50:bg-rose-950/50'
               )}
             >
               Blackout dates ({blackoutCount})
@@ -736,7 +736,7 @@ export default function AdminAvailabilityPage() {
                 'px-4 py-1.5 rounded-full text-xs font-medium transition-colors border',
                 filterType === 'open'
                   ? 'bg-rose-900 text-white border-rose-800'
-                  : 'border-rose-200/80 dark:border-rose-900/60 text-stone-700 dark:text-rose-200 hover:bg-rose-50 dark:hover:bg-rose-950/50'
+                  : 'border-rose-200/80/60 text-stone-700 hover:bg-rose-50:bg-rose-950/50'
               )}
             >
               Open overrides ({openCount})
@@ -753,17 +753,17 @@ export default function AdminAvailabilityPage() {
             </div>
           ) : filteredAvailabilities.length === 0 ? (
             <div className="p-14 text-center">
-              <h3 className="text-lg font-serif font-normal text-stone-900 dark:text-rose-50 mb-1">
+              <h3 className="text-lg font-serif font-normal text-stone-900 mb-1">
                 No date overrides scheduled
               </h3>
-              <p className="text-xs text-stone-600 dark:text-stone-400 max-w-sm mx-auto mb-5 leading-relaxed font-sans">
+              <p className="text-xs text-stone-600 max-w-sm mx-auto mb-5 leading-relaxed font-sans">
                 Add holidays or studio closures to prevent customer bookings on specific dates.
               </p>
               <Button
                 variant="outline"
                 size="sm"
                 onClick={handleOpenAddBlackout}
-                className="h-10 px-5 rounded-full border-rose-200/80 dark:border-rose-800/60 text-xs font-sans font-medium gap-2"
+                className="h-10 px-5 rounded-full border-rose-200/80/60 text-xs font-sans font-medium gap-2"
               >
                 <Plus className="h-4 w-4" strokeWidth={1.5} />
                 <span>Add blackout date</span>
@@ -773,7 +773,7 @@ export default function AdminAvailabilityPage() {
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs sm:text-sm">
                 <thead>
-                  <tr className="border-y border-rose-200/80 dark:border-rose-950/60 bg-rose-50/70 dark:bg-[#20111A]/90 text-[11px] font-semibold uppercase tracking-[0.18em] text-rose-800 dark:text-rose-300">
+                  <tr className="border-y border-rose-200/80/60 bg-rose-50/70[#20111A]/90 text-[11px] font-semibold uppercase tracking-[0.18em] text-rose-800">
                     <th className="py-3 px-5">Date</th>
                     <th className="py-3 px-5">Status</th>
                     <th className="py-3 px-5">Working hours</th>
@@ -782,35 +782,35 @@ export default function AdminAvailabilityPage() {
                     <th className="py-3 px-5 text-right">Actions</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-rose-200/60 dark:divide-rose-950/60">
+                <tbody className="divide-y divide-rose-200/60/60">
                   {filteredAvailabilities.map((row) => (
                     <tr
                       key={row.id}
-                      className="hover:bg-rose-50/40 dark:hover:bg-rose-950/20 transition-colors duration-150"
+                      className="hover:bg-rose-50/40:bg-rose-950/20 transition-colors duration-150"
                     >
-                      <td className="py-3.5 px-5 font-mono font-medium text-stone-900 dark:text-rose-50 tabular-nums">
+                      <td className="py-3.5 px-5 font-mono font-medium text-stone-900 tabular-nums">
                         {formatDate(row.date)}
                       </td>
                       <td className="py-3.5 px-5">
                         {row.isAvailable ? (
-                          <span className="inline-flex items-center gap-1 px-3 py-0.5 rounded-full text-xs font-medium bg-emerald-50 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-300 border border-emerald-200/60 dark:border-emerald-800/50">
+                          <span className="inline-flex items-center gap-1 px-3 py-0.5 rounded-full text-xs font-medium bg-emerald-50/40 text-emerald-800 border border-emerald-200/60/50">
                             <Check className="h-3 w-3" strokeWidth={1.5} />
                             <span>Open</span>
                           </span>
                         ) : (
-                          <span className="inline-flex items-center gap-1 px-3 py-0.5 rounded-full text-xs font-medium bg-rose-100/70 dark:bg-rose-950/40 text-rose-900 dark:text-rose-300 border border-rose-200/60 dark:border-rose-900/50">
+                          <span className="inline-flex items-center gap-1 px-3 py-0.5 rounded-full text-xs font-medium bg-rose-100/70/40 text-rose-900 border border-rose-200/60/50">
                             <Lock className="h-3 w-3" strokeWidth={1.5} />
                             <span>Blackout</span>
                           </span>
                         )}
                       </td>
-                      <td className="py-3.5 px-5 tabular-nums font-mono text-stone-700 dark:text-stone-300">
+                      <td className="py-3.5 px-5 tabular-nums font-mono text-stone-700">
                         {row.isAvailable ? formatHourRange(row.startTime, row.endTime) : '—'}
                       </td>
-                      <td className="py-3.5 px-5 tabular-nums font-mono text-stone-700 dark:text-stone-300">
+                      <td className="py-3.5 px-5 tabular-nums font-mono text-stone-700">
                         {row.isAvailable ? row.maxSlots : '—'}
                       </td>
-                      <td className="py-3.5 px-5 text-stone-600 dark:text-stone-400 max-w-xs truncate">
+                      <td className="py-3.5 px-5 text-stone-600 max-w-xs truncate">
                         {row.note || '—'}
                       </td>
                       <td className="py-3.5 px-5 text-right">
@@ -824,7 +824,7 @@ export default function AdminAvailabilityPage() {
                               setModalOpen(true);
                             }}
                             aria-label={`Edit availability for ${row.date}`}
-                            className="h-9 w-9 rounded-full text-stone-700 hover:text-stone-950 dark:text-stone-300 dark:hover:text-white hover:bg-rose-100/60 dark:hover:bg-rose-950/50"
+                            className="h-9 w-9 rounded-full text-stone-700 hover:text-stone-950:text-white hover:bg-rose-100/60:bg-rose-950/50"
                           >
                             <Edit2 className="h-3.5 w-3.5" strokeWidth={1.5} />
                           </Button>
@@ -833,7 +833,7 @@ export default function AdminAvailabilityPage() {
                             size="icon"
                             onClick={() => handleDelete(row.id)}
                             aria-label={`Delete override for ${row.date}`}
-                            className="h-9 w-9 rounded-full text-rose-700 hover:text-rose-950 dark:text-rose-400 dark:hover:text-rose-200 hover:bg-rose-100/60 dark:hover:bg-rose-950/50"
+                            className="h-9 w-9 rounded-full text-rose-700 hover:text-rose-950:text-rose-200 hover:bg-rose-100/60:bg-rose-950/50"
                           >
                             <Trash2 className="h-3.5 w-3.5" strokeWidth={1.5} />
                           </Button>
@@ -930,15 +930,15 @@ function AvailabilityForm({ initialData, defaultDate, onSubmit, onClose, isLoadi
         value={formData.date}
         onChange={(e) => setFormData({ ...formData, date: e.target.value })}
         required
-        className="tabular-nums rounded-xl border-rose-200/80 dark:border-rose-900/60 bg-white/90 dark:bg-stone-900/90 font-mono"
+        className="tabular-nums rounded-xl border-rose-200/80/60 bg-white/90/90 font-mono"
       />
 
       {/* Mode Selector Toggle: Blackout vs Open */}
       <div>
-        <label className="block text-xs font-semibold uppercase tracking-wider text-rose-800 dark:text-rose-300 mb-2">
+        <label className="block text-xs font-semibold uppercase tracking-wider text-rose-800 mb-2">
           Availability status
         </label>
-        <div className="grid grid-cols-2 gap-2 p-1.5 rounded-2xl border border-rose-200/80 dark:border-rose-900/60 bg-rose-50/50 dark:bg-stone-900/40">
+        <div className="grid grid-cols-2 gap-2 p-1.5 rounded-2xl border border-rose-200/80/60 bg-rose-50/50/40">
           <button
             type="button"
             onClick={() => setFormData({ ...formData, isAvailable: false })}
@@ -946,7 +946,7 @@ function AvailabilityForm({ initialData, defaultDate, onSubmit, onClose, isLoadi
               'h-10 rounded-xl text-xs font-medium flex items-center justify-center gap-2 transition-colors',
               !formData.isAvailable
                 ? 'bg-rose-900 text-white shadow-sm'
-                : 'text-stone-600 dark:text-stone-400 hover:text-stone-900 dark:hover:text-rose-100'
+                : 'text-stone-600 hover:text-stone-900:text-rose-100'
             )}
           >
             <Lock className="h-3.5 w-3.5" strokeWidth={1.5} />
@@ -959,7 +959,7 @@ function AvailabilityForm({ initialData, defaultDate, onSubmit, onClose, isLoadi
               'h-10 rounded-xl text-xs font-medium flex items-center justify-center gap-2 transition-colors',
               formData.isAvailable
                 ? 'bg-rose-900 text-white shadow-sm'
-                : 'text-stone-600 dark:text-stone-400 hover:text-stone-900 dark:hover:text-rose-100'
+                : 'text-stone-600 hover:text-stone-900:text-rose-100'
             )}
           >
             <Check className="h-3.5 w-3.5" strokeWidth={1.5} />
@@ -970,9 +970,9 @@ function AvailabilityForm({ initialData, defaultDate, onSubmit, onClose, isLoadi
 
       {/* When Blackout is selected */}
       {!formData.isAvailable ? (
-        <div className="p-4 rounded-xl border border-rose-200/60 dark:border-rose-900/40 bg-rose-50/50 dark:bg-rose-950/20 flex items-start gap-3">
-          <Lock className="h-4 w-4 text-rose-800 dark:text-rose-300 shrink-0 mt-0.5" strokeWidth={1.5} />
-          <p className="text-xs text-rose-900 dark:text-rose-200 leading-relaxed">
+        <div className="p-4 rounded-xl border border-rose-200/60/40 bg-rose-50/50/20 flex items-start gap-3">
+          <Lock className="h-4 w-4 text-rose-800 shrink-0 mt-0.5" strokeWidth={1.5} />
+          <p className="text-xs text-rose-900 leading-relaxed">
             All appointment bookings will be blocked for this entire date in the studio booking calendar.
           </p>
         </div>
@@ -986,7 +986,7 @@ function AvailabilityForm({ initialData, defaultDate, onSubmit, onClose, isLoadi
               value={formData.startTime}
               onChange={(e) => setFormData({ ...formData, startTime: e.target.value })}
               required
-              className="tabular-nums font-mono rounded-xl border-rose-200/80 dark:border-rose-900/60"
+              className="tabular-nums font-mono rounded-xl border-rose-200/80/60"
             />
             <Input
               label="End time"
@@ -994,7 +994,7 @@ function AvailabilityForm({ initialData, defaultDate, onSubmit, onClose, isLoadi
               value={formData.endTime}
               onChange={(e) => setFormData({ ...formData, endTime: e.target.value })}
               required
-              className="tabular-nums font-mono rounded-xl border-rose-200/80 dark:border-rose-900/60"
+              className="tabular-nums font-mono rounded-xl border-rose-200/80/60"
             />
           </div>
 
@@ -1006,7 +1006,7 @@ function AvailabilityForm({ initialData, defaultDate, onSubmit, onClose, isLoadi
             min={1}
             max={20}
             required
-            className="tabular-nums font-mono rounded-xl border-rose-200/80 dark:border-rose-900/60"
+            className="tabular-nums font-mono rounded-xl border-rose-200/80/60"
           />
         </div>
       )}
@@ -1018,18 +1018,18 @@ function AvailabilityForm({ initialData, defaultDate, onSubmit, onClose, isLoadi
         value={formData.note || ''}
         onChange={(e) => setFormData({ ...formData, note: e.target.value })}
         helperText="Visible internally to studio management only."
-        className="rounded-xl border-rose-200/80 dark:border-rose-900/60"
+        className="rounded-xl border-rose-200/80/60"
       />
 
       {/* Form Action Buttons */}
-      <div className="flex items-center justify-end gap-3 pt-4 border-t border-rose-200/60 dark:border-rose-950/60">
+      <div className="flex items-center justify-end gap-3 pt-4 border-t border-rose-200/60/60">
         <Button
           type="button"
           variant="outline"
           size="sm"
           onClick={onClose}
           disabled={isLoading}
-          className="h-10 px-5 rounded-full text-xs font-medium border-rose-200/80 dark:border-rose-800/60"
+          className="h-10 px-5 rounded-full text-xs font-medium border-rose-200/80/60"
         >
           Cancel
         </Button>
@@ -1132,19 +1132,19 @@ function BookAppointmentModal({ isOpen, onClose, selectedDate, selectedSlot, onS
           onChange={(e) => setFormData({ ...formData, customerEmail: e.target.value })}
           required
           placeholder="customer@example.com"
-          className="rounded-xl border-rose-200/80 dark:border-rose-900/60"
+          className="rounded-xl border-rose-200/80/60"
         />
 
         {/* Service Selection */}
         <div className="space-y-2">
-          <label className="block text-xs font-semibold uppercase tracking-wider text-rose-800 dark:text-rose-300">
+          <label className="block text-xs font-semibold uppercase tracking-wider text-rose-800">
             Service
           </label>
           <select
             value={formData.serviceId}
             onChange={(e) => setFormData({ ...formData, serviceId: e.target.value, variantId: '' })}
             required
-            className="w-full px-3 py-2 rounded-xl border border-rose-200/80 dark:border-rose-900/60 bg-white/90 dark:bg-stone-900/90 text-stone-900 dark:text-rose-100 text-sm focus:outline-none focus:ring-1 focus:ring-rose-800/30 focus:border-rose-800/40"
+            className="w-full px-3 py-2 rounded-xl border border-rose-200/80/60 bg-white/90/90 text-stone-900 text-sm focus:outline-none focus:ring-1 focus:ring-rose-800/30 focus:border-rose-800/40"
           >
             <option value="">Select a service</option>
             <option value="gel-manicure">Gel Manicure</option>
@@ -1155,13 +1155,13 @@ function BookAppointmentModal({ isOpen, onClose, selectedDate, selectedSlot, onS
 
         {/* Variant Selection */}
         <div className="space-y-2">
-          <label className="block text-xs font-semibold uppercase tracking-wider text-rose-800 dark:text-rose-300">
+          <label className="block text-xs font-semibold uppercase tracking-wider text-rose-800">
             Variant
           </label>
           <select
             value={formData.variantId}
             onChange={(e) => setFormData({ ...formData, variantId: e.target.value })}
-            className="w-full px-3 py-2 rounded-xl border border-rose-200/80 dark:border-rose-900/60 bg-white/90 dark:bg-stone-900/90 text-stone-900 dark:text-rose-100 text-sm focus:outline-none focus:ring-1 focus:ring-rose-800/30 focus:border-rose-800/40"
+            className="w-full px-3 py-2 rounded-xl border border-rose-200/80/60 bg-white/90/90 text-stone-900 text-sm focus:outline-none focus:ring-1 focus:ring-rose-800/30 focus:border-rose-800/40"
           >
             <option value="">Select variant (optional)</option>
             <option value="small">Small</option>
@@ -1176,30 +1176,30 @@ function BookAppointmentModal({ isOpen, onClose, selectedDate, selectedSlot, onS
           value={formData.notes}
           onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
           placeholder="Any special requests or notes"
-          className="rounded-xl border-rose-200/80 dark:border-rose-900/60"
+          className="rounded-xl border-rose-200/80/60"
         />
 
         {/* Time slot info */}
-        <div className="p-3 rounded-xl bg-rose-50/50 dark:bg-rose-950/20 border border-rose-200/60 dark:border-rose-900/40">
+        <div className="p-3 rounded-xl bg-rose-50/50/20 border border-rose-200/60/40">
           <div className="flex items-center justify-between text-xs">
-            <span className="text-rose-800 dark:text-rose-300 font-mono">
+            <span className="text-rose-800 font-mono">
               {selectedDate ? format(selectedDate, 'EEEE, MMMM d, yyyy') : 'Date not selected'}
             </span>
-            <span className="text-stone-700 dark:text-stone-300 font-mono tabular-nums">
+            <span className="text-stone-700 font-mono tabular-nums">
               {selectedSlot ? `${formatTime(selectedSlot)} – ${calculateEndTime(selectedSlot)}` : 'Time not selected'}
             </span>
           </div>
         </div>
 
         {/* Form Action Buttons */}
-        <div className="flex items-center justify-end gap-3 pt-4 border-t border-rose-200/60 dark:border-rose-950/60">
+        <div className="flex items-center justify-end gap-3 pt-4 border-t border-rose-200/60/60">
           <Button
             type="button"
             variant="outline"
             size="sm"
             onClick={onClose}
             disabled={isLoading}
-            className="h-10 px-5 rounded-full text-xs font-medium border-rose-200/80 dark:border-rose-800/60"
+            className="h-10 px-5 rounded-full text-xs font-medium border-rose-200/80/60"
           >
             Cancel
           </Button>

@@ -53,12 +53,12 @@ export function ChangePasswordForm() {
   };
 
   return (
-    <div className="rounded-2xl bg-white/95 dark:bg-stone-900/95 border border-rose-200/80 dark:border-rose-950/60 p-6 sm:p-8 shadow-card backdrop-blur-sm">
-      <div className="mb-6 pb-5 border-b border-rose-200/70 dark:border-rose-950/60">
-        <h2 className="text-xl sm:text-2xl font-serif text-stone-900 dark:text-rose-50 font-normal">
+    <div className="rounded-2xl bg-white/95/95 border border-rose-200/80/60 p-6 sm:p-8 shadow-card backdrop-blur-sm">
+      <div className="mb-6 pb-5 border-b border-rose-200/70/60">
+        <h2 className="text-xl sm:text-2xl font-serif text-stone-900 font-normal">
           Account Security
         </h2>
-        <p className="mt-1 text-xs sm:text-sm text-stone-600 dark:text-stone-300 font-sans">
+        <p className="mt-1 text-xs sm:text-sm text-stone-600 font-sans">
           Update your password to safeguard your studio reservations and records.
         </p>
       </div>
@@ -69,14 +69,14 @@ export function ChangePasswordForm() {
             label="Current password"
             type={showCurrentPassword ? 'text' : 'password'}
             placeholder="••••••••"
-            className="pr-10 rounded-xl border-rose-200/80 dark:border-rose-950/60 focus:ring-1 focus:ring-rose-800/30 focus:border-rose-800/40"
+            className="pr-10 rounded-xl border-rose-200/80/60 focus:ring-1 focus:ring-rose-800/30 focus:border-rose-800/40"
             {...register('currentPassword')}
             error={errors.currentPassword?.message}
             disabled={isSubmitting}
           />
           <button
             type="button"
-            className="absolute right-3 top-[32px] p-1 rounded-md text-stone-400 hover:text-stone-600 dark:text-stone-500 dark:hover:text-stone-300 transition-colors duration-150 focus-visible:outline-none focus:ring-1 focus:ring-rose-800/30 focus:border-rose-800/40"
+            className="absolute right-3 top-[32px] p-1 rounded-md text-stone-400 hover:text-stone-600:text-stone-300 transition-colors duration-150 focus-visible:outline-none focus:ring-1 focus:ring-rose-800/30 focus:border-rose-800/40"
             onClick={() => setShowCurrentPassword(!showCurrentPassword)}
             aria-label={showCurrentPassword ? 'Hide password' : 'Show password'}
           >
@@ -93,14 +93,14 @@ export function ChangePasswordForm() {
             label="New password"
             type={showNewPassword ? 'text' : 'password'}
             placeholder="••••••••"
-            className="pr-10 rounded-xl border-rose-200/80 dark:border-rose-950/60 focus:ring-1 focus:ring-rose-800/30 focus:border-rose-800/40"
+            className="pr-10 rounded-xl border-rose-200/80/60 focus:ring-1 focus:ring-rose-800/30 focus:border-rose-800/40"
             {...register('newPassword')}
             error={errors.newPassword?.message}
             disabled={isSubmitting}
           />
           <button
             type="button"
-            className="absolute right-3 top-[32px] p-1 rounded-md text-stone-400 hover:text-stone-600 dark:text-stone-500 dark:hover:text-stone-300 transition-colors duration-150 focus-visible:outline-none focus:ring-1 focus:ring-rose-800/30 focus:border-rose-800/40"
+            className="absolute right-3 top-[32px] p-1 rounded-md text-stone-400 hover:text-stone-600:text-stone-300 transition-colors duration-150 focus-visible:outline-none focus:ring-1 focus:ring-rose-800/30 focus:border-rose-800/40"
             onClick={() => setShowNewPassword(!showNewPassword)}
             aria-label={showNewPassword ? 'Hide password' : 'Show password'}
           >
@@ -117,14 +117,14 @@ export function ChangePasswordForm() {
             label="Confirm new password"
             type={showConfirmPassword ? 'text' : 'password'}
             placeholder="••••••••"
-            className="pr-10 rounded-xl border-rose-200/80 dark:border-rose-950/60 focus:ring-1 focus:ring-rose-800/30 focus:border-rose-800/40"
+            className="pr-10 rounded-xl border-rose-200/80/60 focus:ring-1 focus:ring-rose-800/30 focus:border-rose-800/40"
             {...register('confirmPassword')}
             error={errors.confirmPassword?.message}
             disabled={isSubmitting}
           />
           <button
             type="button"
-            className="absolute right-3 top-[32px] p-1 rounded-md text-stone-400 hover:text-stone-600 dark:text-stone-500 dark:hover:text-stone-300 transition-colors duration-150 focus-visible:outline-none focus:ring-1 focus:ring-rose-800/30 focus:border-rose-800/40"
+            className="absolute right-3 top-[32px] p-1 rounded-md text-stone-400 hover:text-stone-600:text-stone-300 transition-colors duration-150 focus-visible:outline-none focus:ring-1 focus:ring-rose-800/30 focus:border-rose-800/40"
             onClick={() => setShowConfirmPassword(!showConfirmPassword)}
             aria-label={showConfirmPassword ? 'Hide password' : 'Show password'}
           >

@@ -58,7 +58,7 @@ export function ChangePasswordForm() {
     <Card>
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
-          <Lock className="h-4 w-4 text-stone-500 dark:text-stone-400 shrink-0" strokeWidth={1.5} />
+          <Lock className="h-4 w-4 text-stone-500 shrink-0" strokeWidth={1.5} />
           <span>Change password</span>
         </CardTitle>
         <CardDescription>Update your password to keep your account secure</CardDescription>
@@ -77,7 +77,7 @@ export function ChangePasswordForm() {
             />
             <button
               type="button"
-              className="absolute right-0 top-[22px] h-9 px-3 flex items-center justify-center text-stone-400 hover:text-stone-600 dark:text-stone-500 dark:hover:text-stone-300 transition-colors duration-150 focus-visible:outline-none focus-visible:text-stone-700 dark:focus-visible:text-stone-200"
+              className="absolute right-0 top-[22px] h-9 px-3 flex items-center justify-center text-stone-400 hover:text-stone-600:text-stone-300 transition-colors duration-150 focus-visible:outline-none focus-visible:text-stone-700:text-stone-200"
               onClick={() => setShowCurrentPassword(!showCurrentPassword)}
               aria-label={showCurrentPassword ? 'Hide password' : 'Show password'}
             >
@@ -101,7 +101,7 @@ export function ChangePasswordForm() {
             />
             <button
               type="button"
-              className="absolute right-0 top-[22px] h-9 px-3 flex items-center justify-center text-stone-400 hover:text-stone-600 dark:text-stone-500 dark:hover:text-stone-300 transition-colors duration-150 focus-visible:outline-none focus-visible:text-stone-700 dark:focus-visible:text-stone-200"
+              className="absolute right-0 top-[22px] h-9 px-3 flex items-center justify-center text-stone-400 hover:text-stone-600:text-stone-300 transition-colors duration-150 focus-visible:outline-none focus-visible:text-stone-700:text-stone-200"
               onClick={() => setShowNewPassword(!showNewPassword)}
               aria-label={showNewPassword ? 'Hide password' : 'Show password'}
             >
@@ -125,7 +125,7 @@ export function ChangePasswordForm() {
             />
             <button
               type="button"
-              className="absolute right-0 top-[22px] h-9 px-3 flex items-center justify-center text-stone-400 hover:text-stone-600 dark:text-stone-500 dark:hover:text-stone-300 transition-colors duration-150 focus-visible:outline-none focus-visible:text-stone-700 dark:focus-visible:text-stone-200"
+              className="absolute right-0 top-[22px] h-9 px-3 flex items-center justify-center text-stone-400 hover:text-stone-600:text-stone-300 transition-colors duration-150 focus-visible:outline-none focus-visible:text-stone-700:text-stone-200"
               onClick={() => setShowConfirmPassword(!showConfirmPassword)}
               aria-label={showConfirmPassword ? 'Hide password' : 'Show password'}
             >

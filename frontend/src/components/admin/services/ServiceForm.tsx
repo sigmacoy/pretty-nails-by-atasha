@@ -245,15 +245,15 @@ export function ServiceForm({
         </div>
 
         {/* Length Tiers & Variant Rates Configuration */}
-        <div className="rounded-2xl border border-rose-200/80 dark:border-rose-950/60 bg-rose-50/40 dark:bg-rose-950/20 p-4 space-y-3">
+        <div className="rounded-2xl border border-rose-200/80/60 bg-rose-50/40/20 p-4 space-y-3">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <SlidersHorizontal className="h-4 w-4 stroke-[1.5] text-rose-800 dark:text-rose-300" />
+              <SlidersHorizontal className="h-4 w-4 stroke-[1.5] text-rose-800" />
               <div>
-                <h3 className="text-xs font-serif font-semibold text-rose-950 dark:text-rose-100 uppercase tracking-wide">
+                <h3 className="text-xs font-serif font-semibold text-rose-950 uppercase tracking-wide">
                   Length tiers
                 </h3>
-                <p className="text-xs text-stone-500 dark:text-stone-400">
+                <p className="text-xs text-stone-500">
                   Tier rates for nail lengths (Small, Medium, Long)
                 </p>
               </div>
@@ -264,7 +264,7 @@ export function ServiceForm({
               variant="outline"
               size="sm"
               onClick={addVariantTier}
-              className="gap-1.5 h-9 px-4 text-xs rounded-full border-rose-300/80 dark:border-rose-800/80 text-rose-900 dark:text-rose-200"
+              className="gap-1.5 h-9 px-4 text-xs rounded-full border-rose-300/80/80 text-rose-900"
               disabled={fields.length >= 3}
             >
               <Plus className="h-3.5 w-3.5 stroke-[1.5]" />
@@ -284,7 +284,7 @@ export function ServiceForm({
               return (
                 <div
                   key={field.id}
-                  className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 p-3 rounded-xl bg-white/90 dark:bg-stone-900/90 border border-rose-200/60 dark:border-rose-800/60"
+                  className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 p-3 rounded-xl bg-white/90/90 border border-rose-200/60/60"
                 >
                   <div className="w-full sm:w-44 shrink-0">
                     <Select
@@ -310,7 +310,7 @@ export function ServiceForm({
                   </div>
 
                   <div className="flex items-center justify-between sm:justify-end gap-2 shrink-0">
-                    <span className="inline-flex items-center px-2.5 py-1 rounded-full bg-rose-50 dark:bg-rose-950/40 text-xs font-mono tabular-nums text-rose-900 dark:text-rose-200 border border-rose-200/80 dark:border-rose-800/60 min-w-[70px] justify-center">
+                    <span className="inline-flex items-center px-2.5 py-1 rounded-full bg-rose-50/40 text-xs font-mono tabular-nums text-rose-900 border border-rose-200/80/60 min-w-[70px] justify-center">
                       {formatPrice(currentPrice)}
                     </span>
 
@@ -320,7 +320,7 @@ export function ServiceForm({
                         variant="ghost"
                         size="icon"
                         onClick={() => remove(index)}
-                        className="h-8 w-8 text-stone-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40 rounded-full shrink-0"
+                        className="h-8 w-8 text-stone-400 hover:text-rose-600 hover:bg-rose-50:bg-rose-950/40 rounded-full shrink-0"
                         title="Remove tier"
                         aria-label={`Remove tier ${index + 1}`}
                       >
@@ -335,15 +335,15 @@ export function ServiceForm({
         </div>
 
         {/* Shape Surcharge Pricing Rules */}
-        <div className="rounded-2xl border border-rose-200/80 dark:border-rose-950/60 bg-rose-50/40 dark:bg-rose-950/20 p-4 space-y-3">
+        <div className="rounded-2xl border border-rose-200/80/60 bg-rose-50/40/20 p-4 space-y-3">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <Calculator className="h-4 w-4 stroke-[1.5] text-rose-800 dark:text-rose-300" />
+              <Calculator className="h-4 w-4 stroke-[1.5] text-rose-800" />
               <div>
-                <h3 className="text-xs font-serif font-semibold text-rose-950 dark:text-rose-100 uppercase tracking-wide">
+                <h3 className="text-xs font-serif font-semibold text-rose-950 uppercase tracking-wide">
                   Shape surcharges
                 </h3>
-                <p className="text-xs text-stone-500 dark:text-stone-400">
+                <p className="text-xs text-stone-500">
                   Additional percentage for specific nail shapes
                 </p>
               </div>
@@ -354,7 +354,7 @@ export function ServiceForm({
               variant="outline"
               size="sm"
               onClick={() => appendRule({ shape: 'almond', variantName: '', surchargePercent: 20, isActive: true })}
-              className="gap-1.5 h-9 px-4 text-xs rounded-full border-rose-300/80 dark:border-rose-800/80 text-rose-900 dark:text-rose-200"
+              className="gap-1.5 h-9 px-4 text-xs rounded-full border-rose-300/80/80 text-rose-900"
             >
               <Plus className="h-3.5 w-3.5 stroke-[1.5]" />
               Add rule
@@ -371,7 +371,7 @@ export function ServiceForm({
             {watchPricingRules.rules?.map((rule, index) => (
               <div
                 key={rule.id || index}
-                className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 p-3 rounded-xl bg-white/90 dark:bg-stone-900/90 border border-rose-200/60 dark:border-rose-800/60"
+                className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 p-3 rounded-xl bg-white/90/90 border border-rose-200/60/60"
               >
                 <div className="w-full sm:w-44 shrink-0">
                   <Select
@@ -418,7 +418,7 @@ export function ServiceForm({
                       {...register(`pricingRules.rules.${index}.isActive` as const)}
                       className="h-4 w-4 rounded border-rose-300 text-rose-600 focus:ring-rose-500"
                     />
-                    <span className="text-xs text-stone-600 dark:text-stone-400">Active</span>
+                    <span className="text-xs text-stone-600">Active</span>
                   </div>
 
                   <Button
@@ -426,7 +426,7 @@ export function ServiceForm({
                     variant="ghost"
                     size="icon"
                     onClick={() => removeRule(index)}
-                    className="h-8 w-8 text-stone-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40 rounded-full shrink-0"
+                    className="h-8 w-8 text-stone-400 hover:text-rose-600 hover:bg-rose-50:bg-rose-950/40 rounded-full shrink-0"
                     title="Remove rule"
                     aria-label={`Remove surcharge rule ${index + 1}`}
                   >
@@ -438,14 +438,14 @@ export function ServiceForm({
           </div>
 
           {watchPricingRules.rules?.length === 0 && (
-            <p className="text-xs text-stone-500 dark:text-stone-400 text-center py-4">
+            <p className="text-xs text-stone-500 text-center py-4">
               No shape surcharges configured. Base prices apply to all shapes.
             </p>
           )}
         </div>
 
         {/* Modal Actions */}
-        <div className="flex items-center justify-end gap-2.5 pt-4 border-t border-rose-200/70 dark:border-rose-950/60">
+        <div className="flex items-center justify-end gap-2.5 pt-4 border-t border-rose-200/70/60">
           <Button
             type="button"
             variant="outline"

@@ -58,10 +58,10 @@ function OAuth2CallbackContent() {
   }, [searchParams, router, login]);
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-[#FFF0F3] dark:bg-[#160D12] px-4">
+    <div className="min-h-screen flex items-center justify-center bg-[#FFF0F3][#160D12] px-4">
       <div className="flex flex-col items-center gap-4 text-center">
-        <Loader2 className="h-10 w-10 animate-spin text-rose-800 dark:text-rose-300" />
-        <p className="text-stone-600 dark:text-stone-300 font-sans">
+        <Loader2 className="h-10 w-10 animate-spin text-rose-800" />
+        <p className="text-stone-600 font-sans">
           Completing sign in...
         </p>
       </div>
@@ -72,10 +72,10 @@ function OAuth2CallbackContent() {
 export default function OAuth2CallbackPage() {
   return (
     <Suspense fallback={
-      <div className="min-h-screen flex items-center justify-center bg-[#FFF0F3] dark:bg-[#160D12] px-4">
+      <div className="min-h-screen flex items-center justify-center bg-[#FFF0F3][#160D12] px-4">
         <div className="flex flex-col items-center gap-4 text-center">
-          <Loader2 className="h-10 w-10 animate-spin text-rose-800 dark:text-rose-300" />
-          <p className="text-stone-600 dark:text-stone-300 font-sans">
+          <Loader2 className="h-10 w-10 animate-spin text-rose-800" />
+          <p className="text-stone-600 font-sans">
             Loading...
           </p>
         </div>

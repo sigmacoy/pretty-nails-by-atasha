@@ -149,23 +149,23 @@ export function CustomerNoteModal({
     >
       <div className="space-y-4">
         {customer && (
-          <div className="rounded-lg border border-stone-200/70 dark:border-stone-800/70 bg-stone-50/60 dark:bg-stone-900/40 p-3.5 space-y-3">
+          <div className="rounded-lg border border-stone-200/70/70 bg-stone-50/60/40 p-3.5 space-y-3">
             <div className="flex items-center gap-3">
               <div className="h-9 w-9 rounded-full bg-primary/10 text-primary flex items-center justify-center font-medium text-xs select-none shrink-0">
                 {getInitials(customer.name)}
               </div>
               <div className="min-w-0 flex-1">
-                <p className="text-sm font-medium text-stone-900 dark:text-stone-100 truncate">
+                <p className="text-sm font-medium text-stone-900 truncate">
                   {customer.name}
                 </p>
-                <div className="flex flex-wrap items-center gap-2 text-xs text-stone-500 dark:text-stone-400 mt-0.5">
+                <div className="flex flex-wrap items-center gap-2 text-xs text-stone-500 mt-0.5">
                   <span className="inline-flex items-center gap-1 truncate max-w-[200px]">
                     <Mail className="h-3 w-3 text-stone-400 shrink-0" strokeWidth={1.5} />
                     {customer.email}
                   </span>
                   {customer.phone && (
                     <>
-                      <span className="text-stone-300 dark:text-stone-700">•</span>
+                      <span className="text-stone-300">•</span>
                       <span className="inline-flex items-center gap-1 tabular-nums">
                         <Phone className="h-3 w-3 text-stone-400 shrink-0" strokeWidth={1.5} />
                         {customer.phone}
@@ -176,22 +176,22 @@ export function CustomerNoteModal({
               </div>
             </div>
 
-            <div className="grid grid-cols-3 gap-2 pt-2.5 border-t border-stone-200/60 dark:border-stone-800/60 text-xs">
+            <div className="grid grid-cols-3 gap-2 pt-2.5 border-t border-stone-200/60/60 text-xs">
               <div>
-                <span className="block text-[11px] text-stone-500 dark:text-stone-400">Visit count</span>
-                <span className="font-semibold text-stone-900 dark:text-stone-100 tabular-nums">
+                <span className="block text-[11px] text-stone-500">Visit count</span>
+                <span className="font-semibold text-stone-900 tabular-nums">
                   {customer.bookingCount ?? 0}
                 </span>
               </div>
               <div>
-                <span className="block text-[11px] text-stone-500 dark:text-stone-400">Stamp balance</span>
-                <span className="font-semibold text-stone-900 dark:text-stone-100 tabular-nums">
+                <span className="block text-[11px] text-stone-500">Stamp balance</span>
+                <span className="font-semibold text-stone-900 tabular-nums">
                   {customer.loyaltyStamps ?? 0}
                 </span>
               </div>
               <div>
-                <span className="block text-[11px] text-stone-500 dark:text-stone-400">Member since</span>
-                <span className="font-semibold text-stone-900 dark:text-stone-100 tabular-nums">
+                <span className="block text-[11px] text-stone-500">Member since</span>
+                <span className="font-semibold text-stone-900 tabular-nums">
                   {customer.createdAt ? formatDateShort(customer.createdAt) : '—'}
                 </span>
               </div>
@@ -202,10 +202,10 @@ export function CustomerNoteModal({
         {/* Existing Notes List */}
         <div className="space-y-2">
           <div className="flex items-center justify-between">
-            <h3 className="text-xs font-semibold text-stone-700 dark:text-stone-300 uppercase tracking-wider">
+            <h3 className="text-xs font-semibold text-stone-700 uppercase tracking-wider">
               Existing Notes
             </h3>
-            <span className="text-xs text-stone-500 dark:text-stone-400">
+            <span className="text-xs text-stone-500">
               {notes.length} note{notes.length !== 1 ? 's' : ''}
             </span>
           </div>
@@ -213,11 +213,11 @@ export function CustomerNoteModal({
           {isLoadingNotes ? (
             <div className="space-y-2">
               {[1, 2, 3].map((i) => (
-                <div key={i} className="h-16 animate-pulse bg-stone-100 dark:bg-stone-800 rounded-lg border border-stone-200/60 dark:border-stone-800/60" />
+                <div key={i} className="h-16 animate-pulse bg-stone-100 rounded-lg border border-stone-200/60/60" />
               ))}
             </div>
           ) : notes.length === 0 ? (
-            <div className="text-center py-6 text-stone-500 dark:text-stone-400 text-xs">
+            <div className="text-center py-6 text-stone-500 text-xs">
               No consultation notes recorded yet.
             </div>
           ) : (
@@ -225,7 +225,7 @@ export function CustomerNoteModal({
               {notes.map((noteItem) => (
                 <div
                   key={noteItem.id}
-                  className="relative rounded-lg border border-stone-200/70 dark:border-stone-800/70 bg-white dark:bg-stone-950 p-3 space-y-2"
+                  className="relative rounded-lg border border-stone-200/70/70 bg-white p-3 space-y-2"
                 >
                   <div className="flex items-start justify-between gap-2">
                     <div className="flex-1 min-w-0">
@@ -234,13 +234,13 @@ export function CustomerNoteModal({
                           value={editingNote.content}
                           onChange={(e) => setEditingNote({ ...editingNote, content: e.target.value })}
                           rows={3}
-                          className="text-xs resize-none border-rose-200/80 dark:border-rose-950/60 bg-rose-50/50 dark:bg-rose-950/20 focus:ring-rose-800/30 focus:border-rose-800/40"
+                          className="text-xs resize-none border-rose-200/80/60 bg-rose-50/50/20 focus:ring-rose-800/30 focus:border-rose-800/40"
                           autoFocus
                         />
                       ) : (
-                        <p className="text-xs text-stone-800 dark:text-stone-200 whitespace-pre-wrap">{noteItem.content}</p>
+                        <p className="text-xs text-stone-800 whitespace-pre-wrap">{noteItem.content}</p>
                       )}
-                      <div className="flex items-center gap-1.5 mt-1.5 text-[10px] text-stone-400 dark:text-stone-500">
+                      <div className="flex items-center gap-1.5 mt-1.5 text-[10px] text-stone-400">
                         <span>{noteItem.nickname ? `Nickname: ${noteItem.nickname}` : ''}</span>
                         {noteItem.nickname && <span>•</span>}
                         <span>{formatRelativeTime(noteItem.createdAt)}</span>
@@ -261,7 +261,7 @@ export function CustomerNoteModal({
                             size="icon"
                             onClick={() => handleUpdateNote(noteItem.id, editingNote.content)}
                             disabled={isSubmitting || !editingNote.content.trim()}
-                            className="h-7 w-7 text-emerald-600 hover:bg-emerald-50 dark:hover:bg-emerald-950/20"
+                            className="h-7 w-7 text-emerald-600 hover:bg-emerald-50:bg-emerald-950/20"
                             title="Save changes"
                           >
                             <Check className="h-3.5 w-3.5" strokeWidth={2} />
@@ -272,7 +272,7 @@ export function CustomerNoteModal({
                             size="icon"
                             onClick={cancelEditing}
                             disabled={isSubmitting}
-                            className="h-7 w-7 text-stone-400 hover:bg-stone-100 dark:hover:bg-stone-800"
+                            className="h-7 w-7 text-stone-400 hover:bg-stone-100:bg-stone-800"
                             title="Cancel editing"
                           >
                             <X className="h-3.5 w-3.5" strokeWidth={2} />
@@ -286,7 +286,7 @@ export function CustomerNoteModal({
                             size="icon"
                             onClick={() => startEditing(noteItem)}
                             disabled={isSubmitting}
-                            className="h-7 w-7 text-stone-400 hover:text-primary hover:bg-primary/10 dark:hover:bg-primary/20"
+                            className="h-7 w-7 text-stone-400 hover:text-primary hover:bg-primary/10:bg-primary/20"
                             title="Edit note"
                           >
                             <Edit2 className="h-3.5 w-3.5" strokeWidth={1.5} />
@@ -297,7 +297,7 @@ export function CustomerNoteModal({
                             size="icon"
                             onClick={() => handleDeleteNote(noteItem.id)}
                             disabled={isSubmitting || deletingNoteId === noteItem.id}
-                            className="h-7 w-7 text-stone-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/20"
+                            className="h-7 w-7 text-stone-400 hover:text-rose-600 hover:bg-rose-50:bg-rose-950/20"
                             title="Delete note"
                           >
                             {deletingNoteId === noteItem.id ? (
@@ -317,16 +317,16 @@ export function CustomerNoteModal({
         </div>
 
         {/* Add New Note Form */}
-        <div className="border-t border-stone-200/60 dark:border-stone-800/60 pt-4 space-y-4">
+        <div className="border-t border-stone-200/60/60 pt-4 space-y-4">
           <div className="flex items-center justify-between">
-            <h3 className="text-xs font-semibold text-stone-700 dark:text-stone-300 uppercase tracking-wider">
+            <h3 className="text-xs font-semibold text-stone-700 uppercase tracking-wider">
               Add New Note
             </h3>
           </div>
 
           <form onSubmit={handleSubmit} className="space-y-3">
             <div className="space-y-1.5">
-              <label htmlFor="customer-nickname" className="block text-xs font-medium text-stone-700 dark:text-stone-300">
+              <label htmlFor="customer-nickname" className="block text-xs font-medium text-stone-700">
                 Customer nickname
               </label>
               <Input
@@ -339,7 +339,7 @@ export function CustomerNoteModal({
             </div>
 
             <div className="space-y-1.5">
-              <label htmlFor="owner-notes" className="block text-xs font-medium text-stone-700 dark:text-stone-300">
+              <label htmlFor="owner-notes" className="block text-xs font-medium text-stone-700">
                 Owner notes
               </label>
               <Textarea
@@ -351,7 +351,7 @@ export function CustomerNoteModal({
                 className="resize-none text-xs sm:text-sm"
                 required
               />
-              <p className="text-[11px] text-stone-500 dark:text-stone-400 font-normal">
+              <p className="text-[11px] text-stone-500 font-normal">
                 Private notes are stored securely and visible only to studio administrators.
               </p>
             </div>

@@ -295,7 +295,7 @@ export const FileUpload: FC<FileUploadProps> = ({
   return (
     <div className={cn('w-full space-y-1.5', className)}>
       {label && (
-        <label className="block text-xs sm:text-sm font-medium text-stone-800 dark:text-stone-200 font-sans">
+        <label className="block text-xs sm:text-sm font-medium text-stone-800 font-sans">
           {label}
         </label>
       )}
@@ -314,9 +314,9 @@ export const FileUpload: FC<FileUploadProps> = ({
 
       {/* Preview mode or Dropzone mode */}
       {showPreview && previewUrl ? (
-        <div className="relative rounded-2xl border border-rose-200/80 dark:border-rose-950/60 bg-[#FFF0F3] dark:bg-[#160D12] p-4 sm:p-5 shadow-xs transition-all">
+        <div className="relative rounded-2xl border border-rose-200/80/60 bg-[#FFF0F3][#160D12] p-4 sm:p-5 shadow-xs transition-all">
           <div className="flex items-center space-x-4">
-            <div className="relative h-20 w-20 sm:h-24 sm:w-24 flex-shrink-0 overflow-hidden rounded-xl border border-rose-200/80 dark:border-rose-900 bg-stone-100 dark:bg-stone-800">
+            <div className="relative h-20 w-20 sm:h-24 sm:w-24 flex-shrink-0 overflow-hidden rounded-xl border border-rose-200/80 bg-stone-100">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={previewUrl}
@@ -332,26 +332,26 @@ export const FileUpload: FC<FileUploadProps> = ({
 
             <div className="flex-1 min-w-0 font-sans">
               <div className="flex items-center space-x-2">
-                <span className="text-xs sm:text-sm font-medium text-stone-900 dark:text-stone-100 truncate">
+                <span className="text-xs sm:text-sm font-medium text-stone-900 truncate">
                   {isUploading ? 'Uploading deposit proof...' : 'Deposit proof attached'}
                 </span>
               </div>
 
               {isUploading ? (
                 <div className="mt-2 w-full">
-                  <div className="flex justify-between text-xs text-stone-500 dark:text-stone-400 mb-1">
+                  <div className="flex justify-between text-xs text-stone-500 mb-1">
                     <span>Uploading</span>
                     <span className="font-mono tabular-nums">{uploadProgress}%</span>
                   </div>
-                  <div className="h-1.5 w-full bg-stone-200 dark:bg-stone-800 rounded-full overflow-hidden">
+                  <div className="h-1.5 w-full bg-stone-200 rounded-full overflow-hidden">
                     <div
-                      className="h-full bg-rose-800 dark:bg-rose-400 transition-all duration-200"
+                      className="h-full bg-rose-800 transition-all duration-200"
                       style={{ width: `${uploadProgress}%` }}
                     />
                   </div>
                 </div>
               ) : (
-                <p className="mt-1 text-[11px] text-stone-500 dark:text-stone-400">
+                <p className="mt-1 text-[11px] text-stone-500">
                   Receipt attached for studio manual review
                 </p>
               )}
@@ -361,15 +361,15 @@ export const FileUpload: FC<FileUploadProps> = ({
                   <button
                     type="button"
                     onClick={triggerSelect}
-                    className="font-medium text-rose-900 dark:text-rose-300 hover:underline focus:outline-none"
+                    className="font-medium text-rose-900 hover:underline focus:outline-none"
                   >
                     Replace receipt
                   </button>
-                  <span className="text-stone-300 dark:text-stone-700">•</span>
+                  <span className="text-stone-300">•</span>
                   <button
                     type="button"
                     onClick={handleClear}
-                    className="font-medium text-stone-500 dark:text-stone-400 hover:text-rose-900 dark:hover:text-rose-300 hover:underline focus:outline-none"
+                    className="font-medium text-stone-500 hover:text-rose-900:text-rose-300 hover:underline focus:outline-none"
                   >
                     Remove
                   </button>
@@ -382,7 +382,7 @@ export const FileUpload: FC<FileUploadProps> = ({
                 type="button"
                 onClick={handleClear}
                 aria-label="Remove receipt attachment"
-                className="rounded-full p-1.5 text-stone-400 hover:bg-rose-50 dark:hover:bg-stone-800 hover:text-stone-800 dark:hover:text-stone-200 transition-colors"
+                className="rounded-full p-1.5 text-stone-400 hover:bg-rose-50:bg-stone-800 hover:text-stone-800:text-stone-200 transition-colors"
               >
                 <X className="h-4 w-4 stroke-[1.5]" />
               </button>
@@ -405,24 +405,24 @@ export const FileUpload: FC<FileUploadProps> = ({
           onDrop={handleDrop}
           aria-disabled={disabled || isUploading}
           className={cn(
-            'group relative flex flex-col items-center justify-center rounded-2xl border border-rose-200/80 dark:border-rose-950/60 p-5 text-center transition-all cursor-pointer select-none bg-[#FFF0F3] dark:bg-[#160D12] shadow-xs',
-            'hover:border-rose-400 dark:hover:border-rose-800 hover:bg-rose-50/30 dark:hover:bg-stone-900/80 focus:outline-none focus-visible:ring-1 focus-visible:ring-rose-800/30',
-            isDragging && 'border-rose-500 bg-rose-50/50 dark:bg-rose-950/30 ring-1 ring-rose-500/20',
+            'group relative flex flex-col items-center justify-center rounded-2xl border border-rose-200/80/60 p-5 text-center transition-all cursor-pointer select-none bg-[#FFF0F3][#160D12] shadow-xs',
+            'hover:border-rose-400:border-rose-800 hover:bg-rose-50/30:bg-stone-900/80 focus:outline-none focus-visible:ring-1 focus-visible:ring-rose-800/30',
+            isDragging && 'border-rose-500 bg-rose-50/50/30 ring-1 ring-rose-500/20',
             activeError && 'border-rose-500 bg-rose-50/20',
             (disabled || isUploading) && 'opacity-60 cursor-not-allowed pointer-events-none'
           )}
         >
           {isUploading ? (
             <div className="flex flex-col items-center py-3 space-y-3">
-              <Loader2 className="h-6 w-6 animate-spin text-rose-800 dark:text-rose-300" />
+              <Loader2 className="h-6 w-6 animate-spin text-rose-800" />
               <div className="w-52 space-y-1.5">
-                <div className="flex justify-between text-xs text-stone-600 dark:text-stone-400 font-sans">
+                <div className="flex justify-between text-xs text-stone-600 font-sans">
                   <span>Uploading receipt...</span>
                   <span className="font-mono tabular-nums">{uploadProgress}%</span>
                 </div>
-                <div className="h-1.5 w-full bg-stone-200 dark:bg-stone-800 rounded-full overflow-hidden">
+                <div className="h-1.5 w-full bg-stone-200 rounded-full overflow-hidden">
                   <div
-                    className="h-full bg-rose-800 dark:bg-rose-400 transition-all duration-200"
+                    className="h-full bg-rose-800 transition-all duration-200"
                     style={{ width: `${uploadProgress}%` }}
                   />
                 </div>
@@ -430,14 +430,14 @@ export const FileUpload: FC<FileUploadProps> = ({
             </div>
           ) : (
             <div className="flex flex-col items-center space-y-2.5">
-              <div className="rounded-xl border border-rose-200/80 dark:border-rose-900/60 bg-rose-50/80 dark:bg-stone-800/80 p-3 text-rose-800 dark:text-rose-300 transition-colors">
+              <div className="rounded-xl border border-rose-200/80/60 bg-rose-50/80/80 p-3 text-rose-800 transition-colors">
                 <Upload className="h-5 w-5 stroke-[1.5]" />
               </div>
               <div className="space-y-1">
-                <p className="text-xs sm:text-sm font-medium text-stone-900 dark:text-stone-100 font-sans">
+                <p className="text-xs sm:text-sm font-medium text-stone-900 font-sans">
                   {placeholder}
                 </p>
-                <p className="text-[11px] text-stone-500 dark:text-stone-400 font-sans">
+                <p className="text-[11px] text-stone-500 font-sans">
                   JPG or PNG, maximum {maxSizeMB}MB
                 </p>
               </div>
@@ -448,7 +448,7 @@ export const FileUpload: FC<FileUploadProps> = ({
 
       {/* Error message */}
       {activeError && (
-        <div className="flex items-center space-x-1.5 text-xs text-rose-600 dark:text-rose-400 mt-1.5 font-sans">
+        <div className="flex items-center space-x-1.5 text-xs text-rose-600 mt-1.5 font-sans">
           <AlertCircle className="h-3.5 w-3.5 flex-shrink-0" />
           <span>{activeError}</span>
         </div>
@@ -456,7 +456,7 @@ export const FileUpload: FC<FileUploadProps> = ({
 
       {/* Helper text */}
       {helperText && !activeError && (
-        <p className="text-xs text-stone-500 dark:text-stone-400 mt-1.5 font-sans">{helperText}</p>
+        <p className="text-xs text-stone-500 mt-1.5 font-sans">{helperText}</p>
       )}
     </div>
   );

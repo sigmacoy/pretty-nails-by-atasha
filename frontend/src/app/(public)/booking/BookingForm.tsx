@@ -473,28 +473,28 @@ export function BookingForm() {
   const customerPhone = step3Form.watch('phone');
 
   return (
-    <div className="min-h-screen bg-[#FFF0F3] dark:bg-[#160D12] text-foreground transition-colors selection:bg-rose-200 selection:text-rose-950">
+    <div className="min-h-screen bg-[#FFF0F3][#160D12] text-foreground transition-colors selection:bg-rose-200 selection:text-rose-950">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20 lg:py-24">
         {/* Studio Header */}
         <div className="mb-10 max-w-3xl">
-          <span className="text-[11px] uppercase tracking-[0.26em] text-rose-800 dark:text-rose-300 font-semibold block mb-3">
+          <span className="text-[11px] uppercase tracking-[0.26em] text-rose-800 font-semibold block mb-3">
             Studio · Pretty Nails by Atasha · Cebu City
           </span>
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-normal tracking-tight text-stone-900 dark:text-rose-50 leading-[1.08]">
+          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-normal tracking-tight text-stone-900 leading-[1.08]">
             Book a Private Studio Appointment
           </h1>
-          <p className="mt-4 text-sm sm:text-base text-stone-600 dark:text-stone-300 font-normal leading-relaxed">
+          <p className="mt-4 text-sm sm:text-base text-stone-600 font-normal leading-relaxed">
             Select your preferred treatments, reserve an available date and time, and secure your session with a reservation downpayment. Each appointment is an unhurried, private 1-on-1 experience.
           </p>
         </div>
 
         {/* Studio Notice Banner */}
-        <div className="mb-8 rounded-2xl border border-rose-200/80 dark:border-rose-950/60 bg-white/90 dark:bg-stone-900/90 p-5 sm:p-6 shadow-card flex items-start sm:items-center gap-4">
-          <div className="h-10 w-10 rounded-full bg-rose-100 dark:bg-rose-950/80 text-rose-800 dark:text-rose-300 flex items-center justify-center shrink-0 border border-rose-200 dark:border-rose-800">
+        <div className="mb-8 rounded-2xl border border-rose-200/80/60 bg-white/90/90 p-5 sm:p-6 shadow-card flex items-start sm:items-center gap-4">
+          <div className="h-10 w-10 rounded-full bg-rose-100/80 text-rose-800 flex items-center justify-center shrink-0 border border-rose-200">
             <ShieldCheck className="h-5 w-5" strokeWidth={1.5} />
           </div>
-          <div className="text-xs sm:text-sm text-stone-600 dark:text-stone-300 leading-relaxed font-normal">
-            <span className="font-semibold text-stone-900 dark:text-rose-50 block sm:inline mr-1">
+          <div className="text-xs sm:text-sm text-stone-600 leading-relaxed font-normal">
+            <span className="font-semibold text-stone-900 block sm:inline mr-1">
               Deposit Review Policy:
             </span>
             A reservation downpayment of ₱100.00 via GCash or Maya guarantees your slot. Atasha manually verifies each payment reference before confirmation. Rescheduling is available up to 24 hours in advance via your client portal.
@@ -502,7 +502,7 @@ export function BookingForm() {
         </div>
 
         {/* 4-Step Stepper */}
-        <div className="mb-10 rounded-2xl border border-rose-200/80 dark:border-rose-950/60 bg-white/90 dark:bg-stone-900/90 p-5 sm:p-6 shadow-card">
+        <div className="mb-10 rounded-2xl border border-rose-200/80/60 bg-white/90/90 p-5 sm:p-6 shadow-card">
           <BookingStepper
             steps={STEPS}
             currentStep={currentStep}
@@ -516,7 +516,7 @@ export function BookingForm() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Left Column: Active Step Panel */}
           <div className="lg:col-span-7 xl:col-span-8 space-y-6">
-            <div className="rounded-2xl border border-rose-200/80 dark:border-rose-950/60 bg-white/90 dark:bg-stone-900/90 p-6 sm:p-8 shadow-card transition-opacity duration-200">
+            <div className="rounded-2xl border border-rose-200/80/60 bg-white/90/90 p-6 sm:p-8 shadow-card transition-opacity duration-200">
               {currentStep === 1 && (
                 <BookingStep1
                   services={services}
@@ -629,7 +629,7 @@ export function BookingForm() {
             <Link href={`/register?redirect=${encodeURIComponent('/booking')}`}>
               <button
                 type="button"
-                className="w-full h-12 sm:h-14 px-8 rounded-full border border-rose-300/80 hover:bg-rose-50 dark:border-rose-800 dark:hover:bg-rose-950/40 text-rose-950 dark:text-rose-100 font-medium text-sm sm:text-base transition-colors inline-flex items-center justify-center"
+                className="w-full h-12 sm:h-14 px-8 rounded-full border border-rose-300/80 hover:bg-rose-50:bg-rose-950/40 text-rose-950 font-medium text-sm sm:text-base transition-colors inline-flex items-center justify-center"
               >
                 Create Studio Account
               </button>
@@ -655,10 +655,10 @@ function BookingStepper({
     <div className="w-full">
       {/* Mobile step status */}
       <div className="flex items-center justify-between sm:hidden mb-3 text-xs">
-        <span className="font-mono text-rose-800 dark:text-rose-300 tabular-nums">
+        <span className="font-mono text-rose-800 tabular-nums">
           Step {currentStep} of {steps.length}
         </span>
-        <span className="font-medium text-stone-900 dark:text-rose-50">
+        <span className="font-medium text-stone-900">
           {steps[currentStep - 1]?.title}
         </span>
       </div>
@@ -666,7 +666,7 @@ function BookingStepper({
       {/* Stepper track */}
       <div className="relative">
         <div
-          className="hidden sm:block absolute top-[20px] left-12 right-12 h-[1.5px] bg-rose-200/80 dark:border-rose-950/60 -z-0"
+          className="hidden sm:block absolute top-[20px] left-12 right-12 h-[1.5px] bg-rose-200/80/60 -z-0"
           aria-hidden="true"
         />
 
@@ -687,10 +687,10 @@ function BookingStepper({
                   aria-current={isCurrent ? 'step' : undefined}
                   className={`h-10 w-10 sm:h-11 sm:w-11 rounded-full flex items-center justify-center text-xs sm:text-sm transition-all duration-200 select-none border ${
                     isCompleted
-                      ? 'bg-stone-900 text-stone-50 dark:bg-stone-100 dark:text-stone-900 border-stone-900 cursor-pointer hover:bg-stone-800'
+                      ? 'bg-stone-900 text-stone-50 border-stone-900 cursor-pointer hover:bg-stone-800'
                       : isCurrent
                       ? 'bg-rose-900 text-white border-rose-900 shadow-xs ring-4 ring-rose-900/15'
-                      : 'bg-white dark:bg-stone-800 text-stone-400 dark:text-stone-500 border-rose-200/80 dark:border-rose-950/60 cursor-default'
+                      : 'bg-white text-stone-400 border-rose-200/80/60 cursor-default'
                   }`}
                 >
                   {isCompleted ? (
@@ -703,10 +703,10 @@ function BookingStepper({
                 <span
                   className={`mt-2 text-xs leading-snug max-w-[90px] sm:max-w-[120px] hidden sm:block ${
                     isCurrent
-                      ? 'font-medium text-stone-900 dark:text-rose-50'
+                      ? 'font-medium text-stone-900'
                       : isCompleted
-                      ? 'font-normal text-stone-700 dark:text-stone-300'
-                      : 'font-normal text-stone-400 dark:text-stone-500'
+                      ? 'font-normal text-stone-700'
+                      : 'font-normal text-stone-400'
                   }`}
                 >
                   {step.title}
@@ -749,20 +749,20 @@ function AppointmentSummaryCard({
   const remainingBalance = Math.max(0, totalPrice - downpayment);
 
   return (
-    <div className="rounded-2xl border border-rose-200/80 dark:border-rose-950/60 bg-white/90 dark:bg-stone-900/90 p-6 sm:p-7 shadow-card space-y-5">
-      <div className="border-b border-rose-100 dark:border-rose-950/60 pb-3.5">
-        <h3 className="font-serif text-lg font-medium text-stone-900 dark:text-rose-50 tracking-tight">
+    <div className="rounded-2xl border border-rose-200/80/60 bg-white/90/90 p-6 sm:p-7 shadow-card space-y-5">
+      <div className="border-b border-rose-100/60 pb-3.5">
+        <h3 className="font-serif text-lg font-medium text-stone-900 tracking-tight">
           Appointment Summary
         </h3>
       </div>
 
       {/* Selected Services List */}
       <div className="space-y-3">
-        <span className="text-[11px] font-medium uppercase tracking-[0.18em] text-rose-800/70 dark:text-rose-300/70 block">
+        <span className="text-[11px] font-medium uppercase tracking-[0.18em] text-rose-800/70/70 block">
           Selected Treatments
         </span>
         {serviceDetails.length === 0 ? (
-          <p className="text-xs text-stone-500 dark:text-stone-400 italic py-1 font-normal">
+          <p className="text-xs text-stone-500 italic py-1 font-normal">
             No service selected yet. Choose treatments to begin.
           </p>
         ) : (
@@ -780,14 +780,14 @@ function AppointmentSummaryCard({
                   className="flex items-start justify-between gap-3 text-xs"
                 >
                   <div className="min-w-0 flex-1">
-                    <p className="font-medium text-stone-900 dark:text-rose-50 truncate">
+                    <p className="font-medium text-stone-900 truncate">
                       {service.name}
                     </p>
-                    <p className="text-[11px] text-stone-500 dark:text-stone-400 mt-0.5">
+                    <p className="text-[11px] text-stone-500 mt-0.5">
                       {variant ? getVariantLabel(variant.name) : 'Select tier'} · <span className="tabular-nums">{service.duration} mins</span>
                     </p>
                   </div>
-                  <span className="font-serif font-semibold text-rose-950 dark:text-rose-200 tabular-nums flex-shrink-0">
+                  <span className="font-serif font-semibold text-rose-950 tabular-nums flex-shrink-0">
                     {formatPrice(price)}
                   </span>
                 </div>
@@ -798,27 +798,27 @@ function AppointmentSummaryCard({
       </div>
 
       {/* Date & Time Slot */}
-      <div className="border-t border-rose-100 dark:border-rose-950/60 pt-3.5 space-y-1.5 text-xs">
-        <span className="text-[11px] font-medium uppercase tracking-[0.18em] text-rose-800/70 dark:text-rose-300/70 block">
+      <div className="border-t border-rose-100/60 pt-3.5 space-y-1.5 text-xs">
+        <span className="text-[11px] font-medium uppercase tracking-[0.18em] text-rose-800/70/70 block">
           Reserved Schedule
         </span>
         {appointmentDate && startTime ? (
-          <div className="flex items-center justify-between text-stone-800 dark:text-stone-200 pt-0.5">
+          <div className="flex items-center justify-between text-stone-800 pt-0.5">
             <span className="flex items-center gap-1.5">
               <Calendar className="h-3.5 w-3.5 text-rose-600 stroke-[1.5]" />
               {formatDate(appointmentDate)}
             </span>
-            <span className="font-mono tabular-nums text-stone-700 dark:text-stone-300 font-medium">
+            <span className="font-mono tabular-nums text-stone-700 font-medium">
               {formatTime(startTime)} – {formatTime(calculateEndTime(startTime, totalDuration || 180))}
             </span>
           </div>
         ) : (
-          <p className="text-stone-500 dark:text-stone-400 italic pt-0.5 font-normal">
+          <p className="text-stone-500 italic pt-0.5 font-normal">
             Date and time slot pending selection
           </p>
         )}
         {totalDuration > 0 && (
-          <div className="flex items-center justify-between text-stone-500 dark:text-stone-400 pt-0.5">
+          <div className="flex items-center justify-between text-stone-500 pt-0.5">
             <span className="flex items-center gap-1.5">
               <Clock className="h-3.5 w-3.5 text-rose-500 stroke-[1.5]" />
               Estimated session length
@@ -830,17 +830,17 @@ function AppointmentSummaryCard({
 
       {/* Customer Info (if filled in Step 3) */}
       {(customerName || customerPhone) && (
-        <div className="border-t border-rose-100 dark:border-rose-950/60 pt-3.5 space-y-1 text-xs">
-          <span className="text-[11px] font-medium uppercase tracking-[0.18em] text-rose-800/70 dark:text-rose-300/70 block">
+        <div className="border-t border-rose-100/60 pt-3.5 space-y-1 text-xs">
+          <span className="text-[11px] font-medium uppercase tracking-[0.18em] text-rose-800/70/70 block">
             Client Details
           </span>
           {customerName && (
-            <p className="text-stone-800 dark:text-stone-200 font-medium truncate">
+            <p className="text-stone-800 font-medium truncate">
               {customerName}
             </p>
           )}
           {customerPhone && (
-            <p className="text-stone-500 dark:text-stone-400 font-mono text-[11px] tabular-nums">
+            <p className="text-stone-500 font-mono text-[11px] tabular-nums">
               {customerPhone}
             </p>
           )}
@@ -848,16 +848,16 @@ function AppointmentSummaryCard({
       )}
 
       {/* Tabular Price Breakdown */}
-      <div className="border-t border-rose-100 dark:border-rose-950/60 pt-3.5 space-y-2.5 text-xs">
-        <div className="flex justify-between text-stone-600 dark:text-stone-400">
+      <div className="border-t border-rose-100/60 pt-3.5 space-y-2.5 text-xs">
+        <div className="flex justify-between text-stone-600">
           <span>Treatment Subtotal</span>
-          <span className="font-serif font-semibold text-stone-900 dark:text-rose-50 tabular-nums">
+          <span className="font-serif font-semibold text-stone-900 tabular-nums">
             {formatPrice(totalPrice)}
           </span>
         </div>
 
         {redeemLoyaltyReward && (
-          <div className="flex justify-between text-rose-800 dark:text-rose-300 font-medium">
+          <div className="flex justify-between text-rose-800 font-medium">
             <span className="flex items-center gap-1">
               <Tag className="h-3 w-3 stroke-[1.5]" />
               Loyalty reward (10 stamps)
@@ -866,30 +866,30 @@ function AppointmentSummaryCard({
           </div>
         )}
 
-        <div className="flex justify-between text-stone-600 dark:text-stone-400">
+        <div className="flex justify-between text-stone-600">
           <span>Reservation Downpayment</span>
-          <span className="font-serif font-semibold text-rose-950 dark:text-rose-200 tabular-nums">
+          <span className="font-serif font-semibold text-rose-950 tabular-nums">
             {redeemLoyaltyReward ? '₱0.00' : formatPrice(downpayment)}
           </span>
         </div>
 
-        <div className="border-t border-rose-100 dark:border-rose-950/60 pt-2.5 flex justify-between items-baseline">
+        <div className="border-t border-rose-100/60 pt-2.5 flex justify-between items-baseline">
           <div>
-            <p className="font-serif font-medium text-stone-900 dark:text-rose-50 text-sm">
+            <p className="font-serif font-medium text-stone-900 text-sm">
               Balance due at studio
             </p>
-            <p className="text-[11px] text-stone-500 dark:text-stone-400 font-normal">
+            <p className="text-[11px] text-stone-500 font-normal">
               Payable upon session completion
             </p>
           </div>
-          <span className="text-base font-serif font-semibold text-rose-950 dark:text-rose-200 tabular-nums">
+          <span className="text-base font-serif font-semibold text-rose-950 tabular-nums">
             {redeemLoyaltyReward ? '₱0.00' : formatPrice(remainingBalance)}
           </span>
         </div>
       </div>
 
       {/* Salon Guarantee Notice */}
-      <div className="rounded-xl bg-rose-50/50 dark:bg-rose-950/30 p-3.5 text-[11px] text-stone-600 dark:text-stone-300 leading-relaxed border border-rose-200/60 dark:border-rose-900/40">
+      <div className="rounded-xl bg-rose-50/50/30 p-3.5 text-[11px] text-stone-600 leading-relaxed border border-rose-200/60/40">
         Slots are held for 15 minutes past appointment time. Fresh, hospital-grade autoclave sterilized implements are prepared for each private 1-on-1 session.
       </div>
     </div>
@@ -924,7 +924,7 @@ function BookingStep1({
     return (
       <div className="space-y-4">
         {Array.from({ length: 3 }).map((_, i) => (
-          <div key={i} className="h-28 bg-rose-100/50 dark:bg-stone-800 rounded-2xl animate-pulse" />
+          <div key={i} className="h-28 bg-rose-100/50 rounded-2xl animate-pulse" />
         ))}
       </div>
     );
@@ -934,29 +934,29 @@ function BookingStep1({
     return (
       <div className="space-y-6">
         <div className="space-y-1">
-          <span className="text-[11px] font-medium uppercase tracking-[0.2em] text-rose-800/80 dark:text-rose-300/80 block">
+          <span className="text-[11px] font-medium uppercase tracking-[0.2em] text-rose-800/80/80 block">
             Step 01
           </span>
-          <h2 className="text-2xl font-serif font-normal text-stone-900 dark:text-rose-50">
+          <h2 className="text-2xl font-serif font-normal text-stone-900">
             Select treatments
           </h2>
-          <p className="text-xs sm:text-sm text-stone-600 dark:text-stone-300 font-normal">
+          <p className="text-xs sm:text-sm text-stone-600 font-normal">
             Choose one or more salon treatments for your upcoming private session
           </p>
         </div>
 
-        <div className="rounded-2xl border border-rose-200/80 dark:border-rose-950/60 bg-white/70 dark:bg-stone-900/60 p-8 text-center">
+        <div className="rounded-2xl border border-rose-200/80/60 bg-white/70/60 p-8 text-center">
           <AlertCircle className="h-10 w-10 text-rose-500 mx-auto mb-3 stroke-[1.5]" />
-          <h3 className="font-serif text-base sm:text-lg text-stone-900 dark:text-stone-100 font-medium">
+          <h3 className="font-serif text-base sm:text-lg text-stone-900 font-medium">
             Services currently unavailable
           </h3>
-          <p className="font-sans text-xs sm:text-sm text-stone-500 dark:text-stone-400 mt-1">
+          <p className="font-sans text-xs sm:text-sm text-stone-500 mt-1">
             Unable to load treatment options. Please refresh the page or try again later.
           </p>
           <button
             type="button"
             onClick={() => window.location.reload()}
-            className="mt-4 h-10 px-6 rounded-full border border-rose-300/80 hover:bg-rose-50 dark:border-rose-800 dark:hover:bg-rose-950/40 text-stone-700 dark:text-stone-300 font-medium text-sm transition-colors inline-flex items-center justify-center gap-2"
+            className="mt-4 h-10 px-6 rounded-full border border-rose-300/80 hover:bg-rose-50:bg-rose-950/40 text-stone-700 font-medium text-sm transition-colors inline-flex items-center justify-center gap-2"
           >
             <span>Refresh Page</span>
           </button>
@@ -968,13 +968,13 @@ function BookingStep1({
   return (
     <div className="space-y-6">
       <div className="space-y-1">
-        <span className="text-[11px] font-medium uppercase tracking-[0.2em] text-rose-800/80 dark:text-rose-300/80 block">
+        <span className="text-[11px] font-medium uppercase tracking-[0.2em] text-rose-800/80/80 block">
           Step 01
         </span>
-        <h2 className="text-2xl font-serif font-normal text-stone-900 dark:text-rose-50">
+        <h2 className="text-2xl font-serif font-normal text-stone-900">
           Select treatments
         </h2>
-        <p className="text-xs sm:text-sm text-stone-600 dark:text-stone-300 font-normal">
+        <p className="text-xs sm:text-sm text-stone-600 font-normal">
           Choose one or more salon treatments for your upcoming private session
         </p>
       </div>
@@ -1041,11 +1041,11 @@ function BookingStep1({
       </div>
 
       {selectedServices.length === 0 && services.length > 0 && (
-        <div className="rounded-2xl border border-rose-200/80 dark:border-rose-950/60 bg-white/70 dark:bg-stone-900/60 p-6 text-center">
-          <h3 className="font-serif text-base sm:text-lg text-stone-900 dark:text-stone-100 font-medium">
+        <div className="rounded-2xl border border-rose-200/80/60 bg-white/70/60 p-6 text-center">
+          <h3 className="font-serif text-base sm:text-lg text-stone-900 font-medium">
             No treatments selected
           </h3>
-          <p className="font-sans text-xs sm:text-sm text-stone-500 dark:text-stone-400 mt-1">
+          <p className="font-sans text-xs sm:text-sm text-stone-500 mt-1">
             Select at least one treatment to proceed to scheduling
           </p>
         </div>
@@ -1105,33 +1105,33 @@ function ServiceCard({
     <div
       className={`rounded-2xl border p-5 transition-all duration-200 cursor-pointer ${
         isSelected
-          ? 'border-rose-800/80 bg-rose-50/40 dark:border-rose-900 dark:bg-rose-950/20 shadow-xs'
-          : 'border-rose-200/80 dark:border-rose-950/60 bg-white/95 dark:bg-stone-900/60 hover:border-rose-300 dark:hover:border-rose-800'
+          ? 'border-rose-800/80 bg-rose-50/40/20 shadow-xs'
+          : 'border-rose-200/80/60 bg-white/95/60 hover:border-rose-300:border-rose-800'
       }`}
       onClick={() => !isSelected && onToggle(service.id)}
     >
       <div className="flex items-start justify-between gap-4">
         <div className="flex-1 space-y-1">
           <div className="flex items-center gap-2 flex-wrap">
-            <h4 className="font-serif font-medium text-base text-stone-900 dark:text-rose-50">
+            <h4 className="font-serif font-medium text-base text-stone-900">
               {service.name}
             </h4>
-            <span className="rounded-full px-2.5 py-0.5 text-[10px] font-medium tracking-wide text-rose-800 dark:text-rose-300 bg-rose-100/60 dark:bg-rose-950/60 border border-rose-200/80 dark:border-rose-900/60 uppercase">
+            <span className="rounded-full px-2.5 py-0.5 text-[10px] font-medium tracking-wide text-rose-800 bg-rose-100/60/60 border border-rose-200/80/60 uppercase">
               {service.category.toLowerCase().replace(/_/g, ' ')}
             </span>
           </div>
           {service.description && (
-            <p className="text-xs text-stone-600 dark:text-stone-300 leading-relaxed font-normal">
+            <p className="text-xs text-stone-600 leading-relaxed font-normal">
               {service.description}
             </p>
           )}
         </div>
 
         <div className="text-right flex-shrink-0">
-          <p className="text-base font-serif font-semibold text-rose-950 dark:text-rose-200 tabular-nums">
+          <p className="text-base font-serif font-semibold text-rose-950 tabular-nums">
             {formatPrice(service.basePrice)}
           </p>
-          <p className="text-[11px] text-stone-500 dark:text-stone-400 tabular-nums flex items-center justify-end gap-1 mt-0.5">
+          <p className="text-[11px] text-stone-500 tabular-nums flex items-center justify-end gap-1 mt-0.5">
             <Clock className="h-3 w-3 text-rose-500 stroke-[1.5]" />
             {service.duration} mins
           </p>
@@ -1140,16 +1140,16 @@ function ServiceCard({
 
       {/* Variants / Length tiers */}
       {service.variants.length > 0 && (
-        <div className="mt-3.5 pt-3 border-t border-rose-100 dark:border-rose-950/60">
+        <div className="mt-3.5 pt-3 border-t border-rose-100/60">
           <div className="flex items-center justify-between mb-2">
-            <span className="text-[11px] font-medium text-stone-800 dark:text-stone-200">
+            <span className="text-[11px] font-medium text-stone-800">
               Treatment Tier & Options
             </span>
             {isSelected && (
               <button
                 type="button"
                 onClick={onRemove}
-                className="text-[11px] text-rose-700 dark:text-rose-400 hover:underline transition-colors font-medium"
+                className="text-[11px] text-rose-700 hover:underline transition-colors font-medium"
               >
                 Deselect
               </button>
@@ -1174,31 +1174,31 @@ function ServiceCard({
                   aria-pressed={active}
                   className={`group relative inline-flex items-center gap-2.5 px-4 py-2 rounded-xl text-xs font-sans transition-all duration-150 border cursor-pointer select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-800/40 active:scale-[0.98] ${
                     active
-                      ? 'bg-rose-900 text-rose-50 border-rose-900 shadow-xs dark:bg-rose-950 dark:border-rose-700/80 dark:text-rose-100 ring-1 ring-rose-900/40'
-                      : 'bg-white dark:bg-stone-900/90 text-stone-800 dark:text-stone-200 border-rose-200/90 dark:border-rose-950/70 hover:border-rose-400 dark:hover:border-rose-800/80 hover:bg-rose-50/50 dark:hover:bg-rose-950/30 hover:shadow-2xs'
+                      ? 'bg-rose-900 text-rose-50 border-rose-900 shadow-xs/80 ring-1 ring-rose-900/40'
+                      : 'bg-white/90 text-stone-800 border-rose-200/90/70 hover:border-rose-400:border-rose-800/80 hover:bg-rose-50/50:bg-rose-950/30 hover:shadow-2xs'
                   }`}
                 >
-                  <span className="font-medium tracking-normal text-stone-800 dark:text-stone-200 group-aria-pressed:text-white dark:group-aria-pressed:text-rose-100">
+                  <span className="font-medium tracking-normal text-stone-800 group-aria-pressed:text-white:text-rose-100">
                     {getVariantLabel(variant.name)}
                   </span>
                   <span
                     className={`inline-block w-px h-3 ${
-                      active ? 'bg-rose-300/40' : 'bg-rose-200 dark:bg-rose-900/60'
+                      active ? 'bg-rose-300/40' : 'bg-rose-200/60'
                     }`}
                     aria-hidden="true"
                   />
                   <span
                     className={`font-serif font-semibold tabular-nums text-xs sm:text-[13px] ${
                       active
-                        ? 'text-rose-100 dark:text-rose-200'
-                        : 'text-rose-950 dark:text-rose-300'
+                        ? 'text-rose-100'
+                        : 'text-rose-950'
                     }`}
                   >
                     {formatPrice(calculatedPrice)}
                   </span>
                   {active && (
                     <Check
-                      className="h-3.5 w-3.5 stroke-[2] text-rose-200 dark:text-rose-300 ml-0.5 shrink-0"
+                      className="h-3.5 w-3.5 stroke-[2] text-rose-200 ml-0.5 shrink-0"
                       aria-hidden="true"
                     />
                   )}
@@ -1207,7 +1207,7 @@ function ServiceCard({
             })}
           </div>
           {!selectedVariant && isSelected && (
-            <p className="mt-2 text-xs text-rose-800 dark:text-rose-300 font-medium">
+            <p className="mt-2 text-xs text-rose-800 font-medium">
               Please select a treatment tier above to continue
             </p>
           )}
@@ -1216,11 +1216,11 @@ function ServiceCard({
 
       {/* Shape Selection with Surcharge */}
       {isSelected && selectedVariant && (
-        <div className="mt-3.5 pt-3 border-t border-rose-100 dark:border-rose-950/60">
+        <div className="mt-3.5 pt-3 border-t border-rose-100/60">
           <div className="flex items-center justify-between mb-2">
-            <span className="text-[11px] font-medium text-stone-800 dark:text-stone-200 flex items-center gap-1.5">
+            <span className="text-[11px] font-medium text-stone-800 flex items-center gap-1.5">
               <span className="relative">
-                <span className="absolute -top-4 right-0 text-[8px] bg-rose-100 dark:bg-rose-900 text-rose-700 dark:text-rose-300 px-1 rounded font-mono">
+                <span className="absolute -top-4 right-0 text-[8px] bg-rose-100 text-rose-700 px-1 rounded font-mono">
                   +%
                 </span>
                 Nail Shape
@@ -1230,7 +1230,7 @@ function ServiceCard({
           <select
             value={selectedShape}
             onChange={(e) => onShapeChange(e.target.value)}
-            className="w-full sm:w-64 h-10 px-3 py-2 rounded-xl border border-rose-200/90 dark:border-rose-950/70 bg-white dark:bg-stone-900/90 text-stone-900 dark:text-stone-100 text-xs focus:outline-none focus:ring-1 focus:ring-rose-800/30 focus:border-rose-800/40 appearance-none cursor-pointer"
+            className="w-full sm:w-64 h-10 px-3 py-2 rounded-xl border border-rose-200/90/70 bg-white/90 text-stone-900 text-xs focus:outline-none focus:ring-1 focus:ring-rose-800/30 focus:border-rose-800/40 appearance-none cursor-pointer"
           >
             {SHAPE_OPTIONS.map((opt) => (
               <option key={opt.value} value={opt.value}>
@@ -1238,7 +1238,7 @@ function ServiceCard({
               </option>
             ))}
           </select>
-          <p className="mt-1.5 text-[11px] text-stone-500 dark:text-stone-400">
+          <p className="mt-1.5 text-[11px] text-stone-500">
             Selecting a sculpted shape may add a surcharge based on studio pricing rules.
           </p>
         </div>
@@ -1285,13 +1285,13 @@ function BookingStep2({
   return (
     <div className="space-y-6">
       <div className="space-y-1">
-        <span className="text-[11px] font-medium uppercase tracking-[0.2em] text-rose-800/80 dark:text-rose-300/80 block">
+        <span className="text-[11px] font-medium uppercase tracking-[0.2em] text-rose-800/80/80 block">
           Step 02
         </span>
-        <h2 className="text-2xl font-serif font-normal text-stone-900 dark:text-rose-50">
+        <h2 className="text-2xl font-serif font-normal text-stone-900">
           Select date and timing
         </h2>
-        <p className="text-xs sm:text-sm text-stone-600 dark:text-stone-300 font-normal">
+        <p className="text-xs sm:text-sm text-stone-600 font-normal">
           Pick an appointment date and reserved {totalDuration > 0 ? `${totalDuration}-minute` : '30-minute'} window for your session
         </p>
       </div>
@@ -1299,7 +1299,7 @@ function BookingStep2({
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
         {/* Date Selector */}
         <div className="space-y-2">
-          <label className="block text-xs font-medium text-stone-800 dark:text-stone-200">
+          <label className="block text-xs font-medium text-stone-800">
             Appointment Date
           </label>
           <input
@@ -1313,40 +1313,40 @@ function BookingStep2({
               form.setValue('appointmentDate', date, { shouldValidate: true });
               fetchAvailableSlots(date);
             }}
-            className="w-full h-12 px-4 rounded-xl border border-rose-200/80 dark:border-rose-950/60 bg-white dark:bg-stone-900 text-stone-900 dark:text-stone-100 text-sm focus:outline-none focus:ring-1 focus:ring-rose-800/30 focus:border-rose-800/40 font-mono tabular-nums shadow-xs"
+            className="w-full h-12 px-4 rounded-xl border border-rose-200/80/60 bg-white text-stone-900 text-sm focus:outline-none focus:ring-1 focus:ring-rose-800/30 focus:border-rose-800/40 font-mono tabular-nums shadow-xs"
           />
-          <p className="text-[11px] text-stone-500 dark:text-stone-400 font-normal">
+          <p className="text-[11px] text-stone-500 font-normal">
             Reservations are accepted up to 90 days in advance
           </p>
         </div>
 
         {/* Time Slot Grid */}
         <div className="space-y-2">
-          <label className="block text-xs font-medium text-stone-800 dark:text-stone-200">
+          <label className="block text-xs font-medium text-stone-800">
             Available Appointment Windows
           </label>
 
           {isLoadingSlots ? (
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
               {Array.from({ length: 6 }).map((_, i) => (
-                <div key={i} className="h-12 rounded-xl bg-rose-100/50 dark:bg-stone-800 animate-pulse" />
+                <div key={i} className="h-12 rounded-xl bg-rose-100/50 animate-pulse" />
               ))}
             </div>
           ) : !appointmentDate ? (
-            <div className="rounded-2xl border border-rose-200/80 dark:border-rose-950/60 bg-white/70 dark:bg-stone-900/60 p-6 text-center">
-              <h4 className="font-serif text-sm sm:text-base text-stone-900 dark:text-stone-100 font-medium">
+            <div className="rounded-2xl border border-rose-200/80/60 bg-white/70/60 p-6 text-center">
+              <h4 className="font-serif text-sm sm:text-base text-stone-900 font-medium">
                 No appointment date selected
               </h4>
-              <p className="font-sans text-xs text-stone-500 dark:text-stone-400 mt-1">
+              <p className="font-sans text-xs text-stone-500 mt-1">
                 Select a date on the calendar to inspect open time slots
               </p>
             </div>
           ) : filteredSlots.length === 0 ? (
-            <div className="rounded-2xl border border-rose-200/80 dark:border-rose-950/60 bg-white/70 dark:bg-stone-900/60 p-6 text-center">
-              <h4 className="font-serif text-sm sm:text-base text-stone-900 dark:text-stone-100 font-medium">
+            <div className="rounded-2xl border border-rose-200/80/60 bg-white/70/60 p-6 text-center">
+              <h4 className="font-serif text-sm sm:text-base text-stone-900 font-medium">
                 {totalDuration > 0 ? 'No available windows for this service duration' : 'No appointments scheduled for this date'}
               </h4>
-              <p className="font-sans text-xs text-stone-500 dark:text-stone-400 mt-1">
+              <p className="font-sans text-xs text-stone-500 mt-1">
                 {totalDuration > 0
                   ? `Selected services require ${totalDuration} minutes. No open slots can accommodate this length. Please choose another date.`
                   : 'No appointment slots remain open for this date. Please select another date.'}
@@ -1369,11 +1369,11 @@ function BookingStep2({
                     className={`p-3 rounded-xl border text-left transition-all duration-150 font-mono tabular-nums text-xs ${
                       isSelected
                         ? 'border-rose-900 bg-rose-900 text-white font-medium shadow-xs'
-                        : 'border-rose-200/80 dark:border-rose-950/60 bg-white dark:bg-stone-900 text-stone-800 dark:text-stone-200 hover:border-rose-300'
+                        : 'border-rose-200/80/60 bg-white text-stone-800 hover:border-rose-300'
                     }`}
                   >
                     <div className="font-medium">{formatTime(slot.startTime)}</div>
-                    <div className={`text-[10px] mt-0.5 ${isSelected ? 'text-rose-200' : 'text-stone-400 dark:text-stone-500'}`}>
+                    <div className={`text-[10px] mt-0.5 ${isSelected ? 'text-rose-200' : 'text-stone-400'}`}>
                       {totalDuration > 0
                         ? `ends ${formatTime(computedEndTime)} (${totalDuration} min)`
                         : `ends ${formatTime(slot.endTime)}`}
@@ -1390,7 +1390,7 @@ function BookingStep2({
         <button
           type="button"
           onClick={onBack}
-          className="h-12 sm:h-14 px-6 sm:px-8 rounded-full border border-rose-300/80 hover:bg-rose-50 dark:border-rose-800 dark:hover:bg-rose-950/40 text-stone-700 dark:text-stone-300 font-medium text-sm transition-colors inline-flex items-center justify-center gap-2"
+          className="h-12 sm:h-14 px-6 sm:px-8 rounded-full border border-rose-300/80 hover:bg-rose-50:bg-rose-950/40 text-stone-700 font-medium text-sm transition-colors inline-flex items-center justify-center gap-2"
         >
           <ChevronLeft className="h-4 w-4 stroke-[1.5]" />
           <span>Back</span>
@@ -1423,13 +1423,13 @@ function BookingStep3({
   return (
     <div className="space-y-6">
       <div className="space-y-1">
-        <span className="text-[11px] font-medium uppercase tracking-[0.2em] text-rose-800/80 dark:text-rose-300/80 block">
+        <span className="text-[11px] font-medium uppercase tracking-[0.2em] text-rose-800/80/80 block">
           Step 03
         </span>
-        <h2 className="text-2xl font-serif font-normal text-stone-900 dark:text-rose-50">
+        <h2 className="text-2xl font-serif font-normal text-stone-900">
           Client record & consultation details
         </h2>
-        <p className="text-xs sm:text-sm text-stone-600 dark:text-stone-300 font-normal">
+        <p className="text-xs sm:text-sm text-stone-600 font-normal">
           Provide your contact details and any custom nail art preferences for Atasha
         </p>
       </div>
@@ -1437,10 +1437,10 @@ function BookingStep3({
       <div className="space-y-4">
         {/* Name */}
         <div className="space-y-1.5">
-          <label className="block text-xs font-medium text-stone-800 dark:text-stone-200 flex items-center gap-1.5">
+          <label className="block text-xs font-medium text-stone-800 flex items-center gap-1.5">
             Full Name <span className="text-rose-700">*</span>
             {isPrefilled && (
-              <span className="text-[10px] px-2 py-0.5 rounded-full bg-rose-100 dark:bg-rose-950 text-rose-800 dark:text-rose-300 font-normal">
+              <span className="text-[10px] px-2 py-0.5 rounded-full bg-rose-100 text-rose-800 font-normal">
                 From your account
               </span>
             )}
@@ -1450,14 +1450,14 @@ function BookingStep3({
             {...form.register('name')}
             placeholder="e.g. Maria Santos"
             readOnly={isPrefilled}
-            className={`w-full h-12 px-4 rounded-xl border border-rose-200/80 dark:border-rose-950/60 text-stone-900 dark:text-stone-100 text-sm focus:outline-none shadow-xs ${
+            className={`w-full h-12 px-4 rounded-xl border border-rose-200/80/60 text-stone-900 text-sm focus:outline-none shadow-xs ${
               isPrefilled
-                ? 'bg-stone-100 dark:bg-stone-800 cursor-not-allowed'
-                : 'bg-white dark:bg-stone-900 focus:ring-1 focus:ring-rose-800/30 focus:border-rose-800/40'
+                ? 'bg-stone-100 cursor-not-allowed'
+                : 'bg-white focus:ring-1 focus:ring-rose-800/30 focus:border-rose-800/40'
             }`}
           />
           {form.formState.errors.name && (
-            <p className="text-xs text-rose-700 dark:text-rose-400">
+            <p className="text-xs text-rose-700">
               {form.formState.errors.name.message}
             </p>
           )}
@@ -1465,10 +1465,10 @@ function BookingStep3({
 
         {/* Phone */}
         <div className="space-y-1.5">
-          <label className="block text-xs font-medium text-stone-800 dark:text-stone-200 flex items-center gap-1.5">
+          <label className="block text-xs font-medium text-stone-800 flex items-center gap-1.5">
             Mobile Number (GCash / Maya contact) <span className="text-rose-700">*</span>
             {isPrefilled && (
-              <span className="text-[10px] px-2 py-0.5 rounded-full bg-rose-100 dark:bg-rose-950 text-rose-800 dark:text-rose-300 font-normal">
+              <span className="text-[10px] px-2 py-0.5 rounded-full bg-rose-100 text-rose-800 font-normal">
                 From your account
               </span>
             )}
@@ -1492,27 +1492,27 @@ function BookingStep3({
 
         {/* Notes */}
         <div className="space-y-1.5">
-          <label className="block text-xs font-medium text-stone-800 dark:text-stone-200">
+          <label className="block text-xs font-medium text-stone-800">
             Consultation Notes & Preferences <span className="text-stone-400 font-normal">(optional)</span>
           </label>
           <textarea
             {...form.register('notes')}
             rows={3}
             placeholder="Share details about current nail condition, previous gel sets, sensitivities, or shape preferences..."
-            className="w-full p-4 rounded-xl border border-rose-200/80 dark:border-rose-950/60 bg-white dark:bg-stone-900 text-stone-900 dark:text-stone-100 text-sm focus:outline-none focus:ring-1 focus:ring-rose-800/30 focus:border-rose-800/40 shadow-xs resize-none"
+            className="w-full p-4 rounded-xl border border-rose-200/80/60 bg-white text-stone-900 text-sm focus:outline-none focus:ring-1 focus:ring-rose-800/30 focus:border-rose-800/40 shadow-xs resize-none"
           />
         </div>
 
         {/* Inspiration Image URL */}
         <div className="space-y-1.5">
-          <label className="block text-xs font-medium text-stone-800 dark:text-stone-200">
+          <label className="block text-xs font-medium text-stone-800">
             Inspiration Reference URL <span className="text-stone-400 font-normal">(optional lookbook link)</span>
           </label>
           <input
             type="url"
             {...form.register('inspirationImg')}
             placeholder="https://..."
-            className="w-full h-12 px-4 rounded-xl border border-rose-200/80 dark:border-rose-950/60 bg-white dark:bg-stone-900 text-stone-900 dark:text-stone-100 text-sm focus:outline-none focus:ring-1 focus:ring-rose-800/30 focus:border-rose-800/40 shadow-xs"
+            className="w-full h-12 px-4 rounded-xl border border-rose-200/80/60 bg-white text-stone-900 text-sm focus:outline-none focus:ring-1 focus:ring-rose-800/30 focus:border-rose-800/40 shadow-xs"
           />
         </div>
       </div>
@@ -1521,7 +1521,7 @@ function BookingStep3({
         <button
           type="button"
           onClick={onBack}
-          className="h-12 sm:h-14 px-6 sm:px-8 rounded-full border border-rose-300/80 hover:bg-rose-50 dark:border-rose-800 dark:hover:bg-rose-950/40 text-stone-700 dark:text-stone-300 font-medium text-sm transition-colors inline-flex items-center justify-center gap-2"
+          className="h-12 sm:h-14 px-6 sm:px-8 rounded-full border border-rose-300/80 hover:bg-rose-50:bg-rose-950/40 text-stone-700 font-medium text-sm transition-colors inline-flex items-center justify-center gap-2"
         >
           <ChevronLeft className="h-4 w-4 stroke-[1.5]" />
           <span>Back</span>
@@ -1596,32 +1596,32 @@ function BookingStep4({
   return (
     <div className="space-y-6">
       <div className="space-y-1">
-        <span className="text-[11px] font-medium uppercase tracking-[0.2em] text-rose-800/80 dark:text-rose-300/80 block">
+        <span className="text-[11px] font-medium uppercase tracking-[0.2em] text-rose-800/80/80 block">
           Step 04
         </span>
-        <h2 className="text-2xl font-serif font-normal text-stone-900 dark:text-rose-50">
+        <h2 className="text-2xl font-serif font-normal text-stone-900">
           Reservation downpayment & verification
         </h2>
-        <p className="text-xs sm:text-sm text-stone-600 dark:text-stone-300 font-normal">
+        <p className="text-xs sm:text-sm text-stone-600 font-normal">
           Submit your downpayment details to lock in your private studio appointment slot
         </p>
       </div>
 
       {/* Loyalty Reward Voucher Card */}
       {hasRewardAvailable && (
-        <div className="rounded-2xl border border-rose-200/80 dark:border-rose-950/60 bg-rose-50/40 dark:bg-rose-950/20 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="rounded-2xl border border-rose-200/80/60 bg-rose-50/40/20 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-start gap-3">
-            <Tag className="h-5 w-5 text-rose-700 dark:text-rose-400 mt-0.5 flex-shrink-0 stroke-[1.5]" />
+            <Tag className="h-5 w-5 text-rose-700 mt-0.5 flex-shrink-0 stroke-[1.5]" />
             <div className="space-y-0.5">
-              <h4 className="font-serif font-medium text-sm text-stone-900 dark:text-rose-50">
+              <h4 className="font-serif font-medium text-sm text-stone-900">
                 Studio Loyalty Reward Available ({stampCount} stamps)
               </h4>
-              <p className="text-xs text-stone-600 dark:text-stone-300 font-normal">
+              <p className="text-xs text-stone-600 font-normal">
                 You have earned 10 stamps on your digital loyalty card. Redeem a complimentary treatment on this visit.
               </p>
             </div>
           </div>
-          <label className="flex items-center gap-2 cursor-pointer text-xs font-medium text-stone-900 dark:text-stone-100 bg-white dark:bg-stone-900 px-4 py-2 rounded-full border border-rose-200/80 dark:border-rose-950/60 shadow-xs self-start sm:self-auto">
+          <label className="flex items-center gap-2 cursor-pointer text-xs font-medium text-stone-900 bg-white px-4 py-2 rounded-full border border-rose-200/80/60 shadow-xs self-start sm:self-auto">
             <input
               type="checkbox"
               checked={redeemLoyaltyReward}
@@ -1636,10 +1636,10 @@ function BookingStep4({
       {/* Downpayment Method Selection */}
       <div className="space-y-3">
         <div className="flex items-center justify-between">
-          <label className="block text-xs font-medium text-stone-800 dark:text-stone-200">
+          <label className="block text-xs font-medium text-stone-800">
             Payment Method for Reservation Fee
           </label>
-          <span className="font-serif font-semibold text-xs tabular-nums text-rose-950 dark:text-rose-200">
+          <span className="font-serif font-semibold text-xs tabular-nums text-rose-950">
             Deposit: {formatPrice(downpayment)}
           </span>
         </div>
@@ -1651,19 +1651,19 @@ function BookingStep4({
             onClick={() => setPaymentMethod('GCASH')}
             className={`rounded-2xl border p-4 text-left transition-all duration-150 ${
               paymentMethod === 'GCASH'
-                ? 'border-rose-900 bg-rose-50/50 dark:border-rose-800 dark:bg-rose-950/30 ring-1 ring-rose-900/30'
-                : 'border-rose-200/80 dark:border-rose-950/60 bg-white dark:bg-stone-900 hover:border-rose-300'
+                ? 'border-rose-900 bg-rose-50/50/30 ring-1 ring-rose-900/30'
+                : 'border-rose-200/80/60 bg-white hover:border-rose-300'
             }`}
           >
             <div className="flex items-center justify-between mb-1">
-              <span className="font-serif font-medium text-sm text-stone-900 dark:text-rose-50">
+              <span className="font-serif font-medium text-sm text-stone-900">
                 GCash
               </span>
-              <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-rose-100 dark:bg-rose-950 text-rose-800 dark:text-rose-300 border border-rose-200/80">
+              <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-rose-100 text-rose-800 border border-rose-200/80">
                 Recommended
               </span>
             </div>
-            <p className="text-[11px] text-stone-600 dark:text-stone-400 font-normal">
+            <p className="text-[11px] text-stone-600 font-normal">
               Scan studio QR or transfer via mobile
             </p>
           </button>
@@ -1674,19 +1674,19 @@ function BookingStep4({
             onClick={() => setPaymentMethod('MAYA')}
             className={`rounded-2xl border p-4 text-left transition-all duration-150 ${
               paymentMethod === 'MAYA'
-                ? 'border-rose-900 bg-rose-50/50 dark:border-rose-800 dark:bg-rose-950/30 ring-1 ring-rose-900/30'
-                : 'border-rose-200/80 dark:border-rose-950/60 bg-white dark:bg-stone-900 hover:border-rose-300'
+                ? 'border-rose-900 bg-rose-50/50/30 ring-1 ring-rose-900/30'
+                : 'border-rose-200/80/60 bg-white hover:border-rose-300'
             }`}
           >
             <div className="flex items-center justify-between mb-1">
-              <span className="font-serif font-medium text-sm text-stone-900 dark:text-rose-50">
+              <span className="font-serif font-medium text-sm text-stone-900">
                 Maya
               </span>
-              <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-rose-100 dark:bg-rose-950 text-rose-800 dark:text-rose-300 border border-rose-200/80">
+              <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-rose-100 text-rose-800 border border-rose-200/80">
                 QR Ph
               </span>
             </div>
-            <p className="text-[11px] text-stone-600 dark:text-stone-400 font-normal">
+            <p className="text-[11px] text-stone-600 font-normal">
               Scan Maya QR or transfer via mobile
             </p>
           </button>
@@ -1700,7 +1700,7 @@ function BookingStep4({
 
           {/* Reference Number Field */}
           <div className="space-y-1.5">
-            <label className="block text-xs font-medium text-stone-800 dark:text-stone-200">
+            <label className="block text-xs font-medium text-stone-800">
               {paymentMethod === 'GCASH' ? 'GCash' : 'Maya'} Reference Number <span className="text-rose-700">*</span>
             </label>
             <div className="relative">
@@ -1712,11 +1712,11 @@ function BookingStep4({
                 value={paymentReference}
                 onChange={(e) => setPaymentReference(e.target.value)}
                 placeholder="e.g. 1002 9384 1928"
-                className="w-full pl-10 pr-4 h-12 rounded-xl border border-rose-200/80 dark:border-rose-950/60 bg-white dark:bg-stone-900 text-stone-900 dark:text-stone-100 font-mono text-sm tabular-nums focus:outline-none focus:ring-1 focus:ring-rose-800/30 focus:border-rose-800/40 shadow-xs"
+                className="w-full pl-10 pr-4 h-12 rounded-xl border border-rose-200/80/60 bg-white text-stone-900 font-mono text-sm tabular-nums focus:outline-none focus:ring-1 focus:ring-rose-800/30 focus:border-rose-800/40 shadow-xs"
                 required
               />
             </div>
-            <p className="text-[11px] text-stone-500 dark:text-stone-400 font-normal">
+            <p className="text-[11px] text-stone-500 font-normal">
               Enter the transaction reference number from your GCash or Maya confirmation SMS or receipt
             </p>
           </div>
@@ -1725,14 +1725,14 @@ function BookingStep4({
 
       {/* Loyalty Reward Redeemed - No Payment Required */}
       {(paymentMethod === 'GCASH' || paymentMethod === 'MAYA') && isZeroDownpayment && (
-        <div className="space-y-4 p-5 rounded-2xl border border-emerald-200/80 dark:border-emerald-900/60 bg-emerald-50/50 dark:bg-emerald-950/20">
+        <div className="space-y-4 p-5 rounded-2xl border border-emerald-200/80/60 bg-emerald-50/50/20">
           <div className="flex items-start gap-3">
-            <Gift className="h-5 w-5 text-emerald-700 dark:text-emerald-400 mt-0.5 flex-shrink-0 stroke-[1.5]" />
+            <Gift className="h-5 w-5 text-emerald-700 mt-0.5 flex-shrink-0 stroke-[1.5]" />
             <div className="space-y-1.5">
-              <p className="text-sm font-medium text-emerald-900 dark:text-emerald-100">
+              <p className="text-sm font-medium text-emerald-900">
                 Loyalty reward redeemed — no reservation deposit required
               </p>
-              <p className="text-xs text-emerald-700 dark:text-emerald-300 font-normal">
+              <p className="text-xs text-emerald-700 font-normal">
                 Your complimentary service covers the downpayment. No GCash or Maya reference needed.
               </p>
             </div>
@@ -1742,18 +1742,18 @@ function BookingStep4({
 
           {/* Structured Atelier Receipt Card */}
           <div className="space-y-1.5">
-            <label className="block text-xs font-medium text-stone-800 dark:text-stone-200 font-sans">
+            <label className="block text-xs font-medium text-stone-800 font-sans">
               Payment Receipt Screenshot <span className="text-stone-400 font-normal">(optional attachment)</span>
             </label>
             {!receiptPreview ? (
-              <label className="rounded-2xl border border-rose-200/80 dark:border-rose-950/60 hover:border-rose-400 dark:hover:border-rose-800 p-6 flex flex-col items-center justify-center cursor-pointer transition-colors bg-[#FFF0F3] dark:bg-[#160D12] shadow-xs">
-                <div className="rounded-xl border border-rose-200/80 dark:border-rose-900/60 bg-rose-50/80 dark:bg-stone-800/80 p-3 text-rose-800 dark:text-rose-300 mb-2">
+              <label className="rounded-2xl border border-rose-200/80/60 hover:border-rose-400:border-rose-800 p-6 flex flex-col items-center justify-center cursor-pointer transition-colors bg-[#FFF0F3][#160D12] shadow-xs">
+                <div className="rounded-xl border border-rose-200/80/60 bg-rose-50/80/80 p-3 text-rose-800 mb-2">
                   <Upload className="h-5 w-5 stroke-[1.5]" />
                 </div>
-                <span className="text-xs font-medium text-stone-800 dark:text-stone-200 font-sans">
+                <span className="text-xs font-medium text-stone-800 font-sans">
                   Upload transaction receipt screenshot
                 </span>
-                <span className="text-[11px] text-stone-500 dark:text-stone-400 mt-0.5 font-sans">
+                <span className="text-[11px] text-stone-500 mt-0.5 font-sans">
                   JPG or PNG, maximum 5MB
                 </span>
                 <input
@@ -1778,8 +1778,8 @@ function BookingStep4({
                 />
               </label>
             ) : (
-              <div className="flex items-center gap-4 p-4 sm:p-5 rounded-2xl border border-rose-200/80 dark:border-rose-950/60 bg-[#FFF0F3] dark:bg-[#160D12] shadow-xs">
-                <div className="relative h-20 w-20 sm:h-24 sm:w-24 flex-shrink-0 overflow-hidden rounded-xl border border-rose-200/80 dark:border-rose-900 bg-stone-100 dark:bg-stone-800">
+              <div className="flex items-center gap-4 p-4 sm:p-5 rounded-2xl border border-rose-200/80/60 bg-[#FFF0F3][#160D12] shadow-xs">
+                <div className="relative h-20 w-20 sm:h-24 sm:w-24 flex-shrink-0 overflow-hidden rounded-xl border border-rose-200/80 bg-stone-100">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={receiptPreview}
@@ -1788,15 +1788,15 @@ function BookingStep4({
                   />
                 </div>
                 <div className="flex-1 min-w-0 font-sans">
-                  <p className="text-xs sm:text-sm font-medium text-stone-900 dark:text-stone-100 truncate">
+                  <p className="text-xs sm:text-sm font-medium text-stone-900 truncate">
                     {receiptFile?.name || 'receipt-attachment.jpg'}
                   </p>
-                  <p className="text-[11px] text-rose-800 dark:text-rose-300 flex items-center gap-1 mt-1 font-medium">
+                  <p className="text-[11px] text-rose-800 flex items-center gap-1 mt-1 font-medium">
                     <CheckCircle2 className="h-3.5 w-3.5 text-rose-600 stroke-[1.5]" />
                     Receipt attached for manual verification by Atasha
                   </p>
                   <div className="mt-2.5 flex items-center space-x-3 text-xs">
-                    <label className="font-medium text-rose-900 dark:text-rose-300 hover:underline cursor-pointer">
+                    <label className="font-medium text-rose-900 hover:underline cursor-pointer">
                       Replace receipt
                       <input
                         type="file"
@@ -1819,14 +1819,14 @@ function BookingStep4({
                         }}
                       />
                     </label>
-                    <span className="text-stone-300 dark:text-stone-700">•</span>
+                    <span className="text-stone-300">•</span>
                     <button
                       type="button"
                       onClick={() => {
                         setReceiptFile(null);
                         setReceiptPreview(null);
                       }}
-                      className="font-medium text-stone-500 dark:text-stone-400 hover:text-rose-900 dark:hover:text-rose-300 hover:underline"
+                      className="font-medium text-stone-500 hover:text-rose-900:text-rose-300 hover:underline"
                     >
                       Remove
                     </button>
@@ -1838,7 +1838,7 @@ function BookingStep4({
                     setReceiptFile(null);
                     setReceiptPreview(null);
                   }}
-                  className="p-1.5 rounded-full text-stone-400 hover:bg-rose-50 dark:hover:bg-stone-800 hover:text-stone-700 dark:hover:text-stone-200 transition-colors"
+                  className="p-1.5 rounded-full text-stone-400 hover:bg-rose-50:bg-stone-800 hover:text-stone-700:text-stone-200 transition-colors"
                   aria-label="Remove receipt attachment"
                 >
                   <X className="h-4 w-4 stroke-[1.5]" />
@@ -1856,7 +1856,7 @@ function BookingStep4({
             className="mt-1 h-4 w-4 rounded-md border-rose-300 text-rose-900 focus:ring-rose-800/30"
             required
           />
-          <span className="text-xs text-stone-600 dark:text-stone-300 leading-relaxed font-normal">
+          <span className="text-xs text-stone-600 leading-relaxed font-normal">
             I confirm my appointment details and agree that a reservation downpayment of {formatPrice(downpayment)} secures this private session, subject to manual review and confirmation by Atasha.
           </span>
         </label>
@@ -1865,7 +1865,7 @@ function BookingStep4({
           <button
             type="button"
             onClick={onBack}
-            className="h-12 sm:h-14 px-6 sm:px-8 rounded-full border border-rose-300/80 hover:bg-rose-50 dark:border-rose-800 dark:hover:bg-rose-950/40 text-stone-700 dark:text-stone-300 font-medium text-sm transition-colors inline-flex items-center justify-center gap-2"
+            className="h-12 sm:h-14 px-6 sm:px-8 rounded-full border border-rose-300/80 hover:bg-rose-50:bg-rose-950/40 text-stone-700 font-medium text-sm transition-colors inline-flex items-center justify-center gap-2"
           >
             <ChevronLeft className="h-4 w-4 stroke-[1.5]" />
             <span>Back</span>

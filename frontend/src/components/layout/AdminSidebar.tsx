@@ -28,15 +28,15 @@ export function AdminSidebar({ isOpen, onClose }: { isOpen?: boolean; onClose?: 
   };
 
   return (
-    <aside className="fixed inset-y-0 left-0 z-40 w-60 bg-stone-50 dark:bg-[#0F0F10] border-r border-stone-200/80 dark:border-stone-800/80 flex flex-col">
-      <div className="flex h-16 items-center px-5 border-b border-stone-200/80 dark:border-stone-800/80">
+    <aside className="fixed inset-y-0 left-0 z-40 w-60 bg-stone-50[#0F0F10] border-r border-stone-200/80/80 flex flex-col">
+      <div className="flex h-16 items-center px-5 border-b border-stone-200/80/80">
         <Link href="/admin" className="flex items-center gap-2.5 group" onClick={onClose}>
           <StudioMark size="sm" />
           <div className="flex flex-col">
-            <span className="font-medium text-sm tracking-tight text-stone-900 dark:text-stone-100 leading-tight group-hover:text-primary transition-colors">
+            <span className="font-medium text-sm tracking-tight text-stone-900 leading-tight group-hover:text-primary transition-colors">
               Pretty Nails
             </span>
-            <span className="text-[10px] text-stone-500 dark:text-stone-400 leading-tight">
+            <span className="text-[10px] text-stone-500 leading-tight">
               Studio admin
             </span>
           </div>
@@ -57,12 +57,12 @@ export function AdminSidebar({ isOpen, onClose }: { isOpen?: boolean; onClose?: 
               className={cn(
                 'flex items-center gap-3 rounded-lg px-3 h-9 text-xs font-medium transition-colors',
                 isActive
-                  ? 'bg-stone-200/70 dark:bg-stone-800/80 text-stone-900 dark:text-stone-100 shadow-sm'
-                  : 'text-stone-600 dark:text-stone-400 hover:bg-stone-100 dark:hover:bg-stone-800/50 hover:text-stone-900 dark:hover:text-stone-200'
+                  ? 'bg-stone-200/70/80 text-stone-900 shadow-sm'
+                  : 'text-stone-600 hover:bg-stone-100:bg-stone-800/50 hover:text-stone-900:text-stone-200'
               )}
               aria-current={isActive ? 'page' : undefined}
             >
-              <item.icon className={cn('h-4 w-4 stroke-[1.5] shrink-0', isActive ? 'text-primary' : 'text-stone-500 dark:text-stone-400')} aria-hidden="true" />
+              <item.icon className={cn('h-4 w-4 stroke-[1.5] shrink-0', isActive ? 'text-primary' : 'text-stone-500')} aria-hidden="true" />
               <span>{item.name}</span>
             </Link>
           );
@@ -72,9 +72,9 @@ export function AdminSidebar({ isOpen, onClose }: { isOpen?: boolean; onClose?: 
         <button
           type="button"
           onClick={handleLogout}
-          className="flex items-center gap-3 rounded-lg px-3 h-9 text-xs font-medium transition-colors w-full text-stone-600 dark:text-stone-400 hover:bg-stone-100 dark:hover:bg-stone-800/50 hover:text-rose-600 dark:hover:text-rose-400"
+          className="flex items-center gap-3 rounded-lg px-3 h-9 text-xs font-medium transition-colors w-full text-stone-600 hover:bg-stone-100:bg-stone-800/50 hover:text-rose-600:text-rose-400"
         >
-          <LogOut className="h-4 w-4 stroke-[1.5] shrink-0 text-stone-500 dark:text-stone-400" aria-hidden="true" />
+          <LogOut className="h-4 w-4 stroke-[1.5] shrink-0 text-stone-500" aria-hidden="true" />
           <span>Logout</span>
         </button>
       </nav>

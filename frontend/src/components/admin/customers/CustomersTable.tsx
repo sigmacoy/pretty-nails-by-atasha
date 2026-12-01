@@ -58,17 +58,17 @@ export function CustomersTable({
         </div>
         <div className="min-w-0">
           <div className="flex items-center gap-1.5 truncate">
-            <span className="font-medium text-xs sm:text-sm text-stone-900 dark:text-stone-100 truncate">
+            <span className="font-medium text-xs sm:text-sm text-stone-900 truncate">
               {row.name}
             </span>
             {nickname && (
-              <span className="inline-block px-1.5 py-0.2 rounded text-[10px] font-normal bg-stone-100 dark:bg-stone-800 text-stone-600 dark:text-stone-400 shrink-0">
+              <span className="inline-block px-1.5 py-0.2 rounded text-[10px] font-normal bg-stone-100 text-stone-600 shrink-0">
                 {nickname}
               </span>
             )}
           </div>
           {row.role === 'ADMIN' && (
-            <span className="text-[10px] text-stone-400 dark:text-stone-500 block leading-tight">
+            <span className="text-[10px] text-stone-400 block leading-tight">
               Studio admin
             </span>
           )}
@@ -81,12 +81,12 @@ export function CustomersTable({
   // eslint-disable-next-line react/display-name
   const renderContact = useMemo(() => (row: CustomerListDto) => (
     <div className="space-y-0.5">
-      <div className="flex items-center gap-1 text-xs text-stone-600 dark:text-stone-400 truncate max-w-[190px]">
+      <div className="flex items-center gap-1 text-xs text-stone-600 truncate max-w-[190px]">
         <Mail className="h-3 w-3 text-stone-400 shrink-0" strokeWidth={1.5} />
         <span className="truncate">{row.email}</span>
       </div>
       {row.phone ? (
-        <div className="flex items-center gap-1 text-[11px] text-stone-500 dark:text-stone-500 tabular-nums font-mono">
+        <div className="flex items-center gap-1 text-[11px] text-stone-500 tabular-nums font-mono">
           <Phone className="h-3 w-3 text-stone-400 shrink-0" strokeWidth={1.5} />
           <span>{row.phone}</span>
         </div>
@@ -100,13 +100,13 @@ export function CustomersTable({
     const isBlocked = blockedSet.has(row.id) || row.role === 'BLOCKED';
 
     return isBlocked ? (
-      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-medium bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300 border border-rose-200/60 dark:border-rose-800/50 select-none">
-        <Ban className="h-3 w-3 text-rose-600 dark:text-rose-400 shrink-0" strokeWidth={1.5} />
+      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-medium bg-rose-50/40 text-rose-700 border border-rose-200/60/50 select-none">
+        <Ban className="h-3 w-3 text-rose-600 shrink-0" strokeWidth={1.5} />
         Blocked
       </span>
     ) : (
-      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-medium bg-stone-100 dark:bg-stone-800 text-stone-700 dark:text-stone-300 border border-stone-200/80 dark:border-stone-700/80 select-none">
-        <CheckCircle className="h-3 w-3 text-stone-500 dark:text-stone-400 shrink-0" strokeWidth={1.5} />
+      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-medium bg-stone-100 text-stone-700 border border-stone-200/80/80 select-none">
+        <CheckCircle className="h-3 w-3 text-stone-500 shrink-0" strokeWidth={1.5} />
         Active
       </span>
     );
@@ -115,25 +115,25 @@ export function CustomersTable({
   // Render Visit Count column
   // eslint-disable-next-line react/display-name
   const renderVisitCount = useMemo(() => (row: CustomerListDto) => (
-    <span className="text-xs tabular-nums text-stone-800 dark:text-stone-200">
+    <span className="text-xs tabular-nums text-stone-800">
       <span className="font-semibold">{row.bookingCount ?? 0}</span>
-      <span className="text-stone-400 dark:text-stone-500 ml-1">visits</span>
+      <span className="text-stone-400 ml-1">visits</span>
     </span>
   ), []);
 
   // Render Loyalty Stamps column
   // eslint-disable-next-line react/display-name
   const renderStamps = useMemo(() => (row: CustomerListDto) => (
-    <span className="text-xs tabular-nums text-stone-800 dark:text-stone-200">
+    <span className="text-xs tabular-nums text-stone-800">
       <span className="font-semibold">{row.loyaltyStamps ?? 0}</span>
-      <span className="text-stone-400 dark:text-stone-500 ml-1">stamps</span>
+      <span className="text-stone-400 ml-1">stamps</span>
     </span>
   ), []);
 
   // Render Registered Date column
   // eslint-disable-next-line react/display-name
   const renderRegistered = useMemo(() => (row: CustomerListDto) => (
-    <span className="text-xs tabular-nums text-stone-500 dark:text-stone-400">
+    <span className="text-xs tabular-nums text-stone-500">
       {formatDateShort(row.createdAt)}
     </span>
   ), []);
@@ -146,7 +146,7 @@ export function CustomersTable({
         variant="ghost"
         size="sm"
         onClick={() => onAddNote(row)}
-        className="h-7 px-2 text-xs font-medium gap-1 text-stone-700 dark:text-stone-300 hover:text-stone-900 dark:hover:text-stone-100 hover:bg-stone-100 dark:hover:bg-stone-800 rounded-md"
+        className="h-7 px-2 text-xs font-medium gap-1 text-stone-700 hover:text-stone-900:text-stone-100 hover:bg-stone-100:bg-stone-800 rounded-md"
       >
         <FileText className="h-3.5 w-3.5 text-stone-400" strokeWidth={1.5} />
         <span>Owner notes</span>
@@ -158,7 +158,7 @@ export function CustomersTable({
           size="icon"
           onClick={() => onToggleBlock(row)}
           title={blockedSet.has(row.id) || row.role === 'BLOCKED' ? 'Unblock customer' : 'Block customer'}
-          className="h-7 w-7 text-stone-400 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-rose-50/50 dark:hover:bg-rose-950/20 rounded-md"
+          className="h-7 w-7 text-stone-400 hover:text-rose-600:text-rose-400 hover:bg-rose-50/50:bg-rose-950/20 rounded-md"
           aria-label={(blockedSet.has(row.id) || row.role === 'BLOCKED') ? `Unblock ${row.name}` : `Block ${row.name}`}
         >
           {(blockedSet.has(row.id) || row.role === 'BLOCKED') ? (
@@ -188,17 +188,17 @@ export function CustomersTable({
               </div>
               <div className="min-w-0">
                 <div className="flex items-center gap-1.5 truncate">
-                  <span className="font-medium text-sm text-stone-900 dark:text-stone-100 truncate">
+                  <span className="font-medium text-sm text-stone-900 truncate">
                     {row.name}
                   </span>
                   {nickname && (
-                    <span className="inline-block px-1.5 py-0.2 rounded text-[10px] font-normal bg-stone-100 dark:bg-stone-800 text-stone-600 dark:text-stone-400 shrink-0">
+                    <span className="inline-block px-1.5 py-0.2 rounded text-[10px] font-normal bg-stone-100 text-stone-600 shrink-0">
                       {nickname}
                     </span>
                   )}
                 </div>
                 {row.role === 'ADMIN' && (
-                  <span className="text-[10px] text-stone-400 dark:text-stone-500 block leading-tight">
+                  <span className="text-[10px] text-stone-400 block leading-tight">
                     Studio admin
                   </span>
                 )}
@@ -207,13 +207,13 @@ export function CustomersTable({
           </div>
           <div className="shrink-0">
             {isBlocked ? (
-              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-medium bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300 border border-rose-200/60 dark:border-rose-800/50 select-none">
-                <Ban className="h-3 w-3 text-rose-600 dark:text-rose-400 shrink-0" strokeWidth={1.5} />
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-medium bg-rose-50/40 text-rose-700 border border-rose-200/60/50 select-none">
+                <Ban className="h-3 w-3 text-rose-600 shrink-0" strokeWidth={1.5} />
                 Blocked
               </span>
             ) : (
-              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-medium bg-stone-100 dark:bg-stone-800 text-stone-700 dark:text-stone-300 border border-stone-200/80 dark:border-stone-700/80 select-none">
-                <CheckCircle className="h-3 w-3 text-stone-500 dark:text-stone-400 shrink-0" strokeWidth={1.5} />
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-medium bg-stone-100 text-stone-700 border border-stone-200/80/80 select-none">
+                <CheckCircle className="h-3 w-3 text-stone-500 shrink-0" strokeWidth={1.5} />
                 Active
               </span>
             )}
@@ -225,8 +225,8 @@ export function CustomersTable({
           <div className="flex items-center gap-2">
             <Mail className="h-3.5 w-3.5 text-stone-400 shrink-0 stroke-[1.5]" />
             <div className="flex-1 min-w-0">
-              <p className="text-xs text-stone-500 dark:text-stone-400">Email</p>
-              <p className="text-sm text-stone-800 dark:text-stone-200 truncate">{row.email}</p>
+              <p className="text-xs text-stone-500">Email</p>
+              <p className="text-sm text-stone-800 truncate">{row.email}</p>
             </div>
           </div>
 
@@ -234,41 +234,41 @@ export function CustomersTable({
             <div className="flex items-center gap-2">
               <Phone className="h-3.5 w-3.5 text-stone-400 shrink-0 stroke-[1.5]" />
               <div className="flex-1 min-w-0">
-                <p className="text-xs text-stone-500 dark:text-stone-400">Phone</p>
-                <p className="text-sm text-stone-800 dark:text-stone-200 tabular-nums font-mono">{row.phone}</p>
+                <p className="text-xs text-stone-500">Phone</p>
+                <p className="text-sm text-stone-800 tabular-nums font-mono">{row.phone}</p>
               </div>
             </div>
           )}
 
           <div className="flex items-center gap-2">
-            <span className="text-xs text-stone-500 dark:text-stone-400 shrink-0 w-20">Visits</span>
-            <p className="text-sm font-semibold text-stone-800 dark:text-stone-200 tabular-nums font-mono">
+            <span className="text-xs text-stone-500 shrink-0 w-20">Visits</span>
+            <p className="text-sm font-semibold text-stone-800 tabular-nums font-mono">
               {row.bookingCount ?? 0} visits
             </p>
           </div>
 
           <div className="flex items-center gap-2">
-            <span className="text-xs text-stone-500 dark:text-stone-400 shrink-0 w-20">Stamps</span>
-            <p className="text-sm font-semibold text-stone-800 dark:text-stone-200 tabular-nums font-mono">
+            <span className="text-xs text-stone-500 shrink-0 w-20">Stamps</span>
+            <p className="text-sm font-semibold text-stone-800 tabular-nums font-mono">
               {row.loyaltyStamps ?? 0} stamps
             </p>
           </div>
 
           <div className="flex items-center gap-2">
-            <span className="text-xs text-stone-500 dark:text-stone-400 shrink-0 w-20">Registered</span>
-            <p className="text-sm text-stone-800 dark:text-stone-200 tabular-nums font-mono">
+            <span className="text-xs text-stone-500 shrink-0 w-20">Registered</span>
+            <p className="text-sm text-stone-800 tabular-nums font-mono">
               {formatDateShort(row.createdAt)}
             </p>
           </div>
         </div>
 
         {/* Actions */}
-        <div className="pt-2 border-t border-rose-200/60 dark:border-rose-950/50 flex justify-end gap-1">
+        <div className="pt-2 border-t border-rose-200/60/50 flex justify-end gap-1">
           <Button
             variant="ghost"
             size="sm"
             onClick={() => onAddNote(row)}
-            className="h-7 px-2 text-xs font-medium gap-1 text-stone-700 dark:text-stone-300 hover:text-stone-900 dark:hover:text-stone-100 hover:bg-stone-100 dark:hover:bg-stone-800 rounded-md"
+            className="h-7 px-2 text-xs font-medium gap-1 text-stone-700 hover:text-stone-900:text-stone-100 hover:bg-stone-100:bg-stone-800 rounded-md"
           >
             <FileText className="h-3.5 w-3.5 text-stone-400" strokeWidth={1.5} />
             <span>Owner notes</span>
@@ -280,7 +280,7 @@ export function CustomersTable({
               size="icon"
               onClick={() => onToggleBlock(row)}
               title={isBlocked ? 'Unblock customer' : 'Block customer'}
-              className="h-7 w-7 text-stone-400 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-rose-50/50 dark:hover:bg-rose-950/20 rounded-md"
+              className="h-7 w-7 text-stone-400 hover:text-rose-600:text-rose-400 hover:bg-rose-50/50:bg-rose-950/20 rounded-md"
               aria-label={isBlocked ? `Unblock ${row.name}` : `Block ${row.name}`}
             >
               {isBlocked ? (
@@ -363,7 +363,7 @@ export function CustomersTable({
       />
       {totalPages > 1 && (
         <div className="flex items-center justify-between pt-1">
-          <p className="text-xs text-stone-500 dark:text-stone-400 tabular-nums">
+          <p className="text-xs text-stone-500 tabular-nums">
             Page {currentPage + 1} of {totalPages}
           </p>
           <Pagination

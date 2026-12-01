@@ -46,9 +46,9 @@ const TIER_ICONS: Record<string, typeof Crown> = {
 };
 
 const TIER_COLORS: Record<string, { bg: string; text: string; border: string }> = {
-  BRONZE: { bg: 'bg-amber-100 dark:bg-amber-900/30', text: 'text-amber-800 dark:text-amber-300', border: 'border-amber-300 dark:border-amber-700' },
-  SILVER: { bg: 'bg-slate-100 dark:bg-slate-800/30', text: 'text-slate-700 dark:text-slate-300', border: 'border-slate-300 dark:border-slate-600' },
-  GOLD: { bg: 'bg-yellow-100 dark:bg-yellow-900/30', text: 'text-yellow-700 dark:text-yellow-300', border: 'border-yellow-300 dark:border-yellow-700' },
+  BRONZE: { bg: 'bg-amber-100/30', text: 'text-amber-800', border: 'border-amber-300' },
+  SILVER: { bg: 'bg-slate-100/30', text: 'text-slate-700', border: 'border-slate-300' },
+  GOLD: { bg: 'bg-yellow-100/30', text: 'text-yellow-700', border: 'border-yellow-300' },
 };
 
 const INITIAL_REQUEST: LoyaltyTiersRequest = {
@@ -199,25 +199,25 @@ export default function AdminLoyaltyTiersPage() {
   const canSave = isDirty && validationErrors.length === 0 && !updateMutation.isPending;
 
   return (
-    <div className="space-y-8 -m-4 sm:-m-6 lg:-m-8 p-6 sm:p-8 lg:p-10 min-h-screen bg-[#FFF0F3] dark:bg-[#160D12] text-foreground selection:bg-rose-200 selection:text-rose-950 transition-colors pb-16">
+    <div className="space-y-8 -m-4 sm:-m-6 lg:-m-8 p-6 sm:p-8 lg:p-10 min-h-screen bg-[#FFF0F3][#160D12] text-foreground selection:bg-rose-200 selection:text-rose-950 transition-colors pb-16">
       {/* Standard Header Block */}
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 pb-6 border-b border-rose-200/80 dark:border-rose-950/60">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 pb-6 border-b border-rose-200/80/60">
         <div>
-          <h1 className="text-3xl sm:text-4xl font-serif tracking-tight text-stone-900 dark:text-rose-50">
+          <h1 className="text-3xl sm:text-4xl font-serif tracking-tight text-stone-900">
             Loyalty Tiers
           </h1>
-          <p className="mt-2 text-sm text-stone-600 dark:text-stone-300 max-w-2xl font-normal leading-relaxed">
+          <p className="mt-2 text-sm text-stone-600 max-w-2xl font-normal leading-relaxed">
             Configure Bronze, Silver, and Gold tier thresholds, rewards, and stamp requirements.
             Changes apply to all customer loyalty cards immediately.
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-3">
-          <span className="inline-flex items-center px-4 py-1.5 rounded-full border border-rose-200/80 dark:border-rose-900/60 bg-white/80 dark:bg-stone-900/80 text-xs font-medium text-rose-900 dark:text-rose-200 shadow-xs">
+          <span className="inline-flex items-center px-4 py-1.5 rounded-full border border-rose-200/80/60 bg-white/80/80 text-xs font-medium text-rose-900 shadow-xs">
             Studio Administration
           </span>
           {isDirty && (
-            <span className="inline-flex items-center px-4 py-1.5 rounded-full text-xs font-medium bg-amber-50 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300 border border-amber-200/80 dark:border-amber-800/60">
+            <span className="inline-flex items-center px-4 py-1.5 rounded-full text-xs font-medium bg-amber-50/40 text-amber-800 border border-amber-200/80/60">
               Unsaved changes
             </span>
           )}
@@ -228,7 +228,7 @@ export default function AdminLoyaltyTiersPage() {
               size="sm"
               onClick={handleReset}
               disabled={updateMutation.isPending}
-              className="h-12 px-6 rounded-full border-rose-300/80 dark:border-rose-800/80 text-xs font-medium gap-2"
+              className="h-12 px-6 rounded-full border-rose-300/80/80 text-xs font-medium gap-2"
             >
               <RotateCcw className="h-4 w-4 stroke-[1.5]" />
               Reset changes
@@ -240,15 +240,15 @@ export default function AdminLoyaltyTiersPage() {
       <form onSubmit={handleSubmit} className="space-y-8 max-w-5xl">
         {/* Validation Error Banner */}
         {validationErrors.length > 0 && (
-          <Card className="rounded-2xl border border-rose-300/80 dark:border-rose-800/80 bg-rose-50/60 dark:bg-rose-950/40 p-4">
+          <Card className="rounded-2xl border border-rose-300/80/80 bg-rose-50/60/40 p-4">
             <div className="flex items-start gap-3">
-              <AlertTriangle className="h-5 w-5 text-rose-700 dark:text-rose-400 shrink-0 mt-0.5 stroke-[1.5]" />
+              <AlertTriangle className="h-5 w-5 text-rose-700 shrink-0 mt-0.5 stroke-[1.5]" />
               <div>
-                <p className="text-sm font-medium text-rose-800 dark:text-rose-200">Configuration Errors</p>
-                <ul className="mt-2 text-xs text-rose-700 dark:text-rose-300 space-y-1 font-sans">
+                <p className="text-sm font-medium text-rose-800">Configuration Errors</p>
+                <ul className="mt-2 text-xs text-rose-700 space-y-1 font-sans">
                   {validationErrors.map((err, i) => (
                     <li key={i} className="flex items-start gap-1.5">
-                      <span className="w-1.5 h-1.5 rounded-full bg-rose-600 dark:bg-rose-400 mt-1.5 flex-shrink-0" />
+                      <span className="w-1.5 h-1.5 rounded-full bg-rose-600 mt-1.5 flex-shrink-0" />
                       {err}
                     </li>
                   ))}
@@ -269,28 +269,28 @@ export default function AdminLoyaltyTiersPage() {
             return (
               <Card
                 key={tier.name}
-                className={`rounded-2xl border-2 ${colors.border}/80 dark:${colors.border}/60 bg-white/80 dark:bg-[#1A0E15]/90 backdrop-blur-sm shadow-[0_4px_24px_rgba(26,14,21,0.04)] ${isActive ? 'ring-2 ring-rose-200/80 dark:ring-rose-900/60' : ''}`}
+                className={`rounded-2xl border-2 ${colors.border}/80 bg-white/80[#1A0E15]/90 backdrop-blur-sm shadow-[0_4px_24px_rgba(26,14,21,0.04)] ${isActive ? 'ring-2 ring-rose-200/80/60' : ''}`}
               >
-                <CardHeader className="border-b border-rose-200/60 dark:border-rose-950/50 pb-5">
+                <CardHeader className="border-b border-rose-200/60/50 pb-5">
                   <div className="flex items-center gap-4">
-                    <div className={`h-12 w-12 rounded-full ${colors.bg} border ${colors.border}/70 dark:${colors.border}/60 flex items-center justify-center shrink-0`}>
+                    <div className={`h-12 w-12 rounded-full ${colors.bg} border ${colors.border}/70 flex items-center justify-center shrink-0`}>
                       <Icon className="h-6 w-6 stroke-[1.5]" style={{ color: `var(--${tier.name.toLowerCase()}-color)` }} />
                     </div>
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center gap-3 flex-wrap">
-                        <CardTitle className="text-lg font-serif font-medium text-stone-900 dark:text-rose-50">
+                        <CardTitle className="text-lg font-serif font-medium text-stone-900">
                           {tier.displayName} Tier
                         </CardTitle>
                         <span className={`inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold ${colors.bg} ${colors.text} ${colors.border}`}>
                           {tier.name}
                         </span>
                         {isBronze && (
-                          <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-emerald-50 dark:bg-emerald-900/30 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-700">
+                          <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-emerald-50/30 text-emerald-800 border border-emerald-200">
                             Default entry tier
                           </span>
                         )}
                       </div>
-                      <CardDescription className="text-xs text-stone-500 dark:text-stone-400 mt-0.5">
+                      <CardDescription className="text-xs text-stone-500 mt-0.5">
                         Minimum {tier.minStamps} stamps to reach this tier • up to {tier.maxStamps} stamps for rewards
                       </CardDescription>
                     </div>
@@ -334,7 +334,7 @@ export default function AdminLoyaltyTiersPage() {
                       value={tier.name}
                       disabled={true}
                       helperText="Fixed tier identifier"
-                      className="bg-stone-50 dark:bg-stone-900/50"
+                      className="bg-stone-50/50"
                     />
                     <Input
                       label="Min Stamps Required"
@@ -357,7 +357,7 @@ export default function AdminLoyaltyTiersPage() {
                   </div>
 
                   <div className="space-y-2">
-                    <label className="text-xs font-medium text-stone-700 dark:text-stone-300 block">
+                    <label className="text-xs font-medium text-stone-700 block">
                       Reward Descriptions (one per line)
                     </label>
                     <textarea
@@ -367,19 +367,19 @@ export default function AdminLoyaltyTiersPage() {
                       rows={2}
                       className={`w-full px-3 py-2.5 rounded-xl border ${
                         isActive
-                          ? 'border-rose-200/80 dark:border-rose-900/60 bg-white dark:bg-stone-900 focus:border-rose-400 dark:focus:border-rose-600'
-                          : 'border-stone-200/80 dark:border-stone-800/60 bg-stone-50/50 dark:bg-stone-900/50'
-                      } text-sm text-stone-900 dark:text-rose-50 placeholder:text-stone-400 dark:placeholder:text-stone-500 transition-colors resize-none`}
+                          ? 'border-rose-200/80/60 bg-white focus:border-rose-400:border-rose-600'
+                          : 'border-stone-200/80/60 bg-stone-50/50/50'
+                      } text-sm text-stone-900 placeholder:text-stone-400:text-stone-500 transition-colors resize-none`}
                       placeholder="e.g., 8 stamps: Free add-on (design/nail art)"
                     />
-                    <p className="text-[11px] text-stone-500 dark:text-stone-400 font-sans">
+                    <p className="text-[11px] text-stone-500 font-sans">
                       Shown to customers on their loyalty card and in the rewards section. One reward per line.
                     </p>
                   </div>
 
                   {isActive && (
-                    <div className="p-4 rounded-xl border border-rose-200/60 dark:border-rose-900/40 bg-rose-50/40 dark:bg-rose-950/20 text-xs text-stone-600 dark:text-stone-300 flex items-start gap-3">
-                      <Info className="h-4 w-4 text-rose-800 dark:text-rose-300 shrink-0 mt-0.5 stroke-[1.5]" />
+                    <div className="p-4 rounded-xl border border-rose-200/60/40 bg-rose-50/40/20 text-xs text-stone-600 flex items-start gap-3">
+                      <Info className="h-4 w-4 text-rose-800 shrink-0 mt-0.5 stroke-[1.5]" />
                       <p className="leading-relaxed font-sans">
                         Changes to tier thresholds affect new customers immediately.
                         Existing customers are re-evaluated on their next visit or stamp addition.
@@ -393,44 +393,44 @@ export default function AdminLoyaltyTiersPage() {
         </div>
 
         {/* Tier Logic Summary */}
-        <Card className="rounded-2xl border border-rose-200/80 dark:border-rose-950/60 bg-white/80 dark:bg-[#1A0E15]/90 backdrop-blur-sm shadow-[0_4px_24px_rgba(26,14,21,0.04)]">
-          <CardHeader className="border-b border-rose-200/60 dark:border-rose-950/50 pb-5">
+        <Card className="rounded-2xl border border-rose-200/80/60 bg-white/80[#1A0E15]/90 backdrop-blur-sm shadow-[0_4px_24px_rgba(26,14,21,0.04)]">
+          <CardHeader className="border-b border-rose-200/60/50 pb-5">
             <div className="flex items-center gap-3">
-              <div className="h-10 w-10 rounded-full bg-rose-50 dark:bg-rose-950/40 border border-rose-200/70 dark:border-rose-900/60 flex items-center justify-center text-rose-800 dark:text-rose-300 shrink-0">
+              <div className="h-10 w-10 rounded-full bg-rose-50/40 border border-rose-200/70/60 flex items-center justify-center text-rose-800 shrink-0">
                 <BadgeCheck className="h-5 w-5 stroke-[1.5]" />
               </div>
               <div>
-                <CardTitle className="text-lg font-serif font-medium text-stone-900 dark:text-rose-50">
+                <CardTitle className="text-lg font-serif font-medium text-stone-900">
                   Tier Progression Logic
                 </CardTitle>
-                <CardDescription className="text-xs text-stone-500 dark:text-stone-400 mt-0.5">
+                <CardDescription className="text-xs text-stone-500 mt-0.5">
                   How customers advance through loyalty tiers
                 </CardDescription>
               </div>
             </div>
           </CardHeader>
           <CardContent className="pt-6 space-y-4">
-            <div className="p-4 rounded-xl border border-rose-200/60 dark:border-rose-900/40 bg-rose-50/40 dark:bg-rose-950/20 space-y-2">
-              <p className="text-sm font-medium text-stone-900 dark:text-rose-50">Automatic Tier Assignment</p>
-              <ul className="text-xs text-stone-600 dark:text-stone-300 space-y-1 font-sans list-disc list-inside">
+            <div className="p-4 rounded-xl border border-rose-200/60/40 bg-rose-50/40/20 space-y-2">
+              <p className="text-sm font-medium text-stone-900">Automatic Tier Assignment</p>
+              <ul className="text-xs text-stone-600 space-y-1 font-sans list-disc list-inside">
                 <li>New customers start at <strong>Bronze</strong> (0 stamps minimum).</li>
                 <li>Customers auto-promote when their total stamps reach the next tier's <strong>minStamps</strong>.</li>
                 <li>Tier is re-evaluated after every stamp addition or booking completion.</li>
               </ul>
             </div>
 
-            <div className="p-4 rounded-xl border border-rose-200/60 dark:border-rose-900/40 bg-rose-50/40 dark:bg-rose-950/20 space-y-2">
-              <p className="text-sm font-medium text-stone-900 dark:text-rose-50">Reward Redemption</p>
-              <ul className="text-xs text-stone-600 dark:text-stone-300 space-y-1 font-sans list-disc list-inside">
+            <div className="p-4 rounded-xl border border-rose-200/60/40 bg-rose-50/40/20 space-y-2">
+              <p className="text-sm font-medium text-stone-900">Reward Redemption</p>
+              <ul className="text-xs text-stone-600 space-y-1 font-sans list-disc list-inside">
                 <li>Each tier has its own <strong>maxStamps</strong> (stamps needed for a reward).</li>
                 <li>When a customer reaches the threshold, a voucher is auto-generated.</li>
                 <li>Vouchers can be applied at checkout for the described benefit.</li>
               </ul>
             </div>
 
-            <div className="p-4 rounded-xl border border-rose-200/60 dark:border-rose-900/40 bg-rose-50/40 dark:bg-rose-950/20 space-y-2">
-              <p className="text-sm font-medium text-stone-900 dark:text-rose-50">Constraints</p>
-              <ul className="text-xs text-stone-600 dark:text-stone-300 space-y-1 font-sans list-disc list-inside">
+            <div className="p-4 rounded-xl border border-rose-200/60/40 bg-rose-50/40/20 space-y-2">
+              <p className="text-sm font-medium text-stone-900">Constraints</p>
+              <ul className="text-xs text-stone-600 space-y-1 font-sans list-disc list-inside">
                 <li>Bronze <strong>minStamps</strong> must be 0 (entry tier).</li>
                 <li>Silver <strong>minStamps</strong> {" > "} Bronze <strong>minStamps</strong>.</li>
                 <li>Gold <strong>minStamps</strong> {" > "} Silver <strong>minStamps</strong>.</li>
@@ -441,8 +441,8 @@ export default function AdminLoyaltyTiersPage() {
         </Card>
 
         {/* Save Action Bar */}
-        <div className="p-5 rounded-2xl border border-rose-200/80 dark:border-rose-950/60 bg-white/90 dark:bg-[#1A0E15]/90 backdrop-blur-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 shadow-[0_4px_24px_rgba(26,14,21,0.04)]">
-          <p className="text-xs text-stone-500 dark:text-stone-400 font-sans">
+        <div className="p-5 rounded-2xl border border-rose-200/80/60 bg-white/90[#1A0E15]/90 backdrop-blur-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 shadow-[0_4px_24px_rgba(26,14,21,0.04)]">
+          <p className="text-xs text-stone-500 font-sans">
             Saved changes apply immediately to all customer loyalty cards and staff QR scanner.
           </p>
           <div className="flex items-center gap-3 self-end sm:self-auto">
@@ -453,7 +453,7 @@ export default function AdminLoyaltyTiersPage() {
                 size="md"
                 onClick={handleReset}
                 disabled={updateMutation.isPending}
-                className="h-14 px-8 rounded-full border-rose-300/80 dark:border-rose-800/80 text-rose-950 dark:text-rose-100 font-medium text-xs sm:text-sm"
+                className="h-14 px-8 rounded-full border-rose-300/80/80 text-rose-950 font-medium text-xs sm:text-sm"
               >
                 Cancel
               </Button>

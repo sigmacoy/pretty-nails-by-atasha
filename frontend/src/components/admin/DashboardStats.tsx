@@ -61,13 +61,13 @@ export function DashboardStats({ stats, isLoading, reports }: DashboardStatsProp
         return (
           <div
             key={card.id}
-            className="rounded-2xl border border-rose-200/80 dark:border-rose-950/60 bg-white/80 dark:bg-[#1A0E15]/90 backdrop-blur-sm p-5 sm:p-6 shadow-[0_4px_24px_rgba(26,14,21,0.04)] transition-colors"
+            className="rounded-2xl border border-rose-200/80/60 bg-white/80[#1A0E15]/90 backdrop-blur-sm p-5 sm:p-6 shadow-[0_4px_24px_rgba(26,14,21,0.04)] transition-colors"
           >
             <div className="flex items-center justify-between gap-3">
-              <span className="text-[11px] uppercase tracking-[0.18em] text-rose-800/80 dark:text-rose-300/80 font-semibold truncate">
+              <span className="text-[11px] uppercase tracking-[0.18em] text-rose-800/80/80 font-semibold truncate">
                 {card.label}
               </span>
-              <div className="w-9 h-9 rounded-full bg-rose-50 dark:bg-rose-950/40 border border-rose-200/70 dark:border-rose-900/60 flex items-center justify-center text-rose-800 dark:text-rose-300 shrink-0">
+              <div className="w-9 h-9 rounded-full bg-rose-50/40 border border-rose-200/70/60 flex items-center justify-center text-rose-800 shrink-0">
                 <Icon className="h-4 w-4 stroke-[1.5]" aria-hidden="true" />
               </div>
             </div>
@@ -76,13 +76,13 @@ export function DashboardStats({ stats, isLoading, reports }: DashboardStatsProp
               {isLoading ? (
                 <Skeleton variant="text" width={110} height={32} className="my-0.5" />
               ) : (
-                <p className="text-3xl font-serif tracking-tight text-stone-900 dark:text-rose-50 tabular-nums leading-none">
+                <p className="text-3xl font-serif tracking-tight text-stone-900 tabular-nums leading-none">
                   {card.value}
                 </p>
               )}
             </div>
 
-            <div className="mt-3 text-xs text-stone-500 dark:text-stone-400 font-sans truncate">
+            <div className="mt-3 text-xs text-stone-500 font-sans truncate">
               {isLoading ? (
                 <Skeleton variant="text" width={130} height={14} />
               ) : (

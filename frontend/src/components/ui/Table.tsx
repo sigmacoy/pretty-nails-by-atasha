@@ -38,26 +38,26 @@ export function Table<T>({
 }: TableProps<T>) {
   if (isLoading) {
     return (
-      <div className={cn('rounded-xl border border-stone-200/80 dark:border-stone-800/80 overflow-hidden bg-card', className)}>
+      <div className={cn('rounded-xl border border-stone-200/80/80 overflow-hidden bg-card', className)}>
         <div className="overflow-x-auto">
           <table className="w-full text-left">
             <thead>
-              <tr className="border-b border-stone-200/80 dark:border-stone-800/80 bg-stone-50/80 dark:bg-stone-900/60">
+              <tr className="border-b border-stone-200/80/80 bg-stone-50/80/60">
                 {columns.map((col) => (
-                  <th key={col.key} className={cn('px-4 py-2.5 text-xs font-medium text-stone-600 dark:text-stone-400', col.headerClassName)}>
+                  <th key={col.key} className={cn('px-4 py-2.5 text-xs font-medium text-stone-600', col.headerClassName)}>
                     <Skeleton variant="text" width={col.header.length * 8} />
                   </th>
                 ))}
                 {renderRowActions && (
-                  <th className="px-4 py-2.5 text-right text-xs font-medium text-stone-600 dark:text-stone-400">
+                  <th className="px-4 py-2.5 text-right text-xs font-medium text-stone-600">
                     <Skeleton variant="text" width={48} />
                   </th>
                 )}
               </tr>
             </thead>
-            <tbody className="divide-y divide-stone-200/60 dark:divide-stone-800/60">
+            <tbody className="divide-y divide-stone-200/60/60">
               {Array.from({ length: 5 }).map((_, i) => (
-                <tr key={i} className={cn(striped && i % 2 === 0 && 'bg-stone-50/40 dark:bg-stone-900/20')}>
+                <tr key={i} className={cn(striped && i % 2 === 0 && 'bg-stone-50/40/20')}>
                   {columns.map((col) => (
                     <td key={col.key} className={cn('px-4 py-3', col.className)}>
                       <Skeleton variant="text" width={80} />
@@ -79,11 +79,11 @@ export function Table<T>({
 
   if (data.length === 0) {
     return (
-      <div className={cn('rounded-2xl border border-rose-200/80 dark:border-rose-950/60 p-12 text-center bg-white/80 dark:bg-[#1A0E15]/90 backdrop-blur-sm shadow-card', className)}>
-        <h3 className="font-serif text-lg font-medium text-stone-900 dark:text-rose-50 mb-1">
+      <div className={cn('rounded-2xl border border-rose-200/80/60 p-12 text-center bg-white/80[#1A0E15]/90 backdrop-blur-sm shadow-card', className)}>
+        <h3 className="font-serif text-lg font-medium text-stone-900 mb-1">
           {emptyMessage}
         </h3>
-        <p className="font-sans text-xs sm:text-sm text-stone-500 dark:text-stone-400 max-w-sm mx-auto font-normal">
+        <p className="font-sans text-xs sm:text-sm text-stone-500 max-w-sm mx-auto font-normal">
           No records are currently cataloged in this table view.
         </p>
       </div>
@@ -91,16 +91,16 @@ export function Table<T>({
   }
 
   return (
-    <div className={cn('rounded-xl border border-rose-200/80 dark:border-rose-950/60 overflow-hidden bg-card', className)}>
+    <div className={cn('rounded-xl border border-rose-200/80/60 overflow-hidden bg-card', className)}>
       <div className="overflow-x-auto">
         <table className="w-full text-left">
           <thead>
-            <tr className="border-b border-rose-200/80 dark:border-rose-950/60 bg-stone-50/80 dark:bg-stone-900/60">
+            <tr className="border-b border-rose-200/80/60 bg-stone-50/80/60">
               {columns.map((col) => (
                 <th
                   key={col.key}
                   className={cn(
-                    'px-4 py-2.5 text-xs font-medium text-stone-600 dark:text-stone-400',
+                    'px-4 py-2.5 text-xs font-medium text-stone-600',
                     col.headerClassName
                   )}
                 >
@@ -108,24 +108,24 @@ export function Table<T>({
                 </th>
               ))}
               {renderRowActions && (
-                <th className="px-4 py-2.5 text-right text-xs font-medium text-stone-600 dark:text-stone-400">
+                <th className="px-4 py-2.5 text-right text-xs font-medium text-stone-600">
                   Actions
                 </th>
               )}
             </tr>
           </thead>
-          <tbody className="divide-y divide-stone-200/60 dark:divide-stone-800/60">
+          <tbody className="divide-y divide-stone-200/60/60">
             {data.map((row, rowIndex) => (
               <tr
                 key={keyExtractor(row)}
                 className={cn(
                   'transition-colors',
-                  striped && rowIndex % 2 === 0 && 'bg-stone-50/40 dark:bg-stone-900/20',
-                  hoverable && 'hover:bg-stone-50/80 dark:hover:bg-stone-850/60'
+                  striped && rowIndex % 2 === 0 && 'bg-stone-50/40/20',
+                  hoverable && 'hover:bg-stone-50/80:bg-stone-850/60'
                 )}
               >
                 {columns.map((col) => (
-                  <td key={col.key} className={cn('px-4 py-3 text-sm text-stone-800 dark:text-stone-200 tabular-nums', col.className)}>
+                  <td key={col.key} className={cn('px-4 py-3 text-sm text-stone-800 tabular-nums', col.className)}>
                     {col.render ? col.render(row, rowIndex) : String((row as Record<string, unknown>)[col.key] ?? '')}
                   </td>
                 ))}
@@ -193,7 +193,7 @@ export function Pagination({
       <button
         onClick={() => onPageChange(currentPage - 1)}
         disabled={currentPage === 0}
-        className="h-8 w-8 rounded-md flex items-center justify-center text-stone-600 dark:text-stone-400 hover:bg-stone-100 dark:hover:bg-stone-800 disabled:opacity-40 disabled:pointer-events-none transition-colors"
+        className="h-8 w-8 rounded-md flex items-center justify-center text-stone-600 hover:bg-stone-100:bg-stone-800 disabled:opacity-40 disabled:pointer-events-none transition-colors"
         aria-label="Previous page"
       >
         <ChevronLeft className="h-4 w-4 stroke-[1.5]" />
@@ -212,7 +212,7 @@ export function Pagination({
               'h-8 min-w-8 px-2.5 text-xs font-medium rounded-md transition-colors',
               page === currentPage
                 ? 'bg-primary text-primary-foreground shadow-sm'
-                : 'text-stone-700 dark:text-stone-300 hover:bg-stone-100 dark:hover:bg-stone-800'
+                : 'text-stone-700 hover:bg-stone-100:bg-stone-800'
             )}
             aria-current={page === currentPage ? 'page' : undefined}
             aria-label={`Page ${page + 1}`}
@@ -225,7 +225,7 @@ export function Pagination({
       <button
         onClick={() => onPageChange(currentPage + 1)}
         disabled={currentPage === totalPages - 1}
-        className="h-8 w-8 rounded-md flex items-center justify-center text-stone-600 dark:text-stone-400 hover:bg-stone-100 dark:hover:bg-stone-800 disabled:opacity-40 disabled:pointer-events-none transition-colors"
+        className="h-8 w-8 rounded-md flex items-center justify-center text-stone-600 hover:bg-stone-100:bg-stone-800 disabled:opacity-40 disabled:pointer-events-none transition-colors"
         aria-label="Next page"
       >
         <ChevronRight className="h-4 w-4 stroke-[1.5]" />

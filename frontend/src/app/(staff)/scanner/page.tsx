@@ -62,14 +62,14 @@ export default function StaffScannerPage() {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-stone-50 dark:bg-stone-950 flex items-center justify-center">
+      <div className="min-h-screen bg-stone-50 flex items-center justify-center">
         <div className="flex items-center gap-3">
-          <div className="p-2 bg-rose-100 dark:bg-rose-900/30 rounded-xl">
-            <Loader2 className="h-6 w-6 text-rose-800 dark:text-rose-300 animate-spin" />
+          <div className="p-2 bg-rose-100/30 rounded-xl">
+            <Loader2 className="h-6 w-6 text-rose-800 animate-spin" />
           </div>
           <div>
-            <h1 className="text-lg font-semibold text-stone-900 dark:text-rose-50">Staff Scanner</h1>
-            <p className="text-xs text-stone-500 dark:text-stone-400">Verifying access...</p>
+            <h1 className="text-lg font-semibold text-stone-900">Staff Scanner</h1>
+            <p className="text-xs text-stone-500">Verifying access...</p>
           </div>
         </div>
       </div>
@@ -81,17 +81,17 @@ export default function StaffScannerPage() {
   }
 
   return (
-    <div className="min-h-screen bg-stone-50 dark:bg-stone-950 flex flex-col">
+    <div className="min-h-screen bg-stone-50 flex flex-col">
       {/* Header */}
-      <header className="bg-white/95 dark:bg-stone-900/95 border-b border-rose-200/80 dark:border-rose-950/60 px-4 py-4 sticky top-0 z-10">
+      <header className="bg-white/95/95 border-b border-rose-200/80/60 px-4 py-4 sticky top-0 z-10">
         <div className="max-w-md mx-auto flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="p-2 bg-rose-100 dark:bg-rose-900/30 rounded-xl">
-              <Loader2 className="h-6 w-6 text-rose-800 dark:text-rose-300 animate-spin" />
+            <div className="p-2 bg-rose-100/30 rounded-xl">
+              <Loader2 className="h-6 w-6 text-rose-800 animate-spin" />
             </div>
             <div>
-              <h1 className="text-lg font-semibold text-stone-900 dark:text-rose-50">Staff Scanner</h1>
-              <p className="text-xs text-stone-500 dark:text-stone-400">Loyalty Card QR Scanner</p>
+              <h1 className="text-lg font-semibold text-stone-900">Staff Scanner</h1>
+              <p className="text-xs text-stone-500">Loyalty Card QR Scanner</p>
             </div>
           </div>
           <div className="w-10" /> {/* Spacer for centering */}
@@ -106,26 +106,26 @@ export default function StaffScannerPage() {
 
         {/* Instructions */}
         <div className="mt-6 w-full max-w-md px-4">
-          <div className="bg-white/90 dark:bg-stone-900/90 border border-rose-200/80 dark:border-rose-950/60 rounded-xl p-4">
-            <h3 className="font-medium text-stone-900 dark:text-rose-50 mb-3 flex items-center gap-2">
-              <span className="text-rose-800 dark:text-rose-300">📋</span>
+          <div className="bg-white/90/90 border border-rose-200/80/60 rounded-xl p-4">
+            <h3 className="font-medium text-stone-900 mb-3 flex items-center gap-2">
+              <span className="text-rose-800">📋</span>
               How to Use
             </h3>
-            <ol className="space-y-2 text-sm text-stone-600 dark:text-stone-300">
+            <ol className="space-y-2 text-sm text-stone-600">
               <li className="flex items-start gap-2">
-                <span className="flex-shrink-0 w-5 h-5 rounded-full bg-rose-100 dark:bg-rose-900/30 text-rose-800 dark:text-rose-300 text-xs font-bold flex items-center justify-center">1</span>
+                <span className="flex-shrink-0 w-5 h-5 rounded-full bg-rose-100/30 text-rose-800 text-xs font-bold flex items-center justify-center">1</span>
                 Point camera at customer's loyalty card QR code
               </li>
               <li className="flex items-start gap-2">
-                <span className="flex-shrink-0 w-5 h-5 rounded-full bg-rose-100 dark:bg-rose-900/30 text-rose-800 dark:text-rose-300 text-xs font-bold flex items-center justify-center">2</span>
+                <span className="flex-shrink-0 w-5 h-5 rounded-full bg-rose-100/30 text-rose-800 text-xs font-bold flex items-center justify-center">2</span>
                 Hold steady until scan completes (green flash)
               </li>
               <li className="flex items-start gap-2">
-                <span className="flex-shrink-0 w-5 h-5 rounded-full bg-rose-100 dark:bg-rose-900/30 text-rose-800 dark:text-rose-300 text-xs font-bold flex items-center justify-center">3</span>
+                <span className="flex-shrink-0 w-5 h-5 rounded-full bg-rose-100/30 text-rose-800 text-xs font-bold flex items-center justify-center">3</span>
                 Stamp is automatically added to customer's card
               </li>
               <li className="flex items-start gap-2">
-                <span className="flex-shrink-0 w-5 h-5 rounded-full bg-rose-100 dark:bg-rose-900/30 text-rose-800 dark:text-rose-300 text-xs font-bold flex items-center justify-center">4</span>
+                <span className="flex-shrink-0 w-5 h-5 rounded-full bg-rose-100/30 text-rose-800 text-xs font-bold flex items-center justify-center">4</span>
                 Show success message to customer
               </li>
             </ol>
@@ -136,8 +136,8 @@ export default function StaffScannerPage() {
       </main>
 
       {/* Footer */}
-      <footer className="bg-white/95 dark:bg-stone-900/95 border-t border-rose-200/80 dark:border-rose-950/60 px-4 py-3">
-        <p className="text-center text-xs text-stone-500 dark:text-stone-400 max-w-md mx-auto">
+      <footer className="bg-white/95/95 border-t border-rose-200/80/60 px-4 py-3">
+        <p className="text-center text-xs text-stone-500 max-w-md mx-auto">
           Pretty Nails by Atasha · Staff Loyalty Scanner
         </p>
       </footer>

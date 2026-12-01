@@ -33,22 +33,22 @@ export function Footer() {
   };
 
   return (
-    <footer className="border-t border-stone-200/80 dark:border-stone-800/80 bg-stone-50/50 dark:bg-stone-950/40 text-stone-700 dark:text-stone-300" id="contact">
+    <footer className="border-t border-stone-200/80/80 bg-stone-50/50/40 text-stone-700" id="contact">
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
         <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-5">
           <div className="lg:col-span-2">
             <Link href="/" className="flex items-center gap-2.5 group" aria-label="Pretty Nails by Atasha">
               <StudioMark size="md" />
               <div className="flex flex-col">
-                <span className="font-serif text-lg font-medium tracking-tight text-stone-900 dark:text-stone-100 leading-tight group-hover:text-primary transition-colors">
+                <span className="font-serif text-lg font-medium tracking-tight text-stone-900 leading-tight group-hover:text-primary transition-colors">
                   Pretty Nails
                 </span>
-                <span className="text-[10px] uppercase tracking-[0.22em] text-rose-700 dark:text-rose-400 font-semibold leading-tight">
+                <span className="text-[10px] uppercase tracking-[0.22em] text-rose-700 font-semibold leading-tight">
                   by Atasha · Cebu
                 </span>
               </div>
             </Link>
-            <p className="mt-3.5 max-w-xs text-sm text-stone-600 dark:text-stone-400 leading-relaxed">
+            <p className="mt-3.5 max-w-xs text-sm text-stone-600 leading-relaxed">
               Studio manicures, soft gel extensions, and custom nail art crafted on the manicure table in Cebu City.
             </p>
             <div className="mt-5 flex items-center gap-3">
@@ -56,7 +56,7 @@ export function Footer() {
                 href="https://facebook.com/prettynailsbyatasha"
                 target="_blank"
                 rel="noreferrer"
-                className="p-1.5 rounded-md text-stone-400 hover:text-stone-600 dark:hover:text-stone-200 transition-colors"
+                className="p-1.5 rounded-md text-stone-400 hover:text-stone-600:text-stone-200 transition-colors"
                 aria-label="Facebook"
               >
                 <Facebook className="h-4 w-4 stroke-[1.5]" />
@@ -65,7 +65,7 @@ export function Footer() {
                 href="https://instagram.com/prettynailsbyatasha"
                 target="_blank"
                 rel="noreferrer"
-                className="p-1.5 rounded-md text-stone-400 hover:text-stone-600 dark:hover:text-stone-200 transition-colors"
+                className="p-1.5 rounded-md text-stone-400 hover:text-stone-600:text-stone-200 transition-colors"
                 aria-label="Instagram"
               >
                 <Instagram className="h-4 w-4 stroke-[1.5]" />
@@ -74,7 +74,7 @@ export function Footer() {
           </div>
 
           <div>
-            <h3 className="font-serif font-medium text-xs tracking-tight text-stone-900 dark:text-stone-100">
+            <h3 className="font-serif font-medium text-xs tracking-tight text-stone-900">
               Services
             </h3>
             <ul className="mt-3 space-y-2.5" role="list">
@@ -82,7 +82,7 @@ export function Footer() {
                 <li key={link.name}>
                   <Link
                     href={link.href}
-                    className="text-sm text-stone-600 dark:text-stone-400 hover:text-stone-900 dark:hover:text-stone-100 transition-colors"
+                    className="text-sm text-stone-600 hover:text-stone-900:text-stone-100 transition-colors"
                   >
                     {link.name}
                   </Link>
@@ -92,7 +92,7 @@ export function Footer() {
           </div>
 
           <div>
-            <h3 className="font-serif font-medium text-xs tracking-tight text-stone-900 dark:text-stone-100">
+            <h3 className="font-serif font-medium text-xs tracking-tight text-stone-900">
               Studio
             </h3>
             <ul className="mt-3 space-y-2.5" role="list">
@@ -100,7 +100,7 @@ export function Footer() {
                 <li key={link.name}>
                   <Link
                     href={link.href}
-                    className="text-sm text-stone-600 dark:text-stone-400 hover:text-stone-900 dark:hover:text-stone-100 transition-colors"
+                    className="text-sm text-stone-600 hover:text-stone-900:text-stone-100 transition-colors"
                   >
                     {link.name}
                   </Link>
@@ -110,17 +110,17 @@ export function Footer() {
           </div>
 
           <div>
-            <h3 className="font-serif font-medium text-xs tracking-tight text-stone-900 dark:text-stone-100">
+            <h3 className="font-serif font-medium text-xs tracking-tight text-stone-900">
               Visit & hours
             </h3>
-            <address className="mt-3 not-italic text-sm text-stone-600 dark:text-stone-400 space-y-2.5">
+            <address className="mt-3 not-italic text-sm text-stone-600 space-y-2.5">
               <div className="flex items-start gap-2.5">
                 <MapPin className="h-4 w-4 stroke-[1.5] text-stone-400 shrink-0 mt-0.5" aria-hidden="true" />
                 <span>{contactInfo.address}</span>
               </div>
               <div className="flex items-start gap-2.5">
                 <Phone className="h-4 w-4 stroke-[1.5] text-stone-400 shrink-0 mt-0.5" aria-hidden="true" />
-                <a href={`tel:${contactInfo.phone}`} className="hover:text-stone-900 dark:hover:text-stone-100 transition-colors">
+                <a href={`tel:${contactInfo.phone}`} className="hover:text-stone-900:text-stone-100 transition-colors">
                   {contactInfo.phone}
                 </a>
               </div>
@@ -132,8 +132,8 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 border-t border-stone-200/80 dark:border-stone-800/80 pt-6">
-          <p className="text-center text-xs text-stone-500 dark:text-stone-400">
+        <div className="mt-12 border-t border-stone-200/80/80 pt-6">
+          <p className="text-center text-xs text-stone-500">
             &copy; {currentYear} Pretty Nails by Atasha. All rights reserved.
           </p>
         </div>

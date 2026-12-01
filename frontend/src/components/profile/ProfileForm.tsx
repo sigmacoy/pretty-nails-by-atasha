@@ -65,7 +65,7 @@ export function ProfileForm() {
     <Card>
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
-          <User className="h-4 w-4 text-stone-500 dark:text-stone-400 shrink-0" strokeWidth={1.5} />
+          <User className="h-4 w-4 text-stone-500 shrink-0" strokeWidth={1.5} />
           <span>Profile details</span>
         </CardTitle>
         <CardDescription>Update your personal information and contact details</CardDescription>
