@@ -2,7 +2,7 @@ erDiagram
     %% ============================================================
     %% Pretty Nails Nail Salon Booking System - Entity Relationship Diagram
     %% ============================================================
-    %% Generated from: pretty-nails-backend/src/main/java/com/prettynails/entity/
+    %% Generated from: backend/src/main/java/com/prettynails/entity/
     %% 17 entities as of 2026-11-19
     %% ============================================================
 

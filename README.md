@@ -282,7 +282,7 @@ psql -U postgres -c "CREATE DATABASE prettynails;"
 
 #### 2. Backend
 ```bash
-cd pretty-nails-backend
+cd backend
 
 # Set PostgreSQL password (local)
 export DB_PASSWORD=your_postgres_password
@@ -310,7 +310,7 @@ Verify: Open `http://localhost:3000`
 ### Quick Start (2 Terminal Tabs)
 ```bash
 # Tab 1: Backend
-cd pretty-nails-backend
+cd backend
 export DB_PASSWORD=your_postgres_password
 ./mvnw spring-boot:run
 
@@ -320,7 +320,7 @@ cd frontend && pnpm dev
 
 ## Configuration
 
-### Backend (`pretty-nails-backend/src/main/resources/application.yml`)
+### Backend (`backend/src/main/resources/application.yml`)
 
 ```yaml
 spring:
@@ -489,8 +489,8 @@ The application seeds initial data on startup:
 ### Backend (Render)
 1. Connect repository to Render
 2. Create Web Service:
-   - Build: `cd pretty-nails-backend && ./mvnw clean install -DskipTests`
-   - Start: `cd pretty-nails-backend && java -jar target/prettynails-backend-*.jar`
+   - Build: `cd backend && ./mvnw clean install -DskipTests`
+   - Start: `cd backend && java -jar target/prettynails-backend-*.jar`
 3. Set Environment Variables: `DB_PASSWORD`, `JWT_SECRET`, `JWT_EXPIRATION`, `SENDGRID_API_KEY`, `SENDGRID_FROM_EMAIL`
 4. Deploy
 
@@ -517,7 +517,7 @@ DB_PASSWORD=yourpassword JWT_SECRET=yoursecret docker compose up -d
 
 ### Backend
 ```bash
-cd pretty-nails-backend
+cd backend
 ./mvnw test                    # Unit + integration tests
 ./mvnw jacoco:report           # Coverage report (target/site/jacoco/)
 ```
@@ -547,7 +547,7 @@ app-dev-capstone/
 ├── DIAGRAMS/                        # ERD, class, activity, DB schema, use-case
 ├── docs/                            # Additional documentation
 ├── scripts/                         # Utility scripts
-├── pretty-nails-backend/            # Spring Boot 4.1.2 application
+├── backend/                         # Spring Boot 4.1.2 application
 │   ├── pom.xml
 │   ├── Dockerfile
 │   ├── src/

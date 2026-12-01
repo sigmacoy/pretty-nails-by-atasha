@@ -18,7 +18,7 @@ services:
 
   backend:
     build:
-      context: ./pretty-nails-backend
+      context: backend
       dockerfile: Dockerfile
     environment:
       SPRING_PROFILES_ACTIVE: docker

@@ -21,21 +21,21 @@
 2. **Appointment Window shows 30min instead of actual duration (210min)** ✅ **FIXED**
    - **Root Cause**: Backend `AvailabilityService.getAvailableSlots()` returns individual 30-min slots. It only marks exact start-time as booked, not overlapping slots for multi-hour bookings.
    - **Fix**: Updated `BookingRepository.existsOverlappingBooking()` to check for overlapping bookings (booking.startTime < slotEndTime AND booking.endTime > slotStartTime)
-   - **Files**: `pretty-nails-backend/src/main/java/com/prettynails/service/AvailabilityService.java`, `pretty-nails-backend/src/main/java/com/prettynails/repository/BookingRepository.java`
+   - **Files**: `backend/src/main/java/com/prettynails/service/AvailabilityService.java`, `backend/src/main/java/com/prettynails/repository/BookingRepository.java`
    - **Status**: FIXED
 
 ### AMBE-2: Customer Reschedules Appointment ✅ **FIXED**
 **Issue:** Appointment Window does not show any windows (Step 02 on reserving and Reschedule)
 - **Root Cause**: Same as AMBE-1 #2 - availability slots not calculated correctly for duration
 - **Fix**: Backend `AvailabilityService.filterSlotsForDuration()` (lines 111-150) filters for contiguous slots. Frontend `BookingCard.tsx` passes `totalDuration` when fetching slots for reschedule modal (line 210).
-- **Files**: `frontend/src/components/customer/BookingCard.tsx`, `pretty-nails-backend/src/main/java/com/prettynails/service/AvailabilityService.java`
+- **Files**: `frontend/src/components/customer/BookingCard.tsx`, `backend/src/main/java/com/prettynails/service/AvailabilityService.java`
 - **Status**: FIXED
 
 ### AMBE-4: Admin Manages Availability ✅ **FIXED**
 **Issue:** Date format mismatch (YYYY-MM-DD vs LocalDateTime)
 - **Root Cause**: Backend DTO missing @DateTimeFormat annotation for explicit ISO date parsing
 - **Fix**: Added `@DateTimeFormat(iso = DateTimeFormat.ISO.DATE)` to the date field in AvailabilityRequest DTO
-- **Files**: `pretty-nails-backend/src/main/java/com/prettynails/dto/AvailabilityDtos.java`
+- **Files**: `backend/src/main/java/com/prettynails/dto/AvailabilityDtos.java`
 - **Status**: FIXED
 
 ---
@@ -47,14 +47,14 @@
 1. Wrong success message: "Reservation cancelled. slot released" instead of "Appointment cancelled, refund initiated" ✅ FIXED
 2. Payment table not updated to REFUNDED status ✅ FIXED
 - **Fix**: Added explicit `paymentRepository.save()` call in both `cancelBooking` and `cancelBookingByCustomer` methods to ensure refund status is persisted. Updated frontend toast message to match expected text.
-- **Files**: `pretty-nails-backend/src/main/java/com/prettynails/service/BookingService.java`, `frontend/src/components/customer/BookingCard.tsx`
+- **Files**: `backend/src/main/java/com/prettynails/service/BookingService.java`, `frontend/src/components/customer/BookingCard.tsx`
 - **Status**: FIXED
 
 ### AMBE-5: Admin Verifies Deposit Proof ✅ **FIXED**
 **Issue:** No "View Proof" button in `/admin/bookings`
 - **Root Cause**: Backend `PaymentDto` missing `proofImageUrl` field, so admin booking list couldn't display the View Proof button even though frontend UI existed
 - **Fix**: Added `proofImageUrl` to `PaymentDto` in both `PaymentDtos.java` and `BookingDtos.java`. Updated `PaymentService.mapToDto()` and `BookingService.mapToBookingDto()` to include the proof image URL.
-- **Files**: `pretty-nails-backend/src/main/java/com/prettynails/dto/PaymentDtos.java`, `pretty-nails-backend/src/main/java/com/prettynails/dto/BookingDtos.java`, `pretty-nails-backend/src/main/java/com/prettynails/service/PaymentService.java`, `pretty-nails-backend/src/main/java/com/prettynails/service/BookingService.java`
+- **Files**: `backend/src/main/java/com/prettynails/dto/PaymentDtos.java`, `backend/src/main/java/com/prettynails/dto/BookingDtos.java`, `backend/src/main/java/com/prettynails/service/PaymentService.java`, `backend/src/main/java/com/prettynails/service/BookingService.java`
 - **Status**: FIXED
 
 ### AMBE-6: Customer Uploads Deposit Proof ✅ **FIXED**
@@ -76,25 +76,25 @@
 ### AMBE-16: Concurrent Reschedule Attempts ✅ **FIXED**
 **Issue:** Admin lacks reschedule button in `/admin/bookings`
 - **Status**: FIXED - `StatusAction.tsx` has reschedule button with duration-aware slot filtering. `BookingsTable` passes `totalDuration` to `StatusAction` (line 263). Backend `AdminService.adminRescheduleBooking` validates with `availabilityService.getAvailableSlots(date, totalDurationMinutes)` (lines 513-523).
-- **Files**: `frontend/src/components/admin/bookings/StatusAction.tsx`, `frontend/src/components/admin/bookings/BookingsTable.tsx`, `pretty-nails-backend/src/main/java/com/prettynails/service/AdminService.java`
+- **Files**: `frontend/src/components/admin/bookings/StatusAction.tsx`, `frontend/src/components/admin/bookings/BookingsTable.tsx`, `backend/src/main/java/com/prettynails/service/AdminService.java`
 
 ### AMBE-18: Admin Sends Notification ✅ **FIXED**
 **Issue:** No "Notify" button in `/admin/bookings`
 - **Status**: FIXED - `StatusAction.tsx` has Notify button with modal (lines 322-339, 540-572). Backend `/api/notifications/send` endpoint exists in `NotificationController.java` (line 130) with `@PreAuthorize("hasRole('ADMIN') or hasRole('STAFF')")`. Frontend `adminApi.sendNotification` wired in `api.ts` (lines 265-272).
-- **Files**: `frontend/src/components/admin/bookings/StatusAction.tsx`, `pretty-nails-backend/src/main/java/com/prettynails/controller/NotificationController.java`, `frontend/src/lib/api.ts`
+- **Files**: `frontend/src/components/admin/bookings/StatusAction.tsx`, `backend/src/main/java/com/prettynails/controller/NotificationController.java`, `frontend/src/lib/api.ts`
 
 ### AMBE-12: Staff Adds Customer Note ✅ **FIXED**
 **Issue:** "Add Note" not on `/admin/bookings`, it's in `/admin/customers`. Notes disappear on refresh, duplicates created.
 - **Status**: FIXED - `CustomerNoteModal.tsx` fixed: Added `fetchNotesRef` useRef, useEffect to reset state on modal close (lines 60-69), submission guards in `handleSubmit`/`handleUpdateNote`/`handleDeleteNote` (lines 83, 102, 118), uses `fetchNotesRef.current?.()` for refresh (lines 92, 108, 125). Backend endpoints exist in `AdminController` (lines 104-133).
-- **Files**: `frontend/src/components/admin/customers/CustomerNoteModal.tsx`, `pretty-nails-backend/src/main/java/com/prettynails/controller/AdminController.java`
+- **Files**: `frontend/src/components/admin/customers/CustomerNoteModal.tsx`, `backend/src/main/java/com/prettynails/controller/AdminController.java`
 
 ### AMBE-13: Admin Views Audit Log ✅ **FIXED**
 **Issue:** "Audit Log" does not exist
 - **Status**: FIXED - Backend `AuditService` and `AdminController.getAuditLogs()` endpoint already existed with filtering, pagination, CSV export. Frontend `AuditLogTab` component in `admin/settings/page.tsx` with filtering by user/action/entity/date range, pagination, and CSV export button.
 - **Files**: 
-  - `pretty-nails-backend/src/main/java/com/prettynails/service/AuditService.java`
-  - `pretty-nails-backend/src/main/java/com/prettynails/controller/AdminController.java` (getAuditLogs endpoint)
-  - `pretty-nails-backend/src/main/java/com/prettynails/entity/AuditLog.java`
+  - `backend/src/main/java/com/prettynails/service/AuditService.java`
+  - `backend/src/main/java/com/prettynails/controller/AdminController.java` (getAuditLogs endpoint)
+  - `backend/src/main/java/com/prettynails/entity/AuditLog.java`
   - `frontend/src/app/(admin)/admin/settings/page.tsx` (AuditLogTab component)
   - `frontend/src/lib/api.ts` (adminApi.getAuditLogs)
 - **Status**: FIXED
@@ -134,13 +134,13 @@
 ### BACUS-10: Shape Surcharge Calculation
 **Issue:** Not implemented
 - **Status**: PARTIAL - Backend HAS `calculateVariantPrice` with shape surcharge logic, frontend calls it in BookingForm
-- **Files**: `pretty-nails-backend/src/main/java/com/prettynails/service/ServiceService.java` (line 194), `frontend/src/app/(public)/booking/BookingForm.tsx`
+- **Files**: `backend/src/main/java/com/prettynails/service/ServiceService.java` (line 194), `frontend/src/app/(public)/booking/BookingForm.tsx`
 
 ### BACUS-11: Admin Configures Salon Settings ✅ **FIXED**
 **Issue:** No such setting option exists
 - **Status**: FIXED - Created public settings endpoint for customer site theme and ThemeProvider to apply it. Admin General Settings page already had theme selector (light/dark/system), opening hours, slot duration, timezone fields.
 - **Files**: 
-  - `pretty-nails-backend/src/main/java/com/prettynails/controller/PublicSettingsController.java` (NEW - GET /api/settings/general)
+  - `backend/src/main/java/com/prettynails/controller/PublicSettingsController.java` (NEW - GET /api/settings/general)
   - `frontend/src/components/ThemeProvider.tsx` (NEW - reads theme from public API, applies .dark class)
   - `frontend/src/lib/api.ts` - added publicSettingsApi.getGeneralSettings()
   - `frontend/src/app/layout.tsx` - wrapped app with ThemeProvider
@@ -168,9 +168,9 @@
   - Frontend: Added Gallery Views section to `ReportsView.tsx` with useQuery for `adminApi.getGalleryViews()`, top-10 table, and summary card
   - Fixed JSX structure (missing closing div, indentation, extra brace)
 - **Files**: 
-  - `pretty-nails-backend/src/main/java/com/prettynails/entity/Gallery.java`
-  - `pretty-nails-backend/src/main/java/com/prettynails/controller/AdminController.java`
-  - `pretty-nails-backend/src/main/java/com/prettynails/service/AdminService.java`
+  - `backend/src/main/java/com/prettynails/entity/Gallery.java`
+  - `backend/src/main/java/com/prettynails/controller/AdminController.java`
+  - `backend/src/main/java/com/prettynails/service/AdminService.java`
   - `frontend/src/components/admin/reports/ReportsView.tsx`
   - `frontend/src/lib/api.ts`
 - **Status**: FIXED
@@ -191,12 +191,12 @@
 ### Variant Deletion with Active Bookings (BACUS-17)
 **Issue:** Was deleted even though bookings existed
 - **Status**: FIXED - deleteVariant now throws ConflictException (409) when active bookings exist
-- **Files**: `pretty-nails-backend/src/main/java/com/prettynails/service/ServiceService.java` (deleteVariant - throws ConflictException with active booking count)
+- **Files**: `backend/src/main/java/com/prettynails/service/ServiceService.java` (deleteVariant - throws ConflictException with active booking count)
 
 ### Duplicate Service Name (BACUS-15)
 **Issue:** Returns ERROR 500 instead of 409
 - **Status**: FIXED - createService and updateService now throw ConflictException (409) for duplicate names
-- **Files**: `pretty-nails-backend/src/main/java/com/prettynails/service/ServiceService.java` (createService line 58, updateService line 94)
+- **Files**: `backend/src/main/java/com/prettynails/service/ServiceService.java` (createService line 58, updateService line 94)
 
 ---
 
@@ -212,11 +212,11 @@
 - Backend pricing rules seeded/configured ✅
 
 ### 3. Settings & Reports (BACUS-11, 18) ✅ **DONE**
-- `pretty-nails-backend/src/main/java/com/prettynails/controller/PublicSettingsController.java` - NEW public endpoint ✅
+- `backend/src/main/java/com/prettynails/controller/PublicSettingsController.java` - NEW public endpoint ✅
 - `frontend/src/components/ThemeProvider.tsx` - NEW theme provider ✅
 - `frontend/src/lib/api.ts` - publicSettingsApi.getGeneralSettings() ✅
 - `frontend/src/app/layout.tsx` - ThemeProvider wrapper ✅
-- `pretty-nails-backend/src/main/java/com/prettynails/entity/Gallery.java` - Add viewCount column ✅
+- `backend/src/main/java/com/prettynails/entity/Gallery.java` - Add viewCount column ✅
 - `frontend/src/components/admin/reports/ReportsView.tsx` - Gallery views section ✅
 - Fixed JSX structure in ReportsView.tsx ✅
 
@@ -226,8 +226,8 @@
 - `frontend/src/app/(admin)/admin/loyalty/page.tsx` - Tiers tab with CRUD UI ✅
 
 ### 5. Admin Audit Log (AMBE-13) ✅ **DONE**
-- `pretty-nails-backend/src/main/java/com/prettynails/service/AuditService.java` - already existed ✅
-- `pretty-nails-backend/src/main/java/com/prettynails/controller/AdminController.java` - getAuditLogs endpoint ✅
+- `backend/src/main/java/com/prettynails/service/AuditService.java` - already existed ✅
+- `backend/src/main/java/com/prettynails/controller/AdminController.java` - getAuditLogs endpoint ✅
 - `frontend/src/app/(admin)/admin/settings/page.tsx` - AuditLogTab component ✅
 - `frontend/src/lib/api.ts` - adminApi.getAuditLogs ✅
 

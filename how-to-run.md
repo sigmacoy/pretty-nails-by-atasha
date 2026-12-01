@@ -108,7 +108,7 @@ Uses your local PostgreSQL instance. Data persists across restarts. **Works iden
 
 1. Navigate to backend directory:
    ```bash
-   cd pretty-nails-backend
+   cd backend
    ```
 
 2. Start based on your chosen database:
@@ -146,7 +146,7 @@ Uses your local PostgreSQL instance. Data persists across restarts. **Works iden
 ### Method 2: IntelliJ IDEA (Both Platforms)
 
 1. Open IntelliJ IDEA → **File > Open** → select project root: `/path/to/app-dev-capstone`
-2. Navigate to: `pretty-nails-backend/src/main/java/com/prettynails/PrettyNailsApplication.java`
+2. Navigate to: `backend/src/main/java/com/prettynails/PrettyNailsApplication.java`
 3. Right-click → **Run 'PrettyNailsApplication'**
 4. To configure profile/environment:
    - **Run > Edit Configurations...**
@@ -204,7 +204,7 @@ Uses your local PostgreSQL instance. Data persists across restarts. **Works iden
 # Terminal 1: Backend (PostgreSQL)
 # macOS / Linux / Git Bash
 export DB_PASSWORD=your_postgres_password
-cd pretty-nails-backend
+cd backend
 
 # Optional: Reset all data but keep schema (clean slate each run)
 psql -U postgres -d prettynails -c "DO \$\$ DECLARE r RECORD; BEGIN FOR r IN (SELECT tablename FROM pg_tables WHERE schemaname = 'public') LOOP EXECUTE 'TRUNCATE TABLE ' || quote_ident(r.tablename) || ' RESTART IDENTITY CASCADE'; END LOOP; END \$\$;"
@@ -213,7 +213,7 @@ psql -U postgres -d prettynails -c "DO \$\$ DECLARE r RECORD; BEGIN FOR r IN (SE
 
 # Windows PowerShell
 $env:DB_PASSWORD="your_postgres_password"
-cd pretty-nails-backend
+cd backend
 
 # Optional: Reset all data but keep schema (clean slate each run)
 psql -U postgres -d prettynails -c "DO \$\$ DECLARE r RECORD; BEGIN FOR r IN (SELECT tablename FROM pg_tables WHERE schemaname = 'public') LOOP EXECUTE 'TRUNCATE TABLE ' || quote_ident(r.tablename) || ' RESTART IDENTITY CASCADE'; END LOOP; END \$\$;"
@@ -222,7 +222,7 @@ psql -U postgres -d prettynails -c "DO \$\$ DECLARE r RECORD; BEGIN FOR r IN (SE
 
 # Windows CMD
 set DB_PASSWORD=your_postgres_password
-cd pretty-nails-backend
+cd backend
 
 # Optional: Reset all data but keep schema (clean slate each run)
 psql -U postgres -d prettynails -c "DO $$ DECLARE r RECORD; BEGIN FOR r IN (SELECT tablename FROM pg_tables WHERE schemaname = 'public') LOOP EXECUTE 'TRUNCATE TABLE ' || quote_ident(r.tablename) || ' RESTART IDENTITY CASCADE'; END LOOP; END $$;"

@@ -42,7 +42,7 @@ build/
 frontend/.next/
 frontend/.next/**
 frontend/node_modules/
-pretty-nails-backend/target/
+backend/target/
 
 ### Environment ###
 *.local.env
