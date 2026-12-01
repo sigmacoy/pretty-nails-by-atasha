@@ -5,6 +5,7 @@ import { Pagination } from '@/components/ui/Table';
 import { StatusAction } from './StatusAction';
 import { Button } from '@/components/ui/Button';
 import { Badge } from '@/components/ui/Badge';
+import { Modal } from '@/components/ui/Modal';
 import {
   formatPrice,
   formatDateShort,
@@ -14,7 +15,8 @@ import {
 } from '@/lib/utils';
 import { BookingDto, BookingStatus, CustomerListDto } from '@/types';
 import { BookingDetailsData } from './types';
-import { QrCode, CheckCircle2, AlertCircle, Clock } from 'lucide-react';
+import { QrCode, CheckCircle2, AlertCircle, Clock, Eye, FileText } from 'lucide-react';
+import { useState } from 'react';
 
 interface BookingsTableProps {
   bookings: BookingDto[];
@@ -24,6 +26,7 @@ interface BookingsTableProps {
   onPageChange: (page: number) => void;
   onStatusChange: (bookingId: string, status: BookingStatus) => void;
   onShowCompletionQR?: (bookingId: string) => void;
+  onReschedule?: (bookingId: string, data: { appointmentDate: string; startTime: string; endTime?: string }) => void;
   customerMap?: Record<string, CustomerListDto>;
 }
 
@@ -70,8 +73,10 @@ export function BookingsTable({
   onPageChange,
   onStatusChange,
   onShowCompletionQR,
+  onReschedule,
   customerMap = {},
 }: BookingsTableProps) {
+  const [viewProofBooking, setViewProofBooking] = useState<BookingDto | null>(null);
   // 1. Render Queue Order column
   const renderQueueOrder = (_row: BookingDto, index: number) => {
     const queueNum = currentPage * 10 + index + 1;
@@ -172,9 +177,10 @@ export function BookingsTable({
     const payment = extRow.payment;
     const paymentStatus = payment?.status || (extRow.paymentReference ? 'PENDING' : 'UNPAID');
     const depositAmount = row.downpayment || payment?.amount || 10000;
+    const hasProof = payment?.proofImageUrl;
 
     return (
-      <div className="py-0.5">
+      <div className="py-0.5 flex items-center gap-2">
         {paymentStatus === 'PAID' ? (
           <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] font-medium bg-emerald-50 text-emerald-800 border border-emerald-200 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800/60 tabular-nums font-mono">
             <CheckCircle2 className="h-3 w-3 stroke-[1.5] text-emerald-600 dark:text-emerald-400" />
@@ -190,6 +196,17 @@ export function BookingsTable({
             <AlertCircle className="h-3 w-3 stroke-[1.5] text-stone-500" />
             <span>Unpaid ({formatPrice(depositAmount)})</span>
           </span>
+        )}
+        {hasProof && (
+          <button
+            type="button"
+            onClick={() => setViewProofBooking(row)}
+            className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-medium bg-rose-50 dark:bg-rose-950/40 text-rose-800 dark:text-rose-300 border border-rose-200/80 dark:border-rose-900/60 hover:bg-rose-100/80 dark:hover:bg-rose-950/60 transition-colors"
+            title="View payment proof"
+          >
+            <Eye className="h-3 w-3 stroke-[1.5]" />
+            <span className="hidden sm:inline">View Proof</span>
+          </button>
         )}
       </div>
     );
@@ -239,8 +256,11 @@ export function BookingsTable({
 
       <StatusAction
         bookingId={row.id}
+        userId={row.userId}
         currentStatus={row.status}
         onStatusChange={onStatusChange}
+        onReschedule={onReschedule}
+          totalDuration={row.services?.reduce((sum, s) => sum + (s.service?.duration || 0) * (s.quantity || 1), 0) || 0}
       />
     </div>
   );
@@ -332,7 +352,18 @@ export function BookingsTable({
         </div>
 
         {/* Actions */}
-        <div className="pt-2 border-t border-rose-200/60 dark:border-rose-950/50 flex justify-end gap-1.5">
+        <div className="pt-2 border-t border-rose-200/60 dark:border-rose-950/50 flex justify-end gap-1.5 flex-wrap">
+          {row.payment?.proofImageUrl && (
+            <button
+              type="button"
+              onClick={() => setViewProofBooking(row)}
+              className="h-9 px-3 text-xs gap-1.5 rounded-full border-rose-200/80 dark:border-rose-800/60 text-stone-800 dark:text-rose-200 hover:bg-rose-100/60 dark:hover:bg-rose-950/50 inline-flex items-center"
+              title="View payment proof"
+            >
+              <Eye className="h-3.5 w-3.5 stroke-[1.5]" />
+              <span>View Proof</span>
+            </button>
+          )}
           {row.status === 'COMPLETED' && onShowCompletionQR && (
             <Button
               variant="outline"
@@ -348,8 +379,10 @@ export function BookingsTable({
 
           <StatusAction
             bookingId={row.id}
+            userId={row.userId}
             currentStatus={row.status}
             onStatusChange={onStatusChange}
+            totalDuration={row.services?.reduce((sum, s) => sum + (s.service?.duration || 0) * (s.quantity || 1), 0) || 0}
           />
         </div>
       </div>
@@ -441,6 +474,31 @@ export function BookingsTable({
             onPageChange={onPageChange}
           />
         </div>
+      )}
+
+      {/* View Payment Proof Modal */}
+      {viewProofBooking && (
+        <Modal
+          isOpen={true}
+          onClose={() => setViewProofBooking(null)}
+          title="Payment Proof"
+          description="Payment proof screenshot uploaded by customer"
+          size="lg"
+        >
+          <div className="space-y-4 pt-2 font-sans">
+            <div className="relative max-h-[65vh] flex items-center justify-center bg-stone-900/90 rounded-2xl overflow-hidden p-2 border border-rose-200/60 dark:border-rose-950/50">
+              <img
+                src={viewProofBooking.payment?.proofImageUrl || ''}
+                alt="Payment proof"
+                className="max-h-[60vh] w-auto max-w-full object-contain rounded-xl"
+              />
+            </div>
+            <div className="flex items-center justify-between text-xs text-stone-500 dark:text-stone-400 pt-1">
+              <span>Booking: {viewProofBooking.id.slice(-8)}</span>
+              <span>Amount: {formatPrice(viewProofBooking.downpayment || 10000)}</span>
+            </div>
+          </div>
+        </Modal>
       )}
     </div>
   );

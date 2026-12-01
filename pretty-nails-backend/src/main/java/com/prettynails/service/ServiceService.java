@@ -5,6 +5,7 @@ import com.prettynails.dto.ServiceDtos.*;
 import com.prettynails.entity.ServiceVariant;
 import com.prettynails.entity.Setting;
 import com.prettynails.exception.BadRequestException;
+import com.prettynails.exception.ConflictException;
 import com.prettynails.exception.ResourceNotFoundException;
 import com.prettynails.repository.BookingRepository;
 import com.prettynails.repository.ServiceRepository;
@@ -54,7 +55,7 @@ public class ServiceService {
     public ServiceDto createService(ServiceRequest request) {
         // Check for duplicate service name
         if (serviceRepository.existsByNameIgnoreCase(request.getName())) {
-            throw new BadRequestException("Service '" + request.getName() + "' already exists");
+            throw new ConflictException("Service '" + request.getName() + "' already exists");
         }
 
         com.prettynails.entity.Service service = com.prettynails.entity.Service.builder()
@@ -90,7 +91,7 @@ public class ServiceService {
         // Check for duplicate service name (excluding current service)
         if (!service.getName().equalsIgnoreCase(request.getName())
                 && serviceRepository.existsByNameIgnoreCase(request.getName())) {
-            throw new BadRequestException("Service '" + request.getName() + "' already exists");
+            throw new ConflictException("Service '" + request.getName() + "' already exists");
         }
 
         service.setName(request.getName());
@@ -258,7 +259,7 @@ public class ServiceService {
                     variantId,
                     List.of("PENDING", "CONFIRMED", "IN_PROGRESS")
             );
-            throw new BadRequestException(
+            throw new ConflictException(
                     "Cannot delete variant: " + activeCount + " active booking(s) use this variant. " +
                     "Reassign or cancel bookings first."
             );

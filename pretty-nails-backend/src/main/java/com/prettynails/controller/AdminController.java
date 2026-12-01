@@ -3,6 +3,8 @@ package com.prettynails.controller;
 import com.prettynails.dto.AdminDtos.*;
 import com.prettynails.dto.AuditDtos.AuditLogDto;
 import com.prettynails.dto.AuditDtos.AuditLogPage;
+import com.prettynails.dto.BookingDtos.BookingDto;
+import com.prettynails.dto.BookingDtos.RescheduleRequest;
 import com.prettynails.entity.AuditLog;
 import com.prettynails.entity.User;
 import com.prettynails.security.CustomUserDetails;
@@ -99,6 +101,12 @@ public class AdminController {
         return ResponseEntity.ok(response);
     }
 
+    @GetMapping("/customers/{userId}/notes")
+    public ResponseEntity<List<CustomerNoteDto>> getCustomerNotes(@PathVariable String userId) {
+        List<CustomerNoteDto> notes = adminService.getCustomerNotes(userId);
+        return ResponseEntity.ok(notes);
+    }
+
     @PostMapping("/customers/{userId}/notes")
     public ResponseEntity<CustomerNoteDto> addCustomerNote(
             @PathVariable String userId,
@@ -143,6 +151,18 @@ public class AdminController {
         User currentUser = getCurrentUser();
         CustomerListDto customer = adminService.toggleCustomerBlock(userId, request.getBlocked(), currentUser.getId());
         return ResponseEntity.ok(customer);
+    }
+
+    /**
+     * Admin reschedules a booking
+     */
+    @PutMapping("/bookings/{bookingId}/reschedule")
+    public ResponseEntity<BookingDto> adminRescheduleBooking(
+            @PathVariable String bookingId,
+            @Valid @RequestBody RescheduleRequest request) {
+        User currentUser = getCurrentUser();
+        BookingDto booking = adminService.adminRescheduleBooking(bookingId, request, currentUser.getId());
+        return ResponseEntity.ok(booking);
     }
 
     /**

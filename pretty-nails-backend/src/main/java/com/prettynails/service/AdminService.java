@@ -1,6 +1,12 @@
 package com.prettynails.service;
 
 import com.prettynails.dto.AdminDtos.*;
+import com.prettynails.dto.BookingDtos.BookingDto;
+import com.prettynails.dto.BookingDtos.BookingServiceDto;
+import com.prettynails.dto.BookingDtos.PaymentDto;
+import com.prettynails.dto.BookingDtos.ServiceDto;
+import com.prettynails.dto.BookingDtos.ServiceVariantDto;
+import com.prettynails.entity.Availability;
 import com.prettynails.entity.Booking;
 import com.prettynails.entity.CustomerNote;
 import com.prettynails.entity.Gallery;
@@ -9,6 +15,7 @@ import com.prettynails.entity.Setting;
 import com.prettynails.entity.User;
 import com.prettynails.exception.BadRequestException;
 import com.prettynails.exception.ResourceNotFoundException;
+import com.prettynails.repository.AvailabilityRepository;
 import com.prettynails.repository.BookingRepository;
 import com.prettynails.repository.CustomerNoteRepository;
 import com.prettynails.repository.GalleryRepository;
@@ -42,6 +49,8 @@ public class AdminService {
     private final SettingRepository settingRepository;
     private final CustomerNoteRepository customerNoteRepository;
     private final GalleryRepository galleryRepository;
+    private final AvailabilityRepository availabilityRepository;
+    private final AvailabilityService availabilityService;
     private final TimeProvider timeProvider;
     private final ObjectMapper objectMapper;
 
@@ -331,7 +340,21 @@ public class AdminService {
                 .content(note.getContent())
                 .nickname(note.getNickname())
                 .createdAt(note.getCreatedAt())
+                .updatedAt(note.getUpdatedAt())
                 .build();
+    }
+
+    /**
+     * Get all customer notes for a user
+     */
+    public List<CustomerNoteDto> getCustomerNotes(String userId) {
+        List<CustomerNote> notes = customerNoteRepository.findByUserIdOrderByCreatedAtDesc(userId);
+        return notes.stream()
+                .map(note -> {
+                    User admin = userRepository.findById(note.getAdminId()).orElse(null);
+                    return mapToCustomerNoteDto(note, admin);
+                })
+                .collect(Collectors.toList());
     }
 
     /**
@@ -453,5 +476,165 @@ public class AdminService {
                         .views(g.getViewCount())
                         .build())
                 .collect(Collectors.toList());
+    }
+
+    /**
+     * Admin reschedules a booking (no ownership check, no 24-hour restriction)
+     * Checks duration-aware availability to ensure contiguous slots for the booking duration
+     */
+    @Transactional
+    public BookingDto adminRescheduleBooking(String bookingId, com.prettynails.dto.BookingDtos.RescheduleRequest request, String adminId) {
+        Booking booking = bookingRepository.findById(bookingId)
+                .orElseThrow(() -> new ResourceNotFoundException("Booking", "id", bookingId));
+
+        // Admin can reschedule any booking regardless of status (but typically PENDING/CONFIRMED)
+        String currentStatus = booking.getStatus();
+        if (!"PENDING".equals(currentStatus) && !"CONFIRMED".equals(currentStatus)) {
+            throw new BadRequestException("Only PENDING or CONFIRMED bookings can be rescheduled. Current status: " + currentStatus);
+        }
+
+        // Parse new appointment date and time
+        LocalDate newAppointmentDate = LocalDate.parse(request.getAppointmentDate());
+
+        // Check availability for new date
+        com.prettynails.entity.Availability availability = availabilityRepository.findByDate(newAppointmentDate).orElse(null);
+
+        if (availability != null && !availability.getIsAvailable()) {
+            throw new BadRequestException("The owner is not available on the selected date (marked as holiday or break).");
+        }
+
+        // Calculate booking duration from services
+        int totalDurationMinutes = booking.getServices().stream()
+                .mapToInt(bs -> bs.getService() != null ? bs.getService().getDuration() * bs.getQuantity() : 0)
+                .sum();
+
+        // Check duration-aware slot availability using AvailabilityService
+        // This ensures there are enough contiguous available slots for the full duration
+        if (totalDurationMinutes > 0) {
+            List<com.prettynails.dto.AvailabilityDtos.AvailabilitySlotDto> availableSlots =
+                    availabilityService.getAvailableSlots(newAppointmentDate, totalDurationMinutes);
+
+            // Check if the requested start time is in the available slots
+            boolean slotAvailable = availableSlots.stream()
+                    .anyMatch(slot -> slot.getStartTime().equals(request.getStartTime()));
+
+            if (!slotAvailable) {
+                throw new BadRequestException("The selected time slot cannot accommodate the full service duration (" + totalDurationMinutes + " minutes). Please choose another time.");
+            }
+        } else {
+            // Fallback: check if new time slot is already booked (excluding current booking)
+            if (bookingRepository.existsByAppointmentDateAndStartTimeAndStatusIn(
+                    newAppointmentDate, request.getStartTime(), List.of("PENDING", "CONFIRMED"))) {
+                // Need to check if it's the same booking (same date and time)
+                boolean isSameSlot = booking.getAppointmentDate().equals(newAppointmentDate)
+                        && booking.getStartTime().equals(request.getStartTime());
+                if (!isSameSlot) {
+                    throw new BadRequestException("The selected time slot is not available. Please choose another time.");
+                }
+            }
+        }
+
+        // Check daily max slots for new date
+        long existingBookings = bookingRepository.countByAppointmentDateBetweenAndStatusIn(
+                newAppointmentDate, newAppointmentDate, List.of("PENDING", "CONFIRMED"));
+
+        int maxSlots = availability != null ? availability.getMaxSlots() : 20;
+
+        // If moving to a different date, check capacity
+        if (!booking.getAppointmentDate().equals(newAppointmentDate)) {
+            if (existingBookings >= maxSlots) {
+                throw new BadRequestException("The selected day has reached its maximum queue capacity (" + maxSlots + " clients max).");
+            }
+        }
+
+        // Calculate endTime if not provided (use calculated duration or default 3 hours = 180 minutes)
+        String endTime = request.getEndTime();
+        if (endTime == null || endTime.isEmpty()) {
+            int duration = totalDurationMinutes > 0 ? totalDurationMinutes : 180;
+            endTime = calculateEndTime(request.getStartTime(), duration);
+        }
+
+        // Update booking
+        booking.setAppointmentDate(newAppointmentDate);
+        booking.setStartTime(request.getStartTime());
+        booking.setEndTime(endTime);
+
+        booking = bookingRepository.save(booking);
+
+        return mapToBookingDto(booking);
+    }
+
+    private String calculateEndTime(String startTime, int durationMinutes) {
+        String[] parts = startTime.split(":");
+        int hour = Integer.parseInt(parts[0]);
+        int minute = Integer.parseInt(parts[1]);
+        int totalMinutes = hour * 60 + minute + durationMinutes;
+        int endHour = totalMinutes / 60;
+        int endMinute = totalMinutes % 60;
+        return String.format("%02d:%02d", endHour, endMinute);
+    }
+
+    private BookingDto mapToBookingDto(Booking booking) {
+        return BookingDto.builder()
+                .id(booking.getId())
+                .userId(booking.getUserId())
+                .status(booking.getStatus())
+                .appointmentDate(booking.getAppointmentDate().toString())
+                .startTime(booking.getStartTime())
+                .endTime(booking.getEndTime())
+                .totalPrice(booking.getTotalPrice())
+                .downpayment(booking.getDownpayment())
+                .notes(booking.getNotes())
+                .inspirationImg(booking.getInspirationImg())
+                .createdAt(booking.getCreatedAt() != null ? booking.getCreatedAt().toString() : null)
+                .updatedAt(booking.getUpdatedAt() != null ? booking.getUpdatedAt().toString() : null)
+                .services(booking.getServices().stream().map(this::mapToBookingServiceDto).collect(Collectors.toList()))
+                .payment(booking.getPayment() != null ? mapToPaymentDto(booking.getPayment()) : null)
+                .redeemLoyaltyReward(booking.getRedeemLoyaltyReward())
+                .build();
+    }
+
+    private BookingServiceDto mapToBookingServiceDto(com.prettynails.entity.BookingService bs) {
+        return BookingServiceDto.builder()
+                .id(bs.getId())
+                .serviceId(bs.getServiceId())
+                .variantId(bs.getVariantId())
+                .quantity(bs.getQuantity())
+                .price(bs.getPrice())
+                .service(mapToServiceDto(bs.getService()))
+                .build();
+    }
+
+    private ServiceDto mapToServiceDto(com.prettynails.entity.Service service) {
+        return ServiceDto.builder()
+                .id(service.getId())
+                .name(service.getName())
+                .category(service.getCategory())
+                .description(service.getDescription())
+                .basePrice(service.getBasePrice())
+                .duration(service.getDuration())
+                .isActive(service.getIsActive())
+                .variants(service.getVariants().stream().map(v -> ServiceVariantDto.builder()
+                        .id(v.getId())
+                        .serviceId(v.getServiceId())
+                        .name(v.getName())
+                        .price(v.getPrice())
+                        .build()).collect(Collectors.toList()))
+                .build();
+    }
+
+    private PaymentDto mapToPaymentDto(com.prettynails.entity.Payment payment) {
+        return PaymentDto.builder()
+                .id(payment.getId())
+                .bookingId(payment.getBookingId())
+                .userId(payment.getUserId())
+                .amount(payment.getAmount())
+                .status(payment.getStatus())
+                .method(payment.getMethod())
+                .reference(payment.getReference())
+                .proofImageUrl(payment.getProofImageUrl())
+                .verifiedAt(payment.getVerifiedAt() != null ? payment.getVerifiedAt().toString() : null)
+                .verifiedBy(payment.getVerifiedBy())
+                .build();
     }
 }

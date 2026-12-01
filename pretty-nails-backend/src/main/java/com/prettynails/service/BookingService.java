@@ -1,6 +1,7 @@
 package com.prettynails.service;
 
 import com.prettynails.dto.BookingDtos.*;
+import com.prettynails.dto.ServiceDtos.VariantPriceResponse;
 import com.prettynails.entity.Availability;
 import com.prettynails.entity.Booking;
 import com.prettynails.entity.LoyaltyCard;
@@ -19,6 +20,7 @@ import com.prettynails.repository.ServiceVariantRepository;
 import com.prettynails.repository.UserRepository;
 import com.prettynails.service.LoyaltyService;
 import com.prettynails.service.NoShowPolicyService;
+import com.prettynails.service.ServiceService;
 import com.prettynails.util.TimeProvider;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -47,6 +49,7 @@ public class BookingService {
     private final LoyaltyService loyaltyService;
     private final NoShowPolicyService noShowPolicyService;
     private final TimeProvider timeProvider;
+    private final ServiceService serviceService;
 
     private static final int DEFAULT_MAX_SLOTS = 4;
     private static final int DEFAULT_DOWNPAYMENT = 10000; // 100 PHP in centavos
@@ -104,8 +107,18 @@ public class BookingService {
                 }
 
                 int price = (variant != null) ? variant.getPrice() : service.getBasePrice();
+                String shape = sr.getShape();
+                // Calculate price with shape surcharge if shape is provided and variant exists
+                if (shape != null && !shape.isBlank() && variant != null) {
+                    try {
+                        VariantPriceResponse variantPrice = serviceService.calculateVariantPrice(service.getId(), variant.getId(), shape);
+                        price = variantPrice.getTotal();
+                    } catch (Exception e) {
+                        // Fallback to base variant price if calculation fails
+                    }
+                }
                 resolvedServices.add(new ResolvedService(service.getId(), variant != null ? variant.getId() : null,
-                        sr.getQuantity() != null ? sr.getQuantity() : 1, price));
+                        sr.getQuantity() != null ? sr.getQuantity() : 1, price, shape));
             }
         }
 
@@ -114,7 +127,7 @@ public class BookingService {
             if (defaultService != null) {
                 ServiceVariant variant = defaultService.getVariants().stream().findFirst().orElse(null);
                 resolvedServices.add(new ResolvedService(defaultService.getId(),
-                        variant != null ? variant.getId() : null, 1, defaultService.getBasePrice()));
+                        variant != null ? variant.getId() : null, 1, defaultService.getBasePrice(), null));
             }
         }
 
@@ -168,6 +181,7 @@ public class BookingService {
                     .variantId(rs.variantId)
                     .quantity(rs.quantity)
                     .price(rs.price)
+                    .shape(rs.shape)
                     .build();
             bookingServiceRepository.save(bs);
         }
@@ -272,6 +286,12 @@ public class BookingService {
             throw new BadRequestException("Only PENDING or CONFIRMED bookings can be cancelled. Current status: " + currentStatus);
         }
 
+        // Handle payment refund if payment was made
+        if (booking.getPayment() != null && "PAID".equals(booking.getPayment().getStatus())) {
+            booking.getPayment().setStatus("REFUNDED");
+            paymentRepository.save(booking.getPayment());
+        }
+
         booking.setStatus("CANCELLED");
         booking = bookingRepository.save(booking);
 
@@ -326,6 +346,7 @@ public class BookingService {
                         .variantId(bs.getVariantId())
                         .quantity(bs.getQuantity())
                         .price(bs.getPrice())
+                        .shape(bs.getShape())
                         .service(mapToServiceDto(bs.getService()))
                         .build())
                 .collect(Collectors.toList()) : List.of();
@@ -341,6 +362,7 @@ public class BookingService {
                     .status(p.getStatus())
                     .method(p.getMethod())
                     .reference(p.getReference())
+                    .proofImageUrl(p.getProofImageUrl())
                     .verifiedAt(p.getVerifiedAt() != null ? p.getVerifiedAt().toString() : null)
                     .verifiedBy(p.getVerifiedBy())
                     .build();
@@ -410,6 +432,12 @@ public class BookingService {
 
         if (!timeProvider.isAtLeast24HoursInFuture(appointmentDateTime)) {
             throw new BadRequestException("Cancellation requires at least 24 hours notice before the appointment time.");
+        }
+
+        // Handle payment refund if payment was made
+        if (booking.getPayment() != null && "PAID".equals(booking.getPayment().getStatus())) {
+            booking.getPayment().setStatus("REFUNDED");
+            paymentRepository.save(booking.getPayment());
         }
 
         booking.setStatus("CANCELLED");
@@ -520,5 +548,5 @@ public class BookingService {
                 .build();
     }
 
-    private record ResolvedService(String serviceId, String variantId, int quantity, int price) {}
+    private record ResolvedService(String serviceId, String variantId, int quantity, int price, String shape) {}
 }

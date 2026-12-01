@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import { Instrument_Sans, Newsreader } from 'next/font/google';
 import './globals.css';
 import { AuthProvider } from '@/lib/auth';
+import { ThemeProvider } from '@/components/ThemeProvider';
 import { Toaster } from 'sonner';
 
 const instrumentSans = Instrument_Sans({
@@ -81,9 +82,10 @@ export default function RootLayout({
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
       </head>
       <body className="min-h-screen bg-background font-sans">
-        <AuthProvider>
-          {children}
-          <Toaster
+        <ThemeProvider>
+          <AuthProvider>
+            {children}
+            <Toaster
             position="top-center"
             toastOptions={{
               classNames: {
@@ -101,6 +103,7 @@ export default function RootLayout({
             }}
           />
         </AuthProvider>
+        </ThemeProvider>
       </body>
     </html>
   );

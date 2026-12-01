@@ -1,14 +1,15 @@
 'use client';
 
-import { useState, useMemo } from 'react';
-import { useQuery } from '@/hooks/useApi';
+import { useState, useMemo, useEffect } from 'react';
+import { useQuery, useMutation } from '@/hooks/useApi';
 import { adminApi, loyaltyApi } from '@/lib/api';
-import { AdminLoyaltyCardDto, LoyaltyActionType } from '@/types';
+import { AdminLoyaltyCardDto, LoyaltyActionType, LoyaltyTiersDto, LoyaltyTiersRequest, LoyaltyTierDto } from '@/types';
 import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
 import { Badge } from '@/components/ui/Badge';
 import { Modal } from '@/components/ui/Modal';
 import { Skeleton } from '@/components/ui/Skeleton';
+import { Select, SelectOption } from '@/components/ui/Select';
 import { QrScannerModal } from '@/components/admin/QrScannerModal';
 import { toast } from 'sonner';
 import { cn } from '@/lib/utils';
@@ -22,6 +23,9 @@ import {
   Clock,
   SlidersHorizontal,
   ChevronLeft,
+  Edit2,
+  Trash2,
+  Star,
 } from 'lucide-react';
 import { useAdminErrors } from '@/components/admin/AdminErrorBanner';
 
@@ -45,6 +49,7 @@ export default function AdminLoyaltyPage() {
   const [search, setSearch] = useState('');
   const [isScannerOpen, setIsScannerOpen] = useState(false);
   const [selectedCard, setSelectedCard] = useState<AdminLoyaltyCardDto | null>(null);
+  const [activeTab, setActiveTab] = useState<'cards' | 'tiers'>('cards');
 
   // Quick stamp issuance modal state
   const [quickIssueOpen, setQuickIssueOpen] = useState(false);
@@ -55,6 +60,18 @@ export default function AdminLoyaltyPage() {
   const [actionType, setActionType] = useState<LoyaltyActionType>('ADD_STAMP');
   const [actionAmount, setActionAmount] = useState(1);
   const [isActionLoading, setIsActionLoading] = useState(false);
+
+  // Tiers management state
+  const [tiersModalOpen, setTiersModalOpen] = useState(false);
+  const [editingTier, setEditingTier] = useState<LoyaltyTierDto | null>(null);
+  const [tierFormData, setTierFormData] = useState({
+    name: '',
+    minStamps: 0,
+    maxStamps: '',
+    rewards: [''] as string[],
+    color: '',
+  });
+  const [isTiersLoading, setIsTiersLoading] = useState(false);
 
   // Build API params - include pagination for server-side pagination
   const params = useMemo(() => ({
@@ -88,9 +105,38 @@ export default function AdminLoyaltyPage() {
     }
   );
 
+  // Tiers data fetching
+  const { data: tiersData, isLoading: tiersLoading, refetch: refetchTiers } = useQuery(
+    () => loyaltyApi.getTiers(),
+    {
+      enabled: activeTab === 'tiers',
+      deps: [activeTab],
+      onError: (err) => {
+        addError(err.message || 'Failed to load loyalty tiers.');
+      },
+    }
+  );
+
+  const tiersMutation = useMutation(
+    (data: LoyaltyTiersRequest) => loyaltyApi.updateTiers(data),
+    {
+      onSuccess: () => {
+        toast.success('Loyalty tiers updated successfully.');
+        refetchTiers();
+        setTiersModalOpen(false);
+        setEditingTier(null);
+      },
+      onError: (error: Error) => {
+        toast.error(error.message || 'Could not update loyalty tiers.');
+      },
+      onSettled: () => setIsTiersLoading(false),
+    }
+  );
+
   // Access .data from Axios response
   const responseData = cardsData?.data;
   const settings = settingsData?.data;
+  const tiers = tiersData?.data?.tiers ?? [];
   // Loyalty reward threshold: 10 stamps = 1 free service (studio standard)
   // Could be made configurable via backend settings in the future
   const REWARD_THRESHOLD = 10;
@@ -218,10 +264,41 @@ export default function AdminLoyaltyPage() {
         </div>
       </div>
 
-      Studio Reservation Policy
+      {/* Tab Navigation */}
+      <div className="flex gap-2">
+        <button
+          type="button"
+          onClick={() => setActiveTab('cards')}
+          className={cn(
+            'px-4 py-2 rounded-full text-sm font-medium transition-colors',
+            activeTab === 'cards'
+              ? 'bg-rose-900 text-white shadow-[0_2px_8px_rgba(76,5,25,0.3)]'
+              : 'text-stone-600 dark:text-stone-400 hover:bg-rose-100/60 dark:hover:bg-rose-950/30'
+          )}
+        >
+          Stamp Cards
+        </button>
+        <button
+          type="button"
+          onClick={() => setActiveTab('tiers')}
+          className={cn(
+            'px-4 py-2 rounded-full text-sm font-medium transition-colors',
+            activeTab === 'tiers'
+              ? 'bg-rose-900 text-white shadow-[0_2px_8px_rgba(76,5,25,0.3)]'
+              : 'text-stone-600 dark:text-stone-400 hover:bg-rose-100/60 dark:hover:bg-rose-950/30'
+          )}
+        >
+          <span className="flex items-center gap-1.5">
+            <Star className="w-3.5 h-3.5" strokeWidth={1.5} />
+            Tiers
+          </span>
+        </button>
+      </div>
 
-      {/* Search and Table Container */}
-      <div className="space-y-4">
+      {/* Cards Tab Content */}
+      {activeTab === 'cards' && (
+        <div className="space-y-4 mt-4">
+          {/* Search and Table Container */}
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div className="relative w-full max-w-md">
             <label htmlFor="admin-loyalty-search" className="sr-only">
@@ -472,6 +549,136 @@ export default function AdminLoyaltyPage() {
           )}
         </div>
       </div>
+      )}
+
+      {/* Tiers Tab Content */}
+      {activeTab === 'tiers' && (
+        <div className="space-y-6 mt-4">
+          {/* Tiers Header */}
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-4 border-b border-rose-200/80 dark:border-rose-950/60">
+            <div>
+              <h2 className="text-xl sm:text-2xl font-serif font-medium text-stone-900 dark:text-rose-50">
+                Loyalty Tiers Configuration
+              </h2>
+              <p className="mt-1 text-sm text-stone-600 dark:text-stone-400 max-w-2xl font-normal leading-relaxed">
+                Define stamp thresholds and rewards for each tier. Members progress through tiers as they earn stamps.
+              </p>
+            </div>
+            <Button
+              variant="primary"
+              onClick={() => {
+                setEditingTier(null);
+                setTierFormData({ name: '', minStamps: 0, maxStamps: '', rewards: [''], color: '' });
+                setTiersModalOpen(true);
+              }}
+              className="h-12 px-6 rounded-full bg-rose-900 hover:bg-rose-950 text-white font-medium text-sm border border-rose-800/80 shadow-[0_4px_20px_rgba(76,5,25,0.25)] flex items-center gap-2.5 shrink-0"
+              disabled={isTiersLoading}
+            >
+              <Plus className="w-4 h-4" strokeWidth={1.5} />
+              <span>Add Tier</span>
+            </Button>
+          </div>
+
+          {/* Tiers List */}
+          <div className="rounded-2xl border border-rose-200/80 dark:border-rose-950/60 overflow-hidden bg-white/80 dark:bg-black/80 backdrop-blur-sm shadow-sm">
+            {tiersLoading ? (
+              <div className="p-8 space-y-4">
+                {Array.from({ length: 3 }).map((_, i) => (
+                  <div key={i} className="animate-pulse flex items-center gap-4 p-4 border-b border-rose-200/60 dark:border-rose-950/60">
+                    <Skeleton variant="circular" width={48} height={48} className="shrink-0" />
+                    <div className="flex-1 space-y-2">
+                      <Skeleton variant="text" width={120} />
+                      <Skeleton variant="text" width={200} />
+                    </div>
+                    <Skeleton variant="text" width={80} />
+                  </div>
+                ))}
+              </div>
+            ) : tiers.length === 0 ? (
+              <div className="p-8 text-center">
+                <Star className="w-12 h-12 mx-auto text-rose-300 dark:text-rose-700 mb-4" strokeWidth={1.5} />
+                <h3 className="text-lg font-serif font-normal text-stone-900 dark:text-rose-50 mb-1">
+                  No tiers configured
+                </h3>
+                <p className="text-sm text-stone-600 dark:text-stone-400 max-w-sm mx-auto font-sans">
+                  Create your first loyalty tier to start rewarding members.
+                </p>
+              </div>
+            ) : (
+              <div className="divide-y divide-rose-200/60 dark:divide-rose-950/60">
+                {tiers.map((tier) => (
+                  <div key={tier.name} className="p-4 sm:p-6 hover:bg-rose-50/40 dark:hover:bg-rose-950/20 transition-colors">
+                    <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                      <div className="flex items-center gap-4">
+                        <div
+                          className="w-12 h-12 rounded-full flex items-center justify-center flex-shrink-0"
+                          style={{ backgroundColor: tier.color }}
+                        >
+                          <span className="text-xs font-bold text-white capitalize">
+                            {tier.name.charAt(0)}
+                          </span>
+                        </div>
+                        <div>
+                          <h3 className="font-semibold text-stone-900 dark:text-rose-50 capitalize">
+                            {tier.name} Tier
+                          </h3>
+                          <p className="text-sm text-stone-600 dark:text-stone-400">
+                            {tier.minStamps} - {tier.maxStamps || '∞'} stamps
+                          </p>
+                        </div>
+                      </div>
+                      <div className="flex flex-col sm:flex-row sm:items-center gap-4 text-sm text-stone-600 dark:text-stone-400">
+                        <div className="flex items-center gap-1.5">
+                          <Award className="w-3.5 h-3.5 text-rose-500" strokeWidth={1.5} />
+                          <span>Rewards: {tier.rewards.join(', ') || 'None'}</span>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <Button
+                            variant="secondary"
+                            size="sm"
+                            onClick={() => {
+                              setEditingTier(tier);
+                              setTierFormData({
+                                name: tier.name,
+                                minStamps: tier.minStamps,
+                                maxStamps: tier.maxStamps ? String(tier.maxStamps) : '',
+                                rewards: tier.rewards.length > 0 ? tier.rewards : [''],
+                                color: tier.color,
+                              });
+                              setTiersModalOpen(true);
+                            }}
+                            className="h-8 px-3 rounded-full text-xs font-medium border border-rose-200/80 dark:border-rose-800/60 text-stone-700 dark:text-rose-200 hover:bg-rose-100/60 dark:hover:bg-rose-950/50"
+                            disabled={isTiersLoading}
+                          >
+                            <Edit2 className="w-3.5 h-3.5 mr-1" strokeWidth={1.5} />
+                            Edit
+                          </Button>
+                          <Button
+                            variant="secondary"
+                            size="sm"
+                            onClick={() => {
+                              if (confirm(`Delete ${tier.name} tier? This cannot be undone.`)) {
+                                const updatedTiers = tiers.filter((t) => t.name !== tier.name);
+                                setIsTiersLoading(true);
+                                tiersMutation.mutate({ tiers: updatedTiers });
+                              }
+                            }}
+                            className="h-8 px-3 rounded-full text-xs font-medium border border-destructive/40 text-destructive hover:bg-destructive/10"
+                            disabled={isTiersLoading}
+                          >
+                            <Trash2 className="w-3.5 h-3.5 mr-1" strokeWidth={1.5} />
+                            Delete
+                          </Button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        </div>
+      )}
 
       {/* Staff QR Scanner Modal */}
       <QrScannerModal
@@ -776,6 +983,157 @@ export default function AdminLoyaltyPage() {
             </div>
           </div>
         )}
+      </Modal>
+
+      {/* Tiers Management Modal */}
+      <Modal
+        isOpen={tiersModalOpen}
+        onClose={() => {
+          setTiersModalOpen(false);
+          setEditingTier(null);
+        }}
+        title={editingTier ? 'Edit loyalty tier' : 'Add loyalty tier'}
+        description={editingTier
+          ? `Update settings for ${editingTier.name} tier`
+          : 'Create a new loyalty tier with stamp thresholds and rewards'}
+      >
+        <div className="space-y-4 pt-2">
+          <div className="space-y-4">
+            <div className="space-y-2">
+              <label className="text-xs font-semibold uppercase tracking-wider text-rose-800 dark:text-rose-300">
+                Tier name
+              </label>
+              <Select
+                value={tierFormData.name}
+                onChange={(e) => setTierFormData({ ...tierFormData, name: e.target.value })}
+                options={[
+                  { value: 'BRONZE', label: 'Bronze' },
+                  { value: 'SILVER', label: 'Silver' },
+                  { value: 'GOLD', label: 'Gold' },
+                  { value: 'PLATINUM', label: 'Platinum' },
+                ]}
+                placeholder="Select tier"
+                className="h-10 text-xs rounded-xl border-rose-200/80 dark:border-rose-900/60 bg-white/90 dark:bg-stone-900/90"
+                disabled={editingTier !== null && isTiersLoading}
+              />
+            </div>
+
+            <div className="grid grid-cols-2 gap-4">
+              <Input
+                label="Minimum stamps"
+                type="number"
+                value={tierFormData.minStamps}
+                onChange={(e) => setTierFormData({ ...tierFormData, minStamps: parseInt(e.target.value) || 0 })}
+                min={0}
+                max={1000}
+                className="h-10 text-xs rounded-xl border-rose-200/80 dark:border-rose-900/60"
+              />
+              <Input
+                label="Maximum stamps (optional)"
+                type="number"
+                value={tierFormData.maxStamps}
+                onChange={(e) => setTierFormData({ ...tierFormData, maxStamps: e.target.value })}
+                min={0}
+                max={1000}
+                placeholder="No limit"
+                className="h-10 text-xs rounded-xl border-rose-200/80 dark:border-rose-900/60"
+              />
+            </div>
+
+            <div className="space-y-2">
+              <label className="text-xs font-semibold uppercase tracking-wider text-rose-800 dark:text-rose-300">
+                Tier color
+              </label>
+              <Input
+                type="color"
+                value={tierFormData.color || '#BE185D'}
+                onChange={(e) => setTierFormData({ ...tierFormData, color: e.target.value })}
+                className="h-12 w-20 rounded-xl border-rose-200/80 dark:border-rose-900/60 bg-white/90 dark:bg-stone-900/90 cursor-pointer"
+              />
+            </div>
+
+            <div className="space-y-2">
+              <label className="text-xs font-semibold uppercase tracking-wider text-rose-800 dark:text-rose-300">
+                Rewards
+              </label>
+              <div className="space-y-2">
+                {tierFormData.rewards.map((reward, index) => (
+                  <div key={index} className="flex items-center gap-2">
+                    <Input
+                      type="text"
+                      value={reward}
+                      onChange={(e) => {
+                        const newRewards = [...tierFormData.rewards];
+                        newRewards[index] = e.target.value;
+                        setTierFormData({ ...tierFormData, rewards: newRewards });
+                      }}
+                      placeholder="e.g., Free gel manicure"
+                      className="h-10 text-xs rounded-xl border-rose-200/80 dark:border-rose-900/60 flex-1"
+                    />
+                    {tierFormData.rewards.length > 1 && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          const newRewards = tierFormData.rewards.filter((_, i) => i !== index);
+                          setTierFormData({ ...tierFormData, rewards: newRewards });
+                        }}
+                        className="w-10 h-10 rounded-full border border-rose-200/80 dark:border-rose-800/60 flex items-center justify-center text-rose-500 hover:bg-rose-100/60 dark:hover:bg-rose-950/50 transition-colors"
+                      >
+                        <Minus className="w-4 h-4" strokeWidth={1.5} />
+                      </button>
+                    )}
+                  </div>
+                ))}
+                <button
+                  type="button"
+                  onClick={() => setTierFormData({ ...tierFormData, rewards: [...tierFormData.rewards, ''] })}
+                  className="w-full h-10 text-xs rounded-xl border border-dashed border-rose-300/60 dark:border-rose-800/60 text-stone-600 dark:text-stone-400 hover:bg-rose-50/50 dark:hover:bg-rose-950/30 transition-colors flex items-center justify-center gap-1.5"
+                >
+                  <Plus className="w-3.5 h-3.5" strokeWidth={1.5} />
+                  Add reward
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div className="flex justify-end gap-3 pt-4 border-t border-rose-200/60 dark:border-rose-950/60">
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={() => {
+                setTiersModalOpen(false);
+                setEditingTier(null);
+              }}
+              className="h-10 px-5 rounded-full text-xs font-medium"
+            >
+              Cancel
+            </Button>
+            <Button
+              variant="primary"
+              size="sm"
+              onClick={() => {
+                const validTiers = tiers
+                  .filter((t) => !editingTier || t.name !== editingTier.name)
+                  .concat({
+                    name: tierFormData.name,
+                    minStamps: tierFormData.minStamps,
+                    maxStamps: tierFormData.maxStamps ? parseInt(tierFormData.maxStamps) : undefined,
+                    rewards: tierFormData.rewards.filter((r) => r.trim() !== ''),
+                    color: tierFormData.color || '#BE185D',
+                  })
+                  .sort((a, b) => a.minStamps - b.minStamps);
+
+                setIsTiersLoading(true);
+                tiersMutation.mutate({ tiers: validTiers });
+              }}
+              isLoading={isTiersLoading}
+              className="h-10 px-6 rounded-full text-xs font-medium bg-rose-900 hover:bg-rose-950 text-white"
+              disabled={!tierFormData.name || tierFormData.minStamps < 0}
+            >
+              {editingTier ? 'Save changes' : 'Create tier'}
+            </Button>
+          </div>
+        </div>
       </Modal>
     </div>
   );

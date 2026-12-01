@@ -42,7 +42,7 @@ export interface ServiceFormProps {
   isOpen: boolean;
   onClose: () => void;
   service: ServiceDto | null;
-  onSubmit: (data: ServiceRequest) => void;
+  onSubmit: (data: { service: ServiceRequest; pricingRules: PricingRuleDto[] }) => void;
   isSubmitting: boolean;
 }
 
@@ -149,7 +149,10 @@ export function ServiceForm({
         price: Number(v.price),
       })),
     };
-    onSubmit(requestData);
+    const pricingRules = data.pricingRules?.rules?.filter(
+      (rule) => rule.shape && rule.surchargePercent > 0
+    ) || [];
+    onSubmit({ service: requestData, pricingRules });
   };
 
   const addVariantTier = () => {

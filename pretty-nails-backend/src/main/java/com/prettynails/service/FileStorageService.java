@@ -76,7 +76,10 @@ public class FileStorageService {
         );
         String extension = getExtension(originalFilename);
 
-        String storedFilename = UUID.randomUUID() + "." + extension;
+        // Determine output extension (WebP gets converted to PNG since JDK doesn't support WebP encoding)
+        String outputExtension = extension.toLowerCase(Locale.ROOT).equals("webp") ? "png" : extension;
+
+        String storedFilename = UUID.randomUUID() + "." + outputExtension;
         Path destinationFile = this.rootLocation.resolve(storedFilename).normalize().toAbsolutePath();
 
         if (!destinationFile.getParent().equals(this.rootLocation)) {
@@ -127,16 +130,19 @@ public class FileStorageService {
         }
 
         // Re-encode to strip EXIF metadata
-        // Use the same format as the original
+        // Use the same format as the original, but convert WebP to PNG since JDK doesn't support WebP encoding
         String formatName = switch (extension.toLowerCase(Locale.ROOT)) {
             case "jpg", "jpeg" -> "JPEG";
             case "png" -> "PNG";
-            case "webp" -> "WEBP";
+            case "webp" -> "PNG"; // Convert WebP to PNG (JDK doesn't support WebP encoding)
             default -> "PNG";
         };
 
+        // Determine output extension (WebP gets converted to PNG)
+        String outputExtension = formatName.equals("PNG") ? "png" : extension.toLowerCase(Locale.ROOT);
+
         try (ByteArrayOutputStream outputStream = new ByteArrayOutputStream()) {
-            // For JPEG, we can optionally set quality; for PNG and WebP, default is fine
+            // For JPEG, we can optionally set quality; for PNG, default is fine
             ImageIO.write(image, formatName, outputStream);
             return outputStream.toByteArray();
         }

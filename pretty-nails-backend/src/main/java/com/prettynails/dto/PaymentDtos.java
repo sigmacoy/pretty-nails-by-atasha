@@ -19,6 +19,7 @@ public class PaymentDtos {
         private String status; // PENDING, PAID, FAILED, REFUNDED
         private String method; // GCASH, MAYA
         private String reference;
+        private String proofImageUrl;
         private String verifiedAt;
         private String verifiedBy;
         private String createdAt;

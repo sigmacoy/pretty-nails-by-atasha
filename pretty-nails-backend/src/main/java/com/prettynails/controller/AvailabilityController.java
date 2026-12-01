@@ -27,8 +27,10 @@ public class AvailabilityController {
     }
 
     @GetMapping("/availability/slots")
-    public List<AvailabilitySlotDto> getAvailableSlots(@RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate date) {
-        return availabilityService.getAvailableSlots(date);
+    public List<AvailabilitySlotDto> getAvailableSlots(
+            @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate date,
+            @RequestParam(required = false) Integer duration) {
+        return availabilityService.getAvailableSlots(date, duration);
     }
 
     @GetMapping("/availability/staff/{staffId}")

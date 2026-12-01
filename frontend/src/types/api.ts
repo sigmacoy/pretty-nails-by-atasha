@@ -141,7 +141,7 @@ export interface BookingRequest {
   paymentReference?: string;
   paymentMethod?: string;
   redeemLoyaltyReward?: boolean;
-  services?: { serviceId: string; variantId?: string; quantity?: number }[];
+  services?: { serviceId: string; variantId?: string; quantity?: number; shape?: string }[];
 }
 
 export interface BookingDto {

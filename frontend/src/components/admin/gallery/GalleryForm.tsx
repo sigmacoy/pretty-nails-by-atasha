@@ -143,10 +143,11 @@ export function GalleryForm({
     if (!formData.imageUrl.trim()) {
       newErrors.imageUrl = 'Image is required';
     } else {
+      // Accept absolute URLs (https://...) or relative URLs (/uploads/...)
       try {
         new URL(formData.imageUrl);
       } catch {
-        if (!formData.imageUrl.startsWith('/')) {
+        if (!formData.imageUrl.startsWith('/') && !formData.imageUrl.startsWith('http')) {
           newErrors.imageUrl = 'Please provide a valid image URL or upload a file';
         }
       }

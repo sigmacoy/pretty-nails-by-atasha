@@ -43,8 +43,14 @@ public class AvailabilityService {
 
     /**
      * Get available time slots for a specific date
+     * If durationMinutes is provided, only returns slots that can accommodate the full duration
+     * (i.e., have enough contiguous available slots)
      */
     public List<AvailabilitySlotDto> getAvailableSlots(LocalDate date) {
+        return getAvailableSlots(date, null);
+    }
+
+    public List<AvailabilitySlotDto> getAvailableSlots(LocalDate date, Integer durationMinutes) {
         Optional<Availability> availability = availabilityRepository.findByDate(date);
 
         if (availability.isEmpty() || !availability.get().getIsAvailable()) {
@@ -52,7 +58,7 @@ public class AvailabilityService {
         }
 
         Availability avail = availability.get();
-        List<AvailabilitySlotDto> slots = new ArrayList<>();
+        List<AvailabilitySlotDto> allSlots = new ArrayList<>();
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("HH:mm");
 
         // Parse start and end times
@@ -73,14 +79,16 @@ public class AvailabilityService {
             if (slotCount >= maxSlots) break;
 
             String slotStartTime = slotStart.format(formatter);
+            String slotEndTime = slotStart.plusMinutes(slotDurationMinutes).format(formatter);
 
-            // Check if this slot is already booked with PENDING or CONFIRMED status
-            boolean isBooked = bookingRepository.existsByAppointmentDateAndStartTimeAndStatusIn(
-                    date, slotStartTime, activeStatuses);
+            // Check if any booking overlaps with this 30-minute slot
+            // Overlap: booking.startTime < slotEndTime AND booking.endTime > slotStartTime
+            boolean isBooked = bookingRepository.existsOverlappingBooking(
+                    date, slotStartTime, slotEndTime, activeStatuses);
 
-            slots.add(AvailabilitySlotDto.builder()
+            allSlots.add(AvailabilitySlotDto.builder()
                     .startTime(slotStartTime)
-                    .endTime(slotStart.plusMinutes(slotDurationMinutes).format(formatter))
+                    .endTime(slotEndTime)
                     .available(!isBooked)
                     .build());
 
@@ -88,7 +96,70 @@ public class AvailabilityService {
             slotCount++;
         }
 
-        return slots;
+        // If duration is specified, filter for slots that can accommodate the full duration
+        if (durationMinutes != null && durationMinutes > 0) {
+            return filterSlotsForDuration(allSlots, durationMinutes, slotDurationMinutes);
+        }
+
+        return allSlots;
+    }
+
+    /**
+     * Filter slots to only return starting slots that have enough contiguous available slots
+     * to accommodate the requested duration
+     */
+    private List<AvailabilitySlotDto> filterSlotsForDuration(List<AvailabilitySlotDto> allSlots, int durationMinutes, int slotDurationMinutes) {
+        int intervalsNeeded = (int) Math.ceil((double) durationMinutes / slotDurationMinutes);
+        List<AvailabilitySlotDto> filteredSlots = new ArrayList<>();
+
+        for (int i = 0; i < allSlots.size(); i++) {
+            AvailabilitySlotDto slot = allSlots.get(i);
+
+            // Only consider available slots as starting points
+            if (!Boolean.TRUE.equals(slot.getAvailable())) continue;
+
+            // Check if we have enough contiguous available slots from this starting point
+            boolean hasContiguous = true;
+            for (int j = 0; j < intervalsNeeded; j++) {
+                int checkIndex = i + j;
+                if (checkIndex >= allSlots.size()) {
+                    hasContiguous = false;
+                    break;
+                }
+                AvailabilitySlotDto checkSlot = allSlots.get(checkIndex);
+                if (!Boolean.TRUE.equals(checkSlot.getAvailable())) {
+                    hasContiguous = false;
+                    break;
+                }
+                // Verify time continuity (each slot should be exactly 30 min after previous)
+                if (j > 0) {
+                    AvailabilitySlotDto prevSlot = allSlots.get(checkIndex - 1);
+                    if (!isNextSlot(prevSlot.getStartTime(), checkSlot.getStartTime(), slotDurationMinutes)) {
+                        hasContiguous = false;
+                        break;
+                    }
+                }
+            }
+
+            if (hasContiguous) {
+                filteredSlots.add(slot);
+            }
+        }
+
+        return filteredSlots;
+    }
+
+    /**
+     * Check if nextSlotTime is exactly slotDurationMinutes after currentSlotTime
+     */
+    private boolean isNextSlot(String currentSlotTime, String nextSlotTime, int slotDurationMinutes) {
+        try {
+            LocalTime current = LocalTime.parse(currentSlotTime);
+            LocalTime next = LocalTime.parse(nextSlotTime);
+            return current.plusMinutes(slotDurationMinutes).equals(next);
+        } catch (Exception e) {
+            return false;
+        }
     }
 
     /**
@@ -112,9 +183,8 @@ public class AvailabilityService {
 
     @Transactional
     public AvailabilityDto createAvailability(AvailabilityRequest request) {
-        LocalDate date = request.getDate().toLocalDate();
         Availability availability = Availability.builder()
-                .date(date)
+                .date(request.getDate())
                 .isAvailable(request.getIsAvailable())
                 .startTime(request.getStartTime())
                 .endTime(request.getEndTime())
@@ -131,8 +201,7 @@ public class AvailabilityService {
         Availability availability = availabilityRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Availability", "id", id));
 
-        LocalDate date = request.getDate().toLocalDate();
-        availability.setDate(date);
+        availability.setDate(request.getDate());
         availability.setIsAvailable(request.getIsAvailable());
         availability.setStartTime(request.getStartTime());
         availability.setEndTime(request.getEndTime());
@@ -153,7 +222,7 @@ public class AvailabilityService {
     private AvailabilityDto mapToDto(Availability a) {
         return AvailabilityDto.builder()
                 .id(a.getId())
-                .date(a.getDate().atStartOfDay())
+                .date(a.getDate())
                 .isAvailable(a.getIsAvailable())
                 .startTime(a.getStartTime())
                 .endTime(a.getEndTime())

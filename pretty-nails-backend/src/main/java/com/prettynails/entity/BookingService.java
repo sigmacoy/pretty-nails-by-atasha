@@ -41,6 +41,9 @@ public class BookingService {
     @Builder.Default
     private Integer price = 0;
 
+    @Column(name = "shape", length = 50)
+    private String shape;
+
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "booking_id", referencedColumnName = "id", insertable = false, updatable = false)
     private Booking booking;

@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import {
   BarChart,
   Bar,
@@ -16,7 +16,9 @@ import { Skeleton } from '@/components/ui/Skeleton';
 import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 import { formatPrice, cn } from '@/lib/utils';
-import { AdminReportsDto } from '@/types';
+import { AdminReportsDto, GalleryViewDto } from '@/types';
+import { adminApi } from '@/lib/api';
+import { useQuery } from '@/hooks/useApi';
 import {
   DollarSign,
   Users,
@@ -25,6 +27,8 @@ import {
   TrendingUp,
   RefreshCw,
   Award,
+  Eye,
+  BarChart2,
 } from 'lucide-react';
 
 export type ReportPeriod = 'today' | 'this-week' | 'this-month' | 'last-month' | 'this-year';
@@ -63,6 +67,15 @@ export function ReportsView({
 }: ReportsViewProps) {
   const [metricView, setMetricView] = useState<'bookings' | 'revenue'>('bookings');
   const [isRefreshing, setIsRefreshing] = useState(false);
+
+  // Fetch gallery views
+  const { data: galleryViewsData, isLoading: galleryViewsLoading } = useQuery(
+    () => adminApi.getGalleryViews(),
+    { enabled: true }
+  );
+
+  const galleryViews = galleryViewsData?.data || [];
+  const totalGalleryViews = galleryViews.reduce((sum, g) => sum + (g.views || 0), 0);
 
   const activePeriodMeta = useMemo(() => {
     return (
@@ -778,6 +791,128 @@ export function ReportsView({
           </CardContent>
         </Card>
       </div>
+
+        {/* Gallery Views Section */}
+      <Card className="rounded-2xl border border-rose-200/80 dark:border-rose-950/60 overflow-hidden bg-white/80 dark:bg-[#1A0E15]/90 backdrop-blur-sm shadow-sm">
+        <CardHeader className="p-6 pb-4">
+          <div className="flex items-center justify-between">
+            <div>
+              <CardTitle className="font-serif text-xl text-stone-900 dark:text-rose-50">
+                Gallery Lookbook Performance
+              </CardTitle>
+              <CardDescription className="text-xs text-stone-500 dark:text-stone-400 mt-1">
+                View counts for studio portfolio designs across all time
+              </CardDescription>
+            </div>
+            <Badge variant="outline" className="font-mono text-xs tabular-nums rounded-full px-3 py-1 border-rose-200/80 dark:border-rose-800/60">
+              {galleryViews.length} designs
+            </Badge>
+          </div>
+        </CardHeader>
+        <CardContent className="p-0">
+          {galleryViewsLoading ? (
+            <div className="p-6 space-y-3">
+              {Array.from({ length: 4 }).map((_, i) => (
+                <Skeleton key={i} variant="rectangular" className="h-12 w-full rounded-xl" />
+              ))}
+            </div>
+          ) : galleryViews.length === 0 ? (
+            <div className="py-14 text-center px-4">
+              <Eye className="h-12 w-12 text-stone-300 dark:text-stone-600 mx-auto mb-3 stroke-[1]" />
+              <h4 className="text-base font-serif font-normal text-stone-900 dark:text-rose-50 mb-1">
+                No gallery designs found
+              </h4>
+              <p className="text-xs text-stone-500 dark:text-stone-400 font-sans max-w-sm mx-auto">
+                Upload designs to the studio lookbook to start tracking views.
+              </p>
+            </div>
+          ) : (
+            <div className="overflow-x-auto">
+              <table className="w-full text-left text-xs sm:text-sm">
+                <thead>
+                  <tr className="border-y border-rose-200/80 dark:border-rose-950/60 bg-rose-50/70 dark:bg-[#20111A]/90 text-[11px] font-semibold uppercase tracking-[0.18em] text-rose-800 dark:text-rose-300">
+                    <th className="py-3 px-4">Rank</th>
+                    <th className="py-3 px-4">Design Title</th>
+                    <th className="py-3 px-4 text-right">Views</th>
+                    <th className="py-3 px-4 text-right">Share of Total</th>
+                    <th className="py-3 px-4">Status</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-rose-200/60 dark:divide-rose-950/60">
+                  {galleryViews.slice(0, 10).map((gallery, index) => {
+                    const share = totalGalleryViews > 0 ? ((gallery.views / totalGalleryViews) * 100).toFixed(1) : '0.0';
+                    const isTopRank = index === 0;
+                    return (
+                      <tr
+                        key={gallery.galleryId}
+                        className="hover:bg-rose-50/40 dark:hover:bg-rose-950/20 transition-colors"
+                      >
+                        <td className="py-3.5 px-4 font-mono font-semibold tabular-nums text-xs text-rose-900 dark:text-rose-300">
+                          {String(index + 1).padStart(2, '0')}
+                        </td>
+                        <td className="py-3.5 px-4 font-medium text-stone-900 dark:text-rose-50">
+                          {gallery.title}
+                        </td>
+                        <td className="py-3.5 px-4 font-mono text-right tabular-nums text-stone-800 dark:text-stone-200">
+                          {gallery.views?.toLocaleString() ?? 0}
+                        </td>
+                        <td className="py-3.5 px-4 font-mono text-right tabular-nums font-semibold text-rose-900 dark:text-rose-300">
+                          {share}%
+                        </td>
+                        <td className="py-3.5 px-4">
+                          <span className={`inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-mono font-medium ${
+                            isTopRank
+                              ? 'bg-rose-100 text-rose-800 dark:bg-rose-950/40 dark:text-rose-300 border border-rose-200/80 dark:border-rose-900/60'
+                              : 'bg-stone-100 text-stone-800 dark:bg-stone-800/40 dark:text-stone-200 border border-stone-200/80 dark:border-stone-700/60'
+                          }`}>
+                            {isTopRank ? 'Top Viewed' : 'Active'}
+                          </span>
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+              {galleryViews.length > 10 && (
+                <div className="p-4 border-t border-rose-200/60 dark:border-rose-950/60 text-center">
+                  <p className="text-xs text-stone-500 dark:text-stone-400">
+                    Showing top 10 of {galleryViews.length} designs
+                  </p>
+                </div>
+              )}
+            </div>
+          )}
+        </CardContent>
+      </Card>
+
+      {/* Total Gallery Views Summary */}
+      <Card className="rounded-2xl border border-rose-200/80 dark:border-rose-950/60 bg-white/80 dark:bg-[#1A0E15]/90 backdrop-blur-sm shadow-sm">
+        <CardContent className="p-6">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-3">
+              <div className="h-10 w-10 rounded-full bg-rose-50 dark:bg-rose-950/40 border border-rose-200/70 dark:border-rose-900/60 flex items-center justify-center text-rose-800 dark:text-rose-300 shrink-0">
+                <Eye className="h-5 w-5" strokeWidth={1.5} />
+              </div>
+              <div>
+                <p className="text-xs uppercase tracking-wider text-rose-800 dark:text-rose-300 font-semibold">
+                  Total Lookbook Views
+                </p>
+                <p className="text-2xl font-serif font-medium tracking-tight text-stone-900 dark:text-rose-50 tabular-nums">
+                  {totalGalleryViews.toLocaleString()}
+                </p>
+              </div>
+            </div>
+            <div className="text-right">
+              <p className="text-xs text-stone-500 dark:text-stone-400 font-sans">
+                Across {galleryViews.length} curated design{galleryViews.length !== 1 ? 's' : ''}
+              </p>
+              <p className="text-xs font-mono text-rose-900 dark:text-rose-300 tabular-nums mt-0.5">
+                Avg {galleryViews.length > 0 ? Math.round(totalGalleryViews / galleryViews.length) : 0} views/design
+              </p>
+            </div>
+          </div>
+        </CardContent>
+      </Card>
     </div>
   );
 }

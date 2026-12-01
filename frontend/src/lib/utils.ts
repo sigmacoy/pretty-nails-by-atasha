@@ -345,3 +345,28 @@ export function isSafeExternalUrl(url: string): boolean {
     return false;
   }
 }
+
+/**
+ * Formats a date string as a relative time (e.g., "2 hours ago", "3 days ago").
+ * @param dateString - ISO date string
+ * @returns Relative time string
+ */
+export function formatRelativeTime(dateString: string): string {
+  try {
+    const date = parseISO(dateString);
+    if (!isValid(date)) return 'Unknown time';
+    const now = new Date();
+    const diffMs = now.getTime() - date.getTime();
+    const diffMinutes = Math.floor(diffMs / (1000 * 60));
+    const diffHours = Math.floor(diffMs / (1000 * 60 * 60));
+    const diffDays = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+
+    if (diffMinutes < 1) return 'Just now';
+    if (diffMinutes < 60) return `${diffMinutes}m ago`;
+    if (diffHours < 24) return `${diffHours}h ago`;
+    if (diffDays < 7) return `${diffDays}d ago`;
+    return formatDateShort(dateString);
+  } catch {
+    return 'Unknown time';
+  }
+}

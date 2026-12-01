@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useRef } from 'react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { Eye, EyeOff, Chrome, Facebook } from 'lucide-react';
@@ -8,7 +8,7 @@ import { useForm, Controller } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { registerSchema, type RegisterInput } from '@/lib/validations';
 import { Input } from '@/components/ui/Input';
-import { PhoneInput } from '@/components/ui/PhoneInput';
+import { PhoneInput, type PhoneInputRef } from '@/components/ui/PhoneInput';
 import { StudioMark } from '@/components/layout/Header';
 import { authApi } from '@/lib/api';
 import { useAuth } from '@/lib/auth';
@@ -17,6 +17,10 @@ import { isSafeRedirect } from '@/lib/utils';
 
 const OAUTH_GOOGLE_URL = `${process.env.NEXT_PUBLIC_API_BASE || '/api/backend'}/oauth2/authorization/google`;
 const OAUTH_FACEBOOK_URL = `${process.env.NEXT_PUBLIC_API_BASE || '/api/backend'}/oauth2/authorization/facebook`;
+
+// Field order for Enter key navigation
+const FIELD_ORDER = ['name', 'email', 'phone', 'password', 'confirmPassword'] as const;
+type FieldName = typeof FIELD_ORDER[number];
 
 export function RegisterForm() {
   const router = useRouter();
@@ -27,6 +31,13 @@ export function RegisterForm() {
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const inputRefs = useRef<Record<FieldName, HTMLInputElement | PhoneInputRef | null>>({
+    name: null,
+    email: null,
+    phone: null,
+    password: null,
+    confirmPassword: null,
+  });
 
   const {
     register,
@@ -44,6 +55,32 @@ export function RegisterForm() {
       confirmPassword: '',
     },
   });
+
+  // Helper to get register props without ref (we use our own callback refs)
+  const registerField = (name: FieldName) => {
+    const { ref: _ref, ...rest } = register(name);
+    return rest;
+  };
+
+  const focusNextField = (currentField: FieldName) => {
+    const currentIndex = FIELD_ORDER.indexOf(currentField);
+    const nextIndex = currentIndex + 1;
+    if (nextIndex < FIELD_ORDER.length) {
+      const nextField = FIELD_ORDER[nextIndex];
+      inputRefs.current[nextField]?.focus();
+    } else {
+      // Last field - submit the form
+      const form = document.getElementById('register-form') as HTMLFormElement | null;
+      form?.requestSubmit?.();
+    }
+  };
+
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>, currentField: FieldName) => {
+    if (e.key === 'Enter' && !e.shiftKey && !e.ctrlKey && !e.metaKey) {
+      e.preventDefault();
+      focusNextField(currentField);
+    }
+  };
 
   const onSubmit = async (data: RegisterInput) => {
     setIsSubmitting(true);
@@ -137,12 +174,14 @@ export function RegisterForm() {
           </div>
         </div>
 
-        <form onSubmit={handleSubmit(onSubmit)} className="space-y-4 font-sans">
+        <form id="register-form" onSubmit={handleSubmit(onSubmit)} className="space-y-4 font-sans">
           <Input
             label="Full name"
             placeholder="Maria Santos"
             autoComplete="name"
-            {...register('name')}
+            ref={(el) => { inputRefs.current.name = el; }}
+            onKeyDown={(e) => handleKeyDown(e, 'name')}
+            {...registerField('name')}
             error={errors.name?.message}
             disabled={isSubmitting}
             className="rounded-xl border-rose-200/80 dark:border-rose-950/60 focus:ring-1 focus:ring-rose-800/30 focus:border-rose-800/40"
@@ -153,7 +192,9 @@ export function RegisterForm() {
             type="email"
             placeholder="maria@example.com"
             autoComplete="email"
-            {...register('email')}
+            ref={(el) => { inputRefs.current.email = el; }}
+            onKeyDown={(e) => handleKeyDown(e, 'email')}
+            {...registerField('email')}
             error={errors.email?.message}
             disabled={isSubmitting}
             className="rounded-xl border-rose-200/80 dark:border-rose-950/60 focus:ring-1 focus:ring-rose-800/30 focus:border-rose-800/40"
@@ -162,17 +203,23 @@ export function RegisterForm() {
           <Controller
             name="phone"
             control={control}
-            render={({ field }) => (
-              <PhoneInput
-                label="Phone number"
-                placeholder="0917 123 4567"
-                value={field.value || ''}
-                onChange={(value) => field.onChange(value)}
-                error={errors.phone?.message}
-                disabled={isSubmitting}
-                helperText="Philippine mobile number (09XXXXXXXXX)"
-              />
-            )}
+            render={({ field }) => {
+              const { ref: _fieldRef, value: _value, onChange: _onChange, ...fieldProps } = field;
+              return (
+                <PhoneInput
+                  label="Phone number"
+                  placeholder="0917 123 4567"
+                  value={field.value || ''}
+                  onChange={(value) => field.onChange(value)}
+                  error={errors.phone?.message}
+                  disabled={isSubmitting}
+                  helperText="Philippine mobile number (09XXXXXXXXX)"
+                  ref={(el) => { inputRefs.current.phone = el; }}
+                  onKeyDown={(e) => handleKeyDown(e, 'phone')}
+                  {...fieldProps}
+                />
+              );
+            }}
           />
 
           <div className="relative">
@@ -181,8 +228,10 @@ export function RegisterForm() {
               type={showPassword ? 'text' : 'password'}
               placeholder="••••••••"
               autoComplete="new-password"
+              ref={(el) => { inputRefs.current.password = el; }}
+              onKeyDown={(e) => handleKeyDown(e, 'password')}
               className="pr-10 rounded-xl border-rose-200/80 dark:border-rose-950/60 focus:ring-1 focus:ring-rose-800/30 focus:border-rose-800/40"
-              {...register('password')}
+              {...registerField('password')}
               error={errors.password?.message}
               disabled={isSubmitting}
             />
@@ -202,12 +251,15 @@ export function RegisterForm() {
 
           <div className="relative">
             <Input
+              id="confirm-password-input"
               label="Confirm password"
               type={showConfirmPassword ? 'text' : 'password'}
               placeholder="••••••••"
               autoComplete="new-password"
+              ref={(el) => { inputRefs.current.confirmPassword = el; }}
+              onKeyDown={(e) => handleKeyDown(e, 'confirmPassword')}
               className="pr-10 rounded-xl border-rose-200/80 dark:border-rose-950/60 focus:ring-1 focus:ring-rose-800/30 focus:border-rose-800/40"
-              {...register('confirmPassword')}
+              {...registerField('confirmPassword')}
               error={errors.confirmPassword?.message}
               disabled={isSubmitting}
             />

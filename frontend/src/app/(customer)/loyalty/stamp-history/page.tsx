@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import { useQuery } from '@/hooks/useApi';
 import { loyaltyApi } from '@/lib/api';
-import { StampHistoryDto, StampHistoryEntryDto, LoyaltyCardDto } from '@/types';
+import { StampHistoryDto, StampHistoryEntryDto, LoyaltyCardDto, LoyaltyStampDto } from '@/types';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/Card';
 import { Skeleton } from '@/components/ui/Skeleton';
 import { Button } from '@/components/ui';
@@ -35,7 +35,49 @@ export default function CustomerStampHistoryPage() {
     { enabled: true }
   );
 
-  const entries = historyData?.data?.entries || [];
+  // Transform backend LoyaltyStampDto[] to frontend StampHistoryDto format
+  const transformStampHistory = (stamps: LoyaltyStampDto[]): StampHistoryDto => {
+    const entries: StampHistoryEntryDto[] = stamps.map((stamp) => {
+      const source = stamp.source || 'SERVICE';
+      let type: StampHistoryEntryDto['type'] = 'EARNED';
+      let description = 'Stamp earned';
+
+      switch (source) {
+        case 'SERVICE':
+        case 'AMOUNT':
+        case 'QR_SCAN':
+        case 'QR_SCAN_STAFF':
+        case 'MANUAL_STAFF':
+          type = 'EARNED';
+          description = source === 'AMOUNT' ? 'Spending threshold reached' : 'Service completed';
+          break;
+        case 'REWARD_REDEMPTION':
+          type = 'REDEEMED';
+          description = 'Reward redeemed';
+          break;
+        default:
+          type = 'ADJUSTMENT';
+          description = 'Stamp adjusted';
+      }
+
+      return {
+        id: stamp.id,
+        type,
+        stamps: stamp.amount ?? 1,
+        description,
+        timestamp: stamp.earnedAt,
+        bookingId: stamp.bookingId,
+      };
+    });
+
+    return {
+      entries,
+      totalStamps: entries.reduce((sum, e) => sum + e.stamps, 0),
+    };
+  };
+
+  const stampHistory = historyData?.data ? transformStampHistory(historyData.data) : undefined;
+  const entries = stampHistory?.entries || [];
   const filteredEntries = entries
     .filter((entry: StampHistoryEntryDto) => {
       if (filter === 'all') return true;

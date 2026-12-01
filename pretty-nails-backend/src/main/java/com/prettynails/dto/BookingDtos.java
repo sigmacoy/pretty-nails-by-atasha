@@ -19,6 +19,8 @@ public class BookingDtos {
 
         @Min(1)
         private Integer quantity = 1;
+
+        private String shape;
     }
 
     @Data
@@ -74,6 +76,7 @@ public class BookingDtos {
         private String variantId;
         private Integer quantity;
         private Integer price;
+        private String shape;
         private ServiceDto service;
     }
 
@@ -115,6 +118,7 @@ public class BookingDtos {
         private String status;
         private String method;
         private String reference;
+        private String proofImageUrl;
         private String verifiedAt;
         private String verifiedBy;
     }

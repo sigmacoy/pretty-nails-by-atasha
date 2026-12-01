@@ -33,6 +33,7 @@ import { PhoneInput } from '@/components/ui/PhoneInput';
 import { Modal } from '@/components/ui/Modal';
 import { PaymentQRCode } from '@/components/booking/PaymentQRCode';
 import { formatPrice, formatDate, formatTime, getVariantLabel, calculateEndTime } from '@/lib/utils';
+import { VariantPriceResponse } from '@/types';
 import {
   bookingStep1Schema,
   bookingStep2Schema,
@@ -89,6 +90,9 @@ export function BookingForm() {
   const [receiptFile, setReceiptFile] = useState<File | null>(null);
   const [receiptPreview, setReceiptPreview] = useState<string | null>(null);
   const [redeemLoyaltyReward, setRedeemLoyaltyReward] = useState(false);
+  const [selectedShapes, setSelectedShapes] = useState<Record<string, string>>({});
+  const [variantPrices, setVariantPrices] = useState<Record<string, VariantPriceResponse>>({});
+  const [isCalculatingPrices, setIsCalculatingPrices] = useState(false);
 
   // Revoke object URLs on unmount or when receiptPreview changes to prevent memory leaks
   useEffect(() => {
@@ -146,6 +150,37 @@ export function BookingForm() {
   const stampCount = loyaltyCard?.stampCount ?? 0;
   const hasRewardAvailable = stampCount >= 10;
 
+  // Calculate variant prices with shape surcharge
+  const calculateVariantPrices = useCallback(async () => {
+    if (selectedServices.length === 0) return;
+
+    setIsCalculatingPrices(true);
+    try {
+      const newPrices: Record<string, VariantPriceResponse> = {};
+      for (const selected of selectedServices) {
+        if (selected.variantId) {
+          const shape = selectedShapes[selected.serviceId];
+          const response = await servicesApi.calculateVariantPrice(
+            selected.serviceId,
+            selected.variantId,
+            shape || undefined
+          );
+          newPrices[`${selected.serviceId}-${selected.variantId}`] = response.data;
+        }
+      }
+      setVariantPrices(newPrices);
+    } catch (error) {
+      console.warn('Failed to calculate variant prices:', error);
+    } finally {
+      setIsCalculatingPrices(false);
+    }
+  }, [selectedServices, selectedShapes]);
+
+  // Recalculate prices when shapes change
+  useEffect(() => {
+    calculateVariantPrices();
+  }, [calculateVariantPrices]);
+
   // Forms
   const step1Form = useForm<BookingStep1Input>({
     resolver: zodResolver(bookingStep1Schema),
@@ -185,11 +220,20 @@ export function BookingForm() {
   const services = rawServices;
   const servicesUnavailable = !servicesLoading && rawServices.length === 0;
 
+  // Calculate total duration from selected services
+  const totalDuration = useMemo(() => {
+    if (!servicesData?.data) return 0;
+    return selectedServices.reduce((sum, ss) => {
+      const service = servicesData.data.find((s) => s.id === ss.serviceId);
+      return sum + (service?.duration || 0) * (ss.quantity || 1);
+    }, 0);
+  }, [selectedServices, servicesData?.data]);
+
   // Fetch available slots
-  const fetchAvailableSlots = useCallback(async (date: string) => {
+  const fetchAvailableSlots = useCallback(async (date: string, duration?: number) => {
     setIsLoadingSlots(true);
     try {
-      const response = await availabilityApi.getSlots(date);
+      const response = await availabilityApi.getSlots(date, duration);
       const slots = response.data.map((slot) => ({
         startTime: slot.startTime,
         endTime: slot.endTime,
@@ -234,7 +278,7 @@ export function BookingForm() {
     if (date) {
       setAppointmentDate(date);
       step2Form.setValue('appointmentDate', date);
-      fetchAvailableSlots(date);
+      fetchAvailableSlots(date, totalDuration || undefined);
       saveBookingDraft();
     }
     if (time) {
@@ -265,7 +309,7 @@ export function BookingForm() {
 
       // Fetch slots for the restored date
       if (draft.appointmentDate) {
-        fetchAvailableSlots(draft.appointmentDate);
+        fetchAvailableSlots(draft.appointmentDate, totalDuration || undefined);
       }
     }
   }, [step1Form, step2Form, fetchAvailableSlots]);
@@ -281,12 +325,12 @@ export function BookingForm() {
       : s.variants.length > 0
         ? s.variants[0]
         : null;
-    const price = variant?.price ?? s.basePrice;
-    return sum + (price * (selected?.quantity || 1));
-  }, 0);
-  const totalDuration = selectedServiceDetails.reduce((sum, s) => {
-    const selected = selectedServices.find((ss) => ss.serviceId === s.id);
-    return sum + s.duration * (selected?.quantity || 1);
+
+    // Use calculated price with surcharge if available
+    const priceKey = selected?.variantId ? `${selected.serviceId}-${selected.variantId}` : '';
+    const calculatedPrice = priceKey && variantPrices[priceKey] ? variantPrices[priceKey].total : (variant?.price ?? s.basePrice);
+
+    return sum + (calculatedPrice * (selected?.quantity || 1));
   }, 0);
   const downpayment = 10000; // ₱100.00 in centavos
 
@@ -393,6 +437,7 @@ export function BookingForm() {
           serviceId: s.serviceId,
           variantId: s.variantId,
           quantity: s.quantity || 1,
+          shape: selectedShapes[s.serviceId] || undefined,
         })),
         totalPrice,
         downpayment,
@@ -481,6 +526,9 @@ export function BookingForm() {
                   onNext={() => handleNext(1)}
                   isLoading={servicesLoading}
                   servicesUnavailable={servicesUnavailable}
+                  selectedShapes={selectedShapes}
+                  setSelectedShapes={setSelectedShapes}
+                  selectedVariantPrices={variantPrices}
                 />
               )}
 
@@ -723,7 +771,7 @@ function AppointmentSummaryCard({
               const selected = selectedServices.find((s) => s.serviceId === service.id);
               const variant = selected?.variantId
                 ? service.variants.find((v) => v.id === selected.variantId)
-                : service.variants[0];
+                : undefined;
               const price = variant?.price || service.basePrice;
 
               return (
@@ -736,7 +784,7 @@ function AppointmentSummaryCard({
                       {service.name}
                     </p>
                     <p className="text-[11px] text-stone-500 dark:text-stone-400 mt-0.5">
-                      {variant ? getVariantLabel(variant.name) : 'Standard'} · <span className="tabular-nums">{service.duration} mins</span>
+                      {variant ? getVariantLabel(variant.name) : 'Select tier'} · <span className="tabular-nums">{service.duration} mins</span>
                     </p>
                   </div>
                   <span className="font-serif font-semibold text-rose-950 dark:text-rose-200 tabular-nums flex-shrink-0">
@@ -761,7 +809,7 @@ function AppointmentSummaryCard({
               {formatDate(appointmentDate)}
             </span>
             <span className="font-mono tabular-nums text-stone-700 dark:text-stone-300 font-medium">
-              {formatTime(startTime)}{endTime ? ` – ${formatTime(endTime)}` : ''}
+              {formatTime(startTime)} – {formatTime(calculateEndTime(startTime, totalDuration || 180))}
             </span>
           </div>
         ) : (
@@ -857,6 +905,9 @@ function BookingStep1({
   onNext,
   isLoading,
   servicesUnavailable = false,
+  selectedShapes,
+  setSelectedShapes,
+  selectedVariantPrices,
 }: {
   services: ServiceDto[];
   selectedServices: { serviceId: string; variantId?: string; quantity: number }[];
@@ -865,6 +916,9 @@ function BookingStep1({
   onNext: () => void;
   isLoading: boolean;
   servicesUnavailable?: boolean;
+  selectedShapes: Record<string, string>;
+  setSelectedShapes: React.Dispatch<React.SetStateAction<Record<string, string>>>;
+  selectedVariantPrices?: Record<string, VariantPriceResponse>;
 }) {
   if (isLoading) {
     return (
@@ -926,47 +980,64 @@ function BookingStep1({
       </div>
 
       <div className="space-y-4">
-        {services.map((service) => (
-          <ServiceCard
-            key={service.id}
-            service={service}
-            isSelected={selectedServices.some((s) => s.serviceId === service.id)}
-            selectedVariant={selectedServices.find((s) => s.serviceId === service.id)?.variantId}
-            onSelect={(variantId) => {
-              const existing = selectedServices.find((s) => s.serviceId === service.id);
-              if (existing) {
-                const updated = selectedServices.map((s) =>
-                  s.serviceId === service.id ? { ...s, variantId } : s
-                );
-                setSelectedServices(updated);
-                form.setValue('services', updated);
-              } else {
-                const newSelection = { serviceId: service.id, variantId, quantity: 1 };
-                const updated = [...selectedServices, newSelection];
-                setSelectedServices(updated);
-                form.setValue('services', updated);
-              }
-            }}
-            onRemove={() => {
-              const updated = selectedServices.filter((s) => s.serviceId !== service.id);
-              setSelectedServices(updated);
-              form.setValue('services', updated);
-            }}
-            onToggle={(serviceId, variantId) => {
-              const existing = selectedServices.find((s) => s.serviceId === serviceId);
-              if (existing) {
-                const updated = selectedServices.filter((s) => s.serviceId !== serviceId);
-                setSelectedServices(updated);
-                form.setValue('services', updated);
-              } else {
-                const newSelection = { serviceId, variantId, quantity: 1 };
-                const updated = [...selectedServices, newSelection];
-                setSelectedServices(updated);
-                form.setValue('services', updated);
-              }
-            }}
-          />
-        ))}
+        {services.map((service) => {
+            const selected = selectedServices.find((s) => s.serviceId === service.id);
+            const selectedShape = selected?.variantId ? selectedShapes[service.id] || '' : '';
+            return (
+              <ServiceCard
+                key={service.id}
+                service={service}
+                isSelected={!!selected}
+                selectedVariant={selected?.variantId}
+                onSelect={(variantId) => {
+                  const existing = selectedServices.find((s) => s.serviceId === service.id);
+                  if (existing) {
+                    const updated = selectedServices.map((s) =>
+                      s.serviceId === service.id ? { ...s, variantId } : s
+                    );
+                    setSelectedServices(updated);
+                    form.setValue('services', updated);
+                  } else {
+                    const newSelection = { serviceId: service.id, variantId, quantity: 1 };
+                    const updated = [...selectedServices, newSelection];
+                    setSelectedServices(updated);
+                    form.setValue('services', updated);
+                  }
+                }}
+                onRemove={() => {
+                  const updated = selectedServices.filter((s) => s.serviceId !== service.id);
+                  setSelectedServices(updated);
+                  form.setValue('services', updated);
+                  // Clear shape selection when service is removed
+                  setSelectedShapes((prev) => {
+                    const next = { ...prev };
+                    delete next[service.id];
+                    return next;
+                  });
+                }}
+                onToggle={(serviceId) => {
+                  // Only toggle selection (add/remove service) - don't auto-select variant
+                  const existing = selectedServices.find((s) => s.serviceId === serviceId);
+                  if (existing) {
+                    const updated = selectedServices.filter((s) => s.serviceId !== serviceId);
+                    setSelectedServices(updated);
+                    form.setValue('services', updated);
+                  } else {
+                    // Add service WITHOUT a variant - user must explicitly select one
+                    const newSelection = { serviceId, variantId: undefined, quantity: 1 };
+                    const updated = [...selectedServices, newSelection];
+                    setSelectedServices(updated);
+                    form.setValue('services', updated);
+                  }
+                }}
+                selectedShape={selectedShape}
+                onShapeChange={(shape) => {
+                  setSelectedShapes((prev) => ({ ...prev, [service.id]: shape }));
+                }}
+                selectedVariantPrices={selectedVariantPrices}
+              />
+            );
+          })}
       </div>
 
       {selectedServices.length === 0 && services.length > 0 && (
@@ -994,6 +1065,19 @@ function BookingStep1({
   );
 }
 
+// Shape options for booking
+const SHAPE_OPTIONS = [
+  { value: '', label: 'Natural / No surcharge' },
+  { value: 'almond', label: 'Almond' },
+  { value: 'coffin', label: 'Coffin / Ballerina' },
+  { value: 'stiletto', label: 'Stiletto' },
+  { value: 'square', label: 'Square' },
+  { value: 'round', label: 'Round' },
+  { value: 'ballerina', label: 'Ballerina' },
+  { value: 'squoval', label: 'Squoval' },
+  { value: 'lipstick', label: 'Lipstick' },
+] as const;
+
 function ServiceCard({
   service,
   isSelected,
@@ -1001,13 +1085,19 @@ function ServiceCard({
   onSelect,
   onRemove,
   onToggle,
+  selectedShape,
+  onShapeChange,
+  selectedVariantPrices,
 }: {
   service: ServiceDto;
   isSelected: boolean;
   selectedVariant?: string;
   onSelect: (variantId: string) => void;
   onRemove: () => void;
-  onToggle: (serviceId: string, variantId?: string) => void;
+  onToggle: (serviceId: string) => void;
+  selectedShape: string;
+  onShapeChange: (shape: string) => void;
+  selectedVariantPrices?: Record<string, VariantPriceResponse>;
 }) {
   const defaultVariantId = service.variants.length > 0 ? service.variants[0].id : undefined;
 
@@ -1018,7 +1108,7 @@ function ServiceCard({
           ? 'border-rose-800/80 bg-rose-50/40 dark:border-rose-900 dark:bg-rose-950/20 shadow-xs'
           : 'border-rose-200/80 dark:border-rose-950/60 bg-white/95 dark:bg-stone-900/60 hover:border-rose-300 dark:hover:border-rose-800'
       }`}
-      onClick={() => !isSelected && onToggle(service.id, defaultVariantId)}
+      onClick={() => !isSelected && onToggle(service.id)}
     >
       <div className="flex items-start justify-between gap-4">
         <div className="flex-1 space-y-1">
@@ -1068,12 +1158,19 @@ function ServiceCard({
           <div className="flex flex-wrap gap-2.5">
             {service.variants.map((variant, index) => {
               const isFirstVariant = index === 0;
-              const active = isSelected && (selectedVariant === variant.id || (!selectedVariant && isFirstVariant));
+              // Only mark as active if explicitly selected - no auto-selection of first variant
+              const active = isSelected && selectedVariant === variant.id;
+              // Get calculated price with surcharge if available
+              const priceKey = `${service.id}-${variant.id}`;
+              const calculatedPrice = selectedVariantPrices?.[priceKey]?.total ?? variant.price;
               return (
                 <button
                   key={variant.id}
                   type="button"
-                  onClick={() => onSelect(variant.id)}
+                  onClick={(e) => {
+                    e.stopPropagation(); // Prevent bubbling to parent ServiceCard onClick
+                    onSelect(variant.id);
+                  }}
                   aria-pressed={active}
                   className={`group relative inline-flex items-center gap-2.5 px-4 py-2 rounded-xl text-xs font-sans transition-all duration-150 border cursor-pointer select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-800/40 active:scale-[0.98] ${
                     active
@@ -1097,7 +1194,7 @@ function ServiceCard({
                         : 'text-rose-950 dark:text-rose-300'
                     }`}
                   >
-                    {formatPrice(variant.price)}
+                    {formatPrice(calculatedPrice)}
                   </span>
                   {active && (
                     <Check
@@ -1109,6 +1206,41 @@ function ServiceCard({
               );
             })}
           </div>
+          {!selectedVariant && isSelected && (
+            <p className="mt-2 text-xs text-rose-800 dark:text-rose-300 font-medium">
+              Please select a treatment tier above to continue
+            </p>
+          )}
+        </div>
+      )}
+
+      {/* Shape Selection with Surcharge */}
+      {isSelected && selectedVariant && (
+        <div className="mt-3.5 pt-3 border-t border-rose-100 dark:border-rose-950/60">
+          <div className="flex items-center justify-between mb-2">
+            <span className="text-[11px] font-medium text-stone-800 dark:text-stone-200 flex items-center gap-1.5">
+              <span className="relative">
+                <span className="absolute -top-4 right-0 text-[8px] bg-rose-100 dark:bg-rose-900 text-rose-700 dark:text-rose-300 px-1 rounded font-mono">
+                  +%
+                </span>
+                Nail Shape
+              </span>
+            </span>
+          </div>
+          <select
+            value={selectedShape}
+            onChange={(e) => onShapeChange(e.target.value)}
+            className="w-full sm:w-64 h-10 px-3 py-2 rounded-xl border border-rose-200/90 dark:border-rose-950/70 bg-white dark:bg-stone-900/90 text-stone-900 dark:text-stone-100 text-xs focus:outline-none focus:ring-1 focus:ring-rose-800/30 focus:border-rose-800/40 appearance-none cursor-pointer"
+          >
+            {SHAPE_OPTIONS.map((opt) => (
+              <option key={opt.value} value={opt.value}>
+                {opt.label}
+              </option>
+            ))}
+          </select>
+          <p className="mt-1.5 text-[11px] text-stone-500 dark:text-stone-400">
+            Selecting a sculpted shape may add a surcharge based on studio pricing rules.
+          </p>
         </div>
       )}
     </div>

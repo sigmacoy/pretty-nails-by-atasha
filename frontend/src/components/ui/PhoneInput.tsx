@@ -1,9 +1,13 @@
 'use client';
 
-import { forwardRef, InputHTMLAttributes, useState, useCallback } from 'react';
+import { forwardRef, InputHTMLAttributes, useState, useCallback, useImperativeHandle } from 'react';
 import { cn } from '@/lib/utils';
 
-export interface PhoneInputProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 'type' | 'onChange' | 'value'> {
+export interface PhoneInputRef {
+  focus: () => void;
+}
+
+export interface PhoneInputProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 'type' | 'onChange' | 'value' | 'ref' | 'onKeyDown'> {
   label?: string;
   error?: string;
   helperText?: string;
@@ -11,15 +15,16 @@ export interface PhoneInputProps extends Omit<InputHTMLAttributes<HTMLInputEleme
   onChange?: (value: string) => void;
   defaultValue?: string;
   disabled?: boolean;
+  onKeyDown?: (e: React.KeyboardEvent<HTMLInputElement>) => void;
 }
 
 /**
  * PhoneInput - Only accepts digits, auto-formats as Philippine mobile number (09XX XXX XXXX)
  * Strips non-digits on input, formats on blur/display
  */
-const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(
-  ({ className, label, error, helperText, id, value: controlledValue, onChange, defaultValue, disabled, ...props }, ref) => {
-    const inputId = id || label?.toLowerCase().replace(/\s+/g, '-');
+const PhoneInput = forwardRef<PhoneInputRef, PhoneInputProps>(
+  ({ className, label, error, helperText, id, value: controlledValue, onChange, defaultValue, disabled, onKeyDown: onKeyDownProp, ...props }, ref) => {
+    const inputId = id || label?.toLowerCase().replace(/\s+/g, '-') || 'phone-input';
     const [uncontrolledValue, setUncontrolledValue] = useState(defaultValue || '');
     const [isFocused, setIsFocused] = useState(false);
 
@@ -69,7 +74,7 @@ const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(
     // Prevent non-digit keys (except control keys)
     const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
       const allowedKeys = [
-        'Backspace', 'Delete', 'Tab', 'Escape', 'Enter',
+        'Backspace', 'Delete', 'Tab', 'Escape',
         'Home', 'End', 'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown',
         'Control', 'Alt', 'Shift', 'Meta'
       ];
@@ -79,8 +84,18 @@ const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(
       if (!/^\d$/.test(e.key) && !allowedKeys.includes(e.key) && !isShortcut) {
         e.preventDefault();
       }
-      props.onKeyDown?.(e);
+      // Note: Enter key is NOT handled here - parent component handles navigation
+      // We explicitly do NOT call form?.requestSubmit() here
+      onKeyDownProp?.(e);
     };
+
+    // Expose focus method to parent
+    useImperativeHandle<PhoneInputRef, PhoneInputRef>(ref, () => ({
+      focus: () => {
+        const input = document.getElementById(inputId) as HTMLInputElement | null;
+        input?.focus();
+      },
+    }));
 
     // For form submission, we want to submit the digits-only value
     const handleFormData = useCallback(() => {
@@ -95,7 +110,6 @@ const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(
           </label>
         )}
         <input
-          ref={ref}
           id={inputId}
           type="tel"
           value={displayValue}

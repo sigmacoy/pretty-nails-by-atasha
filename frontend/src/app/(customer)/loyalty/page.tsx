@@ -4,7 +4,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { useQuery } from '@/hooks/useApi';
 import { loyaltyApi } from '@/lib/api';
-import { LoyaltyCardDto, StampResponse, LoyaltySettingsDto } from '@/types';
+import { LoyaltyCardDto, StampResponse, LoyaltySettingsDto, StampHistoryDto, StampHistoryEntryDto, LoyaltyTiersDto, LoyaltyTierDto, LoyaltyStampDto } from '@/types';
 import { LoyaltyCard } from '@/components/customer/LoyaltyCard';
 import { QRScanner } from '@/components/loyalty/QRScanner';
 import { Modal } from '@/components/ui/Modal';
@@ -13,7 +13,7 @@ import { formatDate, formatMemberCardId } from '@/lib/utils';
 import { useAuth } from '@/lib/auth';
 import { toast } from 'sonner';
 import { QRCodeSVG } from 'qrcode.react';
-import { Gift, Clock, Info, AlertCircle, QrCode, Check, Copy, Wallet, Download } from 'lucide-react';
+import { Gift, Clock, Info, AlertCircle, QrCode, Check, Copy, Wallet, Download, History, Award, ChevronRight } from 'lucide-react';
 
 export default function LoyaltyPage() {
   const { isAuthenticated } = useAuth();
@@ -21,6 +21,10 @@ export default function LoyaltyPage() {
   const [isCustomerQROpen, setIsCustomerQROpen] = useState(false);
   const [isAddingStamp, setIsAddingStamp] = useState(false);
   const [hasCopiedVoucher, setHasCopiedVoucher] = useState(false);
+  const [activeTab, setActiveTab] = useState<'card' | 'history' | 'tiers'>('card');
+  const [historyFilter, setHistoryFilter] = useState<'all' | 'EARNED' | 'REDEEMED' | 'EXPIRED' | 'ADJUSTMENT'>('all');
+
+  type HistoryFilter = 'all' | 'EARNED' | 'REDEEMED' | 'EXPIRED' | 'ADJUSTMENT';
 
   const { data: loyaltyData, isLoading, error, refetch } = useQuery(
     () => loyaltyApi.getCard(),
@@ -33,12 +37,71 @@ export default function LoyaltyPage() {
     { enabled: isAuthenticated }
   );
 
+  // Fetch stamp history
+  const { data: historyData } = useQuery(
+    () => loyaltyApi.getStampHistory(),
+    { enabled: isAuthenticated }
+  );
+
+  // Fetch loyalty tiers
+  const { data: tiersData } = useQuery(
+    () => loyaltyApi.getTiers(),
+    { enabled: isAuthenticated }
+  );
+
   const loyaltyCard = loyaltyData?.data;
   // Loyalty reward threshold: dynamic from backend settings, fallback to 10
   const MAX_STAMPS = settingsData?.data?.rewardThreshold ?? 10;
   const stampCount = loyaltyCard?.stampCount || 0;
   const isComplete = stampCount >= MAX_STAMPS;
   const voucherCode = loyaltyCard ? `PN-${loyaltyCard.id.slice(0, 8).toUpperCase()}` : '';
+
+  // Transform backend LoyaltyStampDto[] to frontend StampHistoryDto format
+  const transformStampHistory = (stamps: LoyaltyStampDto[]): StampHistoryDto => {
+    const entries: StampHistoryEntryDto[] = stamps.map((stamp) => {
+      const source = stamp.source || 'SERVICE';
+      let type: StampHistoryEntryDto['type'] = 'EARNED';
+      let description = 'Stamp earned';
+
+      switch (source) {
+        case 'SERVICE':
+        case 'AMOUNT':
+          type = 'EARNED';
+          description = 'Spending threshold reached';
+          break;
+        case 'QR_SCAN':
+        case 'QR_SCAN_STAFF':
+        case 'MANUAL_STAFF':
+          type = 'EARNED';
+          description = 'Service completed';
+          break;
+        case 'REWARD_REDEMPTION':
+          type = 'REDEEMED';
+          description = 'Reward redeemed';
+          break;
+        default:
+          type = 'ADJUSTMENT';
+          description = 'Stamp adjusted';
+      }
+
+      return {
+        id: stamp.id,
+        type,
+        stamps: stamp.amount ?? 1,
+        description,
+        timestamp: stamp.earnedAt,
+        bookingId: stamp.bookingId,
+      };
+    });
+
+    return {
+      entries,
+      totalStamps: entries.reduce((sum, e) => sum + e.stamps, 0),
+    };
+  };
+
+  const stampHistory = historyData?.data ? transformStampHistory(historyData.data) : undefined;
+  const tiers = tiersData?.data?.tiers || [];
 
   const handleCopyVoucher = () => {
     if (!voucherCode) return;
@@ -412,6 +475,229 @@ export default function LoyaltyPage() {
           </div>
         </div>
 
+        {/* Stamp History Tab */}
+        {activeTab === 'history' && (
+          <div className="rounded-2xl border border-rose-200/80 dark:border-rose-950/60 bg-white/95 dark:bg-stone-900/95 p-6 sm:p-7 shadow-card backdrop-blur-sm space-y-4 font-sans">
+            <div className="pb-3 border-b border-rose-200/70 dark:border-rose-950/60">
+              <div className="flex items-center gap-2">
+                <History className="h-4 w-4 stroke-[1.5] text-rose-800 dark:text-rose-300" />
+                <h2 className="text-lg sm:text-xl font-serif text-stone-900 dark:text-rose-50 font-normal">
+                  Stamp History
+                </h2>
+              </div>
+              <p className="mt-1 text-xs text-stone-500 dark:text-stone-400">
+                Complete record of stamps earned, redeemed, and adjusted.
+              </p>
+            </div>
+
+            {/* Filter by type */}
+            <div className="flex items-center gap-2">
+              <label htmlFor="history-filter" className="text-xs text-stone-500 dark:text-stone-400 font-sans">
+                Filter by type:
+              </label>
+              <select
+                id="history-filter"
+                value={historyFilter}
+                onChange={(e) => setHistoryFilter(e.target.value as HistoryFilter)}
+                className="h-9 px-3 text-xs rounded-xl border border-rose-200/80 dark:border-rose-950/60 bg-white/90 dark:bg-stone-900/90 text-stone-900 dark:text-stone-100 focus:outline-none focus:ring-1 focus:ring-rose-800/30"
+              >
+                <option value="all">All types</option>
+                <option value="EARNED">Earned</option>
+                <option value="REDEEMED">Redeemed</option>
+                <option value="EXPIRED">Expired</option>
+                <option value="ADJUSTMENT">Adjustment</option>
+              </select>
+            </div>
+
+            {stampHistory?.entries && stampHistory.entries.length > 0 ? (
+              <div className="space-y-3">
+                {stampHistory.entries
+                .filter((entry) => historyFilter === 'all' || entry.type === historyFilter)
+                .map((entry, index) => (
+                  <div
+                    key={entry.id || index}
+                    className="flex items-start gap-4 p-4 rounded-xl border border-rose-200/60 dark:border-rose-950/50 bg-stone-50/50 dark:bg-stone-900/30"
+                  >
+                    <div
+                      className={`flex-shrink-0 w-10 h-10 rounded-full flex items-center justify-center ${getEntryIcon(entry.type)}`}
+                    >
+                      {getEntryIconComponent(entry.type)}
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <div className="flex items-center justify-between gap-2">
+                        <p className="text-sm font-medium text-stone-900 dark:text-stone-100">
+                          {entry.description}
+                        </p>
+                        <span
+                          className={`font-mono text-xs font-semibold tabular-nums px-2 py-0.5 rounded-full ${
+                            entry.type === 'EARNED' ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300' :
+                            entry.type === 'REDEEMED' ? 'bg-rose-100 text-rose-800 dark:bg-rose-950/40 dark:text-rose-300' :
+                            entry.type === 'EXPIRED' ? 'bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300' :
+                            'bg-stone-100 text-stone-800 dark:bg-stone-800/40 dark:text-stone-200'
+                          }`}
+                        >
+                          {entry.type === 'REDEEMED' ? '-' : '+'}{entry.stamps} stamp{entry.stamps !== 1 ? 's' : ''}
+                        </span>
+                      </div>
+                      <p className="text-xs text-stone-500 dark:text-stone-400 mt-0.5">
+                        {formatDate(entry.timestamp, {
+                          weekday: 'short',
+                          month: 'short',
+                          day: 'numeric',
+                          year: 'numeric',
+                          hour: '2-digit',
+                          minute: '2-digit',
+                        })}
+                        {entry.bookingId && ` · Booking ${entry.bookingId.slice(0, 8)}`}
+                      </p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <div className="text-center py-10">
+                <History className="h-12 w-12 text-stone-300 dark:text-stone-600 mx-auto mb-3 stroke-[1.5]" />
+                <p className="text-stone-600 dark:text-stone-400 text-sm">No stamp history yet</p>
+                <p className="text-xs text-stone-500 dark:text-stone-500 mt-1">
+                  Your stamp activity will appear here after completed appointments.
+                </p>
+              </div>
+            )}
+
+            {stampHistory && (
+              <div className="pt-4 border-t border-rose-200/70 dark:border-rose-950/60">
+                <div className="flex items-center justify-between text-xs">
+                  <span className="text-stone-500 dark:text-stone-400">Total stamps earned</span>
+                  <span className="font-mono font-semibold text-stone-900 dark:text-stone-100 tabular-nums">
+                    {stampHistory.totalStamps}
+                  </span>
+                </div>
+              </div>
+            )}
+          </div>
+        )}
+
+        {/* Tiers Tab */}
+        {activeTab === 'tiers' && (
+          <div className="rounded-2xl border border-rose-200/80 dark:border-rose-950/60 bg-white/95 dark:bg-stone-900/95 p-6 sm:p-7 shadow-card backdrop-blur-sm space-y-6 font-sans">
+            <div className="pb-3 border-b border-rose-200/70 dark:border-rose-950/60">
+              <div className="flex items-center gap-2">
+                <Award className="h-4 w-4 stroke-[1.5] text-rose-800 dark:text-rose-300" />
+                <h2 className="text-lg sm:text-xl font-serif text-stone-900 dark:text-rose-50 font-normal">
+                  Loyalty Tiers
+                </h2>
+              </div>
+              <p className="mt-1 text-xs text-stone-500 dark:text-stone-400">
+                Progress through tiers to unlock enhanced studio benefits.
+              </p>
+            </div>
+
+            {tiers.length > 0 ? (
+              <div className="space-y-4">
+                {tiers.map((tier, index) => (
+                  <TierCard
+                    key={tier.name}
+                    tier={tier}
+                    isCurrent={loyaltyCard?.tier?.toUpperCase() === tier.name.toUpperCase()}
+                    currentStamps={stampCount}
+                    maxStamps={MAX_STAMPS}
+                  />
+                ))}
+              </div>
+            ) : (
+              <div className="text-center py-10">
+                <Award className="h-12 w-12 text-stone-300 dark:text-stone-600 mx-auto mb-3 stroke-[1.5]" />
+                <p className="text-stone-600 dark:text-stone-400 text-sm">Tier information loading...</p>
+              </div>
+            )}
+
+            {/* Tier progression indicator */}
+            <div className="pt-4 border-t border-rose-200/70 dark:border-rose-950/60">
+              <p className="text-xs text-stone-500 dark:text-stone-400 text-center mb-3">
+                Your current progress toward next tier
+              </p>
+              <div className="flex items-center justify-center gap-4 text-xs">
+                {tiers
+                  .filter((t) => t.name !== 'BRONZE')
+                  .map((tier, index) => {
+                    const tierStamps = tier.minStamps;
+                    const isReached = stampCount >= tierStamps;
+                    const isNext = !isReached && tiers.filter((t) => t.name !== 'BRONZE').every((t, i) =>
+                      i <= index || stampCount < t.minStamps
+                    );
+                    return (
+                      <div
+                        key={tier.name}
+                        className="flex flex-col items-center gap-1.5"
+                      >
+                        <div
+                          className={`w-12 h-12 rounded-full flex items-center justify-center border-2 transition-all ${
+                            isReached
+                              ? 'bg-rose-900 border-rose-900 text-white'
+                              : isNext
+                              ? 'bg-white border-rose-400 text-rose-600 dark:bg-stone-800 dark:border-rose-500 dark:text-rose-400'
+                              : 'bg-white border-stone-200 text-stone-400 dark:bg-stone-800 dark:border-stone-700 dark:text-stone-500'
+                          }`}
+                        >
+                          {tier.name === 'SILVER' ? (
+                            <span className="text-lg font-bold">{isReached ? '✓' : ''}</span>
+                          ) : tier.name === 'GOLD' ? (
+                            <span className="text-lg font-bold">{isReached ? '✓' : '★'}</span>
+                          ) : null}
+                        </div>
+                        <span className={`font-medium ${isReached ? 'text-rose-800 dark:text-rose-300' : isNext ? 'text-rose-600 dark:text-rose-400' : 'text-stone-500 dark:text-stone-400'}`}>
+                          {tier.name}
+                        </span>
+                        <span className="text-[10px] text-stone-400 dark:text-stone-500">
+                          {tierStamps} stamps
+                        </span>
+                      </div>
+                    );
+                  })}
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* Tab Navigation */}
+        <div className="flex items-center justify-center gap-2">
+          <button
+            type="button"
+            onClick={() => setActiveTab('card')}
+            className={`px-4 py-2 rounded-full text-xs font-medium transition-colors ${
+              activeTab === 'card'
+                ? 'bg-rose-900 text-white shadow-xs'
+                : 'bg-white dark:bg-stone-800 text-stone-600 dark:text-stone-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 border border-rose-200/80 dark:border-rose-950/60'
+            }`}
+          >
+            My Card
+          </button>
+          <button
+            type="button"
+            onClick={() => setActiveTab('history')}
+            className={`px-4 py-2 rounded-full text-xs font-medium transition-colors ${
+              activeTab === 'history'
+                ? 'bg-rose-900 text-white shadow-xs'
+                : 'bg-white dark:bg-stone-800 text-stone-600 dark:text-stone-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 border border-rose-200/80 dark:border-rose-950/60'
+            }`}
+          >
+            <History className="h-3.5 w-3.5 stroke-[1.5] inline-block mr-1" />
+            History
+          </button>
+          <button
+            type="button"
+            onClick={() => setActiveTab('tiers')}
+            className={`px-4 py-2 rounded-full text-xs font-medium transition-colors ${
+              activeTab === 'tiers'
+                ? 'bg-rose-900 text-white shadow-xs'
+                : 'bg-white dark:bg-stone-800 text-stone-600 dark:text-stone-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 border border-rose-200/80 dark:border-rose-950/60'
+            }`}
+          >
+            <Award className="h-3.5 w-3.5 stroke-[1.5] inline-block mr-1" />
+            Tiers
+          </button>
+        </div>
+
         {/* Member QR Presentation Modal */}
         <Modal
           isOpen={isCustomerQROpen}
@@ -456,6 +742,129 @@ export default function LoyaltyPage() {
           onClose={() => setIsScannerOpen(false)}
           onScanSuccess={handleAddStamp}
         />
+      </div>
+    </div>
+  );
+}
+
+function getEntryIcon(type: string): string {
+  switch (type) {
+    case 'EARNED':
+      return 'bg-emerald-100 dark:bg-emerald-900/40';
+    case 'REDEEMED':
+      return 'bg-rose-100 dark:bg-rose-950/40';
+    case 'EXPIRED':
+      return 'bg-amber-100 dark:bg-amber-900/40';
+    default:
+      return 'bg-stone-100 dark:bg-stone-800/40';
+  }
+}
+
+function getEntryIconComponent(type: string) {
+  switch (type) {
+    case 'EARNED':
+      return <Check className="h-5 w-5 stroke-[1.5] text-emerald-700 dark:text-emerald-400" />;
+    case 'REDEEMED':
+      return <Gift className="h-5 w-5 stroke-[1.5] text-rose-700 dark:text-rose-400" />;
+    case 'EXPIRED':
+      return <Clock className="h-5 w-5 stroke-[1.5] text-amber-700 dark:text-amber-400" />;
+    default:
+      return <AlertCircle className="h-5 w-5 stroke-[1.5] text-stone-600 dark:text-stone-400" />;
+  }
+}
+
+interface TierCardProps {
+  tier: LoyaltyTierDto;
+  isCurrent: boolean;
+  currentStamps: number;
+  maxStamps: number;
+}
+
+function TierCard({ tier, isCurrent, currentStamps, maxStamps }: TierCardProps) {
+  const tierConfig: Record<string, { color: string; bg: string; border: string; text: string; iconColor: string }> = {
+    BRONZE: {
+      color: '#CD7F32',
+      bg: 'bg-amber-50 dark:bg-amber-950/40',
+      border: 'border-amber-200 dark:border-amber-800',
+      text: 'text-amber-900 dark:text-amber-200',
+      iconColor: 'text-amber-700 dark:text-amber-400',
+    },
+    SILVER: {
+      color: '#C0C0C0',
+      bg: 'bg-slate-50 dark:bg-slate-900/40',
+      border: 'border-slate-200 dark:border-slate-700',
+      text: 'text-slate-900 dark:text-slate-200',
+      iconColor: 'text-slate-700 dark:text-slate-400',
+    },
+    GOLD: {
+      color: '#FFD700',
+      bg: 'bg-yellow-50 dark:bg-yellow-950/40',
+      border: 'border-yellow-200 dark:border-yellow-800',
+      text: 'text-yellow-900 dark:text-yellow-200',
+      iconColor: 'text-yellow-700 dark:text-yellow-400',
+    },
+  };
+
+  const config = tierConfig[tier.name.toUpperCase()] || tierConfig.BRONZE;
+  const isReached = currentStamps >= tier.minStamps;
+
+  return (
+    <div
+      className={`rounded-2xl p-5 border-2 transition-all relative overflow-hidden ${
+        isCurrent
+          ? `${config.border} ${config.bg} ring-2 ring-rose-800/30 shadow-[0_0_0_2px_rgba(136,19,55,0.15)]`
+          : isReached
+          ? `${config.border} ${config.bg}`
+          : 'border-rose-200/60 dark:border-rose-950/50 bg-white/80 dark:bg-stone-900/80'
+      }`}
+    >
+      {isCurrent && (
+        <div className="absolute top-3 right-3 px-2 py-0.5 rounded-full bg-rose-100 dark:bg-rose-900/60 text-rose-800 dark:text-rose-200 text-[10px] font-semibold">
+          CURRENT
+        </div>
+      )}
+      <div className="flex items-start gap-4">
+        <div
+          className={`flex-shrink-0 w-14 h-14 rounded-2xl flex items-center justify-center ${config.bg} ${config.border}`}
+        >
+          {tier.name === 'BRONZE' ? (
+            <span className="text-2xl font-bold" style={{ color: config.color }}>★</span>
+          ) : tier.name === 'SILVER' ? (
+            <span className="text-2xl font-bold" style={{ color: config.color }}>★★</span>
+          ) : (
+            <span className="text-2xl font-bold" style={{ color: config.color }}>★★★</span>
+          )}
+        </div>
+        <div className="flex-1 min-w-0">
+          <div className="flex items-center justify-between gap-2">
+            <h3 className={`font-serif text-lg ${config.text}`}>{tier.name} Tier</h3>
+            {isReached && (
+              <span className="flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-900/40 text-emerald-800 dark:text-emerald-300 text-[10px] font-medium">
+                <Check className="h-3 w-3 stroke-[1.5]" />
+                Unlocked
+              </span>
+            )}
+          </div>
+          <p className="text-xs text-stone-500 dark:text-stone-400 mt-1">
+            Requires {tier.minStamps} stamps {tier.maxStamps ? `· Up to ${tier.maxStamps} stamps` : ''}
+          </p>
+          <div className="mt-3 flex flex-wrap gap-1.5">
+            {tier.rewards.map((reward, index) => (
+              <Badge
+                key={index}
+                variant="outline"
+                className={`text-[10px] py-1 px-2.5 ${config.border} ${config.text}`}
+              >
+                {reward}
+              </Badge>
+            ))}
+          </div>
+          {!isReached && !isCurrent && currentStamps < tier.minStamps && (
+            <p className="mt-2 text-xs text-rose-700 dark:text-rose-400 font-medium">
+              {tier.minStamps - currentStamps} more stamp{tier.minStamps - currentStamps !== 1 ? 's' : ''} to unlock
+            </p>
+          )}
+        </div>
       </div>
     </div>
   );

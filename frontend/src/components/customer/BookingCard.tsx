@@ -172,8 +172,13 @@ export function BookingCard({ booking, onCancel, onPaymentSubmitted }: BookingCa
   const { isPending: isCancelling } = useMutation(
     (bookingId: string) => bookingsApi.cancelBooking(bookingId),
     {
-      onSuccess: () => {
-        toast.success('Appointment reservation cancelled and slot released.');
+      onSuccess: (response) => {
+        const data = response.data;
+        const paymentRefunded = data?.payment?.status === 'REFUNDED';
+        toast.success(paymentRefunded ? 'Appointment cancelled, refund initiated' : 'Appointment reservation cancelled and slot released.');
+        if (onPaymentSubmitted) {
+          onPaymentSubmitted();
+        }
       },
       onError: (error) => {
         toast.error(error.message || 'Unable to cancel appointment reservation. Please contact the studio.');
@@ -202,7 +207,7 @@ export function BookingCard({ booking, onCancel, onPaymentSubmitted }: BookingCa
   useEffect(() => {
     if (rescheduleDate) {
       setIsLoadingSlots(true);
-      availabilityApi.getSlots(rescheduleDate)
+      availabilityApi.getSlots(rescheduleDate, totalDuration > 0 ? totalDuration : undefined)
         .then((response) => {
           setAvailableSlots(response.data || []);
         })
@@ -215,7 +220,7 @@ export function BookingCard({ booking, onCancel, onPaymentSubmitted }: BookingCa
     } else {
       setAvailableSlots([]);
     }
-  }, [rescheduleDate]);
+  }, [rescheduleDate, totalDuration]);
 
   const handleCancel = async () => {
     if (window.confirm('Are you sure you want to cancel this booking?')) {
@@ -396,7 +401,7 @@ export function BookingCard({ booking, onCancel, onPaymentSubmitted }: BookingCa
                 className="inline-flex items-center justify-center h-10 px-5 rounded-full bg-rose-900 hover:bg-rose-950 text-white text-xs font-medium gap-1.5 shadow-xs transition-colors"
               >
                 <CreditCard className="h-3.5 w-3.5 stroke-[1.5]" />
-                {downpaymentStatus === 'PENDING_VERIFICATION' ? 'Update Reference' : 'Submit Deposit Reference'}
+                {downpaymentStatus === 'PENDING_VERIFICATION' ? 'Update Deposit / Upload Proof' : 'Submit Deposit / Upload Proof'}
               </button>
             )}
 

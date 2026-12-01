@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import {
   format,
@@ -12,22 +12,22 @@ import {
   endOfWeek,
   eachDayOfInterval,
   isSameMonth,
-  isToday,
   isSameDay,
 } from 'date-fns';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Loader2 } from 'lucide-react';
 import { useQuery } from '@/hooks/useApi';
 import { availabilityApi } from '@/lib/api';
-import { AvailabilityDto } from '@/types';
+import { AvailabilityDto, AvailabilitySlotDto } from '@/types';
 import { Card, CardContent } from '@/components/ui/Card';
 import { Button } from '@/components/ui';
 import { Badge } from '@/components/ui/Badge';
-import { formatTime, isPast, cn } from '@/lib/utils';
+import { formatTime, isPast, getManilaTodayString, cn, calculateEndTime } from '@/lib/utils';
 
 export default function AvailabilityPage() {
   const [currentMonth, setCurrentMonth] = useState(new Date());
   const [selectedDate, setSelectedDate] = useState<Date | null>(null);
-  const [timeSlots, setTimeSlots] = useState<{ startTime: string; endTime: string; available: boolean }[]>([]);
+  const [timeSlots, setTimeSlots] = useState<AvailabilitySlotDto[]>([]);
+  const [isLoadingSlots, setIsLoadingSlots] = useState(false);
 
   const { data: availabilityData, isLoading } = useQuery(
     () => availabilityApi.getAvailable(),
@@ -58,6 +58,26 @@ export default function AvailabilityPage() {
     return availabilities.some((a) => a.date.split('T')[0] === dateStr);
   };
 
+  // Fetch available slots from backend when selected date changes
+  useEffect(() => {
+    if (selectedDate) {
+      const dateStr = format(selectedDate, 'yyyy-MM-dd');
+      setIsLoadingSlots(true);
+      availabilityApi.getSlots(dateStr)
+        .then((response) => {
+          setTimeSlots(response.data || []);
+        })
+        .catch(() => {
+          setTimeSlots([]);
+        })
+        .finally(() => {
+          setIsLoadingSlots(false);
+        });
+    } else {
+      setTimeSlots([]);
+    }
+  }, [selectedDate]);
+
   const handleDateClick = (date: Date) => {
     const dateStr = format(date, 'yyyy-MM-dd');
     if (isPast(dateStr)) return;
@@ -70,34 +90,6 @@ export default function AvailabilityPage() {
     }
 
     setSelectedDate(date);
-
-    // Generate 30-minute slots
-    const slots: { startTime: string; endTime: string; available: boolean }[] = [];
-    const [startHour, startMin] = avail.startTime.split(':').map(Number);
-    const [endHour, endMin] = avail.endTime.split(':').map(Number);
-
-    let currentHour = startHour;
-    let currentMin = startMin;
-
-    while (currentHour < endHour || (currentHour === endHour && currentMin < endMin)) {
-      const slotStart = `${currentHour.toString().padStart(2, '0')}:${currentMin.toString().padStart(2, '0')}`;
-      let nextHour = currentHour;
-      let nextMin = currentMin + 30;
-      if (nextMin >= 60) {
-        nextMin -= 60;
-        nextHour += 1;
-      }
-      const slotEnd = `${nextHour.toString().padStart(2, '0')}:${nextMin.toString().padStart(2, '0')}`;
-
-      if (nextHour < endHour || (nextHour === endHour && nextMin <= endMin)) {
-        slots.push({ startTime: slotStart, endTime: slotEnd, available: true });
-      }
-
-      currentHour = nextHour;
-      currentMin = nextMin;
-    }
-
-    setTimeSlots(slots);
   };
 
   const prevMonth = () => setCurrentMonth(subMonths(currentMonth, 1));
@@ -163,8 +155,9 @@ export default function AvailabilityPage() {
                 {days.map((day) => {
                   const isCurrentMonthDay = isSameMonth(day, currentMonth);
                   const isSelected = !!(selectedDate && isSameDay(day, selectedDate));
-                  const today = isToday(day);
                   const dateStr = format(day, 'yyyy-MM-dd');
+                  const manilaTodayStr = getManilaTodayString();
+                  const today = dateStr === manilaTodayStr;
                   const past = isPast(dateStr);
                   const available = isDateAvailable(day);
                   const hasData = hasAvailabilityData(day);
@@ -240,7 +233,14 @@ export default function AvailabilityPage() {
                     )}
                   </div>
 
-                  {timeSlots.length === 0 ? (
+                  {isLoadingSlots ? (
+                    <div className="text-center py-14 px-4 rounded-2xl border border-rose-200/80 dark:border-rose-950/60 bg-white/80 dark:bg-black/80">
+                      <div className="flex flex-col items-center gap-3">
+                        <Loader2 className="h-8 w-8 animate-spin text-rose-800 dark:text-rose-300" strokeWidth={1.5} />
+                        <p className="text-xs sm:text-sm text-stone-600 dark:text-stone-300">Loading available time slots...</p>
+                      </div>
+                    </div>
+                  ) : timeSlots.length === 0 ? (
                     <div className="text-center py-14 px-4 rounded-2xl border border-rose-200/80 dark:border-rose-950/60 bg-white/80 dark:bg-black/80">
                       <h4 className="text-xl font-serif font-normal text-stone-900 dark:text-rose-50 mb-2">
                         No appointments scheduled for this date

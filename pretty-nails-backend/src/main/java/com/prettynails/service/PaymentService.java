@@ -166,6 +166,7 @@ public class PaymentService {
                 .status(p.getStatus())
                 .method(p.getMethod())
                 .reference(p.getReference())
+                .proofImageUrl(p.getProofImageUrl())
                 .verifiedAt(verifiedAt)
                 .verifiedBy(p.getVerifiedBy())
                 .createdAt(createdAt)

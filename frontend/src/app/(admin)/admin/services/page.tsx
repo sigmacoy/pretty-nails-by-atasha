@@ -3,7 +3,7 @@
 import { useState, useMemo } from 'react';
 import { useQuery, useMutation } from '@/hooks/useApi';
 import { servicesApi } from '@/lib/api';
-import { ServiceDto, ServiceRequest } from '@/types';
+import { ServiceDto, ServiceRequest, PricingRulesRequest, PricingRuleDto } from '@/types';
 import { Card, CardContent } from '@/components/ui/Card';
 import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
@@ -87,38 +87,6 @@ export default function AdminServicesPage() {
     return filteredServices.slice(start, start + PAGE_SIZE);
   }, [filteredServices, currentPage]);
 
-  // Mutations
-  const createMutation = useMutation(
-    (data: ServiceRequest) => servicesApi.create(data),
-    {
-      onSuccess: () => {
-        toast.success('Nail treatment service added to studio menu.');
-        setModalOpen(false);
-        refetch();
-      },
-      onError: (error: Error) => {
-        toast.error(error.message || 'Could not add nail service to studio menu.');
-      },
-      onSettled: () => setIsSubmitting(false),
-    }
-  );
-
-  const updateMutation = useMutation(
-    ({ id, data }: { id: string; data: ServiceRequest }) => servicesApi.update(id, data),
-    {
-      onSuccess: () => {
-        toast.success('Nail treatment service updated.');
-        setModalOpen(false);
-        setEditingService(null);
-        refetch();
-      },
-      onError: (error: Error) => {
-        toast.error(error.message || 'Could not update nail service entry.');
-      },
-      onSettled: () => setIsSubmitting(false),
-    }
-  );
-
   const deleteMutation = useMutation(
     (id: string) => servicesApi.delete(id),
     {
@@ -142,12 +110,35 @@ export default function AdminServicesPage() {
     setModalOpen(true);
   };
 
-  const handleFormSubmit = (data: ServiceRequest) => {
+  const handleFormSubmit = async (data: { service: ServiceRequest; pricingRules: PricingRuleDto[] }) => {
     setIsSubmitting(true);
-    if (editingService) {
-      updateMutation.mutate({ id: editingService.id, data });
-    } else {
-      createMutation.mutate(data);
+    try {
+      let serviceId: string;
+      if (editingService) {
+        // Update existing service
+        await servicesApi.update(editingService.id, data.service);
+        serviceId = editingService.id;
+      } else {
+        // Create new service
+        const newService = await servicesApi.create(data.service);
+        serviceId = newService.data.id;
+      }
+
+      // Save pricing rules if any
+      if (data.pricingRules.length > 0) {
+        const pricingRulesRequest: PricingRulesRequest = { rules: data.pricingRules };
+        await servicesApi.updatePricingRules(serviceId, pricingRulesRequest);
+      }
+
+      toast.success(editingService ? 'Nail treatment service updated.' : 'Nail treatment service added to studio menu.');
+      setModalOpen(false);
+      setEditingService(null);
+      refetch();
+    } catch (error: unknown) {
+      const axiosError = error as { response?: { data?: { message?: string } } };
+      toast.error(axiosError.response?.data?.message || (editingService ? 'Could not update nail service entry.' : 'Could not add nail service to studio menu.'));
+    } finally {
+      setIsSubmitting(false);
     }
   };
 

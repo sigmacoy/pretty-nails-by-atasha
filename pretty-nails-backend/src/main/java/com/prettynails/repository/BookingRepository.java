@@ -64,6 +64,20 @@ public interface BookingRepository extends JpaRepository<Booking, String> {
             @Param("statuses") List<String> statuses,
             @Param("excludeId") String excludeId);
 
+    /**
+     * Check if any booking overlaps with the given time slot
+     * Overlap condition: booking.startTime < slotEndTime AND booking.endTime > slotStartTime
+     */
+    @Query("SELECT COUNT(b) > 0 FROM Booking b WHERE b.appointmentDate = :appointmentDate " +
+           "AND b.startTime < :slotEndTime " +
+           "AND b.endTime > :slotStartTime " +
+           "AND b.status IN :statuses")
+    boolean existsOverlappingBooking(
+            @Param("appointmentDate") LocalDate appointmentDate,
+            @Param("slotStartTime") String slotStartTime,
+            @Param("slotEndTime") String slotEndTime,
+            @Param("statuses") List<String> statuses);
+
     @EntityGraph(attributePaths = {"user", "services", "payment"})
     @Query("SELECT b FROM Booking b WHERE b.userId = :userId ORDER BY b.appointmentDate DESC, b.startTime DESC")
     Page<Booking> findByUserIdOrderByAppointmentDateDesc(@Param("userId") String userId, Pageable pageable);

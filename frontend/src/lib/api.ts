@@ -176,7 +176,7 @@ export const galleryApi = {
 export const loyaltyApi = {
   getCard: () => api.get<import('@/types').LoyaltyCardDto>('/loyalty/card'),
   getMyCard: () => api.get<import('@/types').LoyaltyCardDto>('/loyalty/card'),
-  getStampHistory: () => api.get<import('@/types').StampHistoryDto>('/loyalty/stamps'),
+  getStampHistory: () => api.get<import('@/types').LoyaltyStampDto[]>('/loyalty/stamps'),
 
   addStamp: (qrCode: string) =>
     api.post<import('@/types').StampResponse>('/loyalty/stamp', { qrCode }),
@@ -205,7 +205,7 @@ export const loyaltyApi = {
 // Availability API
 export const availabilityApi = {
   getAvailable: () => api.get<import('@/types').AvailabilityDto[]>('/availability'),
-  getSlots: (date: string) => api.get<import('@/types').AvailabilitySlotDto[]>('/availability/slots', { params: { date } }),
+  getSlots: (date: string, duration?: number) => api.get<import('@/types').AvailabilitySlotDto[]>('/availability/slots', { params: { date, duration } }),
 
   // Admin
   getAdmin: (params?: { start?: string; end?: string }) =>
@@ -215,6 +215,11 @@ export const availabilityApi = {
   delete: (id: string) => api.delete(`/admin/availability/${id}`),
   getBookingsForDate: (date: string) =>
     api.get<import('@/types').BookingDto[]>(`/admin/availability/${date}/bookings`),
+};
+
+// Public Settings API
+export const publicSettingsApi = {
+  getGeneralSettings: () => api.get<import('@/types').GeneralSettingsDto>('/settings/general'),
 };
 
 // Admin API
@@ -239,6 +244,12 @@ export const adminApi = {
     api.patch<{ message: string }>(`/admin/customers/${userId}/unblock`),
   addCustomerNote: (userId: string, data: import('@/types').CustomerNoteRequest) =>
     api.post<import('@/types').CustomerNoteDto>(`/admin/customers/${userId}/notes`, data),
+  getCustomerNotes: (userId: string) =>
+    api.get<import('@/types').CustomerNoteDto[]>(`/admin/customers/${userId}/notes`),
+  updateCustomerNote: (noteId: string, data: import('@/types').CustomerNoteRequest) =>
+    api.put<import('@/types').CustomerNoteDto>(`/admin/customers/notes/${noteId}`, data),
+  deleteCustomerNote: (noteId: string) =>
+    api.delete(`/admin/customers/notes/${noteId}`),
 
   // Audit Logs
   getAuditLogs: (params?: {
@@ -254,6 +265,16 @@ export const adminApi = {
     api.get<import('@/types').AuditLogDto[]>('/admin/audit-logs/entity', { params: { entityType, entityId, ...params } }),
   getUserAuditLogs: (userId: string, params?: { page?: number; size?: number }) =>
     api.get<import('@/types').AuditLogPage>('/admin/audit-logs/user/' + userId, { params }),
+
+  // Notifications
+  sendNotification: (userId: string, event: {
+    type: string;
+    title: string;
+    message: string;
+    data?: Record<string, unknown>;
+    actionUrl?: string;
+    priority?: number;
+  }) => api.post('/notifications/send', { userId, event }),
 };
 
 // Payments API

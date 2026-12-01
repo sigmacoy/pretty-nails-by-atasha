@@ -2,7 +2,9 @@ package com.prettynails.dto;
 
 import jakarta.validation.constraints.*;
 import lombok.*;
+import org.springframework.format.annotation.DateTimeFormat;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 public class AvailabilityDtos {
@@ -13,7 +15,7 @@ public class AvailabilityDtos {
     @AllArgsConstructor
     public static class AvailabilityDto {
         private String id;
-        private LocalDateTime date;
+        private LocalDate date;
         private Boolean isAvailable;
         private String startTime;
         private String endTime;
@@ -29,7 +31,8 @@ public class AvailabilityDtos {
     @AllArgsConstructor
     public static class AvailabilityRequest {
         @NotNull
-        private LocalDateTime date;
+        @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
+        private LocalDate date;
 
         private Boolean isAvailable = true;
 

@@ -112,6 +112,7 @@ public class AdminDtos {
         private String content;
         private String nickname;
         private LocalDateTime createdAt;
+        private LocalDateTime updatedAt;
     }
 
     @Data
@@ -197,5 +198,28 @@ public class AdminDtos {
         private String ipAddress;
         private String userAgent;
         private String createdAt;
+    }
+
+    @Data
+    @Builder
+    @NoArgsConstructor
+    @AllArgsConstructor
+    public static class BookingNoteRequest {
+        @NotBlank
+        private String content;
+    }
+
+    @Data
+    @Builder
+    @NoArgsConstructor
+    @AllArgsConstructor
+    public static class BookingNoteDto {
+        private String id;
+        private String bookingId;
+        private String adminId;
+        private String adminName;
+        private String content;
+        private LocalDateTime createdAt;
+        private LocalDateTime updatedAt;
     }
 }

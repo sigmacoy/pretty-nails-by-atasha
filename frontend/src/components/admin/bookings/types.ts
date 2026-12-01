@@ -77,3 +77,14 @@ export async function transitionBookingStatus(
     return res.data;
   }
 }
+
+/**
+ * Admin reschedules a booking
+ */
+export async function adminRescheduleBooking(
+  bookingId: string,
+  data: { appointmentDate: string; startTime: string; endTime?: string }
+): Promise<BookingDto> {
+  const res = await api.put<BookingDto>(`/admin/bookings/${bookingId}/reschedule`, data);
+  return res.data;
+}

@@ -1,20 +1,25 @@
 'use client';
 
 import { useState, useRef, useEffect } from 'react';
-import { ChevronDown, Check } from 'lucide-react';
+import { ChevronDown, Check, Calendar, Clock, Bell } from 'lucide-react';
 import { Badge } from '@/components/ui/Badge';
 import { Modal } from '@/components/ui/Modal';
 import { Button } from '@/components/ui/Button';
 import { Textarea } from '@/components/ui/Textarea';
 import { cn } from '@/lib/utils';
 import { BookingStatus } from '@/types';
-import { transitionBookingStatus } from './types';
+import { transitionBookingStatus, adminRescheduleBooking } from './types';
 import { toast } from 'sonner';
+import { formatDateShort, formatTime } from '@/lib/utils';
+import { AvailabilitySlotDto } from '@/types';
 
 interface StatusActionProps {
   bookingId: string;
+  userId: string;
   currentStatus: BookingStatus;
   onStatusChange: (bookingId: string, status: BookingStatus) => void;
+  onReschedule?: (bookingId: string, data: { appointmentDate: string; startTime: string; endTime?: string }) => void;
+  totalDuration?: number;
 }
 
 const STATUS_OPTIONS: { value: BookingStatus; label: string }[] = [
@@ -59,7 +64,7 @@ function getSentenceLabel(status: BookingStatus): string {
   }
 }
 
-export function StatusAction({ bookingId, currentStatus, onStatusChange }: StatusActionProps) {
+export function StatusAction({ bookingId, userId, currentStatus, onStatusChange, onReschedule, totalDuration }: StatusActionProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [isUpdating, setIsUpdating] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
@@ -69,6 +74,40 @@ export function StatusAction({ bookingId, currentStatus, onStatusChange }: Statu
   const [targetStatus, setTargetStatus] = useState<'CANCELLED' | 'NO_SHOW' | null>(null);
   const [selectedReason, setSelectedReason] = useState('');
   const [customReason, setCustomReason] = useState('');
+
+  // Reschedule modal
+  const [rescheduleModalOpen, setRescheduleModalOpen] = useState(false);
+  const [rescheduleDate, setRescheduleDate] = useState('');
+  const [rescheduleTime, setRescheduleTime] = useState('');
+  const [availableSlots, setAvailableSlots] = useState<AvailabilitySlotDto[]>([]);
+  const [isLoadingSlots, setIsLoadingSlots] = useState(false);
+  const [isRescheduling, setIsRescheduling] = useState(false);
+
+  // Notify modal
+  const [notifyModalOpen, setNotifyModalOpen] = useState(false);
+  const [notifyMessage, setNotifyMessage] = useState('');
+  const [isNotifying, setIsNotifying] = useState(false);
+
+  // Fetch available slots when reschedule date changes
+  useEffect(() => {
+    if (rescheduleDate) {
+      setIsLoadingSlots(true);
+      import('@/lib/api').then(({ availabilityApi }) => {
+        availabilityApi.getSlots(rescheduleDate, totalDuration && totalDuration > 0 ? totalDuration : undefined)
+          .then((response) => {
+            setAvailableSlots(response.data || []);
+          })
+          .catch(() => {
+            setAvailableSlots([]);
+          })
+          .finally(() => {
+            setIsLoadingSlots(false);
+          });
+      });
+    } else {
+      setAvailableSlots([]);
+    }
+  }, [rescheduleDate, totalDuration]);
 
   // Close dropdown when clicking outside
   useEffect(() => {
@@ -130,6 +169,82 @@ export function StatusAction({ bookingId, currentStatus, onStatusChange }: Statu
     executeTransition(targetStatus, finalReason);
   };
 
+  const handleReschedule = async () => {
+    if (!rescheduleDate || !rescheduleTime) return;
+    setIsRescheduling(true);
+    try {
+      const [hours, minutes] = rescheduleTime.split(':').map(Number);
+      const startDate = new Date();
+      startDate.setHours(hours, minutes, 0, 0);
+      const duration = totalDuration && totalDuration > 0 ? totalDuration : 180; // fallback to 3 hours
+      const endDate = new Date(startDate.getTime() + duration * 60 * 1000);
+      const endTime = endDate.toTimeString().slice(0, 5);
+
+      await adminRescheduleBooking(bookingId, { appointmentDate: rescheduleDate, startTime: rescheduleTime, endTime });
+      toast.success('Appointment rescheduled successfully.');
+      setRescheduleModalOpen(false);
+      setRescheduleDate('');
+      setRescheduleTime('');
+      setAvailableSlots([]);
+      onStatusChange(bookingId, currentStatus); // Refresh the table
+    } catch (err: unknown) {
+      const error = err as { response?: { data?: { message?: string } }; message?: string };
+      const msg = error.response?.data?.message || error.message || 'Unable to reschedule appointment';
+      toast.error(msg);
+    } finally {
+      setIsRescheduling(false);
+    }
+  };
+
+  const handleNotify = async () => {
+    if (!notifyMessage.trim()) return;
+    setIsNotifying(true);
+    try {
+      import('@/lib/api').then(({ adminApi }) => {
+        adminApi.sendNotification(userId, {
+          type: 'BOOKING_UPDATE',
+          title: `Booking ${getSentenceLabel(currentStatus)}`,
+          message: notifyMessage,
+          data: { bookingId, status: currentStatus },
+          priority: 2,
+        }).then(() => {
+          toast.success('Notification sent to customer.');
+          setNotifyModalOpen(false);
+          setNotifyMessage('');
+          setIsNotifying(false);
+        }).catch(() => {
+          toast.error('Failed to send notification.');
+          setIsNotifying(false);
+        });
+      });
+    } catch (err: unknown) {
+      const error = err as { response?: { data?: { message?: string } }; message?: string };
+      const msg = error.response?.data?.message || error.message || 'Unable to send notification';
+      toast.error(msg);
+      setIsNotifying(false);
+    }
+  };
+
+  const handleRescheduleClick = () => {
+    setIsOpen(false);
+    if (isUpdating) return;
+    setRescheduleModalOpen(true);
+    const today = new Date().toISOString().split('T')[0];
+    setRescheduleDate(today);
+  };
+
+  const handleNotifyClick = () => {
+    setIsOpen(false);
+    if (isUpdating) return;
+    setNotifyModalOpen(true);
+    // Pre-fill with a default message based on status
+    if (currentStatus === 'PENDING') {
+      setNotifyMessage('Your booking is pending confirmation. Please complete your downpayment to secure your slot.');
+    } else if (currentStatus === 'CONFIRMED') {
+      setNotifyMessage('Your booking has been confirmed! We look forward to seeing you.');
+    }
+  };
+
   return (
     <>
       <div className="relative inline-block text-left" ref={dropdownRef}>
@@ -185,6 +300,43 @@ export function StatusAction({ bookingId, currentStatus, onStatusChange }: Statu
                 )}
               </button>
             ))}
+            {onReschedule && (currentStatus === 'PENDING' || currentStatus === 'CONFIRMED') && (
+              <>
+                <div className="h-px bg-border/50 mx-2 my-1" />
+                <button
+                  onClick={handleRescheduleClick}
+                  disabled={isUpdating}
+                  className={cn(
+                    'flex w-full items-center gap-2 px-3 py-1.5 text-xs transition-colors',
+                    isUpdating ? 'text-muted-foreground cursor-not-allowed' : 'hover:bg-accent hover:text-accent-foreground cursor-pointer'
+                  )}
+                >
+                  <span className="flex items-center gap-2">
+                    <Calendar className="h-3.5 w-3.5 text-rose-800 dark:text-rose-300" />
+                    <span>Reschedule</span>
+                  </span>
+                </button>
+              </>
+            )}
+            {/* Notify button - available for all statuses except COMPLETED, CANCELLED, NO_SHOW */}
+            {['PENDING', 'CONFIRMED'].includes(currentStatus) && (
+              <>
+                <div className="h-px bg-border/50 mx-2 my-1" />
+                <button
+                  onClick={handleNotifyClick}
+                  disabled={isUpdating}
+                  className={cn(
+                    'flex w-full items-center gap-2 px-3 py-1.5 text-xs transition-colors',
+                    isUpdating ? 'text-muted-foreground cursor-not-allowed' : 'hover:bg-accent hover:text-accent-foreground cursor-pointer'
+                  )}
+                >
+                  <span className="flex items-center gap-2">
+                    <Bell className="h-3.5 w-3.5 text-rose-800 dark:text-rose-300" />
+                    <span>Notify Customer</span>
+                  </span>
+                </button>
+              </>
+            )}
           </div>
         )}
       </div>
@@ -272,6 +424,183 @@ export function StatusAction({ bookingId, currentStatus, onStatusChange }: Statu
               </Button>
             </div>
           </div>
+        </Modal>
+      )}
+
+      {/* Reschedule Modal */}
+      {rescheduleModalOpen && (
+        <Modal
+          isOpen={rescheduleModalOpen}
+          onClose={() => {
+            setRescheduleModalOpen(false);
+            setRescheduleDate('');
+            setRescheduleTime('');
+            setAvailableSlots([]);
+          }}
+          title="Reschedule Appointment"
+          description="Select a new date and time for this appointment."
+          size="lg"
+        >
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              handleReschedule();
+            }}
+            className="space-y-4 pt-2 font-sans"
+          >
+            <div className="space-y-1.5">
+              <label className="block text-xs sm:text-sm font-medium text-stone-900 dark:text-stone-100">
+                New date <span className="text-rose-700 dark:text-rose-400">*</span>
+              </label>
+              <input
+                type="date"
+                value={rescheduleDate}
+                onChange={(e) => {
+                  setRescheduleDate(e.target.value);
+                  setRescheduleTime('');
+                  setAvailableSlots([]);
+                }}
+                min={new Date().toISOString().split('T')[0]}
+                className="w-full h-11 pl-4 pr-4 border border-rose-200/80 dark:border-rose-950/60 rounded-xl bg-white dark:bg-stone-900 text-foreground text-sm focus:outline-none focus:ring-1 focus:ring-rose-800/30 focus:border-rose-800/40"
+                required
+              />
+            </div>
+
+            <div className="space-y-1.5">
+              <label className="block text-xs sm:text-sm font-medium text-stone-900 dark:text-stone-100">
+                New time <span className="text-rose-700 dark:text-rose-400">*</span>
+              </label>
+              <div className="relative">
+                <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-stone-400">
+                  <Clock className="h-4 w-4 stroke-[1.5]" />
+                </div>
+                <select
+                  value={rescheduleTime}
+                  onChange={(e) => setRescheduleTime(e.target.value)}
+                  disabled={!rescheduleDate || isLoadingSlots}
+                  className="w-full h-11 pl-10 pr-4 border border-rose-200/80 dark:border-rose-950/60 rounded-xl bg-white dark:bg-stone-900 text-foreground text-sm focus:outline-none focus:ring-1 focus:ring-rose-800/30 focus:border-rose-800/40 disabled:opacity-50"
+                  required
+                >
+                  <option value="">Select a time slot</option>
+                  {availableSlots.map((slot) => (
+                    <option key={slot.startTime} value={slot.startTime}>
+                      {slot.startTime} – {slot.endTime} ({(totalDuration && totalDuration > 0 ? totalDuration : 180)} min)
+                    </option>
+                  ))}
+                </select>
+              </div>
+              {isLoadingSlots && (
+                <p className="text-xs text-rose-800 dark:text-rose-300 flex items-center gap-1.5">
+                  <span className="h-3.5 w-3.5 animate-spin border-2 border-rose-800 border-t-transparent rounded-full" />
+                  Loading available slots...
+                </p>
+              )}
+              {availableSlots.length === 0 && rescheduleDate && !isLoadingSlots && (
+                <p className="text-xs text-amber-800 dark:text-amber-300">
+                  No available slots for this date. Please select another date.
+                </p>
+              )}
+            </div>
+
+            <div className="flex justify-end gap-3 pt-3 border-t border-rose-200/80 dark:border-rose-950/60">
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                onClick={() => {
+                  setRescheduleModalOpen(false);
+                  setRescheduleDate('');
+                  setRescheduleTime('');
+                  setAvailableSlots([]);
+                }}
+                disabled={isRescheduling}
+                className="h-9 rounded-md text-xs"
+              >
+                Cancel
+              </Button>
+              <button
+                type="submit"
+                disabled={isRescheduling || !rescheduleDate || !rescheduleTime}
+                className="inline-flex items-center justify-center h-10 px-6 rounded-full bg-rose-900 hover:bg-rose-950 disabled:opacity-60 text-white font-medium text-xs sm:text-sm transition-colors"
+              >
+                {isRescheduling ? (
+                  <>
+                    <span className="h-3.5 w-3.5 mr-1.5 animate-spin border-2 border-white border-t-transparent rounded-full" />
+                    Rescheduling...
+                  </>
+                ) : (
+                  'Reschedule Appointment'
+                )}
+              </button>
+            </div>
+          </form>
+        </Modal>
+      )}
+
+      {/* Notify Modal */}
+      {notifyModalOpen && (
+        <Modal
+          isOpen={notifyModalOpen}
+          onClose={() => {
+            setNotifyModalOpen(false);
+            setNotifyMessage('');
+          }}
+          title="Notify Customer"
+          description="Send a notification to the customer about their booking."
+          size="md"
+        >
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              handleNotify();
+            }}
+            className="space-y-4 pt-2 font-sans"
+          >
+            <div className="space-y-1.5">
+              <label className="block text-xs sm:text-sm font-medium text-stone-900 dark:text-stone-100">
+                Message <span className="text-rose-700 dark:text-rose-400">*</span>
+              </label>
+              <Textarea
+                id="notify-message"
+                rows={4}
+                placeholder="Enter your message to the customer..."
+                value={notifyMessage}
+                onChange={(e) => setNotifyMessage(e.target.value)}
+                className="text-xs rounded-md border-rose-200/80 dark:border-rose-950/60 bg-white dark:bg-stone-900 focus:ring-rose-800/30 focus:border-rose-800/40"
+                required
+              />
+            </div>
+
+            <div className="flex justify-end gap-3 pt-3 border-t border-rose-200/80 dark:border-rose-950/60">
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                onClick={() => {
+                  setNotifyModalOpen(false);
+                  setNotifyMessage('');
+                }}
+                disabled={isNotifying}
+                className="h-9 rounded-md text-xs"
+              >
+                Cancel
+              </Button>
+              <button
+                type="submit"
+                disabled={isNotifying || !notifyMessage.trim()}
+                className="inline-flex items-center justify-center h-10 px-6 rounded-full bg-rose-900 hover:bg-rose-950 disabled:opacity-60 text-white font-medium text-xs sm:text-sm transition-colors"
+              >
+                {isNotifying ? (
+                  <>
+                    <span className="h-3.5 w-3.5 mr-1.5 animate-spin border-2 border-white border-t-transparent rounded-full" />
+                    Sending...
+                  </>
+                ) : (
+                  'Send Notification'
+                )}
+              </button>
+            </div>
+          </form>
         </Modal>
       )}
     </>
