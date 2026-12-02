@@ -110,33 +110,28 @@ export default function AdminAvailabilityPage() {
   const [bookingsForDate, setBookingsForDate] = useState<BookingDto[]>([]);
   const [isLoadingBookings, setIsLoadingBookings] = useState(false);
 
-  // Weekly working hours state
-  const [weeklySchedule, setWeeklySchedule] = useState<DaySchedule[]>(() => {
-    if (typeof window !== 'undefined') {
-      try {
-        const saved = localStorage.getItem('pretty_nails_working_hours');
-        if (saved) return JSON.parse(saved);
-      } catch {
-        // fallback
-      }
-    }
-    return DEFAULT_WEEKLY_SCHEDULE;
-  });
+  // Weekly working hours state (always synced from backend so admin UI reflects true server schedule)
+  const [weeklySchedule, setWeeklySchedule] = useState<DaySchedule[]>(DEFAULT_WEEKLY_SCHEDULE);
+  const [isRemoteScheduleEmpty, setIsRemoteScheduleEmpty] = useState(false);
 
-  const { data: weeklyScheduleData } = useQuery(
+  const { data: weeklyScheduleData, isLoading: isLoadingWeekly } = useQuery(
     () => availabilityApi.getWeeklySchedule(),
     { enabled: true, deps: [] }
   );
 
   useEffect(() => {
     const remote = weeklyScheduleData?.data;
-    if (remote && remote.length > 0) {
+    if (!remote) return;
+    if (remote.length > 0) {
       setWeeklySchedule(remote);
+      setIsRemoteScheduleEmpty(false);
       try {
         localStorage.setItem('pretty_nails_working_hours', JSON.stringify(remote));
       } catch {
         // ignore storage errors
       }
+    } else {
+      setIsRemoteScheduleEmpty(true);
     }
   }, [weeklyScheduleData]);
 
@@ -310,6 +305,7 @@ export default function AdminAvailabilityPage() {
       setIsSavingSchedule(true);
       await availabilityApi.updateWeeklySchedule(normalized);
       setWeeklySchedule(normalized);
+      setIsRemoteScheduleEmpty(false);
       localStorage.setItem('pretty_nails_working_hours', JSON.stringify(normalized));
       toast.success('Studio operating hours saved.');
       refetch();
@@ -338,6 +334,7 @@ export default function AdminAvailabilityPage() {
       setIsSyncing(true);
       await availabilityApi.updateWeeklySchedule(normalized);
       setWeeklySchedule(normalized);
+      setIsRemoteScheduleEmpty(false);
       localStorage.setItem('pretty_nails_working_hours', JSON.stringify(normalized));
       const daysInCurrentMonth = eachDayOfInterval({ start: monthStart, end: monthEnd });
       let appliedCount = 0;
@@ -440,6 +437,11 @@ export default function AdminAvailabilityPage() {
           </CardHeader>
 
           <CardContent className="p-6 pt-0 space-y-4">
+            {!isLoadingWeekly && isRemoteScheduleEmpty && (
+              <div className="rounded-xl border border-amber-200 bg-amber-50/80 px-3.5 py-2.5 text-xs text-amber-900">
+                No weekly schedule is saved on the server yet. Click <strong>Save working hours</strong> to publish this schedule to customers.
+              </div>
+            )}
             <div className="flex flex-col gap-2.5">
               {weeklySchedule.map((day) => (
                 <div
