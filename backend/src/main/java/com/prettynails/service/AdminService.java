@@ -586,6 +586,7 @@ public class AdminService {
                 .downpayment(booking.getDownpayment())
                 .notes(booking.getNotes())
                 .inspirationImg(booking.getInspirationImg())
+                .inspirationImages(BookingService.parseInspirationImages(booking.getInspirationImages(), booking.getInspirationImg()))
                 .createdAt(booking.getCreatedAt() != null ? booking.getCreatedAt().toString() : null)
                 .updatedAt(booking.getUpdatedAt() != null ? booking.getUpdatedAt().toString() : null)
                 .services(booking.getServices().stream().map(this::mapToBookingServiceDto).collect(Collectors.toList()))

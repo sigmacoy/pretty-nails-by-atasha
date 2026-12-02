@@ -103,6 +103,7 @@ export const bookingStep3Schema = z.object({
   phone: z.string().regex(PH_MOBILE_PATTERN, 'Enter a valid Philippine mobile number (09XXXXXXXXX)'),
   notes: z.string().max(500, 'Notes too long').optional(),
   inspirationImg: httpUrlSchema.optional().or(z.literal('')),
+  inspirationImages: z.array(z.string().min(1)).max(5, 'Maximum of 5 inspiration images allowed').optional(),
 });
 
 export const bookingStep4Schema = z.object({

@@ -47,6 +47,9 @@ public class BookingDtos {
 
         private String inspirationImage;
 
+        @Size(max = 5, message = "Maximum of 5 inspiration images allowed")
+        private List<String> inspirationImages;
+
         private String paymentReference;
 
         private Boolean redeemLoyaltyReward;
@@ -148,6 +151,7 @@ public class BookingDtos {
         private Integer downpayment;
         private String notes;
         private String inspirationImg;
+        private List<String> inspirationImages;
         private String createdAt;
         private String updatedAt;
         private List<BookingServiceDto> services;

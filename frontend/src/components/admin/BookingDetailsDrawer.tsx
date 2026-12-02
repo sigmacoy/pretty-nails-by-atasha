@@ -102,6 +102,7 @@ export function BookingDetailsDrawer({
   const [isUpdating, setIsUpdating] = useState(false);
   const [copiedRef, setCopiedRef] = useState(false);
   const [isPhotoModalOpen, setIsPhotoModalOpen] = useState(false);
+  const [activePhotoIndex, setActivePhotoIndex] = useState(0);
 
   // Cancellation / No-Show modal state
   const [reasonModalOpen, setReasonModalOpen] = useState(false);
@@ -151,9 +152,16 @@ export function BookingDetailsDrawer({
 
   const customerNotes = booking.notes?.trim() || null;
 
-  // Resolve inspiration image URL with XSS protection
+  // Resolve inspiration image URLs with XSS protection
   const rawInspirationUrl = booking.inspirationImg || booking.inspirationImage || null;
-  const inspirationUrl = rawInspirationUrl && isSafeImageUrl(rawInspirationUrl) ? rawInspirationUrl : null;
+  const rawInspirationList =
+    booking.inspirationImages && booking.inspirationImages.length > 0
+      ? booking.inspirationImages
+      : rawInspirationUrl
+        ? [rawInspirationUrl]
+        : [];
+  const inspirationUrls = rawInspirationList.filter((url) => isSafeImageUrl(url));
+  const inspirationUrl = inspirationUrls[activePhotoIndex] || inspirationUrls[0] || null;
 
   // Resolve payment details
   const payment = booking.payment;
@@ -564,27 +572,42 @@ export function BookingDetailsDrawer({
               <Tag className="h-4 w-4 stroke-[1.5]" /> Client inspiration reference
             </h4>
 
-            {inspirationUrl ? (
-              <div className="space-y-2">
-                <div
-                  className="group relative aspect-video w-full rounded-xl overflow-hidden border border-rose-200/80 bg-stone-100 cursor-pointer"
-                  onClick={() => setIsPhotoModalOpen(true)}
-                >
-                  <img
-                    src={inspirationUrl}
-                    alt="Customer inspiration design"
-                    className="w-full h-full object-cover transition-transform duration-200 group-hover:scale-102"
-                  />
-                  <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2 text-white">
-                    <Maximize2 className="h-4 w-4 stroke-[1.5]" />
-                    <span className="text-xs font-medium">Click to view full photo</span>
-                  </div>
+            {inspirationUrls.length > 0 ? (
+              <div className="space-y-2.5">
+                <div className={inspirationUrls.length > 1 ? 'grid grid-cols-2 sm:grid-cols-3 gap-2.5' : ''}>
+                  {inspirationUrls.map((url, idx) => (
+                    <div
+                      key={`${url}-${idx}`}
+                      className={`group relative rounded-xl overflow-hidden border border-rose-200/80 bg-stone-100 cursor-pointer ${
+                        inspirationUrls.length > 1 ? 'aspect-square' : 'aspect-video w-full'
+                      }`}
+                      onClick={() => {
+                        setActivePhotoIndex(idx);
+                        setIsPhotoModalOpen(true);
+                      }}
+                    >
+                      <img
+                        src={url}
+                        alt={`Customer inspiration design ${idx + 1}`}
+                        className="w-full h-full object-cover transition-transform duration-200 group-hover:scale-102"
+                      />
+                      <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-1.5 text-white">
+                        <Maximize2 className="h-4 w-4 stroke-[1.5]" />
+                        {inspirationUrls.length === 1 && (
+                          <span className="text-xs font-medium">Click to view full photo</span>
+                        )}
+                      </div>
+                    </div>
+                  ))}
                 </div>
                 <div className="flex justify-end">
                   <Button
                     variant="ghost"
                     size="sm"
-                    onClick={() => setIsPhotoModalOpen(true)}
+                    onClick={() => {
+                      setActivePhotoIndex(0);
+                      setIsPhotoModalOpen(true);
+                    }}
                     className="text-xs h-8 px-3 gap-1.5 rounded-full text-stone-600 hover:text-stone-900:text-stone-100"
                   >
                     <Maximize2 className="h-3.5 w-3.5 stroke-[1.5]" /> Full-screen preview
@@ -718,6 +741,28 @@ export function BookingDetailsDrawer({
                 className="max-h-[70vh] w-auto max-w-full object-contain rounded-lg"
               />
             </div>
+            {inspirationUrls.length > 1 && (
+              <div className="flex flex-wrap gap-2">
+                {inspirationUrls.map((url, idx) => (
+                  <button
+                    key={`${url}-${idx}`}
+                    type="button"
+                    onClick={() => setActivePhotoIndex(idx)}
+                    className={`h-14 w-14 rounded-lg overflow-hidden border-2 transition-colors ${
+                      idx === activePhotoIndex
+                        ? 'border-rose-800'
+                        : 'border-rose-200/80 opacity-75 hover:opacity-100'
+                    }`}
+                  >
+                    <img
+                      src={url}
+                      alt={`Inspiration ${idx + 1}`}
+                      className="h-full w-full object-cover"
+                    />
+                  </button>
+                ))}
+              </div>
+            )}
             <div className="flex items-center justify-between text-xs text-stone-500 pt-2">
               <span>Customer: {customerName}</span>
               {inspirationUrl && isSafeExternalUrl(inspirationUrl) && (

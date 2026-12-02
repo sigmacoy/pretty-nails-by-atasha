@@ -1,5 +1,7 @@
 package com.prettynails.service;
 
+import com.fasterxml.jackson.core.type.TypeReference;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.prettynails.dto.BookingDtos.*;
 import com.prettynails.dto.ServiceDtos.VariantPriceResponse;
 import com.prettynails.entity.Availability;
@@ -54,6 +56,8 @@ public class BookingService {
 
     private static final int DEFAULT_MAX_SLOTS = 4;
     private static final int DEFAULT_DOWNPAYMENT = 10000; // 100 PHP in centavos
+    private static final int MAX_INSPIRATION_IMAGES = 5;
+    private static final ObjectMapper OBJECT_MAPPER = new ObjectMapper();
 
     @Transactional
     public BookingResponse createBooking(User user, BookingRequest request) {
@@ -200,6 +204,15 @@ public class BookingService {
 
         // 9. Create Booking (status=PENDING, downpayment default 10000 centavos = ₱100)
         // Use server-calculated totalPrice, ignore client-provided value
+        List<String> normalizedInspirationImages = normalizeInspirationImages(
+                request.getInspirationImages(),
+                request.getInspirationImage()
+        );
+        String primaryInspirationImg = !normalizedInspirationImages.isEmpty()
+                ? normalizedInspirationImages.get(0)
+                : null;
+        String serializedInspirationImages = serializeInspirationImages(normalizedInspirationImages);
+
         Booking booking = Booking.builder()
                 .userId(user.getId())
                 .appointmentDate(appointmentDate)
@@ -208,7 +221,8 @@ public class BookingService {
                 .totalPrice(calculatedTotalPrice)
                 .downpayment(request.getDownpayment() != null ? request.getDownpayment() : DEFAULT_DOWNPAYMENT)
                 .notes(request.getNotes())
-                .inspirationImg(request.getInspirationImage())
+                .inspirationImg(primaryInspirationImg)
+                .inspirationImages(serializedInspirationImages)
                 .redeemLoyaltyReward(isRedeemingLoyalty)
                 .status("PENDING")
                 .build();
@@ -430,6 +444,7 @@ public class BookingService {
                 .downpayment(booking.getDownpayment())
                 .notes(booking.getNotes())
                 .inspirationImg(booking.getInspirationImg())
+                .inspirationImages(parseInspirationImages(booking.getInspirationImages(), booking.getInspirationImg()))
                 .createdAt(booking.getCreatedAt() != null ? booking.getCreatedAt().toString() : timeProvider.localNow().toString())
                 .updatedAt(booking.getUpdatedAt() != null ? booking.getUpdatedAt().toString() : null)
                 .services(serviceDtos)
@@ -437,6 +452,52 @@ public class BookingService {
                 .loyaltyStamps(stampDtos)
                 .redeemLoyaltyReward(booking.getRedeemLoyaltyReward())
                 .build();
+    }
+
+    private List<String> normalizeInspirationImages(List<String> images, String singleImage) {
+        List<String> result = new ArrayList<>();
+        if (images != null) {
+            for (String img : images) {
+                if (img != null && !img.isBlank()) {
+                    result.add(img.trim());
+                }
+            }
+        }
+        if (result.isEmpty() && singleImage != null && !singleImage.isBlank()) {
+            result.add(singleImage.trim());
+        }
+        if (result.size() > MAX_INSPIRATION_IMAGES) {
+            throw new BadRequestException("Maximum of " + MAX_INSPIRATION_IMAGES + " inspiration images allowed.");
+        }
+        return result;
+    }
+
+    private String serializeInspirationImages(List<String> images) {
+        if (images == null || images.isEmpty()) {
+            return null;
+        }
+        try {
+            return OBJECT_MAPPER.writeValueAsString(images);
+        } catch (Exception e) {
+            throw new BadRequestException("Failed to process inspiration images.");
+        }
+    }
+
+    public static List<String> parseInspirationImages(String serialized, String fallbackSingle) {
+        if (serialized != null && !serialized.isBlank()) {
+            try {
+                List<String> parsed = OBJECT_MAPPER.readValue(serialized, new TypeReference<List<String>>() {});
+                if (parsed != null && !parsed.isEmpty()) {
+                    return parsed;
+                }
+            } catch (Exception ignored) {
+                // Fall back to single image if JSON parsing fails
+            }
+        }
+        if (fallbackSingle != null && !fallbackSingle.isBlank()) {
+            return List.of(fallbackSingle);
+        }
+        return List.of();
     }
 
     /**

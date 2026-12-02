@@ -53,6 +53,9 @@ public class Booking {
     @Column(name = "inspiration_img", length = 500)
     private String inspirationImg;
 
+    @Column(name = "inspiration_images", columnDefinition = "TEXT")
+    private String inspirationImages;
+
     @Column(name = "redeem_loyalty_reward")
     @Builder.Default
     private Boolean redeemLoyaltyReward = false;

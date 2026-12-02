@@ -138,6 +138,7 @@ export interface BookingRequest {
   notes?: string;
   inspirationImg?: string;
   inspirationImage?: string;
+  inspirationImages?: string[];
   paymentReference?: string;
   paymentMethod?: string;
   redeemLoyaltyReward?: boolean;
@@ -155,6 +156,7 @@ export interface BookingDto {
   downpayment: number; // in centavos
   notes?: string;
   inspirationImg?: string;
+  inspirationImages?: string[];
   createdAt: string;
   updatedAt: string;
   services: BookingServiceDto[];

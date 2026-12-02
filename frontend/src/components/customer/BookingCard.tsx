@@ -182,6 +182,7 @@ function ServiceList({ services }: { services: BookingDto['services'] }) {
 export function BookingCard({ booking, onCancel, onPaymentSubmitted }: BookingCardProps) {
   const [showPaymentModal, setShowPaymentModal] = useState(false);
   const [showInspirationModal, setShowInspirationModal] = useState(false);
+  const [activeInspirationIndex, setActiveInspirationIndex] = useState(0);
   const [showRescheduleModal, setShowRescheduleModal] = useState(false);
   const [paymentMethod, setPaymentMethod] = useState<'GCASH' | 'MAYA'>(
     (booking.payment?.method as 'GCASH' | 'MAYA') || 'GCASH'
@@ -327,25 +328,42 @@ export function BookingCard({ booking, onCancel, onPaymentSubmitted }: BookingCa
     (booking as unknown as { inspirationImage?: string }).inspirationImage ||
     null;
 
+  const inspirationImages =
+    booking.inspirationImages && booking.inspirationImages.length > 0
+      ? booking.inspirationImages
+      : inspirationUrl
+        ? [inspirationUrl]
+        : [];
+  const primaryInspirationUrl = inspirationImages[0] || null;
+  const activeInspirationUrl = inspirationImages[activeInspirationIndex] || primaryInspirationUrl;
+
   return (
     <>
       <div className="rounded-2xl border border-rose-200/80 bg-white/95 text-stone-900 shadow-card overflow-hidden transition-colors duration-150 p-5 sm:p-6 lg:p-7 backdrop-blur-sm">
         {/* Header row: Thumbnail, Service Name, Status Badges, Total Fee */}
         <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 mb-4">
           <div className="flex items-start gap-3 sm:gap-4 flex-1 min-w-0">
-            {inspirationUrl ? (
+            {primaryInspirationUrl ? (
               <button
                 type="button"
-                onClick={() => setShowInspirationModal(true)}
+                onClick={() => {
+                  setActiveInspirationIndex(0);
+                  setShowInspirationModal(true);
+                }}
                 className="relative h-14 w-14 rounded-xl overflow-hidden border border-rose-200/80 bg-stone-100 shrink-0 group focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-rose-800/30 focus-visible:border-rose-800/40"
                 title="View inspiration reference"
                 aria-label="View inspiration photo"
               >
                 <img
-                  src={inspirationUrl}
+                  src={primaryInspirationUrl}
                   alt="Inspiration reference design"
                   className="h-full w-full object-cover transition-opacity duration-150 group-hover:opacity-85"
                 />
+                {inspirationImages.length > 1 && (
+                  <span className="absolute bottom-1 right-1 rounded-full bg-stone-950/80 text-white text-[10px] px-1.5 py-0.5 leading-none font-medium">
+                    +{inspirationImages.length - 1}
+                  </span>
+                )}
                 <div className="absolute inset-0 bg-stone-950/30 opacity-0 group-hover:opacity-100 transition-opacity duration-150 flex items-center justify-center text-white">
                   <Eye className="h-4 w-4 stroke-[1.5]" />
                 </div>
@@ -725,7 +743,7 @@ export function BookingCard({ booking, onCancel, onPaymentSubmitted }: BookingCa
       </Modal>
 
       {/* Lightbox / Full-View Inspiration Photo Modal */}
-      {inspirationUrl && showInspirationModal && (
+      {activeInspirationUrl && showInspirationModal && (
         <Modal
           isOpen={showInspirationModal}
           onClose={() => setShowInspirationModal(false)}
@@ -736,15 +754,37 @@ export function BookingCard({ booking, onCancel, onPaymentSubmitted }: BookingCa
           <div className="space-y-4 pt-2 font-sans">
             <div className="relative max-h-[65vh] flex items-center justify-center bg-stone-900/90 rounded-2xl overflow-hidden p-2 border border-rose-200/60">
               <img
-                src={inspirationUrl}
+                src={activeInspirationUrl}
                 alt="Inspiration reference design"
                 className="max-h-[60vh] w-auto max-w-full object-contain rounded-xl"
               />
             </div>
+            {inspirationImages.length > 1 && (
+              <div className="flex flex-wrap gap-2">
+                {inspirationImages.map((imgUrl, idx) => (
+                  <button
+                    key={`${imgUrl}-${idx}`}
+                    type="button"
+                    onClick={() => setActiveInspirationIndex(idx)}
+                    className={`h-14 w-14 rounded-lg overflow-hidden border-2 transition-colors ${
+                      idx === activeInspirationIndex
+                        ? 'border-rose-800'
+                        : 'border-rose-200/80 opacity-75 hover:opacity-100'
+                    }`}
+                  >
+                    <img
+                      src={imgUrl}
+                      alt={`Inspiration ${idx + 1}`}
+                      className="h-full w-full object-cover"
+                    />
+                  </button>
+                ))}
+              </div>
+            )}
             <div className="flex items-center justify-between text-xs text-stone-500 pt-1">
               <span>Appointment date: {formatDate(booking.appointmentDate)}</span>
               <a
-                href={inspirationUrl}
+                href={activeInspirationUrl}
                 target="_blank"
                 rel="noreferrer"
                 className="inline-flex items-center gap-1 text-rose-800 hover:underline"

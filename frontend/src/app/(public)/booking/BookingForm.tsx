@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect, useCallback, useMemo } from 'react';
+import { useState, useEffect, useCallback, useMemo, useRef, DragEvent, ChangeEvent } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import {
@@ -33,6 +33,7 @@ import { PhoneInput } from '@/components/ui/PhoneInput';
 import { Modal } from '@/components/ui/Modal';
 import { PaymentQRCode } from '@/components/booking/PaymentQRCode';
 import { formatPrice, formatDate, formatTime, getVariantLabel, calculateEndTime } from '@/lib/utils';
+import { uploadFile } from '@/lib/upload';
 import { VariantPriceResponse } from '@/types';
 import {
   bookingStep1Schema,
@@ -182,24 +183,29 @@ export function BookingForm() {
   });
   const step3Form = useForm<BookingStep3Input>({
     resolver: zodResolver(bookingStep3Schema),
-    defaultValues: { name: '', phone: '', notes: '', inspirationImg: '' },
+    defaultValues: { name: '', phone: '', notes: '', inspirationImg: '', inspirationImages: [] },
   });
   const step4Form = useForm<BookingStep4Input>({
     resolver: zodResolver(bookingStep4Schema),
     defaultValues: {},
   });
 
-  // Pre-fill client details for logged-in users (non-editable)
+  // Pre-fill client details for logged-in users (paste existing name & phone into Step 3 inputs)
   useEffect(() => {
-    if (user) {
-      step3Form.reset({
-        name: user.name || '',
-        phone: user.phone || '',
-        notes: '',
-        inspirationImg: '',
-      });
+    if (!user) return;
+
+    if (user.name && !step3Form.getValues('name')) {
+      step3Form.setValue('name', user.name, { shouldDirty: false, shouldValidate: true });
     }
-  }, [user, step3Form]);
+
+    if (user.phone && !step3Form.getValues('phone')) {
+      const digits = user.phone.replace(/\D/g, '');
+      const normalizedPhone = digits.startsWith('639') && digits.length === 12
+        ? `0${digits.slice(2)}`
+        : digits;
+      step3Form.setValue('phone', normalizedPhone, { shouldDirty: false, shouldValidate: true });
+    }
+  }, [user, currentStep, step3Form]);
 
   // Load studio schedule & date overrides to prevent bookings on closed dates
   const { data: availabilityDatesData, isLoading: availDatesLoading } = useQuery(
@@ -481,6 +487,10 @@ export function BookingForm() {
 
     setIsSubmitting(true);
     try {
+      const inspirationImages = step3Form.getValues('inspirationImages') || [];
+      const primaryInspiration =
+        inspirationImages[0] || step3Form.getValues('inspirationImg') || undefined;
+
       const bookingData: BookingRequest = {
         serviceIds: selectedServices.map((s) => s.serviceId),
         variantIds: selectedServices.map((s) => s.variantId).filter(Boolean) as string[],
@@ -496,8 +506,9 @@ export function BookingForm() {
         startTime,
         endTime: endTime || undefined,
         notes: step3Form.getValues('notes') || undefined,
-        inspirationImg: step3Form.getValues('inspirationImg') || undefined,
-        inspirationImage: step3Form.getValues('inspirationImg') || undefined,
+        inspirationImg: primaryInspiration,
+        inspirationImage: primaryInspiration,
+        inspirationImages: inspirationImages.length > 0 ? inspirationImages : undefined,
         paymentReference: paymentMethod === 'CASH' ? undefined : (trimmedRef || undefined),
         paymentMethod,
         redeemLoyaltyReward: hasRewardAvailable && redeemLoyaltyReward ? true : undefined,
@@ -608,7 +619,8 @@ export function BookingForm() {
                   form={step3Form}
                   onBack={handleBack}
                   onNext={() => handleNext(3)}
-                  isPrefilled={isAuthenticated}
+                  isNamePrefilled={Boolean(isAuthenticated && user?.name)}
+                  isPhonePrefilled={Boolean(isAuthenticated && user?.phone)}
                 />
               )}
 
@@ -1484,18 +1496,89 @@ function BookingStep2({
   );
 }
 
+const MAX_INSPIRATION_IMAGES = 5;
+
 // Step 3: Customer Details & Inspiration Photo Slot
 function BookingStep3({
   form,
   onBack,
   onNext,
-  isPrefilled = false,
+  isNamePrefilled = false,
+  isPhonePrefilled = false,
 }: {
   form: UseFormReturn<BookingStep3Input>;
   onBack: () => void;
   onNext: () => void;
-  isPrefilled?: boolean;
+  isNamePrefilled?: boolean;
+  isPhonePrefilled?: boolean;
 }) {
+  const [isUploadingImages, setIsUploadingImages] = useState(false);
+  const [isDraggingImages, setIsDraggingImages] = useState(false);
+  const inspirationInputRef = useRef<HTMLInputElement>(null);
+  const inspirationImages = form.watch('inspirationImages') || [];
+
+  const handleInspirationFiles = async (fileList: FileList | null) => {
+    if (!fileList || fileList.length === 0 || isUploadingImages) return;
+
+    const remainingSlots = MAX_INSPIRATION_IMAGES - inspirationImages.length;
+    if (remainingSlots <= 0) {
+      toast.error(`Maximum of ${MAX_INSPIRATION_IMAGES} inspiration images allowed.`);
+      return;
+    }
+
+    const selectedFiles = Array.from(fileList);
+    const filesToUpload = selectedFiles.slice(0, remainingSlots);
+    if (selectedFiles.length > remainingSlots) {
+      toast.info(`Only ${remainingSlots} more image${remainingSlots === 1 ? '' : 's'} can be added (max ${MAX_INSPIRATION_IMAGES}).`);
+    }
+
+    setIsUploadingImages(true);
+    const uploadedUrls: string[] = [];
+
+    try {
+      for (const file of filesToUpload) {
+        try {
+          const result = await uploadFile(file);
+          uploadedUrls.push(result.url);
+        } catch (err) {
+          const msg = err instanceof Error ? err.message : `Failed to upload ${file.name}`;
+          toast.error(msg);
+        }
+      }
+
+      if (uploadedUrls.length > 0) {
+        const nextImages = [...inspirationImages, ...uploadedUrls].slice(0, MAX_INSPIRATION_IMAGES);
+        form.setValue('inspirationImages', nextImages, { shouldValidate: true });
+        form.setValue('inspirationImg', nextImages[0] || '');
+        toast.success(
+          `${uploadedUrls.length} inspiration image${uploadedUrls.length === 1 ? '' : 's'} uploaded.`
+        );
+      }
+    } finally {
+      setIsUploadingImages(false);
+      if (inspirationInputRef.current) {
+        inspirationInputRef.current.value = '';
+      }
+    }
+  };
+
+  const handleRemoveInspirationImage = (index: number) => {
+    const nextImages = inspirationImages.filter((_, idx) => idx !== index);
+    form.setValue('inspirationImages', nextImages, { shouldValidate: true });
+    form.setValue('inspirationImg', nextImages[0] || '');
+  };
+
+  const handleInspirationDrop = (e: DragEvent<HTMLDivElement>) => {
+    e.preventDefault();
+    e.stopPropagation();
+    setIsDraggingImages(false);
+    handleInspirationFiles(e.dataTransfer.files);
+  };
+
+  const handleInspirationInputChange = (e: ChangeEvent<HTMLInputElement>) => {
+    handleInspirationFiles(e.target.files);
+  };
+
   return (
     <div className="space-y-6">
       <div className="space-y-1">
@@ -1515,7 +1598,7 @@ function BookingStep3({
         <div className="space-y-1.5">
           <label className="block text-xs font-medium text-stone-800 flex items-center gap-1.5">
             Full Name <span className="text-rose-700">*</span>
-            {isPrefilled && (
+            {isNamePrefilled && (
               <span className="text-[10px] px-2 py-0.5 rounded-full bg-rose-100 text-rose-800 font-normal">
                 From your account
               </span>
@@ -1525,9 +1608,9 @@ function BookingStep3({
             type="text"
             {...form.register('name')}
             placeholder="e.g. Maria Santos"
-            readOnly={isPrefilled}
+            readOnly={isNamePrefilled}
             className={`w-full h-12 px-4 rounded-xl border border-rose-200/80 text-stone-900 text-sm focus:outline-none shadow-xs ${
-              isPrefilled
+              isNamePrefilled
                 ? 'bg-stone-100 cursor-not-allowed'
                 : 'bg-white focus:ring-1 focus:ring-rose-800/30 focus:border-rose-800/40'
             }`}
@@ -1543,7 +1626,7 @@ function BookingStep3({
         <div className="space-y-1.5">
           <label className="block text-xs font-medium text-stone-800 flex items-center gap-1.5">
             Mobile Number (GCash / Maya contact) <span className="text-rose-700">*</span>
-            {isPrefilled && (
+            {isPhonePrefilled && (
               <span className="text-[10px] px-2 py-0.5 rounded-full bg-rose-100 text-rose-800 font-normal">
                 From your account
               </span>
@@ -1560,7 +1643,7 @@ function BookingStep3({
                 onChange={(value) => field.onChange(value)}
                 error={form.formState.errors.phone?.message}
                 helperText="Philippine mobile number (09XXXXXXXXX)"
-                disabled={isPrefilled}
+                disabled={isPhonePrefilled}
               />
             )}
           />
@@ -1579,17 +1662,103 @@ function BookingStep3({
           />
         </div>
 
-        {/* Inspiration Image URL */}
-        <div className="space-y-1.5">
-          <label className="block text-xs font-medium text-stone-800">
-            Inspiration Reference URL <span className="text-stone-400 font-normal">(optional lookbook link)</span>
-          </label>
-          <input
-            type="url"
-            {...form.register('inspirationImg')}
-            placeholder="https://..."
-            className="w-full h-12 px-4 rounded-xl border border-rose-200/80 bg-white text-stone-900 text-sm focus:outline-none focus:ring-1 focus:ring-rose-800/30 focus:border-rose-800/40 shadow-xs"
-          />
+        {/* Optional Inspiration Images (max 5) */}
+        <div className="space-y-2">
+          <div className="flex items-center justify-between">
+            <label className="block text-xs font-medium text-stone-800">
+              Optional Inspiration Image{' '}
+              <span className="text-stone-400 font-normal">(optional · max {MAX_INSPIRATION_IMAGES})</span>
+            </label>
+            <span className="text-[11px] text-stone-500 font-medium">
+              {inspirationImages.length}/{MAX_INSPIRATION_IMAGES}
+            </span>
+          </div>
+
+          {inspirationImages.length > 0 && (
+            <div className="grid grid-cols-3 sm:grid-cols-5 gap-3">
+              {inspirationImages.map((url, index) => (
+                <div
+                  key={`${url}-${index}`}
+                  className="relative aspect-square rounded-xl overflow-hidden border border-rose-200/80 bg-stone-50 group"
+                >
+                  <img
+                    src={url}
+                    alt={`Inspiration ${index + 1}`}
+                    className="h-full w-full object-cover"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => handleRemoveInspirationImage(index)}
+                    aria-label={`Remove inspiration image ${index + 1}`}
+                    className="absolute top-1.5 right-1.5 h-6 w-6 rounded-full bg-stone-950/75 hover:bg-stone-950 text-white flex items-center justify-center transition-colors"
+                  >
+                    <X className="h-3.5 w-3.5 stroke-[2]" />
+                  </button>
+                </div>
+              ))}
+            </div>
+          )}
+
+          {inspirationImages.length < MAX_INSPIRATION_IMAGES && (
+            <div
+              onClick={() => !isUploadingImages && inspirationInputRef.current?.click()}
+              onDragOver={(e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                if (!isUploadingImages) setIsDraggingImages(true);
+              }}
+              onDragLeave={(e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                setIsDraggingImages(false);
+              }}
+              onDrop={handleInspirationDrop}
+              role="button"
+              tabIndex={0}
+              onKeyDown={(e) => {
+                if ((e.key === 'Enter' || e.key === ' ') && !isUploadingImages) {
+                  e.preventDefault();
+                  inspirationInputRef.current?.click();
+                }
+              }}
+              className={`rounded-xl border-2 border-dashed p-5 text-center transition-colors cursor-pointer ${
+                isDraggingImages
+                  ? 'border-rose-800 bg-rose-50/70'
+                  : 'border-rose-200/80 bg-white hover:border-rose-400 hover:bg-rose-50/30'
+              } ${isUploadingImages ? 'opacity-60 cursor-not-allowed' : ''}`}
+            >
+              <input
+                ref={inspirationInputRef}
+                type="file"
+                accept="image/jpeg,image/png,image/webp"
+                multiple
+                onChange={handleInspirationInputChange}
+                disabled={isUploadingImages}
+                className="hidden"
+              />
+              <div className="flex flex-col items-center gap-1.5">
+                {isUploadingImages ? (
+                  <Loader2 className="h-5 w-5 text-rose-800 animate-spin" />
+                ) : (
+                  <Upload className="h-5 w-5 text-rose-800/80 stroke-[1.5]" />
+                )}
+                <p className="text-xs font-medium text-stone-700">
+                  {isUploadingImages
+                    ? 'Uploading inspiration image...'
+                    : 'Click or drag & drop inspiration images'}
+                </p>
+                <p className="text-[11px] text-stone-400">
+                  JPEG, PNG, or WebP up to 5MB each · Up to {MAX_INSPIRATION_IMAGES} images
+                </p>
+              </div>
+            </div>
+          )}
+
+          {form.formState.errors.inspirationImages && (
+            <p className="text-xs text-rose-700">
+              {form.formState.errors.inspirationImages.message}
+            </p>
+          )}
         </div>
       </div>
 
