@@ -139,7 +139,7 @@ class BookingRepositoryTest extends IntegrationTestBase {
         Booking booking1 = createBooking(user1.getId(), appointmentDate, startTime1, "12:00", "PENDING");
         Booking booking2 = createBooking(user2.getId(), appointmentDate, startTime2, "16:00", "CONFIRMED");
 
-        // When - count other bookings excluding booking1 (should find booking2 since it's in the date range and status)
+        // When - count other bookings for startTime1 excluding booking1
         long count = bookingRepository.countByAppointmentDateAndStartTimeAndStatusInAndIdNot(
                 appointmentDate, startTime1, List.of("PENDING", "CONFIRMED"), booking1.getId());
 
@@ -165,7 +165,7 @@ class BookingRepositoryTest extends IntegrationTestBase {
         long count = bookingRepository.countByAppointmentDateAndStartTimeAndStatusInAndIdNot(
                 appointmentDate, startTime2, List.of("PENDING", "CONFIRMED"), booking2.getId());
 
-        // Then - should find booking1 (different slot but same date)
+        // Then - no other bookings for the second slot (booking1 is on a different slot)
         assertThat(count).isEqualTo(0);
     }
 

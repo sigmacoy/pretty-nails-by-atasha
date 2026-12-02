@@ -130,7 +130,7 @@ public class PaymentService {
             throw new IllegalStateException("Payment has already been verified.");
         }
 
-        // Verify booking ownership (admin can verify any)
+        // Verify booking exists
         String bookingId = payment.getBookingId();
         Booking booking = bookingRepository.findById(bookingId)
                 .orElseThrow(() -> new ResourceNotFoundException("Booking", "id", bookingId));

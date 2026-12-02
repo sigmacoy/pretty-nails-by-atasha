@@ -49,8 +49,6 @@ public class LoyaltyService {
      * @param bookingId the ID of the completed booking
      * @param userId the ID of the user
      * @return the updated stamp count
-     * @throws ResourceNotFoundException if the user has no loyalty card
-     * @throws BadRequestException if a stamp already exists for this booking
      */
     @Transactional
     public int addStampOnBookingCompletion(String bookingId, String userId) {
@@ -202,7 +200,7 @@ public class LoyaltyService {
     }
 
     /**
-     * Generate QR code for loyalty card (base64 encoded PNG)
+     * Generate QR code for loyalty card (base64-encoded placeholder data URL)
      */
     private String generateQrCode(String cardId) {
         String qrData = "LOYALTY_CARD:" + cardId;

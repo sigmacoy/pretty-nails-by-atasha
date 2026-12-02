@@ -59,11 +59,11 @@ const ROSE_PALETTE_STEPS = [
 ];
 
 /**
- * PURPOSE: Displays admin analytics, revenue charts, service popularity, and exportable report summaries.
- * PARAMS: props (ReportsViewProps) - Report data, date range state, loading flag, and filter callbacks.
+ * PURPOSE: Displays admin analytics, revenue/booking charts, service popularity, gallery views, and CSV report export.
+ * PARAMS: props (ReportsViewProps) - reports data, isLoading flag, period, optional onPeriodChange, and optional onRefresh callbacks.
  * RETURNS: JSX.Element - Admin reports dashboard view.
- * SIDE EFFECTS: Invokes date range / filter callbacks.
- * CALLED BY / CALLS: Calls RevenueChart and formatPrice; used by admin reports page.
+ * SIDE EFFECTS: Fetches gallery views via adminApi.getGalleryViews() and invokes onPeriodChange / onRefresh callbacks.
+ * CALLED BY / CALLS: Calls Recharts BarChart, adminApi.getGalleryViews, and formatPrice; used by admin reports page.
  * GOTCHAS: None.
  */
 export function ReportsView({

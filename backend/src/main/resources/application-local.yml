@@ -25,7 +25,7 @@ spring:
     type: caffeine
     caffeine:
       spec: maximumSize=500,expireAfterWrite=5m
-  # Disable mail auto-configuration for local development (uses EmailServiceMock)
+  # Dummy SMTP settings for local development (uses EmailServiceMock)
   mail:
     host: localhost
     port: 2525

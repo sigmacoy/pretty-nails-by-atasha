@@ -13,11 +13,11 @@ import { toast } from 'sonner';
 import { Gift, Clock, Info, AlertCircle, Check, Copy, History, Award, ChevronRight } from 'lucide-react';
 
 /**
- * PURPOSE: Customer loyalty page displaying the user's stamp card, tier progress, and reward status.
+ * PURPOSE: Customer loyalty page displaying the user's stamp card, tier progress, stamp history, and reward status.
  * PARAMS: None.
  * RETURNS: JSX.Element - Loyalty card page.
- * SIDE EFFECTS: Fetches loyalty card data via loyaltyApi.getCard().
- * CALLED BY / CALLS: Calls loyaltyApi.getCard, LoyaltyCard, LoyaltyCardSkeleton; Next.js route `/loyalty`.
+ * SIDE EFFECTS: Fetches loyalty card, settings, stamp history, and tiers via loyaltyApi.
+ * CALLED BY / CALLS: Calls loyaltyApi, LoyaltyCard; Next.js route `/loyalty`.
  * GOTCHAS: None.
  */
 export default function LoyaltyPage() {

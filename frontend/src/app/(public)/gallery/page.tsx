@@ -169,7 +169,7 @@ const localGalleryFallback: GalleryDto[] = [
  * PURPOSE: Public nail art gallery page with category/style filters and Lightbox image viewer.
  * PARAMS: None.
  * RETURNS: JSX.Element - Gallery page.
- * SIDE EFFECTS: Fetches gallery items via galleryApi.getAll() and manages Lightbox state.
+ * SIDE EFFECTS: Fetches public gallery items via galleryApi.getPublic(), loads/toggles user favorites, increments view counts, and manages Lightbox state.
  * CALLED BY / CALLS: Calls galleryApi and Lightbox; Next.js route `/gallery`.
  * GOTCHAS: None.
  */

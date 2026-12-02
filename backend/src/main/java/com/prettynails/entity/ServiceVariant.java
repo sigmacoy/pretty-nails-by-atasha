@@ -25,7 +25,7 @@ public class ServiceVariant {
     @Builder.Default
     private String serviceId = "";
 
-    @Column(name = "name", nullable = false, length = 50) // SMALL, MEDIUM, LONG
+    @Column(name = "name", nullable = false, length = 50) // e.g., Short, Medium, Long, or style name
     @Builder.Default
     private String name = "";
 

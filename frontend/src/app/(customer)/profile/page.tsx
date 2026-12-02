@@ -15,8 +15,8 @@ import type { UserDto } from '@/types';
  * PURPOSE: Customer profile page combining ProfileForm and ChangePasswordForm.
  * PARAMS: None.
  * RETURNS: JSX.Element - Profile settings page.
- * SIDE EFFECTS: None.
- * CALLED BY / CALLS: Calls ProfileForm and ChangePasswordForm; Next.js route `/profile`.
+ * SIDE EFFECTS: Fetches user profile data via authApi.me() on mount when authenticated.
+ * CALLED BY / CALLS: Calls authApi.me, ProfileForm, and ChangePasswordForm; Next.js route `/profile`.
  * GOTCHAS: None.
  */
 export default function ProfilePage() {

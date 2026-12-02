@@ -23,11 +23,11 @@ import { useAdminErrors } from '@/components/admin/AdminErrorBanner';
 const DEFAULT_PAGE_SIZE = 10;
 
 /**
- * PURPOSE: Admin bookings management page with filtering, table view, details drawer, status updates, and completion QR modal.
+ * PURPOSE: Admin bookings management page with filtering, table view, status updates, and completion checkout modal.
  * PARAMS: None.
  * RETURNS: JSX.Element - Admin bookings page.
- * SIDE EFFECTS: Fetches/updates bookings via bookingsApi and displays toast/error notifications.
- * CALLED BY / CALLS: Calls BookingFilters, BookingsTable, BookingDetailsDrawer, CompletionQRModal; Next.js route `/admin/bookings`.
+ * SIDE EFFECTS: Fetches bookings and customers via bookingsApi/adminApi and displays toast/error notifications.
+ * CALLED BY / CALLS: Calls BookingFilters, BookingsTable, CompletionCheckoutModal; Next.js route `/admin/bookings`.
  * GOTCHAS: None.
  */
 export default function AdminBookingsPage() {

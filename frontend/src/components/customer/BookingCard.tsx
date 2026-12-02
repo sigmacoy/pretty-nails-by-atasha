@@ -40,7 +40,7 @@ export type DownpaymentStatus = 'PAID' | 'PENDING_VERIFICATION' | 'UNPAID';
  * PARAMS: booking (BookingDto) - Booking record.
  * RETURNS: DownpaymentStatus - Derived downpayment status string.
  * SIDE EFFECTS: None.
- * CALLED BY / CALLS: Called by BookingCard and DownpaymentBadge.
+ * CALLED BY / CALLS: Called by BookingCard and BookingsTable.
  * GOTCHAS: None.
  */
 export function getDownpaymentStatus(booking: BookingDto): DownpaymentStatus {
@@ -107,10 +107,10 @@ export function StatusBadge({ status }: { status: BookingStatus }) {
 
 /**
  * PURPOSE: Renders a color-coded badge for a booking's downpayment status.
- * PARAMS: { status } ({ status: DownpaymentStatus }) - Derived downpayment status.
+ * PARAMS: props ({ status: DownpaymentStatus; isAdmin?: boolean }) - Derived downpayment status and optional admin label flag.
  * RETURNS: JSX.Element - Downpayment status badge.
  * SIDE EFFECTS: None.
- * CALLED BY / CALLS: Called by BookingCard.
+ * CALLED BY / CALLS: Called by BookingCard and BookingsTable.
  * GOTCHAS: None.
  */
 export function DownpaymentBadge({ status, isAdmin = false }: { status: DownpaymentStatus; isAdmin?: boolean }) {
@@ -174,11 +174,11 @@ function ServiceList({ services }: { services: BookingDto['services'] }) {
 }
 
 /**
- * PURPOSE: Displays a customer booking card with services, schedule, payment upload/QR, and cancellation controls.
- * PARAMS: props (BookingCardProps) - booking, optional onCancel callback, optional onPaymentSubmitted callback.
- * RETURNS: JSX.Element - Booking card with expandable details and modals.
- * SIDE EFFECTS: Submits downpayment proof or cancels booking via bookingsApi; shows toast notifications.
- * CALLED BY / CALLS: Calls StatusBadge, DownpaymentBadge, getDownpaymentStatus, bookingsApi; used by my-bookings page.
+ * PURPOSE: Displays a customer booking card with services, schedule, payment upload/QR, reschedule, and cancellation controls.
+ * PARAMS: props (BookingCardProps) - booking, onCancel callback, and optional onPaymentSubmitted callback.
+ * RETURNS: JSX.Element - Booking card with payment, inspiration, and reschedule modals.
+ * SIDE EFFECTS: Submits downpayment reference/proof via paymentsApi, reschedules via bookingsApi, or invokes onCancel; shows toast notifications.
+ * CALLED BY / CALLS: Calls StatusBadge, DownpaymentBadge, getDownpaymentStatus, PaymentQRCode, paymentsApi, bookingsApi; used by my-bookings page.
  * GOTCHAS: None.
  */
 export function BookingCard({ booking, onCancel, onPaymentSubmitted }: BookingCardProps) {

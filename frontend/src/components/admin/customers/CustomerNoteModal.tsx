@@ -25,11 +25,11 @@ interface EditingNote {
 }
 
 /**
- * PURPOSE: Modal for admins to view and update internal notes for a specific customer.
- * PARAMS: props (CustomerNoteModalProps) - isOpen, onClose, customer, and onSave callback.
- * RETURNS: JSX.Element | null - Note editing modal.
- * SIDE EFFECTS: Submits updated customer notes via adminApi and invokes onSave.
- * CALLED BY / CALLS: Calls Modal; used by admin customers page.
+ * PURPOSE: Modal for admins to view, add, edit, and delete internal notes for a specific customer.
+ * PARAMS: props (CustomerNoteModalProps) - isOpen, onClose, customer, optional initialNickname, and optional onSaveSuccess callback.
+ * RETURNS: JSX.Element - Note management modal.
+ * SIDE EFFECTS: Fetches, adds, updates, and deletes customer notes via adminApi and invokes onSaveSuccess.
+ * CALLED BY / CALLS: Calls Modal and adminApi; used by admin customers page.
  * GOTCHAS: None.
  */
 export function CustomerNoteModal({

@@ -16,8 +16,8 @@ public class PaymentDtos {
         private String bookingId;
         private String userId;
         private Integer amount; // in centavos
-        private String status; // PENDING, PAID, FAILED, REFUNDED
-        private String method; // GCASH, MAYA
+        private String status; // PENDING, PAID, REFUNDED
+        private String method; // GCASH, MAYA, LOYALTY_REWARD
         private String reference;
         private String proofImageUrl;
         private String verifiedAt;

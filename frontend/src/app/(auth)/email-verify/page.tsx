@@ -19,11 +19,11 @@ function EmailVerifyContent() {
 }
 
 /**
- * PURPOSE: Alternate email verification route handling verification tokens and status display.
+ * PURPOSE: Alternate email verification route that redirects to `/verify-email` with any token query parameter.
  * PARAMS: None.
- * RETURNS: JSX.Element - Email verification status page.
- * SIDE EFFECTS: Calls authApi.verifyEmail() on mount when token param is present.
- * CALLED BY / CALLS: Calls authApi.verifyEmail and useSearchParams; Next.js route `/email-verify`.
+ * RETURNS: JSX.Element - Suspense-wrapped redirect component (renders null).
+ * SIDE EFFECTS: Redirects window.location.href to `/verify-email` on mount.
+ * CALLED BY / CALLS: Calls useSearchParams; Next.js route `/email-verify`.
  * GOTCHAS: None.
  */
 export default function EmailVerifyPage() {

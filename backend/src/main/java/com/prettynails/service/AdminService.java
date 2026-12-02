@@ -286,7 +286,7 @@ public class AdminService {
         CustomerNote note = customerNoteRepository.findById(noteId)
                 .orElseThrow(() -> new ResourceNotFoundException("CustomerNote", "id", noteId));
 
-        // Verify the note belongs to the admin (optional - for security)
+        // Verify the note belongs to the admin
         if (!note.getAdminId().equals(adminId)) {
             throw new BadRequestException("You can only update your own notes");
         }
@@ -308,7 +308,7 @@ public class AdminService {
         CustomerNote note = customerNoteRepository.findById(noteId)
                 .orElseThrow(() -> new ResourceNotFoundException("CustomerNote", "id", noteId));
 
-        // Verify the note belongs to the admin (optional - for security)
+        // Verify the note belongs to the admin
         if (!note.getAdminId().equals(adminId)) {
             throw new BadRequestException("You can only delete your own notes");
         }
@@ -487,7 +487,7 @@ public class AdminService {
         Booking booking = bookingRepository.findById(bookingId)
                 .orElseThrow(() -> new ResourceNotFoundException("Booking", "id", bookingId));
 
-        // Admin can reschedule any booking regardless of status (but typically PENDING/CONFIRMED)
+        // Only PENDING or CONFIRMED bookings can be rescheduled
         String currentStatus = booking.getStatus();
         if (!"PENDING".equals(currentStatus) && !"CONFIRMED".equals(currentStatus)) {
             throw new BadRequestException("Only PENDING or CONFIRMED bookings can be rescheduled. Current status: " + currentStatus);

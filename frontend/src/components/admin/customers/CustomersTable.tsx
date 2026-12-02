@@ -29,11 +29,11 @@ export interface CustomersTableProps {
 }
 
 /**
- * PURPOSE: Displays the admin customer directory table with search, loyalty info, and note-editing actions.
- * PARAMS: props (CustomersTableProps) - customers list, loading state, and action callbacks.
+ * PURPOSE: Displays the admin customer directory table with loyalty info, block/unblock, and note-editing actions.
+ * PARAMS: props (CustomersTableProps) - customers list, isLoading, pagination props, and action callbacks.
  * RETURNS: JSX.Element - Customers table.
- * SIDE EFFECTS: Invokes note modal or detail callbacks on row action.
- * CALLED BY / CALLS: Used by admin customers page.
+ * SIDE EFFECTS: Invokes onAddNote, onToggleBlock, or onPageChange callbacks on user action.
+ * CALLED BY / CALLS: Calls DataTable and Pagination; used by admin customers page.
  * GOTCHAS: None.
  */
 export function CustomersTable({

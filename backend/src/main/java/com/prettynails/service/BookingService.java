@@ -91,7 +91,7 @@ public class BookingService {
         long existingBookings = bookingRepository.countByAppointmentDateBetweenAndStatusIn(
                 appointmentDate, appointmentDate, List.of("PENDING", "CONFIRMED"));
 
-        // 4. Max slots = availability?.maxSlots : weeklyDay?.maxSlots (minimum 20 for weekly schedule) : 4 (DEFAULT_MAX_SLOTS)
+        // 4. Max slots = availability?.maxSlots : weeklyDay?.maxSlots : 4 (DEFAULT_MAX_SLOTS)
         int maxSlots = availability != null
                 ? availability.getMaxSlots()
                 : weeklyDay.map(d -> d.getMaxSlots() != null ? d.getMaxSlots() : DEFAULT_MAX_SLOTS).orElse(DEFAULT_MAX_SLOTS);

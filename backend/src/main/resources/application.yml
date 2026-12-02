@@ -7,7 +7,7 @@ spring:
       max-file-size: 5MB
       max-request-size: 5MB
 
-  # Configure JVM default timezone for the studio (Asia/Manila)
+  # Configure Jackson JSON timezone for the studio (Asia/Manila)
   jackson:
     timezone: Asia/Manila
 

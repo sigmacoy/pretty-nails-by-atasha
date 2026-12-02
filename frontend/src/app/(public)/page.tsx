@@ -13,8 +13,8 @@ import { formatPrice } from '@/lib/utils';
  * PURPOSE: Public landing page showcasing studio hero, featured services, gallery preview, and booking CTAs.
  * PARAMS: None.
  * RETURNS: JSX.Element - Home page.
- * SIDE EFFECTS: None.
- * CALLED BY / CALLS: Next.js route `/`.
+ * SIDE EFFECTS: Fetches active services via servicesApi.getActive() and public gallery items via galleryApi.getPublic().
+ * CALLED BY / CALLS: Calls servicesApi.getActive and galleryApi.getPublic; Next.js route `/`.
  * GOTCHAS: None.
  */
 export default function HomePage() {

@@ -1,4 +1,4 @@
--- V3: Add OAuth2, No-Show, Audit Log, and Notification tables
+-- V3: Add OAuth2, No-Show index, and Audit Log table
 -- Also add password policy fields to users table
 
 -- Add OAuth2 and password policy fields to users table

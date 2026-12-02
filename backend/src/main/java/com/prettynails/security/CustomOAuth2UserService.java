@@ -215,13 +215,7 @@ public class CustomOAuth2UserService extends DefaultOAuth2UserService {
 
     /**
      * Checks if the email is verified from the OAuth2 provider.
-     * Google returns "email_verified" boolean, Facebook returns "verified" in the response.
-     * For prototype: require verified email before auto-linking accounts.
-     */
-
-    /**
-     * Checks if the email is verified from the OAuth2 provider.
-     * Google returns "email_verified" boolean, Facebook returns "verified" in the response.
+     * Google returns "email_verified" boolean; Facebook treats a non-null "email" in the basic profile as verified.
      */
     private boolean isEmailVerified(OAuth2User oAuth2User, String registrationId) {
         Map<String, Object> attributes = oAuth2User.getAttributes();

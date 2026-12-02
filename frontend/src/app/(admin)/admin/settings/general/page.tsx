@@ -19,7 +19,7 @@ const TIMEZONE_OPTIONS: SelectOption[] = [
 ];
 
 /**
- * PURPOSE: Admin general settings page for studio profile, contact info, and general preferences.
+ * PURPOSE: Admin general settings page for configuring salon hours, booking slot duration, and timezone.
  * PARAMS: None.
  * RETURNS: JSX.Element - Admin general settings page.
  * SIDE EFFECTS: Fetches and updates general settings via adminApi.

@@ -45,7 +45,7 @@ const initialState: BookingState = {
  * PARAMS: None.
  * RETURNS: Object containing booking state, selectedServiceDetails, loading/submitting flags, state setters, fetchAvailableSlots, and submitBooking.
  * SIDE EFFECTS: Fetches active services on mount via servicesApi.getActive(); fetches slots via availabilityApi.getSlots(); submits bookings via bookingsApi.create() with toast notifications.
- * CALLED BY / CALLS: Called by BookingForm; calls servicesApi, availabilityApi, bookingsApi, calculateEndTime, and toast.
+ * CALLED BY / CALLS: Called by BookingForm; calls servicesApi, availabilityApi, bookingsApi, and toast.
  * GOTCHAS: Advances `step` automatically when setServices, setDateTime, or setDetails are called.
  */
 export function useBooking() {
@@ -160,7 +160,7 @@ export function useBooking() {
         return sum + (price * (selected?.quantity ?? 1));
       }, 0);
 
-      // Use server-defined downpayment from settings or default to ₱100
+      // Default downpayment of ₱100.00 (10000 centavos)
       const downpayment = 10000; // ₱100.00 in centavos
 
       // Map services preserving variantId positional alignment with serviceIds

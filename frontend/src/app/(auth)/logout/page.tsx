@@ -8,8 +8,8 @@ import Link from 'next/link';
  * PURPOSE: Dedicated logout route that signs the user out and redirects to home.
  * PARAMS: None.
  * RETURNS: JSX.Element - Loading/signing-out indicator.
- * SIDE EFFECTS: Calls useAuth().logout() on mount.
- * CALLED BY / CALLS: Calls useAuth; Next.js route `/logout`.
+ * SIDE EFFECTS: Removes `prettynails_token` from localStorage, calls POST `/api/backend/auth/logout`, and redirects to `/`.
+ * CALLED BY / CALLS: Calls useRouter; Next.js route `/logout`.
  * GOTCHAS: None.
  */
 export default function LogoutPage() {

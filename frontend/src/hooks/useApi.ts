@@ -93,7 +93,7 @@ export function useQuery<T, TDeps extends readonly unknown[] = []>(
     const prevDeps = prevDepsRef.current;
     const currentDeps = depsRef.current;
 
-    // Check if deps actually changed (deep comparison for arrays)
+    // Check if deps actually changed (shallow comparison by index)
     const depsChanged = prevDeps.length !== currentDeps.length ||
       currentDeps.some((dep, index) => dep !== prevDeps[index]);
 

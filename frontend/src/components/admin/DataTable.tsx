@@ -46,7 +46,7 @@ interface ColumnToggleState {
   [key: string]: boolean;
 }
 
-// Memoized row component to prevent re-renders when parent re-renders
+// Table row component
 function TableRow<T>({
   row,
   rowIndex,
@@ -91,7 +91,7 @@ function TableRow<T>({
 }
 TableRow.displayName = 'TableRow';
 
-// Memoized mobile card component
+// Mobile card component
 function MobileCard<T>({
   row,
   rowIndex,
@@ -176,11 +176,11 @@ function MobileCard<T>({
 MobileCard.displayName = 'MobileCard';
 
 /**
- * PURPOSE: Generic admin data table with sorting, search/filtering, pagination, and row actions.
- * PARAMS: props (DataTableProps<T>) - columns, data, keyExtractor, loading, pagination, and action handlers.
- * RETURNS: JSX.Element - Interactive admin data table.
- * SIDE EFFECTS: Manages local sort/filter state and invokes pagination/action callbacks.
- * CALLED BY / CALLS: Used by admin management tables.
+ * PURPOSE: Generic admin data table with column visibility toggle, mobile card view, loading/empty states, and row actions.
+ * PARAMS: props (DataTableProps<T>) - columns, data, keyExtractor, isLoading, emptyMessage, renderRowActions, column toggle, and mobile card options.
+ * RETURNS: JSX.Element - Responsive admin data table.
+ * SIDE EFFECTS: Manages local column visibility and menu open state.
+ * CALLED BY / CALLS: Used by admin management tables (e.g., CustomersTable).
  * GOTCHAS: None.
  */
 export function DataTable<T>({

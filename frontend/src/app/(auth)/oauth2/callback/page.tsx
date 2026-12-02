@@ -72,11 +72,11 @@ function OAuth2CallbackContent() {
 }
 
 /**
- * PURPOSE: Handles OAuth2 redirect callback, stores the received JWT token, refreshes user state, and redirects.
+ * PURPOSE: Handles OAuth2 redirect callback, stores the received JWT token, loads user state, and redirects.
  * PARAMS: None.
  * RETURNS: JSX.Element - OAuth2 processing/error view.
- * SIDE EFFECTS: Writes `prettynails_token` to localStorage and document.cookie, calls refreshUser(), and navigates.
- * CALLED BY / CALLS: Calls useAuth().refreshUser and isSafeRedirect; Next.js route `/oauth2/callback`.
+ * SIDE EFFECTS: Writes `prettynails_token` to localStorage and document.cookie, calls authApi.me() and useAuth().login(), and navigates.
+ * CALLED BY / CALLS: Calls authApi.me, useAuth().login, and isSafeRedirect; Next.js route `/oauth2/callback`.
  * GOTCHAS: Validates redirect target with isSafeRedirect().
  */
 export default function OAuth2CallbackPage() {

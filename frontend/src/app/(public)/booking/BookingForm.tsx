@@ -59,8 +59,8 @@ const STEPS = [
  * PURPOSE: Multi-step appointment booking wizard (services, date/time, client details, payment/confirmation).
  * PARAMS: None.
  * RETURNS: JSX.Element - Interactive 4-step booking form.
- * SIDE EFFECTS: Uses useBooking() to fetch services/slots and submit bookings; uploads inspiration/receipt images.
- * CALLED BY / CALLS: Calls useBooking, Stepper, PaymentQRCode, FileUpload; used by BookingPage.
+ * SIDE EFFECTS: Fetches services, availability, and loyalty card via APIs; persists booking draft in localStorage; uploads inspiration images via uploadFile(); submits bookings via bookingsApi.create().
+ * CALLED BY / CALLS: Calls servicesApi, availabilityApi, bookingsApi, loyaltyApi, uploadFile, BookingStepper, AppointmentSummaryCard, PaymentQRCode, PhoneInput, Modal; used by BookingPage.
  * GOTCHAS: None.
  */
 export function BookingForm() {
