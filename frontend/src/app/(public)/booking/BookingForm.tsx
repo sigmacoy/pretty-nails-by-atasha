@@ -485,6 +485,11 @@ export function BookingForm() {
       return;
     }
 
+    if (!receiptFile) {
+      toast.error('Please attach your payment receipt screenshot before submitting.');
+      return;
+    }
+
     setIsSubmitting(true);
     try {
       const inspirationImages = step3Form.getValues('inspirationImages') || [];
@@ -1516,6 +1521,9 @@ function BookingStep3({
   const [isDraggingImages, setIsDraggingImages] = useState(false);
   const inspirationInputRef = useRef<HTMLInputElement>(null);
   const inspirationImages = form.watch('inspirationImages') || [];
+  const nameValue = form.watch('name');
+  const phoneValue = form.watch('phone');
+  const isContactComplete = Boolean(nameValue?.trim() && phoneValue?.trim());
 
   const handleInspirationFiles = async (fileList: FileList | null) => {
     if (!fileList || fileList.length === 0 || isUploadingImages) return;
@@ -1774,7 +1782,8 @@ function BookingStep3({
         <button
           type="button"
           onClick={onNext}
-          className="h-12 sm:h-14 px-8 sm:px-10 rounded-full bg-rose-900 hover:bg-rose-950 text-white font-medium text-sm sm:text-base tracking-normal shadow-[0_4px_16px_rgba(76,5,25,0.2)] hover:shadow-[0_6px_24px_rgba(76,5,25,0.32)] border border-rose-800/80 transition-all duration-200 inline-flex items-center justify-center"
+          disabled={!isContactComplete}
+          className="h-12 sm:h-14 px-8 sm:px-10 rounded-full bg-rose-900 hover:bg-rose-950 disabled:opacity-50 disabled:pointer-events-none text-white font-medium text-sm sm:text-base tracking-normal shadow-[0_4px_16px_rgba(76,5,25,0.2)] hover:shadow-[0_6px_24px_rgba(76,5,25,0.32)] border border-rose-800/80 transition-all duration-200 inline-flex items-center justify-center"
         >
           <span>Continue to Deposit Review</span>
         </button>
@@ -1988,7 +1997,7 @@ function BookingStep4({
           {/* Structured Atelier Receipt Card */}
           <div className="space-y-1.5">
             <label className="block text-xs font-medium text-stone-800 font-sans">
-              Payment Receipt Screenshot <span className="text-stone-400 font-normal">(optional attachment)</span>
+              Payment Receipt Screenshot <span className="text-rose-700">*</span>
             </label>
             {!receiptPreview ? (
               <label className="rounded-2xl border border-rose-200/80 hover:border-rose-400 p-6 flex flex-col items-center justify-center cursor-pointer transition-colors bg-[#FFF0F3] shadow-xs">
@@ -2119,7 +2128,7 @@ function BookingStep4({
           <button
             type="button"
             onClick={onSubmit}
-            disabled={isSubmitting || !isConfirmed}
+            disabled={isSubmitting || !isConfirmed || !receiptFile}
             className="h-12 sm:h-14 px-8 sm:px-10 rounded-full bg-rose-900 hover:bg-rose-950 disabled:opacity-50 disabled:pointer-events-none text-white font-medium text-sm sm:text-base tracking-normal shadow-[0_4px_16px_rgba(76,5,25,0.2)] hover:shadow-[0_6px_24px_rgba(76,5,25,0.32)] border border-rose-800/80 transition-all duration-200 inline-flex items-center justify-center gap-2"
           >
             {isSubmitting ? (
