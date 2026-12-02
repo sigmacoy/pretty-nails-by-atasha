@@ -254,6 +254,10 @@ export function BookingForm() {
         setStartTime(targetSlot.startTime);
         setEndTime(targetSlot.endTime);
         step2Form.setValue('startTime', targetSlot.startTime, { shouldValidate: true });
+      } else {
+        setStartTime('');
+        setEndTime('');
+        step2Form.setValue('startTime', '');
       }
     } catch (error) {
       console.error('Failed to fetch availability:', error);
@@ -395,6 +399,7 @@ export function BookingForm() {
       if (valid && selectedServices.length > 0) {
         setCurrentStep(2);
         saveBookingDraft();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
       }
     } else if (step === 2) {
       if (!startTime && filteredSlots.length > 0) {
@@ -1186,7 +1191,7 @@ function ServiceCard({
                       : 'bg-white/90 text-stone-800 border-rose-200/90 hover:border-rose-400 hover:bg-rose-50/50 hover:shadow-2xs'
                   }`}
                 >
-                  <span className="font-medium tracking-normal text-stone-800 group-aria-pressed:text-white:text-rose-100">
+                  <span className={`font-medium tracking-normal ${active ? 'text-rose-50' : 'text-stone-800'}`}>
                     {getVariantLabel(variant.name)}
                   </span>
                   <span
@@ -1352,12 +1357,18 @@ function BookingStep2({
           ) : filteredSlots.length === 0 ? (
             <div className="rounded-2xl border border-rose-200/80 bg-white/70 p-6 text-center">
               <h4 className="font-serif text-sm sm:text-base text-stone-900 font-medium">
-                {totalDuration > 0 ? 'No available windows for this service duration' : 'No appointments scheduled for this date'}
+                {availableSlots.length === 0
+                  ? 'No appointments scheduled for this date'
+                  : totalDuration > 0
+                    ? 'No available windows for this service duration'
+                    : 'No appointments scheduled for this date'}
               </h4>
               <p className="font-sans text-xs text-stone-500 mt-1">
-                {totalDuration > 0
-                  ? `Selected services require ${totalDuration} minutes. No open slots can accommodate this length. Please choose another date.`
-                  : 'No appointment slots remain open for this date. Please select another date.'}
+                {availableSlots.length === 0
+                  ? 'No appointment slots are open for this date. Please select another date.'
+                  : totalDuration > 0
+                    ? `Selected services require ${totalDuration} minutes. No open slots can accommodate this length. Please choose another date.`
+                    : 'No appointment slots remain open for this date. Please select another date.'}
               </p>
             </div>
           ) : (
