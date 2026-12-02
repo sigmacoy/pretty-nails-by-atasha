@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Menu, X, Calendar, User, LogOut, LayoutDashboard, Award } from 'lucide-react';
-import { useState } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui';
 import { Avatar } from '@/components/ui/Avatar';
@@ -51,14 +51,20 @@ export function StudioMark({ className, size = 'md' }: { className?: string; siz
  */
 export function Header() {
   const pathname = usePathname();
-  const { user, isAuthenticated, isAdmin, logout } = useAuth();
+  const { user, isAuthenticated, isAdmin, isLoading, logout } = useAuth();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isUserMenuOpen, setIsUserMenuOpen] = useState(false);
   const [isUserMenuAnimating, setIsUserMenuAnimating] = useState(false);
   const [isMenuAnimating, setIsMenuAnimating] = useState(false);
+  const userMenuRef = useRef<HTMLDivElement>(null);
+  const hoverCloseTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   // Shared close handler for user menu — resets animating state after exit animation
   const closeUserMenu = () => {
+    if (hoverCloseTimeoutRef.current) {
+      clearTimeout(hoverCloseTimeoutRef.current);
+      hoverCloseTimeoutRef.current = null;
+    }
     setIsUserMenuAnimating(true);
     setTimeout(() => {
       setIsUserMenuOpen(false);
@@ -66,6 +72,37 @@ export function Header() {
       setTimeout(() => setIsUserMenuAnimating(false), 120);
     }, 120);
   };
+
+  const openUserMenu = () => {
+    if (hoverCloseTimeoutRef.current) {
+      clearTimeout(hoverCloseTimeoutRef.current);
+      hoverCloseTimeoutRef.current = null;
+    }
+    setIsUserMenuAnimating(false);
+    setIsUserMenuOpen(true);
+  };
+
+  const scheduleCloseUserMenu = () => {
+    if (hoverCloseTimeoutRef.current) {
+      clearTimeout(hoverCloseTimeoutRef.current);
+    }
+    hoverCloseTimeoutRef.current = setTimeout(() => {
+      if (isUserMenuOpen && !isUserMenuAnimating) {
+        closeUserMenu();
+      }
+    }, 120);
+  };
+
+  useEffect(() => {
+    if (!isUserMenuOpen) return;
+    const handleClickOutside = (event: MouseEvent) => {
+      if (userMenuRef.current && !userMenuRef.current.contains(event.target as Node)) {
+        closeUserMenu();
+      }
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, [isUserMenuOpen]);
 
   const closeMobileMenu = () => {
     setIsMenuAnimating(true);
@@ -128,7 +165,12 @@ export function Header() {
 
         <div className="flex items-center gap-3">
           {isAuthenticated ? (
-            <div className="relative">
+            <div
+              ref={userMenuRef}
+              className="relative"
+              onMouseEnter={openUserMenu}
+              onMouseLeave={scheduleCloseUserMenu}
+            >
               <Button
                 variant="ghost"
                 size="sm"
@@ -140,7 +182,7 @@ export function Header() {
                   if (isUserMenuOpen) {
                     closeUserMenu();
                   } else {
-                    setIsUserMenuOpen(true);
+                    openUserMenu();
                   }
                 }}
                 aria-expanded={isUserMenuOpen}
@@ -156,63 +198,52 @@ export function Header() {
               </Button>
 
               {(isUserMenuOpen || isUserMenuAnimating) && (
-                <>
-                  <div
-                    className="fixed inset-0 z-30"
-                    onClick={() => {
-                      if (!isUserMenuAnimating) {
-                        closeUserMenu();
-                      }
-                    }}
-                    aria-hidden="true"
-                  />
-                  <div className={`absolute right-0 mt-2 w-56 origin-top-right rounded-xl border border-stone-200/80 bg-card p-1.5 shadow-float z-50 ${
-                    isUserMenuAnimating ? 'animate-dropdown-exit' : 'animate-dropdown-enter'
-                  }`}>
-                    <div className="px-3 py-2 border-b border-stone-200/60 mb-1">
-                      <p className="text-sm font-medium text-stone-900 truncate">{user?.name}</p>
-                      <p className="text-xs text-stone-500 truncate">{user?.email}</p>
-                    </div>
+                <div className={`absolute right-0 mt-2 w-56 origin-top-right rounded-xl border border-stone-200/80 bg-card p-1.5 shadow-float z-50 ${
+                  isUserMenuAnimating ? 'animate-dropdown-exit' : 'animate-dropdown-enter'
+                }`}>
+                  <div className="px-3 py-2 border-b border-stone-200/60 mb-1">
+                    <p className="text-sm font-medium text-stone-900 truncate">{user?.name}</p>
+                    <p className="text-xs text-stone-500 truncate">{user?.email}</p>
+                  </div>
 
-                    {isAdmin ? (
+                  {isAdmin ? (
+                    <Link
+                      href="/admin"
+                      className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm text-stone-700 hover:bg-stone-100 transition-colors"
+                      onClick={closeUserMenu}
+                    >
+                      <LayoutDashboard className="h-4 w-4 stroke-[1.5] text-stone-500" />
+                      Admin dashboard
+                    </Link>
+                  ) : (
+                    customerLinks.map((link) => (
                       <Link
-                        href="/admin"
+                        key={link.name}
+                        href={link.href}
                         className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm text-stone-700 hover:bg-stone-100 transition-colors"
                         onClick={closeUserMenu}
                       >
-                        <LayoutDashboard className="h-4 w-4 stroke-[1.5] text-stone-500" />
-                        Admin dashboard
+                        <link.icon className="h-4 w-4 stroke-[1.5] text-stone-500" />
+                        {link.name}
                       </Link>
-                    ) : (
-                      customerLinks.map((link) => (
-                        <Link
-                          key={link.name}
-                          href={link.href}
-                          className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm text-stone-700 hover:bg-stone-100 transition-colors"
-                          onClick={closeUserMenu}
-                        >
-                          <link.icon className="h-4 w-4 stroke-[1.5] text-stone-500" />
-                          {link.name}
-                        </Link>
-                      ))
-                    )}
+                    ))
+                  )}
 
-                    <div className="my-1 border-t border-stone-200/60" />
-                    <button
-                      onClick={() => {
-                        logout();
-                        closeUserMenu();
-                      }}
-                      className="flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-sm text-rose-600 hover:bg-rose-50 transition-colors"
-                    >
-                      <LogOut className="h-4 w-4 stroke-[1.5]" />
-                      Log out
-                    </button>
-                  </div>
-                </>
+                  <div className="my-1 border-t border-stone-200/60" />
+                  <button
+                    onClick={() => {
+                      logout();
+                      closeUserMenu();
+                    }}
+                    className="flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-sm text-rose-600 hover:bg-rose-50 transition-colors"
+                  >
+                    <LogOut className="h-4 w-4 stroke-[1.5]" />
+                    Log out
+                  </button>
+                </div>
               )}
             </div>
-          ) : (
+          ) : !isLoading ? (
             <div className="hidden lg:flex lg:items-center lg:gap-3">
               <Link
                 href="/login"
@@ -229,7 +260,7 @@ export function Header() {
                 </button>
               </Link>
             </div>
-          )}
+          ) : null}
 
           <button
             className="lg:hidden p-2 rounded-lg text-stone-700 hover:bg-stone-100"
