@@ -68,7 +68,7 @@ function TierBadge({ tier }: { tier: string }) {
   return (
     <span
       className={cn(
-        'inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-semibold uppercase tracking-[0.1em] border',
+        'inline-flex items-center justify-center gap-1 px-2.5 py-1 rounded-full text-[10px] leading-none font-semibold uppercase tracking-[0.1em] border',
         config.bg,
         config.border,
         config.text
