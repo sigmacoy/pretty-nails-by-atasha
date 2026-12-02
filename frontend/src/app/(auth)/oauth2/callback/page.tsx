@@ -31,7 +31,9 @@ function OAuth2CallbackContent() {
       }
 
       try {
-        // Fetch user info using the token (stored in httpOnly cookie by backend)
+        localStorage.setItem('prettynails_token', token);
+        document.cookie = `prettynails_token=${token}; path=/; max-age=${30 * 24 * 60 * 60}; SameSite=Lax`;
+        // Fetch user info using the token
         const response = await authApi.me();
         login(response.data);
 

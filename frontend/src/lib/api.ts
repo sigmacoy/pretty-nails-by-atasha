@@ -7,6 +7,7 @@ const TOKEN_KEY = 'prettynails_token';
 // Create axios instance
 const api: AxiosInstance = axios.create({
   baseURL: process.env.NEXT_PUBLIC_API_BASE || '/api/backend',
+  withCredentials: true,
   headers: {
     'Content-Type': 'application/json',
   },
@@ -36,10 +37,13 @@ api.interceptors.response.use(
     return response;
   },
   (error: AxiosError<ApiError>) => {
-    // Handle 401 - token expired or invalid
-    if (error.response?.status === 401) {
+    // Handle 401 - token expired or invalid (skip redirect for /auth/me session probe)
+    const requestUrl = error.config?.url || '';
+    if (error.response?.status === 401 && !requestUrl.includes('/auth/me')) {
       if (typeof window !== 'undefined') {
-        localStorage.removeItem(TOKEN_KEY);
+        clearAuthToken();
+        const base = process.env.NEXT_PUBLIC_API_BASE || '/api/backend';
+        fetch(`${base}/auth/logout`, { method: 'POST', credentials: 'include' }).catch(() => {});
         // Redirect to login with return URL
         const currentPath = window.location.pathname;
         if (currentPath !== '/login' && currentPath !== '/register') {

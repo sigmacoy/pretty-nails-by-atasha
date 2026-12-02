@@ -35,10 +35,17 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       if (mountedRef.current) {
         setUserState(response.data);
       }
-    } catch {
+    } catch (error: unknown) {
+      const status = (error as { response?: { status?: number } })?.response?.status;
       if (mountedRef.current) {
         setUserState(null);
-        clearAuthToken();
+        if (status === 401 || status === 403) {
+          const hadToken = typeof window !== 'undefined' && !!localStorage.getItem('prettynails_token');
+          clearAuthToken();
+          if (hadToken) {
+            authApi.logout().catch(() => {});
+          }
+        }
       }
     } finally {
       if (mountedRef.current) {
@@ -49,18 +56,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     mountedRef.current = true;
-    // Check if token exists in localStorage before calling me()
     if (typeof window !== 'undefined') {
       const token = localStorage.getItem('prettynails_token');
       if (token) {
         // Sync token to cookie for middleware access
         document.cookie = `prettynails_token=${token}; path=/; max-age=${30 * 24 * 60 * 60}; SameSite=Lax`;
-        refreshUser();
-      } else {
-        if (mountedRef.current) {
-          setIsLoading(false);
-        }
       }
+      // Always probe /auth/me so HttpOnly cookie sessions (e.g. OAuth2) also hydrate
+      refreshUser();
     }
     return () => {
       mountedRef.current = false;

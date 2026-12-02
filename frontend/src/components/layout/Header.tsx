@@ -332,7 +332,7 @@ export function Header() {
                 Log out
               </button>
             </>
-          ) : (
+          ) : !isLoading ? (
             <div className="flex flex-col gap-2 pt-3 border-t border-stone-200/80 mt-2">
               <Link
                 href="/login"
@@ -350,7 +350,7 @@ export function Header() {
                 </button>
               </Link>
             </div>
-          )}
+          ) : null}
         </div>
       )}
     </header>
