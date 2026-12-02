@@ -56,10 +56,6 @@ coverage/
 .turbo/
 .vercel/
 
-### Reference dirs (external, not part of build) ###
-pretty-nails-source/
-sims-reference/
-/backend/
 ### Claude (local config, not shared) ###
 .claude/
 
