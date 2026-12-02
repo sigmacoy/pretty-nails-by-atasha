@@ -4,7 +4,7 @@ import { LoyaltyCardDto } from '@/types';
 import { Badge } from '@/components/ui/Badge';
 import { formatDate } from '@/lib/utils';
 import { cn } from '@/lib/utils';
-import { Clock, Check, Gift, QrCode, Wallet, Download, CheckCheck } from 'lucide-react';
+import { Clock, Check, Gift, QrCode, Download, CheckCheck } from 'lucide-react';
 
 interface LoyaltyCardProps {
   data: LoyaltyCardDto;
@@ -12,7 +12,6 @@ interface LoyaltyCardProps {
   onScanQR?: () => void;
   onShowQR?: () => void;
   isLoading?: boolean;
-  onSaveToWallet?: () => void;
 }
 
 /**
@@ -95,7 +94,6 @@ export function LoyaltyCard({
   onScanQR,
   onShowQR,
   isLoading = false,
-  onSaveToWallet,
 }: LoyaltyCardProps) {
   const stampCount = data.stampCount || 0;
   const isComplete = stampCount >= maxStamps;
@@ -195,16 +193,6 @@ export function LoyaltyCard({
               >
                 <QrCode className="h-4 w-4 stroke-[1.5]" />
                 Scan Studio QR
-              </button>
-            )}
-            {onSaveToWallet && (
-              <button
-                type="button"
-                onClick={onSaveToWallet}
-                className="w-full sm:w-auto inline-flex items-center justify-center h-10 px-5 rounded-full border border-emerald-300/80 bg-emerald-50/50 hover:bg-emerald-100:bg-emerald-950/40 text-emerald-900 text-xs font-medium gap-2 transition-colors shadow-xs"
-              >
-                <Wallet className="h-4 w-4 stroke-[1.5]" />
-                Save to Wallet
               </button>
             )}
           </div>
