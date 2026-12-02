@@ -97,7 +97,8 @@ export function QRScanner({ onScanSuccess, onScanError }: QRScannerProps) {
             const response = await loyaltyApi.addStampAsStaff(decodedText);
 
             if (response.data.success) {
-              toast.success(`Stamp added! ${response.data.stampCount}/10 stamps`);
+              const targetStamps = response.data.requiredStamps ?? 9;
+              toast.success(`Stamp added! ${response.data.stampCount}/${targetStamps} stamps`);
               onScanSuccess?.(decodedText);
 
               // Visual feedback

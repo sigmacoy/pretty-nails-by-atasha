@@ -433,8 +433,8 @@ export function QrScannerModal({
                   </span>
                   <button
                     type="button"
-                    onClick={() => setStampQuantity(Math.min(10, stampQuantity + 1))}
-                    disabled={stampQuantity >= 10 || isSubmitting}
+                    onClick={() => setStampQuantity(Math.min(9, stampQuantity + 1))}
+                    disabled={stampQuantity >= 9 || isSubmitting}
                     className="w-8 h-8 rounded-lg border border-stone-200/80 flex items-center justify-center text-stone-600 hover:bg-stone-100:bg-stone-800 disabled:opacity-40 transition-colors"
                   >
                     <Plus className="w-3.5 h-3.5" strokeWidth={1.5} />

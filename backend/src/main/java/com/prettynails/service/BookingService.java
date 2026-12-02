@@ -82,7 +82,7 @@ public class BookingService {
         // 4. Max slots = availability?.maxSlots : weeklyDay?.maxSlots (minimum 20 for weekly schedule) : 4 (DEFAULT_MAX_SLOTS)
         int maxSlots = availability != null
                 ? availability.getMaxSlots()
-                : weeklyDay.map(d -> d.getMaxSlots() != null ? Math.max(d.getMaxSlots(), 20) : 20).orElse(DEFAULT_MAX_SLOTS);
+                : weeklyDay.map(d -> d.getMaxSlots() != null ? d.getMaxSlots() : DEFAULT_MAX_SLOTS).orElse(DEFAULT_MAX_SLOTS);
 
         // 5. If full -> 400
         if (existingBookings >= maxSlots) {
@@ -190,10 +190,11 @@ public class BookingService {
         // 8. Handle loyalty reward redemption validation
         boolean isRedeemingLoyalty = Boolean.TRUE.equals(request.getRedeemLoyaltyReward());
         if (isRedeemingLoyalty) {
+            int rewardThreshold = loyaltyService.getRewardThreshold();
             LoyaltyCard loyaltyCard = loyaltyCardRepository.findByUserId(user.getId())
                     .orElseThrow(() -> new BadRequestException("Customer does not have an active loyalty card to redeem rewards."));
-            if (loyaltyCard.getStampCount() == null || loyaltyCard.getStampCount() < 10) {
-                throw new BadRequestException("Insufficient loyalty stamps. 10 stamps are required to redeem a free service discount.");
+            if (loyaltyCard.getStampCount() == null || loyaltyCard.getStampCount() < rewardThreshold) {
+                throw new BadRequestException("Insufficient loyalty stamps. " + rewardThreshold + " stamps are required to redeem a free nail set.");
             }
         }
 
@@ -309,9 +310,9 @@ public class BookingService {
         booking.setStatus("CONFIRMED");
         booking = bookingRepository.save(booking);
 
-        // If loyalty reward redemption was requested, deduct 10 stamps on confirmation
+        // If loyalty reward redemption was requested, deduct required stamps on confirmation
         if (Boolean.TRUE.equals(booking.getRedeemLoyaltyReward())) {
-            loyaltyService.redeemRewardStamps(booking.getUserId(), booking.getId(), 10);
+            loyaltyService.redeemRewardStamps(booking.getUserId(), booking.getId(), loyaltyService.getRewardThreshold());
         }
 
         return mapToBookingDto(booking);
@@ -580,7 +581,7 @@ public class BookingService {
 
         int maxSlots = availability != null
                 ? availability.getMaxSlots()
-                : weeklyDay.map(d -> d.getMaxSlots() != null ? Math.max(d.getMaxSlots(), 20) : 20).orElse(DEFAULT_MAX_SLOTS);
+                : weeklyDay.map(d -> d.getMaxSlots() != null ? d.getMaxSlots() : DEFAULT_MAX_SLOTS).orElse(DEFAULT_MAX_SLOTS);
 
         // If moving to a different date, check capacity
         if (!booking.getAppointmentDate().equals(newAppointmentDate)) {

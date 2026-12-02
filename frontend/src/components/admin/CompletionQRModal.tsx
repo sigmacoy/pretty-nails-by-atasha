@@ -198,7 +198,7 @@ export function CompletionQRModal({
 
           <p className="text-[11px] text-stone-500 border-t border-rose-200/60 pt-2 flex items-center gap-1.5">
             <Gift className="h-3.5 w-3.5 text-rose-800 shrink-0 stroke-[1.5]" />
-            <span>Clients collect 1 stamp per completed appointment. 10 stamps redeem 1 complimentary treatment.</span>
+            <span>Clients collect 1 stamp per completed appointment. 9 stamps redeem 1 complimentary nail set.</span>
           </p>
         </div>
 

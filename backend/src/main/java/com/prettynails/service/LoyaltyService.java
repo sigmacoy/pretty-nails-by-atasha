@@ -90,8 +90,17 @@ public class LoyaltyService {
                     return loyaltyCardRepository.save(newCard);
                 });
 
-        // Add stamp
-        int newStampCount = (loyaltyCard.getStampCount() != null ? loyaltyCard.getStampCount() : 0) + 1;
+        // Determine stamp count: > 1000 PHP (> 100000 centavos) earns 2 stamps, otherwise 1 stamp
+        int stampsToAdd = 1;
+        if (bookingId != null && !bookingId.startsWith("MANUAL:")) {
+            var bookingOpt = bookingRepository.findById(bookingId);
+            if (bookingOpt.isPresent() && bookingOpt.get().getTotalPrice() != null && bookingOpt.get().getTotalPrice() > 100000) {
+                stampsToAdd = 2;
+            }
+        }
+
+        // Add stamp(s)
+        int newStampCount = (loyaltyCard.getStampCount() != null ? loyaltyCard.getStampCount() : 0) + stampsToAdd;
         LocalDateTime now = timeProvider.localNow();
         loyaltyCard.setStampCount(newStampCount);
         loyaltyCard.setLastStampAt(now);
@@ -109,23 +118,28 @@ public class LoyaltyService {
                 .bookingId(bookingId)
                 .earnedAt(now)
                 .source(LoyaltyStamp.StampSource.valueOf(source))
+                .amount(stampsToAdd)
                 .build();
         loyaltyStampRepository.save(stamp);
 
         StampResponse.StampResponseBuilder builder = StampResponse.builder()
                 .success(true)
                 .stampCount(newStampCount)
-                .message("Stamp added successfully");
+                .message(stampsToAdd > 1 ? stampsToAdd + " stamps added successfully" : "Stamp added successfully");
 
         if (includeRewardThreshold) {
-            int rewardThreshold = adminService.getLoyaltySettings().getRewardThreshold();
-            if (rewardThreshold < 1) {
-                rewardThreshold = 10;
-            }
-            builder.requiredStamps(rewardThreshold);
+            builder.requiredStamps(getRewardThreshold());
         }
 
         return builder.build();
+    }
+
+    /**
+     * Returns configured reward threshold with 9 stamps as studio default.
+     */
+    public int getRewardThreshold() {
+        int rewardThreshold = adminService.getLoyaltySettings().getRewardThreshold();
+        return rewardThreshold >= 1 ? rewardThreshold : 9;
     }
 
     /**
@@ -179,7 +193,7 @@ public class LoyaltyService {
             } else if (currentTier != null && currentTier.getRewards() != null && !currentTier.getRewards().isEmpty()) {
                 // At highest tier, show next reward from current tier if available
                 builder.nextReward(currentTier.getRewards().get(0));
-                int rewardThreshold = settings.getRewardThreshold() > 0 ? settings.getRewardThreshold() : 10;
+                int rewardThreshold = settings.getRewardThreshold() > 0 ? settings.getRewardThreshold() : 9;
                 builder.stampsToNextReward(Math.max(0, rewardThreshold - stampCount));
             }
         }
@@ -608,7 +622,7 @@ public class LoyaltyService {
                                 .name("GOLD")
                                 .minStamps(8)
                                 .maxStamps(null)
-                                .rewards(List.of("Free Basic Manicure", "Free Gel Upgrade"))
+                                .rewards(List.of("Free Nail Set", "Free Gel Upgrade"))
                                 .color("#FFD700")
                                 .build()
                 ))

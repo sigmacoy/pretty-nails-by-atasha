@@ -82,13 +82,13 @@ public class DataSeeder implements CommandLineRunner {
             return;
         }
         List<DayScheduleDto> defaults = Arrays.asList(
-                DayScheduleDto.builder().dayOfWeek(1).name("Monday").shortName("Mon").isOpen(true).startTime("09:00").endTime("18:00").maxSlots(20).build(),
-                DayScheduleDto.builder().dayOfWeek(2).name("Tuesday").shortName("Tue").isOpen(true).startTime("09:00").endTime("18:00").maxSlots(20).build(),
-                DayScheduleDto.builder().dayOfWeek(3).name("Wednesday").shortName("Wed").isOpen(true).startTime("09:00").endTime("18:00").maxSlots(20).build(),
-                DayScheduleDto.builder().dayOfWeek(4).name("Thursday").shortName("Thu").isOpen(true).startTime("09:00").endTime("18:00").maxSlots(20).build(),
-                DayScheduleDto.builder().dayOfWeek(5).name("Friday").shortName("Fri").isOpen(true).startTime("09:00").endTime("18:00").maxSlots(20).build(),
-                DayScheduleDto.builder().dayOfWeek(6).name("Saturday").shortName("Sat").isOpen(true).startTime("09:00").endTime("18:00").maxSlots(20).build(),
-                DayScheduleDto.builder().dayOfWeek(0).name("Sunday").shortName("Sun").isOpen(false).startTime("10:00").endTime("16:00").maxSlots(20).build()
+                DayScheduleDto.builder().dayOfWeek(1).name("Monday").shortName("Mon").isOpen(false).startTime("08:00").endTime("22:00").maxSlots(4).build(),
+                DayScheduleDto.builder().dayOfWeek(2).name("Tuesday").shortName("Tue").isOpen(false).startTime("08:00").endTime("22:00").maxSlots(4).build(),
+                DayScheduleDto.builder().dayOfWeek(3).name("Wednesday").shortName("Wed").isOpen(false).startTime("08:00").endTime("22:00").maxSlots(4).build(),
+                DayScheduleDto.builder().dayOfWeek(4).name("Thursday").shortName("Thu").isOpen(false).startTime("08:00").endTime("22:00").maxSlots(4).build(),
+                DayScheduleDto.builder().dayOfWeek(5).name("Friday").shortName("Fri").isOpen(false).startTime("08:00").endTime("22:00").maxSlots(4).build(),
+                DayScheduleDto.builder().dayOfWeek(6).name("Saturday").shortName("Sat").isOpen(true).startTime("08:00").endTime("22:00").maxSlots(4).build(),
+                DayScheduleDto.builder().dayOfWeek(0).name("Sunday").shortName("Sun").isOpen(true).startTime("08:00").endTime("22:00").maxSlots(4).build()
         );
         try {
             String json = objectMapper.writeValueAsString(defaults);

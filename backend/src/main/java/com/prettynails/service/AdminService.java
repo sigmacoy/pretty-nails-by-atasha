@@ -164,9 +164,9 @@ public class AdminService {
                 .stampsPerService(1)
                 .stampsPerAmount(1)
                 .amountThreshold(100000) // 1000 PHP in centavos
-                .freeServiceReward("Free Basic Manicure")
+                .freeServiceReward("Free Nail Set")
                 .cardExpiryMonths(12)
-                .rewardThreshold(10) // 10 stamps required for free service reward
+                .rewardThreshold(9) // 9 stamps required for free nail set reward
                 .build();
     }
 
@@ -206,8 +206,8 @@ public class AdminService {
         // Return defaults
         return GeneralSettingsDto.builder()
                 .theme("system")
-                .openTime("09:00")
-                .closeTime("18:00")
+                .openTime("08:00")
+                .closeTime("22:00")
                 .slotDuration(30)
                 .timezone("Asia/Manila")
                 .build();

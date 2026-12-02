@@ -653,9 +653,9 @@ class BookingServiceIntegrationTest extends IntegrationTestBase {
 
     @Test
     void confirmBooking_whenRedeemLoyaltyReward_shouldDeductStamps() {
-        // Given - user has 10 stamps
+        // Given - user has 9 stamps
         var loyaltyCard = loyaltyCardRepository.findByUserId(testUser.getId()).orElseThrow();
-        loyaltyCard.setStampCount(10);
+        loyaltyCard.setStampCount(9);
         loyaltyCardRepository.save(loyaltyCard);
 
         // Create booking with loyalty reward

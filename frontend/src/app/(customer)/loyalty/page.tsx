@@ -58,8 +58,8 @@ export default function LoyaltyPage() {
   );
 
   const loyaltyCard = loyaltyData?.data;
-  // Loyalty reward threshold: dynamic from backend settings, fallback to 10
-  const MAX_STAMPS = settingsData?.data?.rewardThreshold ?? 10;
+  // Loyalty reward threshold: dynamic from backend settings, fallback to 9
+  const MAX_STAMPS = settingsData?.data?.rewardThreshold ?? 9;
   const stampCount = loyaltyCard?.stampCount || 0;
   const isComplete = stampCount >= MAX_STAMPS;
   const voucherCode = loyaltyCard ? `PN-${loyaltyCard.id.slice(0, 8).toUpperCase()}` : '';
@@ -226,7 +226,7 @@ export default function LoyaltyPage() {
             Studio Loyalty Card
           </h1>
           <p className="mt-2 text-sm sm:text-base text-stone-600 font-sans leading-relaxed">
-            Every completed salon appointment stamps your digital card. 10 stamps unlock a complimentary gel manicure or structured BIAB overlay.
+            Every completed salon appointment stamps your digital card. 9 stamps unlock a complimentary nail set.
           </p>
         </div>
 
@@ -407,10 +407,10 @@ export default function LoyaltyPage() {
                 <span className="text-xs font-serif font-semibold tabular-nums">2</span>
               </div>
               <p className="text-xs font-medium text-stone-900">
-                Collect 10 stamps
+                Collect 9 stamps
               </p>
               <p className="text-[11px] text-stone-500 leading-normal">
-                Fill the 10 tactile debossed stamp card wells on your digital member card.
+                Fill the 9 tactile debossed stamp card wells on your digital member card.
               </p>
             </div>
 

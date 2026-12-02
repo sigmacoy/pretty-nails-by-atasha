@@ -42,7 +42,7 @@ function LacquerDropMark({ className = 'h-3.5 w-3.5' }: { className?: string }) 
  */
 export function LoyaltyCard({
   data,
-  maxStamps = 10,
+  maxStamps = 9,
   onScanQR,
   onShowQR,
   isLoading = false,
@@ -72,7 +72,7 @@ export function LoyaltyCard({
             </h2>
             <p className="text-xs sm:text-sm text-stone-600">
               {isComplete
-                ? '10 of 10 stamps earned'
+                ? `${maxStamps} of ${maxStamps} stamps earned`
                 : `${stampCount} of ${maxStamps} stamps earned`}
             </p>
           </div>
@@ -84,15 +84,15 @@ export function LoyaltyCard({
               </Badge>
             ) : (
               <Badge variant="secondary" className="text-xs tabular-nums py-1 px-2.5">
-                {remaining} {remaining === 1 ? 'stamp' : 'stamps'} to free gel set
+                {remaining} {remaining === 1 ? 'stamp' : 'stamps'} to free nail set
               </Badge>
             )}
           </div>
         </div>
 
-        {/* Tactile Stamp Grid: 2 rows x 5 columns with 10px-12px gap */}
+        {/* Tactile Stamp Grid */}
         <div className="space-y-4">
-          <div className="grid grid-cols-5 gap-2.5 sm:gap-3 justify-items-center max-w-sm mx-auto">
+          <div className={cn('grid gap-2.5 sm:gap-3 justify-items-center mx-auto', maxStamps === 9 ? 'grid-cols-3 max-w-xs' : 'grid-cols-5 max-w-sm')}>
             {Array.from({ length: maxStamps }, (_, i) => {
               const isStamped = i < stampCount;
               const isRewardWell = i === maxStamps - 1;

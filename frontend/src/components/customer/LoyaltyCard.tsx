@@ -89,7 +89,7 @@ function TierBadge({ tier }: { tier: string }) {
  */
 export function LoyaltyCard({
   data,
-  maxStamps = 10,
+  maxStamps = 9,
   onScanQR,
   onShowQR,
   isLoading = false,
@@ -132,9 +132,9 @@ export function LoyaltyCard({
           </div>
         </div>
 
-        {/* Tactile Stamp Grid: 2 rows x 5 columns with debossed stamp wells */}
+        {/* Tactile Stamp Grid */}
         <div className="space-y-5">
-          <div className="grid grid-cols-5 gap-3 sm:gap-4 justify-items-center max-w-md mx-auto">
+          <div className={cn('grid gap-3 sm:gap-4 justify-items-center mx-auto', maxStamps === 9 ? 'grid-cols-3 max-w-xs' : 'grid-cols-5 max-w-md')}>
             {Array.from({ length: maxStamps }, (_, i) => {
               const isStamped = i < stampCount;
               const isRewardWell = i === maxStamps - 1;

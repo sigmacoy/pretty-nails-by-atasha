@@ -30,11 +30,11 @@ import { formatDate, formatTime, cn } from '@/lib/utils';
 
 const INITIAL_DEFAULTS: LoyaltySettingsDto = {
   stampsPerService: 1,
-  stampsPerAmount: 0,
+  stampsPerAmount: 1,
   amountThreshold: 100000, // stored in centavos (1000 pesos = 100000 centavos)
-  freeServiceReward: 'Free Gel Manicure',
+  freeServiceReward: 'Free Nail Set',
   cardExpiryMonths: 12,
-  rewardThreshold: 10,
+  rewardThreshold: 9,
 };
 
 const AMOUNT_PRESETS = [
@@ -727,15 +727,15 @@ export default function AdminSettingsPage() {
                 type="text"
                 value={formData.freeServiceReward}
                 onChange={(e) => handleChange('freeServiceReward', e.target.value)}
-                placeholder="e.g. Free Gel Manicure"
-                helperText="Name of the salon service awarded when the customer fills their 10-stamp loyalty card"
+                placeholder="e.g. Free Nail Set"
+                helperText="Name of the salon service awarded when the customer fills their 9-stamp loyalty card"
               />
 
               <div className="rounded-2xl border border-rose-200/60 bg-rose-50/40 p-4 flex items-start gap-3">
                 <Award className="h-5 w-5 text-rose-800 shrink-0 mt-0.5 stroke-[1.5]" />
                 <div className="text-xs text-stone-600 leading-relaxed font-sans">
                   <p className="font-semibold text-stone-900 mb-0.5">Physical Stamp Card Aesthetic Policy:</p>
-                  The standard studio loyalty card targets <span className="font-mono font-semibold text-rose-900 tabular-nums">10 stamps</span>. Upon reaching 10 stamps, the customer can redeem this complimentary service during their appointment check-out.
+                  The standard studio loyalty card targets <span className="font-mono font-semibold text-rose-900 tabular-nums">9 stamps</span>. Upon reaching 9 stamps, the customer can redeem this complimentary nail set during their appointment check-out.
                 </div>
               </div>
             </div>

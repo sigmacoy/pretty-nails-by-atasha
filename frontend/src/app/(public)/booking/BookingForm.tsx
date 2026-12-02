@@ -138,7 +138,7 @@ export function BookingForm() {
   );
   const loyaltyCard = loyaltyData?.data;
   const stampCount = loyaltyCard?.stampCount ?? 0;
-  const hasRewardAvailable = stampCount >= 10;
+  const hasRewardAvailable = stampCount >= 9;
 
   // Calculate variant prices with shape surcharge
   const calculateVariantPrices = useCallback(async () => {
@@ -912,9 +912,9 @@ function AppointmentSummaryCard({
           <div className="flex justify-between text-rose-800 font-medium">
             <span className="flex items-center gap-1">
               <Tag className="h-3 w-3 stroke-[1.5]" />
-              Loyalty reward (10 stamps)
+              Loyalty reward (9 stamps)
             </span>
-            <span className="font-mono tabular-nums">-Free gel service</span>
+            <span className="font-mono tabular-nums">-Free nail set</span>
           </div>
         )}
 
@@ -1333,8 +1333,12 @@ function BookingStep2({
   fetchAvailableSlots: (date: string) => void;
   totalDuration?: number;
 }) {
-  const today = new Date().toISOString().split('T')[0];
-  const maxDate = new Date(Date.now() + 90 * 24 * 60 * 60 * 1000).toISOString().split('T')[0];
+  const tomorrowDate = new Date();
+  tomorrowDate.setDate(tomorrowDate.getDate() + 1);
+  const tomorrow = tomorrowDate.toISOString().split('T')[0];
+  const oneMonthAheadDate = new Date();
+  oneMonthAheadDate.setMonth(oneMonthAheadDate.getMonth() + 1);
+  const maxDate = oneMonthAheadDate.toISOString().split('T')[0];
 
   return (
     <div className="space-y-6">
@@ -1358,7 +1362,7 @@ function BookingStep2({
           </label>
           <input
             type="date"
-            min={today}
+            min={tomorrow}
             max={maxDate}
             value={appointmentDate}
             onChange={(e) => {
@@ -1689,7 +1693,7 @@ function BookingStep4({
                 Studio Loyalty Reward Available ({stampCount} stamps)
               </h4>
               <p className="text-xs text-stone-600 font-normal">
-                You have earned 10 stamps on your digital loyalty card. Redeem a complimentary treatment on this visit.
+                You have earned 9 stamps on your digital loyalty card. Redeem a complimentary nail set on this visit.
               </p>
             </div>
           </div>
@@ -1700,7 +1704,7 @@ function BookingStep4({
               onChange={(e) => setRedeemLoyaltyReward(e.target.checked)}
               className="rounded-full border-rose-300 text-rose-900 focus:ring-rose-800/30 h-4 w-4"
             />
-            <span>Redeem free service</span>
+            <span>Redeem free nail set</span>
           </label>
         </div>
       )}

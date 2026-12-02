@@ -145,9 +145,9 @@ export default function AdminLoyaltyPage() {
   const responseData = cardsData?.data;
   const settings = settingsData?.data;
   const tiers = tiersData?.data?.tiers ?? [];
-  // Loyalty reward threshold: 10 stamps = 1 free service (studio standard)
+  // Loyalty reward threshold: 9 stamps = 1 free nail set (studio standard)
   // Could be made configurable via backend settings in the future
-  const REWARD_THRESHOLD = 10;
+  const REWARD_THRESHOLD = 9;
   const maxStamps = REWARD_THRESHOLD;
 
   // Handle both array response (AdminLoyaltyCardDto[]) and paginated response (AdminLoyaltyPage)
@@ -256,7 +256,7 @@ export default function AdminLoyaltyPage() {
             Digital Stamp Administration
           </h1>
           <p className="mt-2 text-sm text-stone-600 max-w-2xl font-normal leading-relaxed">
-            Monitor client stamp card balances, verify 10-stamp complimentary reward redemptions, and scan member QR cards.
+            Monitor client stamp card balances, verify 9-stamp complimentary nail set redemptions, and scan member QR cards.
           </p>
         </div>
 
