@@ -346,27 +346,18 @@ export function BookingCard({ booking, onCancel, onPaymentSubmitted }: BookingCa
         <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 mb-4">
           <div className="flex items-start gap-3 sm:gap-4 flex-1 min-w-0">
             {primaryInspirationUrl ? (
-              <button
-                type="button"
-                onClick={() => {
-                  setActiveInspirationIndex(0);
-                  setShowInspirationModal(true);
-                }}
-                className="relative h-14 w-14 rounded-xl overflow-hidden border border-rose-200/80 bg-stone-100 shrink-0 group focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-rose-800/30 focus-visible:border-rose-800/40"
-                title="View inspiration reference"
-                aria-label="View inspiration photo"
-              >
+              <div className="relative h-14 w-14 rounded-xl overflow-hidden border border-rose-200/80 bg-stone-100 shrink-0">
                 <img
                   src={primaryInspirationUrl}
                   alt="Inspiration reference design"
-                  className="h-full w-full object-cover transition-opacity duration-150 group-hover:opacity-85"
+                  className="h-full w-full object-cover"
                 />
                 {inspirationImages.length > 1 && (
                   <span className="absolute bottom-1 right-1 rounded-full bg-stone-950/80 text-white text-[10px] px-1.5 py-0.5 leading-none font-medium">
                     +{inspirationImages.length - 1}
                   </span>
                 )}
-              </button>
+              </div>
             ) : (
               <div
                 className="h-14 w-14 rounded-xl bg-rose-50/40 border border-rose-200/80 flex items-center justify-center shrink-0 text-rose-800"
