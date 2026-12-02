@@ -1,22 +1,33 @@
 'use client';
 
-import { DataTable, DataTableColumn } from '@/components/admin/DataTable';
+import { useState } from 'react';
+import {
+  Calendar,
+  Clock,
+  Eye,
+  ExternalLink,
+  Image as ImageIcon,
+  QrCode,
+  Receipt,
+} from 'lucide-react';
 import { Pagination } from '@/components/ui/Table';
-import { StatusAction } from './StatusAction';
 import { Button } from '@/components/ui/Button';
-import { Badge } from '@/components/ui/Badge';
 import { Modal } from '@/components/ui/Modal';
 import {
+  BookingSkeleton,
+  DownpaymentBadge,
+  StatusBadge,
+  getDownpaymentStatus,
+} from '@/components/customer/BookingCard';
+import { StatusAction } from './StatusAction';
+import { BookingDetailsData } from './types';
+import { BookingDto, BookingStatus, CustomerListDto } from '@/types';
+import {
+  formatDate,
   formatPrice,
-  formatDateShort,
   formatTime,
   getInitials,
-  cn,
 } from '@/lib/utils';
-import { BookingDto, BookingStatus, CustomerListDto } from '@/types';
-import { BookingDetailsData } from './types';
-import { QrCode, CheckCircle2, AlertCircle, Clock, Eye, FileText } from 'lucide-react';
-import { useState } from 'react';
 
 interface BookingsTableProps {
   bookings: BookingDto[];
@@ -30,47 +41,28 @@ interface BookingsTableProps {
   customerMap?: Record<string, CustomerListDto>;
 }
 
-// Restrained status badge styles adhering to studio design tokens
-function getRestrainedStatusBadge(status: BookingStatus) {
-  switch (status) {
-    case 'CONFIRMED':
-      return 'bg-emerald-50 text-emerald-800 border-emerald-200/40';
-    case 'PENDING':
-      return 'bg-amber-50 text-amber-800 border-amber-200/40';
-    case 'COMPLETED':
-      return 'bg-stone-100 text-stone-700 border-stone-200/60';
-    case 'CANCELLED':
-      return 'bg-rose-50 text-rose-800 border-rose-200/40';
-    case 'NO_SHOW':
-      return 'bg-stone-100 text-stone-600 border-stone-200';
-    default:
-      return 'bg-stone-100 text-stone-700 border-stone-200';
+function getInspirationImages(booking: BookingDto): string[] {
+  const ext = booking as BookingDetailsData;
+  if (booking.inspirationImages && booking.inspirationImages.length > 0) {
+    return booking.inspirationImages;
   }
+  const single = booking.inspirationImg || ext.inspirationImage;
+  return single ? [single] : [];
 }
 
-function getSentenceStatusLabel(status: BookingStatus): string {
-  switch (status) {
-    case 'PENDING':
-      return 'Pending';
-    case 'CONFIRMED':
-      return 'Confirmed';
-    case 'COMPLETED':
-      return 'Completed';
-    case 'CANCELLED':
-      return 'Cancelled';
-    case 'NO_SHOW':
-      return 'No show';
-    default:
-      return status;
-  }
+function formatPaymentMethod(method?: string): string | null {
+  if (!method) return null;
+  if (method === 'GCASH') return 'GCash';
+  if (method === 'MAYA') return 'Maya';
+  return method;
 }
 
 /**
- * PURPOSE: Displays the admin bookings table with status badges, payment info, and row actions.
+ * PURPOSE: Displays the admin bookings queue in a card layout matching customer BookingCard with inspiration images, client notes, payment details, and admin actions.
  * PARAMS: props (BookingsTableProps) - bookings list, loading state, pagination, and action callbacks.
- * RETURNS: JSX.Element - Bookings management table.
- * SIDE EFFECTS: Invokes row selection, status change, or reschedule callbacks.
- * CALLED BY / CALLS: Calls StatusAction; used by admin bookings page.
+ * RETURNS: JSX.Element - Bookings management card list.
+ * SIDE EFFECTS: Opens inspiration or payment proof modals; delegates status/reschedule actions to StatusAction.
+ * CALLED BY / CALLS: Calls StatusAction, StatusBadge, DownpaymentBadge, getDownpaymentStatus; used by admin bookings page.
  * GOTCHAS: None.
  */
 export function BookingsTable({
@@ -85,397 +77,278 @@ export function BookingsTable({
   customerMap = {},
 }: BookingsTableProps) {
   const [viewProofBooking, setViewProofBooking] = useState<BookingDto | null>(null);
-  // 1. Render Queue Order column
-  const renderQueueOrder = (_row: BookingDto, index: number) => {
-    const queueNum = currentPage * 10 + index + 1;
+  const [inspirationModal, setInspirationModal] = useState<{
+    booking: BookingDto;
+    images: string[];
+    activeIndex: number;
+  } | null>(null);
+
+  if (isLoading) {
     return (
-      <div className="flex items-center gap-1.5 py-0.5">
-        <span className="font-mono text-xs font-semibold text-rose-900 tabular-nums">
-          #{queueNum.toString().padStart(2, '0')}
-        </span>
+      <div className="p-4 sm:p-6">
+        <BookingSkeleton count={3} />
       </div>
     );
-  };
+  }
 
-  // 2. Render Client Name column
-  const renderCustomer = (row: BookingDto) => {
-    const extRow = row as BookingDetailsData;
-    const customer = customerMap[row.userId];
-    const customerName =
-      customer?.name ||
-      extRow.customerName ||
-      extRow.user?.name ||
-      `Customer #${row.userId.slice(-6)}`;
-    const customerEmail =
-      customer?.email ||
-      extRow.customerEmail ||
-      extRow.user?.email ||
-      row.userId;
-
+  if (bookings.length === 0) {
     return (
-      <div className="flex items-center gap-2.5 py-0.5">
-        <div className="h-8 w-8 rounded-full bg-rose-50/40 text-rose-800 border border-rose-200/70 flex items-center justify-center font-medium text-xs shrink-0">
-          {getInitials(customerName)}
-        </div>
-        <div className="min-w-0">
-          <p className="font-medium text-xs text-foreground truncate">
-            {customerName}
-          </p>
-          <p className="text-[11px] text-muted-foreground truncate max-w-[170px] tabular-nums font-mono">
-            {customerEmail}
-          </p>
-        </div>
-      </div>
-    );
-  };
-
-  // 3. Render Appointment Time column
-  const renderDateTime = (row: BookingDto) => (
-    <div className="py-0.5">
-      <p className="text-xs font-medium text-foreground tabular-nums">
-        {formatDateShort(row.appointmentDate)}
-      </p>
-      <p className="text-[11px] text-muted-foreground flex items-center gap-1 tabular-nums mt-0.5 font-mono">
-        <Clock className="h-3 w-3 stroke-[1.5] text-muted-foreground/70" />
-        {formatTime(row.startTime)} – {formatTime(row.endTime)}
-      </p>
-    </div>
-  );
-
-  // 4. Render Service column
-  const renderServices = (row: BookingDto) => {
-    const extRow = row as BookingDetailsData;
-    const hasInspiration = Boolean(extRow.inspirationImg || extRow.inspirationImage);
-
-    if (!row.services || row.services.length === 0) {
-      return <span className="text-xs text-muted-foreground">No services</span>;
-    }
-
-    return (
-      <div className="space-y-1 py-0.5">
-        <div className="flex flex-wrap gap-1.5 items-center">
-          {row.services.map((service, index) => (
-            <Badge
-              key={service.id || index}
-              variant="outline"
-              className="text-[11px] py-0.5 px-2 font-normal rounded-full bg-white/80 border-rose-200/70 text-stone-800"
-            >
-              {service.service?.name || service.serviceId}
-              {service.variantId && ` (${service.variantId})`}
-              {service.quantity > 1 && ` ×${service.quantity}`}
-            </Badge>
-          ))}
-          {hasInspiration && (
-            <Badge
-              variant="outline"
-              className="text-[10px] py-0.5 px-2 rounded-full bg-rose-50/40 text-rose-800 border-rose-200/80 font-medium"
-              title="Customer attached an inspiration photo"
-            >
-              Client Inspo
-            </Badge>
-          )}
-        </div>
-      </div>
-    );
-  };
-
-  // 5. Render Deposit Proof column
-  const renderDepositProof = (row: BookingDto) => {
-    const extRow = row as BookingDetailsData;
-    const payment = extRow.payment;
-    const paymentStatus = payment?.status || (extRow.paymentReference ? 'PENDING' : 'UNPAID');
-    const depositAmount = row.downpayment || payment?.amount || 10000;
-    const hasProof = payment?.proofImageUrl;
-
-    return (
-      <div className="py-0.5 flex items-center gap-2">
-        {paymentStatus === 'PAID' ? (
-          <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] font-medium bg-emerald-50 text-emerald-800 border border-emerald-200/40 tabular-nums font-mono">
-            <CheckCircle2 className="h-3 w-3 stroke-[1.5] text-emerald-600" />
-            <span>Verified {formatPrice(depositAmount)}</span>
-          </div>
-        ) : paymentStatus === 'PENDING' || extRow.paymentReference ? (
-          <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] font-medium bg-amber-50 text-amber-800 border border-amber-200/40 tabular-nums font-mono">
-            <Clock className="h-3 w-3 stroke-[1.5] text-amber-600" />
-            <span>Verify {formatPrice(depositAmount)}</span>
-          </div>
-        ) : (
-          <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] font-medium bg-stone-100 text-stone-600 border border-stone-200 tabular-nums font-mono">
-            <AlertCircle className="h-3 w-3 stroke-[1.5] text-stone-500" />
-            <span>Unpaid ({formatPrice(depositAmount)})</span>
-          </span>
-        )}
-        {hasProof && (
-          <button
-            type="button"
-            onClick={() => setViewProofBooking(row)}
-            className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-medium bg-rose-50/40 text-rose-800 border border-rose-200/80 hover:bg-rose-100/80:bg-rose-950/60 transition-colors"
-            title="View payment proof"
-          >
-            <Eye className="h-3 w-3 stroke-[1.5]" />
-            <span className="hidden sm:inline">View Proof</span>
-          </button>
-        )}
-      </div>
-    );
-  };
-
-  // 6. Render Total Price column
-  const renderPrice = (row: BookingDto) => {
-    return (
-      <div className="text-right py-0.5">
-        <p className="text-xs font-semibold text-foreground tabular-nums font-mono">
-          {formatPrice(row.totalPrice)}
+      <div className="p-8 sm:p-12 text-center font-sans">
+        <p className="text-sm text-stone-500">
+          No bookings in queue matching current filters
         </p>
       </div>
     );
-  };
-
-  // 7. Render Status column
-  const renderStatus = (row: BookingDto) => (
-    <div className="py-0.5">
-      <Badge
-        variant="outline"
-        className={cn(
-          'text-[11px] font-medium py-0.5 px-2.5 rounded-full select-none border',
-          getRestrainedStatusBadge(row.status)
-        )}
-      >
-        {getSentenceStatusLabel(row.status)}
-      </Badge>
-    </div>
-  );
-
-  // 8. Render Actions column
-  const renderActions = (row: BookingDto) => (
-    <div className="flex items-center justify-end gap-1.5 py-0.5">
-      {row.status === 'COMPLETED' && onShowCompletionQR && (
-        <Button
-          variant="outline"
-          size="sm"
-          onClick={() => onShowCompletionQR(row.id)}
-          className="h-9 px-3 text-xs gap-1.5 rounded-full border-rose-200/80 text-stone-800 hover:bg-rose-100/60:bg-rose-950/50"
-          title="Show completion QR code for loyalty stamp"
-        >
-          <QrCode className="h-3.5 w-3.5 stroke-[1.5]" />
-          <span className="hidden sm:inline">QR stamp</span>
-        </Button>
-      )}
-
-      <StatusAction
-        bookingId={row.id}
-        userId={row.userId}
-        currentStatus={row.status}
-        onStatusChange={onStatusChange}
-        onReschedule={onReschedule}
-          totalDuration={row.services?.reduce((sum, s) => sum + (s.service?.duration || 0) * (s.quantity || 1), 0) || 0}
-      />
-    </div>
-  );
-
-  // Mobile card render
-  const renderMobileCard = (row: BookingDto) => {
-    const extRow = row as BookingDetailsData;
-    const customer = customerMap[row.userId];
-    const customerName =
-      customer?.name ||
-      extRow.customerName ||
-      extRow.user?.name ||
-      `Customer #${row.userId.slice(-6)}`;
-
-    return (
-      <div className="space-y-3">
-        {/* Header with customer name and status */}
-        <div className="flex items-start justify-between gap-2">
-          <div className="min-w-0 flex-1">
-            <div className="flex items-center gap-2">
-              <div className="h-8 w-8 rounded-full bg-rose-50/40 text-rose-800 border border-rose-200/70 flex items-center justify-center font-medium text-xs shrink-0">
-                {getInitials(customerName)}
-              </div>
-              <div>
-                <p className="font-medium text-sm text-stone-900 truncate">
-                  {customerName}
-                </p>
-                <p className="text-xs text-stone-500 truncate">
-                  #{currentPage * 10 + bookings.indexOf(row) + 1}
-                </p>
-              </div>
-            </div>
-          </div>
-          <div className="flex items-center gap-1.5 shrink-0">
-            <Badge
-              variant="outline"
-              className={cn(
-                'text-[10px] font-medium py-0.5 px-2 rounded-full select-none border',
-                getRestrainedStatusBadge(row.status)
-              )}
-            >
-              {getSentenceStatusLabel(row.status)}
-            </Badge>
-          </div>
-        </div>
-
-        {/* Fields */}
-        <div className="space-y-2">
-          <div className="flex items-center gap-2">
-            <Clock className="h-3.5 w-3.5 text-stone-400 shrink-0 stroke-[1.5]" />
-            <div className="flex-1 min-w-0">
-              <p className="text-xs text-stone-500">Appointment</p>
-              <p className="text-sm font-medium text-stone-800">
-                {formatDateShort(row.appointmentDate)} at {formatTime(row.startTime)} – {formatTime(row.endTime)}
-              </p>
-            </div>
-          </div>
-
-          <div className="flex items-start gap-2">
-            <span className="text-xs text-stone-500 shrink-0 w-20">Service</span>
-            <div className="flex-1 min-w-0 flex flex-wrap gap-1">
-              {row.services?.map((service, index) => (
-                <Badge
-                  key={service.id || index}
-                  variant="outline"
-                  className="text-[10px] py-0.5 px-2 font-normal rounded-full bg-white/80 border-rose-200/70 text-stone-700"
-                >
-                  {service.service?.name || service.serviceId}
-                  {service.variantId && ` (${service.variantId})`}
-                  {service.quantity > 1 && ` ×${service.quantity}`}
-                </Badge>
-              ))}
-            </div>
-          </div>
-
-          <div className="flex items-center gap-2">
-            <span className="text-xs text-stone-500 shrink-0 w-20">Deposit</span>
-            <div className="flex-1 min-w-0">
-              {renderDepositProof(row)}
-            </div>
-          </div>
-
-          <div className="flex items-center gap-2">
-            <span className="text-xs text-stone-500 shrink-0 w-20">Total</span>
-            <p className="text-sm font-semibold text-stone-800 tabular-nums font-mono">
-              {formatPrice(row.totalPrice)}
-            </p>
-          </div>
-        </div>
-
-        {/* Actions */}
-        <div className="pt-2 border-t border-rose-200/60 flex justify-end gap-1.5 flex-wrap">
-          {row.payment?.proofImageUrl && (
-            <button
-              type="button"
-              onClick={() => setViewProofBooking(row)}
-              className="h-9 px-3 text-xs gap-1.5 rounded-full border-rose-200/80 text-stone-800 hover:bg-rose-100/60:bg-rose-950/50 inline-flex items-center"
-              title="View payment proof"
-            >
-              <Eye className="h-3.5 w-3.5 stroke-[1.5]" />
-              <span>View Proof</span>
-            </button>
-          )}
-          {row.status === 'COMPLETED' && onShowCompletionQR && (
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={() => onShowCompletionQR(row.id)}
-              className="h-9 px-3 text-xs gap-1.5 rounded-full border-rose-200/80 text-stone-800 hover:bg-rose-100/60:bg-rose-950/50"
-              title="Show completion QR code for loyalty stamp"
-            >
-              <QrCode className="h-3.5 w-3.5 stroke-[1.5]" />
-              <span>QR stamp</span>
-            </Button>
-          )}
-
-          <StatusAction
-            bookingId={row.id}
-            userId={row.userId}
-            currentStatus={row.status}
-            onStatusChange={onStatusChange}
-            totalDuration={row.services?.reduce((sum, s) => sum + (s.service?.duration || 0) * (s.quantity || 1), 0) || 0}
-          />
-        </div>
-      </div>
-    );
-  };
-
-  const columns: DataTableColumn<BookingDto>[] = [
-    {
-      key: 'queue',
-      header: 'Queue',
-      render: renderQueueOrder,
-      className: 'w-16 min-w-[64px]',
-      showOnMobile: false,
-      hidePriority: 1,
-    },
-    {
-      key: 'customer',
-      header: 'Client',
-      render: renderCustomer,
-      className: 'min-w-[180px]',
-      showOnMobile: true,
-      hidePriority: 99, // Never hide
-    },
-    {
-      key: 'datetime',
-      header: 'Appointment',
-      render: renderDateTime,
-      className: 'min-w-[150px]',
-      showOnMobile: true,
-      hidePriority: 2,
-    },
-    {
-      key: 'services',
-      header: 'Service',
-      render: renderServices,
-      className: 'min-w-[200px]',
-      showOnMobile: true,
-      hidePriority: 3,
-    },
-    {
-      key: 'deposit',
-      header: 'Deposit',
-      render: renderDepositProof,
-      className: 'min-w-[140px]',
-      showOnMobile: true,
-      hidePriority: 4,
-    },
-    {
-      key: 'price',
-      header: 'Total',
-      render: renderPrice,
-      className: 'min-w-[90px] text-right',
-      headerClassName: 'text-right',
-      showOnMobile: true,
-      hidePriority: 5,
-    },
-    {
-      key: 'status',
-      header: 'Status',
-      render: renderStatus,
-      className: 'min-w-[110px]',
-      showOnMobile: true,
-      hidePriority: 99, // Never hide
-    },
-  ];
+  }
 
   return (
-    <div className="space-y-4">
-      <DataTable
-        columns={columns}
-        data={bookings}
-        keyExtractor={(row) => row.id}
-        isLoading={isLoading}
-        emptyMessage="No bookings in queue matching current filters"
-        renderRowActions={renderActions}
-        striped
-        hoverable
-        enableColumnToggle
-        columnToggleTitle="Columns"
-        renderMobileCard={renderMobileCard}
-        mobileCardTitleKey="customer"
-        mobileCardSubtitleKey="datetime"
-      />
+    <div className="p-4 sm:p-6 space-y-4">
+      {bookings.map((row, index) => {
+        const extRow = row as BookingDetailsData;
+        const queueNum = currentPage * 10 + index + 1;
+        const customer = customerMap[row.userId];
+        const customerName =
+          customer?.name ||
+          extRow.customerName ||
+          extRow.user?.name ||
+          `Customer #${row.userId.slice(-6)}`;
+        const customerEmail =
+          customer?.email ||
+          extRow.customerEmail ||
+          extRow.user?.email ||
+          row.userId;
+
+        const inspirationImages = getInspirationImages(row);
+        const primaryInspirationUrl = inspirationImages[0] || null;
+        const downpaymentStatus = getDownpaymentStatus(row);
+        const paymentRef = row.payment?.reference || extRow.paymentReference;
+        const paymentMethodLabel = formatPaymentMethod(row.payment?.method);
+        const hasProof = Boolean(row.payment?.proofImageUrl);
+        const totalDuration =
+          row.services?.reduce(
+            (sum, s) => sum + (s.service?.duration || 0) * (s.quantity || 1),
+            0
+          ) || 0;
+
+        return (
+          <div
+            key={row.id}
+            className="rounded-2xl border border-rose-200/80 bg-white/95 text-stone-900 shadow-card overflow-hidden transition-colors duration-150 p-5 sm:p-6 lg:p-7 backdrop-blur-sm"
+          >
+            {/* Header row: Inspiration Thumbnail, Service Title, Badges, Customer Info, Total Fee */}
+            <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 mb-4">
+              <div className="flex items-start gap-3 sm:gap-4 flex-1 min-w-0">
+                {primaryInspirationUrl ? (
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setInspirationModal({
+                        booking: row,
+                        images: inspirationImages,
+                        activeIndex: 0,
+                      })
+                    }
+                    className="relative h-14 w-14 rounded-xl overflow-hidden border border-rose-200/80 bg-stone-100 shrink-0 group focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-rose-800/30 focus-visible:border-rose-800/40"
+                    title="View inspiration reference"
+                    aria-label="View inspiration photo"
+                  >
+                    <img
+                      src={primaryInspirationUrl}
+                      alt="Inspiration reference design"
+                      className="h-full w-full object-cover transition-opacity duration-150 group-hover:opacity-85"
+                    />
+                    {inspirationImages.length > 1 && (
+                      <span className="absolute bottom-1 right-1 rounded-full bg-stone-950/80 text-white text-[10px] px-1.5 py-0.5 leading-none font-medium">
+                        +{inspirationImages.length - 1}
+                      </span>
+                    )}
+                    <div className="absolute inset-0 bg-stone-950/30 opacity-0 group-hover:opacity-100 transition-opacity duration-150 flex items-center justify-center text-white">
+                      <Eye className="h-4 w-4 stroke-[1.5]" />
+                    </div>
+                  </button>
+                ) : (
+                  <div
+                    className="h-14 w-14 rounded-xl bg-rose-50/40 border border-rose-200/80 flex items-center justify-center shrink-0 text-rose-800"
+                    aria-hidden="true"
+                  >
+                    <span className="font-serif italic font-normal text-lg">PN</span>
+                  </div>
+                )}
+
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-center gap-2 flex-wrap mb-2">
+                    <span className="font-mono text-xs font-semibold text-rose-900 bg-rose-50/70 border border-rose-200/80 px-2 py-0.5 rounded-md tabular-nums">
+                      #{queueNum.toString().padStart(2, '0')}
+                    </span>
+                    <h3 className="text-lg sm:text-xl font-serif text-stone-900 truncate">
+                      {row.services?.length === 1
+                        ? row.services[0].service?.name || 'Salon service'
+                        : `${row.services?.length || 0} services`}
+                    </h3>
+                    <StatusBadge status={row.status} />
+                    <DownpaymentBadge status={downpaymentStatus} />
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-stone-600 font-sans">
+                    <span className="inline-flex items-center gap-1.5 font-medium text-stone-800">
+                      <span className="h-5 w-5 rounded-full bg-rose-50/60 text-rose-800 border border-rose-200/70 inline-flex items-center justify-center text-[10px] font-medium shrink-0">
+                        {getInitials(customerName)}
+                      </span>
+                      {customerName}
+                    </span>
+                    <span className="text-stone-400">•</span>
+                    <span className="font-mono text-[11px] text-stone-500 truncate max-w-[220px]">
+                      {customerEmail}
+                    </span>
+                    <span className="text-stone-400">•</span>
+                    <span className="text-stone-500 tabular-nums">
+                      Booked on {formatDate(row.createdAt)}
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <div className="text-left sm:text-right shrink-0">
+                <div className="text-xl sm:text-2xl font-serif font-medium tabular-nums text-stone-900">
+                  {formatPrice(row.totalPrice)}
+                </div>
+                <p className="text-xs text-stone-500 font-sans">Total service fee</p>
+              </div>
+            </div>
+
+            {/* Itemized Services Breakdown */}
+            <div className="border-t border-b border-rose-200/70 py-4 my-4">
+              {row.services && row.services.length > 0 ? (
+                <div className="space-y-2.5 font-sans">
+                  {row.services.map((bookingService, sIdx) => (
+                    <div
+                      key={bookingService.id || sIdx}
+                      className="flex items-center justify-between text-xs sm:text-sm"
+                    >
+                      <div className="flex items-center gap-2.5 min-w-0">
+                        <span
+                          className="h-1.5 w-1.5 rounded-full bg-rose-800 shrink-0"
+                          aria-hidden="true"
+                        />
+                        <span className="font-medium text-stone-900 truncate">
+                          {bookingService.service?.name || 'Salon service'}
+                        </span>
+                        {bookingService.quantity > 1 && (
+                          <span className="text-xs font-mono tabular-nums text-stone-500 shrink-0">
+                            x{bookingService.quantity}
+                          </span>
+                        )}
+                      </div>
+                      <span className="text-xs sm:text-sm font-serif font-medium tabular-nums text-stone-900 shrink-0 ml-4">
+                        {formatPrice(bookingService.price)}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <p className="text-xs text-stone-500 font-sans">No services</p>
+              )}
+            </div>
+
+            {/* Metadata Strip & Admin Action Buttons */}
+            <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 font-sans">
+              <div className="flex flex-wrap items-center gap-3 sm:gap-5 text-xs sm:text-sm text-stone-600">
+                <div className="flex items-center gap-1.5">
+                  <Calendar className="h-4 w-4 stroke-[1.5] text-rose-800 shrink-0" />
+                  <span className="tabular-nums">{formatDate(row.appointmentDate)}</span>
+                </div>
+                <div className="flex items-center gap-1.5">
+                  <Clock className="h-4 w-4 stroke-[1.5] text-rose-800 shrink-0" />
+                  <span className="font-mono tabular-nums text-xs sm:text-sm">
+                    {formatTime(row.startTime)} - {formatTime(row.endTime)}
+                  </span>
+                </div>
+                <div className="flex items-center gap-1.5 flex-wrap">
+                  <Receipt className="h-4 w-4 stroke-[1.5] text-rose-800 shrink-0" />
+                  <span className="font-medium text-stone-800 tabular-nums">
+                    Deposit: {formatPrice(row.downpayment || 10000)}
+                  </span>
+                  {paymentRef && (
+                    <span className="text-xs font-mono tabular-nums bg-rose-50/50 px-2 py-0.5 rounded-md border border-rose-200/80 text-rose-900">
+                      Ref: {paymentRef}
+                    </span>
+                  )}
+                  {paymentMethodLabel && (
+                    <span className="text-xs font-medium bg-rose-50/50 px-2 py-0.5 rounded-md border border-rose-200/80 text-rose-900">
+                      {paymentMethodLabel}
+                    </span>
+                  )}
+                </div>
+              </div>
+
+              <div className="flex items-center gap-2 flex-wrap lg:justify-end">
+                {inspirationImages.length > 0 && (
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setInspirationModal({
+                        booking: row,
+                        images: inspirationImages,
+                        activeIndex: 0,
+                      })
+                    }
+                    className="inline-flex items-center justify-center h-9 px-3.5 rounded-full border border-rose-200/80 bg-white hover:bg-rose-50 text-stone-700 text-xs font-medium gap-1.5 transition-colors"
+                  >
+                    <ImageIcon className="h-3.5 w-3.5 stroke-[1.5]" />
+                    Inspiration
+                  </button>
+                )}
+
+                {hasProof && (
+                  <button
+                    type="button"
+                    onClick={() => setViewProofBooking(row)}
+                    className="inline-flex items-center justify-center h-9 px-3.5 rounded-full border border-rose-200/80 bg-white hover:bg-rose-50 text-stone-700 text-xs font-medium gap-1.5 transition-colors"
+                    title="View payment proof"
+                  >
+                    <Eye className="h-3.5 w-3.5 stroke-[1.5]" />
+                    View Proof
+                  </button>
+                )}
+
+                {row.status === 'COMPLETED' && onShowCompletionQR && (
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() => onShowCompletionQR(row.id)}
+                    className="h-9 px-3.5 text-xs gap-1.5 rounded-full border-rose-200/80 text-stone-800 hover:bg-rose-100/60"
+                    title="Show completion QR code for loyalty stamp"
+                  >
+                    <QrCode className="h-3.5 w-3.5 stroke-[1.5]" />
+                    QR stamp
+                  </Button>
+                )}
+
+                <StatusAction
+                  bookingId={row.id}
+                  userId={row.userId}
+                  currentStatus={row.status}
+                  onStatusChange={onStatusChange}
+                  onReschedule={onReschedule}
+                  totalDuration={totalDuration}
+                />
+              </div>
+            </div>
+
+            {/* Client Notes */}
+            {row.notes && (
+              <div className="mt-4 pt-3.5 border-t border-rose-200/60 text-xs font-sans text-stone-500">
+                <p>
+                  <span className="font-medium text-stone-700">Client notes:</span> {row.notes}
+                </p>
+              </div>
+            )}
+          </div>
+        );
+      })}
+
       {totalPages > 1 && (
-        <div className="px-4 pb-4">
+        <div className="pt-2">
           <Pagination
             currentPage={currentPage}
             totalPages={totalPages}
@@ -504,6 +377,65 @@ export function BookingsTable({
             <div className="flex items-center justify-between text-xs text-stone-500 pt-1">
               <span>Booking: {viewProofBooking.id.slice(-8)}</span>
               <span>Amount: {formatPrice(viewProofBooking.downpayment || 10000)}</span>
+            </div>
+          </div>
+        </Modal>
+      )}
+
+      {/* Inspiration Design Modal */}
+      {inspirationModal && (
+        <Modal
+          isOpen={true}
+          onClose={() => setInspirationModal(null)}
+          title="Inspiration Design"
+          description="Customer-provided reference design for this appointment."
+          size="lg"
+        >
+          <div className="space-y-4 pt-2 font-sans">
+            <div className="relative max-h-[65vh] flex items-center justify-center bg-stone-900/90 rounded-2xl overflow-hidden p-2 border border-rose-200/60">
+              <img
+                src={inspirationModal.images[inspirationModal.activeIndex] || inspirationModal.images[0]}
+                alt="Inspiration reference design"
+                className="max-h-[60vh] w-auto max-w-full object-contain rounded-xl"
+              />
+            </div>
+            {inspirationModal.images.length > 1 && (
+              <div className="flex flex-wrap gap-2">
+                {inspirationModal.images.map((imgUrl, idx) => (
+                  <button
+                    key={`${imgUrl}-${idx}`}
+                    type="button"
+                    onClick={() =>
+                      setInspirationModal({
+                        ...inspirationModal,
+                        activeIndex: idx,
+                      })
+                    }
+                    className={`h-14 w-14 rounded-lg overflow-hidden border-2 transition-colors ${
+                      idx === inspirationModal.activeIndex
+                        ? 'border-rose-800'
+                        : 'border-rose-200/80 opacity-75 hover:opacity-100'
+                    }`}
+                  >
+                    <img
+                      src={imgUrl}
+                      alt={`Inspiration ${idx + 1}`}
+                      className="h-full w-full object-cover"
+                    />
+                  </button>
+                ))}
+              </div>
+            )}
+            <div className="flex items-center justify-between text-xs text-stone-500 pt-1">
+              <span>Appointment date: {formatDate(inspirationModal.booking.appointmentDate)}</span>
+              <a
+                href={inspirationModal.images[inspirationModal.activeIndex] || inspirationModal.images[0]}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1 text-rose-800 hover:underline"
+              >
+                Open original image <ExternalLink className="h-3 w-3 stroke-[1.5]" />
+              </a>
             </div>
           </div>
         </Modal>

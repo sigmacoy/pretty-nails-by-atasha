@@ -151,11 +151,6 @@ function ServiceList({ services }: { services: BookingDto['services'] }) {
             <span className="font-medium text-stone-900 truncate">
               {bookingService.service?.name || 'Salon service'}
             </span>
-            {bookingService.variantId && (
-              <span className="text-xs text-stone-500 shrink-0">
-                ({bookingService.variantId})
-              </span>
-            )}
             {bookingService.quantity > 1 && (
               <span className="text-xs font-mono tabular-nums text-stone-500 shrink-0">
                 x{bookingService.quantity}
@@ -419,7 +414,7 @@ export function BookingCard({ booking, onCancel, onPaymentSubmitted }: BookingCa
                 {formatTime(booking.startTime)} - {formatTime(booking.endTime)}
               </span>
             </div>
-            <div className="flex items-center gap-1.5">
+            <div className="flex items-center gap-1.5 flex-wrap">
               <Receipt className="h-4 w-4 stroke-[1.5] text-rose-800 shrink-0" />
               <span className="font-medium text-stone-800 tabular-nums">
                 Deposit: {formatPrice(booking.downpayment || 10000)}
@@ -427,6 +422,15 @@ export function BookingCard({ booking, onCancel, onPaymentSubmitted }: BookingCa
               {booking.payment?.reference && (
                 <span className="text-xs font-mono tabular-nums bg-rose-50/50 px-2 py-0.5 rounded-md border border-rose-200/80 text-rose-900">
                   Ref: {booking.payment.reference}
+                </span>
+              )}
+              {booking.payment?.method && (
+                <span className="text-xs font-medium bg-rose-50/50 px-2 py-0.5 rounded-md border border-rose-200/80 text-rose-900">
+                  {booking.payment.method === 'GCASH'
+                    ? 'GCash'
+                    : booking.payment.method === 'MAYA'
+                      ? 'Maya'
+                      : booking.payment.method}
                 </span>
               )}
             </div>
@@ -509,7 +513,7 @@ export function BookingCard({ booking, onCancel, onPaymentSubmitted }: BookingCa
           </p>
           {booking.notes && (
             <p>
-              <span className="font-medium text-stone-700">Client notes:</span> {booking.notes}
+              <span className="font-medium text-stone-700">Your notes:</span> {booking.notes}
             </p>
           )}
         </div>
