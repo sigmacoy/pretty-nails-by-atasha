@@ -249,8 +249,8 @@ export function BookingForm() {
       }));
       setAvailableSlots(slots);
 
-      if (slots.length > 0) {
-        const targetSlot = slots.find((s) => s.available) || slots[0];
+      const targetSlot = slots.find((s) => s.available);
+      if (targetSlot) {
         setStartTime(targetSlot.startTime);
         setEndTime(targetSlot.endTime);
         step2Form.setValue('startTime', targetSlot.startTime, { shouldValidate: true });

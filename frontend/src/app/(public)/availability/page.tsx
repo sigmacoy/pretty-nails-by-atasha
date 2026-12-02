@@ -64,12 +64,15 @@ export default function AvailabilityPage() {
 
   const isDateAvailable = (date: Date): boolean => {
     const avail = getAvailabilityForDate(date);
-    return avail?.isAvailable ?? false;
+    if (avail) return avail.isAvailable;
+    const weeklyDay = weeklySchedule.find((s) => s.dayOfWeek === date.getDay());
+    return weeklyDay ? weeklyDay.isOpen : false;
   };
 
   const hasAvailabilityData = (date: Date): boolean => {
     const dateStr = format(date, 'yyyy-MM-dd');
-    return availabilities.some((a) => a.date.split('T')[0] === dateStr);
+    if (availabilities.some((a) => a.date.split('T')[0] === dateStr)) return true;
+    return weeklySchedule.some((s) => s.dayOfWeek === date.getDay());
   };
 
   const isDateClosed = (date: Date): boolean => {
@@ -104,15 +107,10 @@ export default function AvailabilityPage() {
     const dateStr = format(date, 'yyyy-MM-dd');
     if (isPast(dateStr)) return;
 
-    const avail = getAvailabilityForDate(date);
-    if (!avail || !avail.isAvailable) {
-      setSelectedDate(date);
-      setTimeSlots([]);
-      return;
-    }
-
     setSelectedDate(date);
   };
+
+  const openTimeSlots = timeSlots.filter((slot) => slot.available);
 
   const prevMonth = () => setCurrentMonth(subMonths(currentMonth, 1));
   const nextMonth = () => setCurrentMonth(addMonths(currentMonth, 1));
@@ -299,28 +297,32 @@ export default function AvailabilityPage() {
                           : 'No 30-minute studio windows are open for this date. Please choose another date.'}
                       </p>
                     </div>
+                  ) : openTimeSlots.length === 0 ? (
+                    <div className="text-center py-14 px-4 rounded-2xl border border-stone-200/80 bg-stone-50/70">
+                      <h4 className="text-xl font-serif font-normal text-stone-900 mb-2">
+                        Fully Booked
+                      </h4>
+                      <p className="text-xs sm:text-sm text-stone-600 max-w-xs mx-auto leading-relaxed font-sans">
+                        All appointment windows for this date are already reserved. Please choose another date.
+                      </p>
+                    </div>
                   ) : (
                     <div className="mt-5">
                       <div className="text-xs text-stone-500 mb-3 flex items-center justify-between">
                         <span className="font-medium text-stone-700">Available appointment windows</span>
                         <span className="tabular-nums font-mono text-rose-800 text-xs">
-                          {timeSlots.length} {timeSlots.length === 1 ? 'window' : 'windows'}
+                          {openTimeSlots.length} {openTimeSlots.length === 1 ? 'window' : 'windows'}
                         </span>
                       </div>
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 max-h-[380px] overflow-y-auto pr-1">
-                        {timeSlots.map((slot) => (
+                        {openTimeSlots.map((slot) => (
                           <Link
                             key={`${slot.startTime}-${slot.endTime}`}
                             href={`/booking?date=${format(selectedDate, 'yyyy-MM-dd')}&time=${slot.startTime}`}
                             className="block group"
                           >
                             <div
-                              className={cn(
-                                'w-full h-12 px-4 rounded-xl border border-rose-200/80 flex items-center justify-between transition-all duration-150',
-                                slot.available
-                                  ? 'bg-white/80 hover:bg-rose-50 hover:border-rose-300 text-stone-900 cursor-pointer shadow-2xs'
-                                  : 'bg-stone-50/50 text-stone-400 cursor-not-allowed opacity-60'
-                              )}
+                              className="w-full h-12 px-4 rounded-xl border border-rose-200/80 flex items-center justify-between transition-all duration-150 bg-white/80 hover:bg-rose-50 hover:border-rose-300 text-stone-900 cursor-pointer shadow-2xs"
                             >
                               <span className="tabular-nums text-xs sm:text-sm font-medium group-hover:text-rose-900 transition-colors">
                                 {formatTime(slot.startTime)} – {formatTime(slot.endTime)}

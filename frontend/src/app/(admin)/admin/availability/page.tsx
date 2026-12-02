@@ -322,7 +322,7 @@ export default function AdminAvailabilityPage() {
       for (const day of daysInCurrentMonth) {
         const dateStr = format(day, 'yyyy-MM-dd');
         const existing = availabilities.find((a) => a.date.split('T')[0] === dateStr);
-        if (existing && !existing.isAvailable) continue;
+        if (existing && !existing.isAvailable && existing.note && existing.note !== 'Closed (standard schedule)') continue;
 
         const scheduleForDay = weeklySchedule.find((s) => s.dayOfWeek === day.getDay());
         if (scheduleForDay) {
