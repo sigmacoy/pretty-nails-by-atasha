@@ -8,8 +8,8 @@
 - No-show tracking and customer blocking
 
 ## Dev 2: Digital Loyalty (Mr. Bacalla)
-- Staff/cashier QR scanner
-- Stamp issuance logic (₱500 and ₱1000 rules)
+- Completion checkout modal for stamp issuance and manual stamp management
+- Stamp issuance logic (1 stamp default, 2 stamps for bookings > ₱1,000)
 - Reward redemption approval
 - Stamp expiration settings (12-month expiration)
 

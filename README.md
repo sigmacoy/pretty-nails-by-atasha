@@ -6,7 +6,7 @@
 
 ![Java](https://img.shields.io/badge/Java-21-ED8B00?logo=openjdk&logoColor=white)
 ![Maven](https://img.shields.io/badge/Maven-3.9-C71A36?logo=apache-maven&logoColor=white)
-![Spring Boot](https://img.shields.io/badge/Spring%20Boot-4.1.2-6DB33F?logo=spring-boot&logoColor=white)
+![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.4.0-6DB33F?logo=spring-boot&logoColor=white)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-4169E1?logo=postgresql&logoColor=white)
 ![React](https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=black)
 ![Next.js](https://img.shields.io/badge/Next.js-14-000000?logo=next.js&logoColor=white)
@@ -15,7 +15,7 @@
 
 ---
 
-A full-stack nail salon booking and management system built with **Spring Boot 4.1.2** and **Next.js 14**, featuring customer booking, loyalty programs, service management, gallery showcases, and admin dashboard. Uses **local PostgreSQL** for persistence.
+A full-stack nail salon booking and management system built with **Spring Boot 3.4.0** and **Next.js 14**, featuring customer booking, loyalty programs, service management, gallery showcases, and admin dashboard. Uses **local PostgreSQL** for persistence.
 
 </div>
 
@@ -25,20 +25,18 @@ A full-stack nail salon booking and management system built with **Spring Boot 4
 - [Tech Stack](#tech-stack)
 - [Features](#features)
 - [Architecture](#architecture)
-- [API Endpoints](#api-endpoints)
 - [Getting Started](#getting-started)
 - [Configuration](#configuration)
 - [Database Schema](#database-schema)
 - [Deployment](#deployment)
 - [Testing](#testing)
 - [Project Structure](#project-structure)
-- [Contributing](#contributing)
 
 ## Overview
 
 **Pretty Nails by Atasha** is a full-featured full-stack system for a nail salon business. It provides:
 
-**Backend (Spring Boot 4.1.2, Java 21):**
+**Backend (Spring Boot 3.4.0, Java 21):**
 - Customer authentication and profiles (JWT)
 - Service catalog with variants (gel, extension, pedicure, cleaning)
 - Appointment booking and scheduling with availability checks
@@ -56,7 +54,7 @@ A full-stack nail salon booking and management system built with **Spring Boot 4
 
 | Layer | Technology |
 |-------|------------|
-| **Backend Framework** | Spring Boot 4.1.2 |
+| **Backend Framework** | Spring Boot 3.4.0 |
 | **Language** | Java 21 |
 | **Build Tool** | Maven (wrapper included) |
 | **Database** | PostgreSQL 16 (local) |
@@ -115,14 +113,13 @@ A full-stack nail salon booking and management system built with **Spring Boot 4
 - Per-date availability with time ranges
 - Max configurable slots per day
 - Holiday/block date support
-- Public availability查询 for booking
+- Public availability query for booking
 
 ### Loyalty Program
 - Digital loyalty cards per customer (auto-created on registration)
 - Stamp collection per completed visit
 - Configurable rewards (stamps per service, stamps per amount, free service reward)
 - Automatic stamp issuance on booking completion
-- QR code for in-salon stamp scanning
 - Admin: manual stamp add/remove/reset, card expiry extension
 
 ### Gallery/Portfolio
@@ -147,8 +144,8 @@ A full-stack nail salon booking and management system built with **Spring Boot 4
 ```
 ┌────────────────────────┐     ┌──────────────────────────┐     ┌────────────────────────┐
 │    Next.js Frontend    │────>│     Spring Boot API      │────>│      PostgreSQL        │
-│    http://localhost:3000     │   http://localhost:8080    │   │   localhost:5432       │
-│  (Pages, Booking, UI)  │     │ (REST, JWT, Seeder)      │   │                        │
+│    http://localhost:3000     │   http://localhost:8080  │     │   localhost:5432       │
+│  (Pages, Booking, UI)  │     │ (REST, JWT, Seeder)      │     │                        │
 └────────────────────────┘     └──────────────────────────┘     └────────────────────────┘
 ```
 
@@ -164,95 +161,6 @@ com.prettynails
 ├── service         # Business logic layer
 └── PrettyNailsApplication.java  # Main entry point
 ```
-
-## API Endpoints
-
-All endpoints prefixed with `/api`. Auth: Public / JWT (Customer) / JWT (Admin)
-
-### Authentication (`/auth`)
-| Method | Endpoint | Description | Auth |
-|--------|----------|-------------|------|
-| POST | `/register` | Register new customer | Public |
-| POST | `/login` | Login, returns JWT | Public |
-| GET | `/me` | Get current user profile | JWT |
-| PUT | `/profile` | Update profile | JWT |
-| POST | `/change-password` | Change password | JWT |
-| POST | `/verify-email` | Verify email with token | Public |
-| POST | `/resend-verification` | Resend verification email | Public |
-| POST | `/forgot-password` | Request password reset | Public |
-| POST | `/reset-password` | Reset password with token | Public |
-
-### Services (`/services`)
-| Method | Endpoint | Description | Auth |
-|--------|----------|-------------|------|
-| GET | `/` | List all services | Public |
-| GET | `/{id}` | Get service by ID | Public |
-| GET | `/category/{category}` | Get services by category | Public |
-| POST | `/` | Create service | ADMIN |
-| PUT | `/{id}` | Update service | ADMIN |
-| DELETE | `/{id}` | Delete service | ADMIN |
-
-### Bookings (`/bookings`)
-| Method | Endpoint | Description | Auth |
-|--------|----------|-------------|------|
-| POST | `/` | Create booking | JWT (Customer) |
-| GET | `/my-bookings` | Get current user's bookings | JWT (Customer) |
-| GET | `/{id}` | Get booking details | JWT |
-| PUT | `/{id}/cancel` | Cancel booking | JWT (Customer) |
-| PUT | `/{id}/status` | Update booking status | ADMIN |
-| GET | `/` | List all bookings (paginated) | ADMIN |
-
-### Availability (`/availability`)
-| Method | Endpoint | Description | Auth |
-|--------|----------|-------------|------|
-| GET | `/` | List available dates | Public |
-| GET | `/{id}` | Get availability by ID | Public |
-| POST | `/` | Create/upsert availability | ADMIN |
-| PUT | `/{id}` | Update availability | ADMIN |
-| DELETE | `/{id}` | Delete availability | ADMIN |
-
-### Gallery (`/gallery`)
-| Method | Endpoint | Description | Auth |
-|--------|----------|-------------|------|
-| GET | `/` | List active gallery images | Public |
-| GET | `/admin` | List all gallery (paginated) | ADMIN |
-| POST | `/admin` | Create gallery item | ADMIN |
-| PUT | `/admin/{id}` | Update gallery item | ADMIN |
-| DELETE | `/admin/{id}` | Delete gallery item | ADMIN |
-
-### Loyalty (`/loyalty`)
-| Method | Endpoint | Description | Auth |
-|--------|----------|-------------|------|
-| GET | `/card` | Get user's loyalty card | JWT (Customer) |
-| POST | `/stamp` | Earn stamp via QR code | JWT (Customer) |
-| GET | `/admin` | List all cards (paginated) | ADMIN |
-| POST | `/admin/action` | Manual stamp action | ADMIN |
-| GET | `/admin/settings` | Get loyalty settings | ADMIN |
-| PUT | `/admin/settings` | Update loyalty settings | ADMIN |
-
-### Admin (`/admin`)
-| Method | Endpoint | Description | Auth |
-|--------|----------|-------------|------|
-| GET | `/stats` | Dashboard statistics | ADMIN |
-| GET | `/reports` | Revenue/service reports | ADMIN |
-| GET | `/customers` | List customers (paginated) | ADMIN |
-| GET | `/customers/{userId}/notes` | Get customer notes | ADMIN |
-| POST | `/customers/{userId}/notes` | Add customer note | ADMIN |
-| PUT | `/customers/notes/{noteId}` | Update customer note | ADMIN |
-| DELETE | `/customers/notes/{noteId}` | Delete customer note | ADMIN |
-
-### Payments (`/payments`)
-| Method | Endpoint | Description | Auth |
-|--------|----------|-------------|------|
-| GET | `/{bookingId}` | Get payment by booking | JWT |
-| POST | `/` | Create payment record | JWT |
-| PUT | `/admin/{id}/verify` | Verify payment (admin) | ADMIN |
-| GET | `/admin` | List all payments | ADMIN |
-
-### Upload (`/upload`)
-| Method | Endpoint | Description | Auth |
-|--------|----------|-------------|------|
-| POST | `/` | Upload image (multipart) | JWT |
 
 ## Getting Started
 
@@ -304,7 +212,7 @@ Verify: Open `http://localhost:3000`
 #### 4. Default Credentials
 | Role | Email | Password |
 |------|-------|----------|
-| Admin | `admin@prettynails.local` | `admin123` |
+| Admin | `admin` | `admin` |
 | Customer | Self-registered | Your password |
 
 ### Quick Start (2 Terminal Tabs)
@@ -377,7 +285,7 @@ spring:
           writetimeout: 5000
 
 jwt:
-  secret: ${JWT_SECRET:cHJldHR5bmFpbHMtc2VjcmV0LWtleS1mb3Itand0LXRva2VuLWdlbmVyYXRpb24tbXVzdC1iZS1hdC1sZWFzdC0yNTYtYml0cy1sb25n}
+  secret: ${JWT_SECRET:dev-secret-change-in-production-min-32-chars-for-hs256}
   expiration: ${JWT_EXPIRATION:2592000000}
 
 server:
@@ -385,10 +293,10 @@ server:
 
 app:
   cors:
-    allowed-origins: http://localhost:3000
+    allowed-origins: http://localhost:3000,http://localhost:3001,http://localhost:3002
   admin:
-    email: admin
-    password: admin
+    email: ${ADMIN_EMAIL:}
+    password: ${ADMIN_PASSWORD:}
     phone: "+639000000000"
   upload:
     dir: uploads
@@ -408,6 +316,8 @@ app:
     history-size: 5
     hibp-check-enabled: true
     hibp-api-url: https://api.pwnedpasswords.com/range/
+  cookie:
+    secure: false
 
 springdoc:
   api-docs:
@@ -425,6 +335,19 @@ springdoc:
   default-produces-media-type: application/json
   default-consumes-media-type: application/json
   packages-to-scan: com.prettynails.controller
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+      base-path: /actuator
+  endpoint:
+    health:
+      show-details: when-authorized
+  health:
+    defaults:
+      enabled: true
 
 logging:
   level:
@@ -450,7 +373,7 @@ NEXT_PUBLIC_API_URL=http://localhost:8080/api
 
 ## Database Schema
 
-### Core Entities (15 tables)
+### Core Entities
 
 | Entity | Description | Key Fields |
 |--------|-------------|------------|
@@ -465,7 +388,7 @@ NEXT_PUBLIC_API_URL=http://localhost:8080/api
 | `LoyaltyCard` | Customer loyalty cards | id, userId, stampCount, lastStampAt, expiresAt |
 | `LoyaltyStamp` | Individual stamp records | id, cardId, bookingId, earnedAt, source, amount |
 | `CustomerNote` | Admin internal notes | id, userId, adminId, content, nickname |
-| `Session` | NextAuth sessions | id, sessionToken, userId, expires |
+| `Session` | User sessions | id, sessionToken, userId, expires |
 | `VerificationToken` | Email verification tokens | id, identifier, token, expires |
 | `Gallery` | Portfolio images | id, title, description, imageUrl, category, isActive |
 | `Setting` | Key-value settings | id, key, value, description |
@@ -482,7 +405,7 @@ The application seeds initial data on startup:
 - 6 services with variants (BIAB, Extensions, Pedicure, Cleaning, Nail Art, Removal)
 - 6 gallery images
 - 4 loyalty settings (stamps required, expiry, per-service, per-amount)
-- Default admin user (`admin@prettynails.local` / `admin123`)
+- Default admin user (`admin` / `admin`)
 
 ## Deployment
 
@@ -538,7 +461,6 @@ app-dev-capstone/
 ├── pom.xml                          # Parent POM (optional multi-module)
 ├── README.md                        # This file
 ├── how-to-run.md                    # Detailed macOS setup guide
-├── TEST_READY.md                    # Testing checklist
 ├── .gitignore                       # Ignore patterns
 ├── .gitattributes                   # Git LFS/line-endings config
 ├── .java-version                    # Java version (21)
@@ -547,7 +469,7 @@ app-dev-capstone/
 ├── DIAGRAMS/                        # ERD, class, activity, DB schema, use-case
 ├── docs/                            # Additional documentation
 ├── scripts/                         # Utility scripts
-├── backend/                         # Spring Boot 4.1.2 application
+├── backend/                         # Spring Boot 3.4.0 application
 │   ├── pom.xml
 │   ├── Dockerfile
 │   ├── src/
@@ -589,26 +511,3 @@ app-dev-capstone/
     ├── public/                      # Static assets
     └── .next/                       # Build output (ignored)
 ```
-
-## Contributing
-
-1. Fork the repository
-2. Create a feature branch: `git checkout -b feature/my-feature`
-3. Commit changes: `git commit -am 'Add my feature'`
-4. Push to branch: `git push origin feature/my-feature`
-5. Submit a Pull Request
-
-### Code Style
-- **Java**: Google Java Style Guide (via IntelliJ formatter)
-- **TypeScript/React**: ESLint + Prettier (run `pnpm lint`)
-- Use Lombok for boilerplate reduction
-- Write tests for new features
-- Update documentation for API changes
-
----
-
-## Support
-
-For questions or issues, please open a GitHub issue.
-
-For questions or issues, please open a GitHub issue.

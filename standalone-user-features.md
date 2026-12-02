@@ -9,7 +9,6 @@
 
 ## Dev 2: Digital Loyalty (Mr. Bacalla)
 - Digital stamp card view & balance
-- Personal customer QR code presentation for scanning
 - Reward progress tracking (e.g., progress toward free gel set)
 - Voucher redemption (discount/freebie)
 - Stamp/reward history
@@ -23,8 +22,8 @@
 
 # Shared Features (agree on these first)
 - User Authentication & Roles: Facebook/Gmail login, Owner/Admin vs. Customer roles
-- Database Models: User, Appointment, Service, Payment, Stamp (fixed fields agreed by all three)
-- Core UI/Theme: responsive layout (separate PC and phone views), navbar, light yellow to pinkish theme (more pink), no emojis
+- Database Models: User, Booking, Service, Payment, LoyaltyStamp (fixed fields agreed by all three)
+- Core UI/Theme: responsive layout (separate PC and phone views), navbar, light warm stone and rose-pink theme, no emojis
 
 # To Avoid Merge Conflicts
 - Agree on the shared table fields before coding.
