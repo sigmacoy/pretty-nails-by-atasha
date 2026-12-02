@@ -1,8 +1,7 @@
 'use client';
 
-import { useState, useRef, useEffect } from 'react';
-import { ChevronDown, Check, Calendar, Clock, Bell } from 'lucide-react';
-import { Badge } from '@/components/ui/Badge';
+import { useState, useEffect } from 'react';
+import { ChevronDown, Check, Calendar, Clock, Bell, Eye, Image as ImageIcon, QrCode } from 'lucide-react';
 import { Modal } from '@/components/ui/Modal';
 import { Button } from '@/components/ui/Button';
 import { Textarea } from '@/components/ui/Textarea';
@@ -20,6 +19,11 @@ interface StatusActionProps {
   onStatusChange: (bookingId: string, status: BookingStatus) => void;
   onReschedule?: (bookingId: string, data: { appointmentDate: string; startTime: string; endTime?: string }) => void;
   totalDuration?: number;
+  hasProof?: boolean;
+  onViewProof?: () => void;
+  hasInspiration?: boolean;
+  onViewInspiration?: () => void;
+  onShowCompletionQR?: () => void;
 }
 
 const STATUS_OPTIONS: { value: BookingStatus; label: string }[] = [
@@ -72,10 +76,21 @@ function getSentenceLabel(status: BookingStatus): string {
  * CALLED BY / CALLS: Used by BookingsTable and BookingDetailsDrawer.
  * GOTCHAS: None.
  */
-export function StatusAction({ bookingId, userId, currentStatus, onStatusChange, onReschedule, totalDuration }: StatusActionProps) {
+export function StatusAction({
+  bookingId,
+  userId,
+  currentStatus,
+  onStatusChange,
+  onReschedule,
+  totalDuration,
+  hasProof = false,
+  onViewProof,
+  hasInspiration = false,
+  onViewInspiration,
+  onShowCompletionQR,
+}: StatusActionProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [isUpdating, setIsUpdating] = useState(false);
-  const dropdownRef = useRef<HTMLDivElement>(null);
 
   // Cancellation / No-Show reason modal
   const [reasonModalOpen, setReasonModalOpen] = useState(false);
@@ -116,23 +131,6 @@ export function StatusAction({ bookingId, userId, currentStatus, onStatusChange,
       setAvailableSlots([]);
     }
   }, [rescheduleDate, totalDuration]);
-
-  // Close dropdown when clicking outside
-  useEffect(() => {
-    function handleClickOutside(event: MouseEvent) {
-      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
-        setIsOpen(false);
-      }
-    }
-
-    if (isOpen) {
-      document.addEventListener('mousedown', handleClickOutside);
-    }
-
-    return () => {
-      document.removeEventListener('mousedown', handleClickOutside);
-    };
-  }, [isOpen]);
 
   const executeTransition = async (status: BookingStatus, reason?: string) => {
     setIsUpdating(true);
@@ -253,101 +251,158 @@ export function StatusAction({ bookingId, userId, currentStatus, onStatusChange,
     }
   };
 
+  const hasExtraActions =
+    (hasInspiration && Boolean(onViewInspiration)) ||
+    (hasProof && Boolean(onViewProof)) ||
+    (currentStatus === 'COMPLETED' && Boolean(onShowCompletionQR)) ||
+    (Boolean(onReschedule) && (currentStatus === 'PENDING' || currentStatus === 'CONFIRMED')) ||
+    ['PENDING', 'CONFIRMED'].includes(currentStatus);
+
   return (
     <>
-      <div className="relative inline-block text-left" ref={dropdownRef}>
-        {/* Current Status Badge Button */}
-        <Badge
-          variant="outline"
-          className={cn(
-            'cursor-pointer transition-colors select-none py-1 px-2.5 rounded-sm border text-[11px] font-medium',
-            getStatusBadgeStyle(currentStatus),
-            'hover:opacity-90'
-          )}
-          onClick={() => !isUpdating && setIsOpen(!isOpen)}
-        >
-          <span className="flex items-center gap-1">
-            {getSentenceLabel(currentStatus)}
-            <ChevronDown className="h-3 w-3 stroke-[1.5]" aria-hidden="true" />
-          </span>
-        </Badge>
+      <button
+        type="button"
+        disabled={isUpdating}
+        onClick={() => !isUpdating && setIsOpen(true)}
+        className={cn(
+          'inline-flex items-center gap-1.5 h-9 px-4 rounded-full border text-xs font-medium cursor-pointer transition-colors select-none disabled:opacity-50',
+          getStatusBadgeStyle(currentStatus),
+          'hover:opacity-90'
+        )}
+      >
+        <span>{getSentenceLabel(currentStatus)}</span>
+        <ChevronDown className="h-3.5 w-3.5 stroke-[1.5]" aria-hidden="true" />
+      </button>
 
-        {/* Dropdown Menu */}
-        {isOpen && (
-          <div className="absolute right-0 z-50 mt-1 min-w-[160px] rounded-md border border-border bg-popover shadow-lg py-1 text-popover-foreground animate-in fade-in-50 zoom-in-95">
-            <div className="px-3 py-1.5 text-[10px] font-medium text-muted-foreground uppercase tracking-wider border-b border-border/50">
-              Change status
+      {/* Centered Manage Appointment Modal */}
+      {isOpen && (
+        <Modal
+          isOpen={isOpen}
+          onClose={() => setIsOpen(false)}
+          title="Manage Appointment"
+          description={`Booking #${bookingId.slice(-6)} · Current status: ${getSentenceLabel(currentStatus)}`}
+          size="md"
+        >
+          <div className="space-y-5 pt-1 font-sans">
+            <div className="space-y-2">
+              <p className="text-[11px] font-semibold uppercase tracking-wider text-stone-500">
+                Change status
+              </p>
+              <div className="space-y-1.5">
+                {STATUS_OPTIONS.map((option) => {
+                  const isCurrent = option.value === currentStatus;
+                  return (
+                    <button
+                      key={option.value}
+                      type="button"
+                      onClick={() => handleStatusSelect(option.value)}
+                      disabled={isUpdating || isCurrent}
+                      className={cn(
+                        'flex w-full items-center justify-between px-3.5 py-2.5 text-xs sm:text-sm rounded-xl border transition-colors',
+                        isCurrent
+                          ? 'bg-rose-50/70 border-rose-300/80 text-rose-950 font-medium cursor-default'
+                          : 'bg-white border-rose-200/70 text-stone-800 hover:bg-rose-50/60 hover:border-rose-300 cursor-pointer'
+                      )}
+                    >
+                      <span className="flex items-center gap-2.5">
+                        <span
+                          className={cn(
+                            'inline-block h-2 w-2 rounded-full',
+                            option.value === 'PENDING' && 'bg-amber-500',
+                            option.value === 'CONFIRMED' && 'bg-emerald-500',
+                            option.value === 'COMPLETED' && 'bg-stone-500',
+                            option.value === 'CANCELLED' && 'bg-rose-500',
+                            option.value === 'NO_SHOW' && 'bg-stone-400'
+                          )}
+                        />
+                        <span>{option.label}</span>
+                      </span>
+                      {isCurrent && (
+                        <Check className="h-4 w-4 text-rose-800 stroke-[1.75]" aria-hidden="true" />
+                      )}
+                    </button>
+                  );
+                })}
+              </div>
             </div>
-            {STATUS_OPTIONS.map((option) => (
-              <button
-                key={option.value}
-                onClick={() => handleStatusSelect(option.value)}
-                disabled={isUpdating || option.value === currentStatus}
-                className={cn(
-                  'flex w-full items-center justify-between px-3 py-1.5 text-xs transition-colors',
-                  option.value === currentStatus
-                    ? 'bg-muted/60 text-muted-foreground cursor-default'
-                    : 'hover:bg-accent hover:text-accent-foreground cursor-pointer'
-                )}
-              >
-                <span className="flex items-center gap-2">
-                  <span
-                    className={cn(
-                      'inline-block h-1.5 w-1.5 rounded-full',
-                      option.value === 'PENDING' && 'bg-amber-500',
-                      option.value === 'CONFIRMED' && 'bg-emerald-500',
-                      option.value === 'COMPLETED' && 'bg-stone-500',
-                      option.value === 'CANCELLED' && 'bg-rose-500',
-                      option.value === 'NO_SHOW' && 'bg-stone-400'
-                    )}
-                  />
-                  <span>{option.label}</span>
-                </span>
-                {option.value === currentStatus && (
-                  <Check className="h-3.5 w-3.5 text-primary stroke-[1.5] ml-auto" aria-hidden="true" />
-                )}
-              </button>
-            ))}
-            {onReschedule && (currentStatus === 'PENDING' || currentStatus === 'CONFIRMED') && (
-              <>
-                <div className="h-px bg-border/50 mx-2 my-1" />
-                <button
-                  onClick={handleRescheduleClick}
-                  disabled={isUpdating}
-                  className={cn(
-                    'flex w-full items-center gap-2 px-3 py-1.5 text-xs transition-colors',
-                    isUpdating ? 'text-muted-foreground cursor-not-allowed' : 'hover:bg-accent hover:text-accent-foreground cursor-pointer'
+
+            {hasExtraActions && (
+              <div className="space-y-2 pt-3 border-t border-rose-200/70">
+                <p className="text-[11px] font-semibold uppercase tracking-wider text-stone-500">
+                  Booking actions
+                </p>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  {hasInspiration && onViewInspiration && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setIsOpen(false);
+                        onViewInspiration();
+                      }}
+                      className="flex items-center gap-2 px-3.5 py-2.5 text-xs font-medium rounded-xl border border-rose-200/80 bg-white text-stone-800 hover:bg-rose-50/70 transition-colors"
+                    >
+                      <ImageIcon className="h-4 w-4 text-rose-800 stroke-[1.5]" />
+                      <span>View Inspiration</span>
+                    </button>
                   )}
-                >
-                  <span className="flex items-center gap-2">
-                    <Calendar className="h-3.5 w-3.5 text-rose-800" />
-                    <span>Reschedule</span>
-                  </span>
-                </button>
-              </>
-            )}
-            {/* Notify button - available for all statuses except COMPLETED, CANCELLED, NO_SHOW */}
-            {['PENDING', 'CONFIRMED'].includes(currentStatus) && (
-              <>
-                <div className="h-px bg-border/50 mx-2 my-1" />
-                <button
-                  onClick={handleNotifyClick}
-                  disabled={isUpdating}
-                  className={cn(
-                    'flex w-full items-center gap-2 px-3 py-1.5 text-xs transition-colors',
-                    isUpdating ? 'text-muted-foreground cursor-not-allowed' : 'hover:bg-accent hover:text-accent-foreground cursor-pointer'
+
+                  {hasProof && onViewProof && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setIsOpen(false);
+                        onViewProof();
+                      }}
+                      className="flex items-center gap-2 px-3.5 py-2.5 text-xs font-medium rounded-xl border border-rose-200/80 bg-white text-stone-800 hover:bg-rose-50/70 transition-colors"
+                    >
+                      <Eye className="h-4 w-4 text-rose-800 stroke-[1.5]" />
+                      <span>View Payment Proof</span>
+                    </button>
                   )}
-                >
-                  <span className="flex items-center gap-2">
-                    <Bell className="h-3.5 w-3.5 text-rose-800" />
-                    <span>Notify Customer</span>
-                  </span>
-                </button>
-              </>
+
+                  {currentStatus === 'COMPLETED' && onShowCompletionQR && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setIsOpen(false);
+                        onShowCompletionQR();
+                      }}
+                      className="flex items-center gap-2 px-3.5 py-2.5 text-xs font-medium rounded-xl border border-rose-200/80 bg-white text-stone-800 hover:bg-rose-50/70 transition-colors"
+                    >
+                      <QrCode className="h-4 w-4 text-rose-800 stroke-[1.5]" />
+                      <span>Completion QR Stamp</span>
+                    </button>
+                  )}
+
+                  {onReschedule && (currentStatus === 'PENDING' || currentStatus === 'CONFIRMED') && (
+                    <button
+                      type="button"
+                      onClick={handleRescheduleClick}
+                      disabled={isUpdating}
+                      className="flex items-center gap-2 px-3.5 py-2.5 text-xs font-medium rounded-xl border border-rose-200/80 bg-white text-stone-800 hover:bg-rose-50/70 transition-colors disabled:opacity-50"
+                    >
+                      <Calendar className="h-4 w-4 text-rose-800 stroke-[1.5]" />
+                      <span>Reschedule</span>
+                    </button>
+                  )}
+
+                  {['PENDING', 'CONFIRMED'].includes(currentStatus) && (
+                    <button
+                      type="button"
+                      onClick={handleNotifyClick}
+                      disabled={isUpdating}
+                      className="flex items-center gap-2 px-3.5 py-2.5 text-xs font-medium rounded-xl border border-rose-200/80 bg-white text-stone-800 hover:bg-rose-50/70 transition-colors disabled:opacity-50"
+                    >
+                      <Bell className="h-4 w-4 text-rose-800 stroke-[1.5]" />
+                      <span>Notify Customer</span>
+                    </button>
+                  )}
+                </div>
+              </div>
             )}
           </div>
-        )}
-      </div>
+        </Modal>
+      )}
 
       {/* Reason Modal for Cancel / No-Show */}
       {reasonModalOpen && (

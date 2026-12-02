@@ -1,6 +1,7 @@
 'use client';
 
-import { Fragment, ReactNode } from 'react';
+import { Fragment, ReactNode, useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { X } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Button } from './Button';
@@ -40,9 +41,15 @@ export function Modal({
   size = 'md',
   showClose = true,
 }: ModalProps) {
-  if (!isOpen) return null;
+  const [mounted, setMounted] = useState(false);
 
-  return (
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  if (!isOpen || !mounted) return null;
+
+  return createPortal(
     <Fragment>
       <div
         className="fixed inset-0 z-50 bg-stone-900/40 backdrop-blur-[2px] transition-opacity"
@@ -91,6 +98,7 @@ export function Modal({
           <div className="p-5 sm:p-6">{children}</div>
         </div>
       </div>
-    </Fragment>
+    </Fragment>,
+    document.body
   );
 }

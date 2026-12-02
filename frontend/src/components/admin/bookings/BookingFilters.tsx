@@ -4,7 +4,6 @@ import { Search, FilterX } from 'lucide-react';
 import { Input } from '@/components/ui/Input';
 import { Select, SelectOption } from '@/components/ui/Select';
 import { Button } from '@/components/ui/Button';
-import { cn } from '@/lib/utils';
 import { BOOKING_STATUSES } from '@/types';
 
 interface BookingFiltersProps {
@@ -58,14 +57,6 @@ export function BookingFilters({
   hasActiveFilters,
   onClearFilters,
 }: BookingFiltersProps) {
-  const toggleStatus = (statusValue: string) => {
-    if (statuses.includes(statusValue)) {
-      onStatusesChange(statuses.filter((s) => s !== statusValue));
-    } else {
-      onStatusesChange([...statuses, statusValue]);
-    }
-  };
-
   return (
     <div className="flex flex-col gap-3">
       {/* Search and Date Range Row */}
@@ -126,38 +117,25 @@ export function BookingFilters({
         </div>
       </div>
 
-      {/* Status Chips and Sort Row */}
+      {/* Status Filter and Sort Row */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
-        {/* Status Multi-Select Toggle Chips */}
-        <div className="flex flex-wrap items-center gap-1.5">
-          <span className="text-xs font-medium text-muted-foreground mr-1">Status:</span>
-          {statusOptions.map((option) => {
-            const isSelected = statuses.includes(option.value);
-            return (
-              <button
-                key={option.value}
-                type="button"
-                onClick={() => toggleStatus(option.value)}
-                className={cn(
-                  'h-7 px-2.5 text-[11px] font-medium rounded-sm border transition-colors select-none',
-                  isSelected
-                    ? 'bg-foreground text-background border-foreground'
-                    : 'bg-background border-border text-muted-foreground hover:bg-muted hover:text-foreground'
-                )}
-              >
-                {option.label}
-              </button>
-            );
-          })}
-          {statuses.length > 0 && (
-            <button
-              type="button"
-              onClick={() => onStatusesChange([])}
-              className="h-7 px-2 text-[10px] text-muted-foreground hover:text-foreground underline transition-colors"
-            >
-              Reset status
-            </button>
-          )}
+        <div className="w-full sm:w-56">
+          <label htmlFor="status-filter" className="sr-only">
+            Filter by status
+          </label>
+          <Select
+            id="status-filter"
+            value={statuses[0] || 'ALL'}
+            onChange={(e) => {
+              const val = e.target.value;
+              onStatusesChange(val === 'ALL' ? [] : [val]);
+            }}
+            options={[
+              { value: 'ALL', label: 'All statuses' },
+              ...statusOptions,
+            ]}
+            aria-label="Filter by status"
+          />
         </div>
 
         {/* Sort and Clear Row */}

@@ -331,13 +331,13 @@ describe('BookingCard', () => {
         status: 'PENDING',
       });
 
-      const { container } = render(<BookingCard booking={booking} onCancel={mockOnCancel} />);
+      const { baseElement } = render(<BookingCard booking={booking} onCancel={mockOnCancel} />);
 
       fireEvent.click(screen.getByText('Reschedule'));
 
       await waitFor(() => {
         // Label has no 'for' attribute, so query input directly
-        const dateInput = container.querySelector('input[type="date"]');
+        const dateInput = baseElement.querySelector('input[type="date"]');
         if (!dateInput) throw new Error('Date input not found');
         expect(dateInput).toHaveValue(appointmentDate);
       });

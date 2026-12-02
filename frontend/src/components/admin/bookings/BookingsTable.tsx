@@ -6,12 +6,9 @@ import {
   Clock,
   Eye,
   ExternalLink,
-  Image as ImageIcon,
-  QrCode,
   Receipt,
 } from 'lucide-react';
 import { Pagination } from '@/components/ui/Table';
-import { Button } from '@/components/ui/Button';
 import { Modal } from '@/components/ui/Modal';
 import {
   BookingSkeleton,
@@ -26,7 +23,6 @@ import {
   formatDate,
   formatPrice,
   formatTime,
-  getInitials,
 } from '@/lib/utils';
 
 interface BookingsTableProps {
@@ -186,14 +182,11 @@ export function BookingsTable({
                         : `${row.services?.length || 0} services`}
                     </h3>
                     <StatusBadge status={row.status} />
-                    <DownpaymentBadge status={downpaymentStatus} />
+                    <DownpaymentBadge status={downpaymentStatus} isAdmin />
                   </div>
 
                   <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-stone-600 font-sans">
-                    <span className="inline-flex items-center gap-1.5 font-medium text-stone-800">
-                      <span className="h-5 w-5 rounded-full bg-rose-50/60 text-rose-800 border border-rose-200/70 inline-flex items-center justify-center text-[10px] font-medium shrink-0">
-                        {getInitials(customerName)}
-                      </span>
+                    <span className="font-medium text-stone-800">
                       {customerName}
                     </span>
                     <span className="text-stone-400">•</span>
@@ -282,48 +275,6 @@ export function BookingsTable({
               </div>
 
               <div className="flex items-center gap-2 flex-wrap lg:justify-end">
-                {inspirationImages.length > 0 && (
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setInspirationModal({
-                        booking: row,
-                        images: inspirationImages,
-                        activeIndex: 0,
-                      })
-                    }
-                    className="inline-flex items-center justify-center h-9 px-3.5 rounded-full border border-rose-200/80 bg-white hover:bg-rose-50 text-stone-700 text-xs font-medium gap-1.5 transition-colors"
-                  >
-                    <ImageIcon className="h-3.5 w-3.5 stroke-[1.5]" />
-                    Inspiration
-                  </button>
-                )}
-
-                {hasProof && (
-                  <button
-                    type="button"
-                    onClick={() => setViewProofBooking(row)}
-                    className="inline-flex items-center justify-center h-9 px-3.5 rounded-full border border-rose-200/80 bg-white hover:bg-rose-50 text-stone-700 text-xs font-medium gap-1.5 transition-colors"
-                    title="View payment proof"
-                  >
-                    <Eye className="h-3.5 w-3.5 stroke-[1.5]" />
-                    View Proof
-                  </button>
-                )}
-
-                {row.status === 'COMPLETED' && onShowCompletionQR && (
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    onClick={() => onShowCompletionQR(row.id)}
-                    className="h-9 px-3.5 text-xs gap-1.5 rounded-full border-rose-200/80 text-stone-800 hover:bg-rose-100/60"
-                    title="Show completion QR code for loyalty stamp"
-                  >
-                    <QrCode className="h-3.5 w-3.5 stroke-[1.5]" />
-                    QR stamp
-                  </Button>
-                )}
-
                 <StatusAction
                   bookingId={row.id}
                   userId={row.userId}
@@ -331,6 +282,19 @@ export function BookingsTable({
                   onStatusChange={onStatusChange}
                   onReschedule={onReschedule}
                   totalDuration={totalDuration}
+                  hasInspiration={inspirationImages.length > 0}
+                  onViewInspiration={() =>
+                    setInspirationModal({
+                      booking: row,
+                      images: inspirationImages,
+                      activeIndex: 0,
+                    })
+                  }
+                  hasProof={hasProof}
+                  onViewProof={() => setViewProofBooking(row)}
+                  onShowCompletionQR={
+                    onShowCompletionQR ? () => onShowCompletionQR(row.id) : undefined
+                  }
                 />
               </div>
             </div>

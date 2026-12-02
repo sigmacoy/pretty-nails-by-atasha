@@ -114,9 +114,17 @@ export function StatusBadge({ status }: { status: BookingStatus }) {
  * CALLED BY / CALLS: Called by BookingCard.
  * GOTCHAS: None.
  */
-export function DownpaymentBadge({ status }: { status: DownpaymentStatus }) {
+export function DownpaymentBadge({ status, isAdmin = false }: { status: DownpaymentStatus; isAdmin?: boolean }) {
   switch (status) {
     case 'PAID':
+      if (isAdmin) {
+        return (
+          <Badge variant="warning" className="gap-1.5 rounded-full text-xs font-medium py-1 px-3 bg-amber-50/70 text-amber-900 border border-amber-200">
+            <AlertCircle className="h-3.5 w-3.5 stroke-[1.5]" />
+            Check exact reference number
+          </Badge>
+        );
+      }
       return (
         <Badge variant="success" className="gap-1.5 rounded-full text-xs font-medium py-1 px-3">
           <CheckCircle2 className="h-3.5 w-3.5 stroke-[1.5]" />
@@ -127,7 +135,7 @@ export function DownpaymentBadge({ status }: { status: DownpaymentStatus }) {
       return (
         <Badge variant="warning" className="gap-1.5 rounded-full text-xs font-medium py-1 px-3 bg-rose-50/40 text-rose-800 border border-rose-200">
           <Clock className="h-3.5 w-3.5 stroke-[1.5]" />
-          Deposit review pending
+          {isAdmin ? 'Check exact reference number' : 'Deposit review pending'}
         </Badge>
       );
     case 'UNPAID':
