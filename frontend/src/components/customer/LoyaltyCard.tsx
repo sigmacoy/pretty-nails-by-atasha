@@ -67,15 +67,14 @@ function TierBadge({ tier }: { tier: string }) {
   return (
     <span
       className={cn(
-        'inline-flex items-center justify-center gap-1 px-2.5 py-1 rounded-full text-[10px] leading-none font-semibold uppercase tracking-[0.1em] border',
+        'inline-flex items-center justify-center px-2.5 py-1 rounded-full text-[10px] leading-none font-semibold uppercase tracking-[0.1em] whitespace-nowrap text-center border',
         config.bg,
         config.border,
         config.text
       )}
       title={`Loyalty tier: ${tier}`}
     >
-      <span className={cn('h-1.5 w-1.5 rounded-full', config.iconColor.replace('text-', 'bg-'))} />
-      {config.label}
+      <span className="-mr-[0.1em] leading-none">{config.label}</span>
     </span>
   );
 }
@@ -115,13 +114,8 @@ export function LoyaltyCard({
             <h2 className="text-2xl sm:text-3xl font-serif text-stone-900 font-normal tracking-tight">
               Studio Loyalty Stamp Card
             </h2>
-            <p className="text-xs sm:text-sm text-stone-600 font-sans">
-              {isComplete
-                ? 'All 10 stamps earned · Complimentary gel reward unlocked'
-                : `${stampCount} / ${maxStamps} stamps earned · ${remaining} remaining for complimentary gel set`}
-            </p>
           </div>
-          <div className="flex flex-col sm:flex-row items-start sm:items-center gap-2">
+          <div className="flex flex-col sm:flex-row items-start sm:items-center gap-2 shrink-0">
             {data.tier && (
               <TierBadge tier={data.tier} />
             )}
@@ -131,7 +125,7 @@ export function LoyaltyCard({
                 Reward Unlocked
               </Badge>
             ) : (
-              <span className="inline-flex items-center text-xs font-sans font-medium py-1 px-3 rounded-full bg-rose-100/60 text-rose-900 border border-rose-200/80 tabular-nums">
+              <span className="inline-flex items-center justify-center text-center text-xs leading-none font-sans font-medium py-1.5 px-3 rounded-full bg-rose-100/60 text-rose-900 border border-rose-200/80 tabular-nums whitespace-nowrap">
                 {stampCount} / {maxStamps} stamps
               </span>
             )}
