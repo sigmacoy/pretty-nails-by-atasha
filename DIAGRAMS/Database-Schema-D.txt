@@ -1,4 +1,10 @@
 erDiagram
+    %% ============================================================
+    %% Pretty Nails Nail Salon Booking System - Database Schema Diagram
+    %% ============================================================
+    %% Physical PostgreSQL schema mapped from 19 JPA entities
+    %% ============================================================
+
     %% ============================
     %% USERS TABLE
     %% ============================
@@ -6,12 +12,23 @@ erDiagram
         UUID id PK
         VARCHAR(255) email UK "NN"
         TIMESTAMP email_verified
+        VARCHAR(255) email_verification_token
+        TIMESTAMP email_verification_token_expires_at
+        VARCHAR(255) password_reset_token
+        TIMESTAMP password_reset_token_expires_at
+        INTEGER failed_login_attempts "DEFAULT 0"
+        TIMESTAMP locked_until
         VARCHAR(100) name
         VARCHAR(100) nickname
         VARCHAR(255) password
         VARCHAR(500) image
         VARCHAR(20) role "NN, DEFAULT 'CUSTOMER'"
         VARCHAR(20) phone
+        VARCHAR(50) oauth2_provider
+        VARCHAR(255) oauth2_provider_id
+        TIMESTAMP password_changed_at
+        VARCHAR(2000) password_history
+        BOOLEAN is_blocked "DEFAULT false"
         TIMESTAMP created_at "NN"
         TIMESTAMP updated_at
     }
@@ -25,12 +42,12 @@ erDiagram
         VARCHAR(50) type "NN"
         VARCHAR(50) provider "NN"
         VARCHAR(255) provider_account_id "NN"
-        TEXT refresh_token
-        TEXT access_token
+        VARCHAR(4000) refresh_token
+        VARCHAR(4000) access_token
         INTEGER expires_at
         VARCHAR(50) token_type
         VARCHAR(255) scope
-        TEXT id_token
+        VARCHAR(4000) id_token
         VARCHAR(255) session_state
         TIMESTAMP created_at "NN"
         TIMESTAMP updated_at
@@ -44,7 +61,7 @@ erDiagram
         UUID id PK
         VARCHAR(100) name UK "NN"
         VARCHAR(20) category "NN"
-        TEXT description
+        VARCHAR(2000) description
         INTEGER base_price "NN"
         INTEGER duration "NN"
         BOOLEAN is_active "NN, DEFAULT true"
@@ -71,13 +88,16 @@ erDiagram
         UUID id PK
         UUID user_id FK "NN"
         VARCHAR(20) status "NN, DEFAULT 'PENDING'"
-        TIMESTAMP appointment_date "NN"
+        DATE appointment_date "NN"
         VARCHAR(5) start_time "NN"
         VARCHAR(5) end_time "NN"
         INTEGER total_price "NN"
         INTEGER downpayment "NN, DEFAULT 10000"
-        TEXT notes
+        VARCHAR(2000) notes
         VARCHAR(500) inspiration_img
+        TEXT inspiration_images
+        BOOLEAN redeem_loyalty_reward "DEFAULT false"
+        BIGINT version "NN, DEFAULT 0"
         TIMESTAMP created_at "NN"
         TIMESTAMP updated_at
     }
@@ -92,6 +112,19 @@ erDiagram
         UUID variant_id FK
         INTEGER quantity "NN, DEFAULT 1"
         INTEGER price "NN"
+        VARCHAR(50) shape
+        TIMESTAMP created_at "NN"
+        TIMESTAMP updated_at
+    }
+
+    %% ============================
+    %% BOOKING_NOTES TABLE
+    %% ============================
+    booking_notes {
+        UUID id PK
+        UUID booking_id FK "NN"
+        UUID admin_id FK "NN"
+        VARCHAR(2000) content "NN"
         TIMESTAMP created_at "NN"
         TIMESTAMP updated_at
     }
@@ -107,8 +140,10 @@ erDiagram
         VARCHAR(20) status "NN, DEFAULT 'PENDING'"
         VARCHAR(20) method "NN"
         VARCHAR(100) reference
+        VARCHAR(500) proof_image_url
         TIMESTAMP verified_at
         VARCHAR(255) verified_by
+        BIGINT version "NN, DEFAULT 0"
         TIMESTAMP created_at "NN"
         TIMESTAMP updated_at
     }
@@ -118,12 +153,12 @@ erDiagram
     %% ============================
     availabilities {
         UUID id PK
-        TIMESTAMP date UK "NN"
+        DATE date UK "NN"
         BOOLEAN is_available "NN, DEFAULT true"
         VARCHAR(5) start_time "NN, DEFAULT '08:00'"
         VARCHAR(5) end_time "NN, DEFAULT '22:00'"
         INTEGER max_slots "NN, DEFAULT 4"
-        TEXT note
+        VARCHAR(1000) note
         TIMESTAMP created_at "NN"
         TIMESTAMP updated_at
     }
@@ -135,8 +170,11 @@ erDiagram
         UUID id PK
         UUID user_id UK, FK "NN"
         INTEGER stamp_count "NN, DEFAULT 0"
+        VARCHAR(20) tier "DEFAULT 'BRONZE'"
+        VARCHAR(2000) qr_code
         TIMESTAMP last_stamp_at
         TIMESTAMP expires_at "NN"
+        BIGINT version "NN, DEFAULT 0"
         TIMESTAMP created_at "NN"
         TIMESTAMP updated_at
     }
@@ -156,13 +194,30 @@ erDiagram
     }
 
     %% ============================
+    %% NOTIFICATIONS TABLE
+    %% ============================
+    notifications {
+        UUID id PK
+        UUID user_id FK "NN"
+        VARCHAR(50) type "NN"
+        VARCHAR(200) title "NN"
+        VARCHAR(2000) message
+        JSONB data
+        VARCHAR(500) action_url
+        INTEGER priority "DEFAULT 2"
+        BOOLEAN is_read "NN, DEFAULT false"
+        TIMESTAMP read_at
+        TIMESTAMP created_at "NN"
+    }
+
+    %% ============================
     %% CUSTOMER_NOTES TABLE
     %% ============================
     customer_notes {
         UUID id PK
         UUID user_id FK "NN"
         UUID admin_id FK "NN"
-        TEXT content "NN"
+        VARCHAR(2000) content "NN"
         VARCHAR(100) nickname
         TIMESTAMP created_at "NN"
         TIMESTAMP updated_at
@@ -189,7 +244,6 @@ erDiagram
         VARCHAR(255) token UK "NN"
         TIMESTAMP expires "NN"
         TIMESTAMP created_at "NN"
-        %% UK(identifier, token)
     }
 
     %% ============================
@@ -198,12 +252,27 @@ erDiagram
     gallery {
         UUID id PK
         VARCHAR(200) title "NN"
-        TEXT description
+        VARCHAR(2000) description
         VARCHAR(500) image_url "NN"
         VARCHAR(20) category
+        VARCHAR(30) style
+        VARCHAR(30) color
+        VARCHAR(30) shape
         BOOLEAN is_active "NN, DEFAULT true"
+        BIGINT view_count "NN, DEFAULT 0"
         TIMESTAMP created_at "NN"
         TIMESTAMP updated_at
+    }
+
+    %% ============================
+    %% GALLERY_FAVORITE TABLE
+    %% ============================
+    gallery_favorite {
+        UUID id PK
+        UUID user_id FK "NN"
+        UUID gallery_id FK "NN"
+        TIMESTAMP created_at "NN"
+        %% UK(user_id, gallery_id)
     }
 
     %% ============================
@@ -211,11 +280,29 @@ erDiagram
     %% ============================
     settings {
         UUID id PK
-        VARCHAR(100) key UK "NN"
-        TEXT value "NN"
-        TEXT description
+        VARCHAR(100) setting_key UK "NN"
+        VARCHAR(4000) setting_value "NN"
+        VARCHAR(2000) description
         TIMESTAMP created_at "NN"
         TIMESTAMP updated_at
+    }
+
+    %% ============================
+    %% AUDIT_LOGS TABLE
+    %% ============================
+    audit_logs {
+        UUID id PK
+        UUID user_id FK
+        VARCHAR(255) user_email
+        VARCHAR(20) user_role
+        VARCHAR(50) action "NN"
+        VARCHAR(50) entity_type
+        VARCHAR(36) entity_id
+        VARCHAR(2000) description
+        JSONB metadata
+        VARCHAR(45) ip_address
+        VARCHAR(2000) user_agent
+        TIMESTAMP created_at "NN"
     }
 
     %% ============================
@@ -237,23 +324,32 @@ erDiagram
     %% booking_services -> services (One-to-Many)
     services ||--o{ booking_services : "service_id"
 
-    %% booking_services -> service_variants (Many-to-Many via junction)
+    %% booking_services -> service_variants (Optional One-to-Many)
     service_variants ||--o{ booking_services : "variant_id"
 
-    %% payments -> bookings (One-to-One)
-    bookings ||--|| payments : "booking_id"
+    %% booking_notes -> bookings (One-to-Many)
+    bookings ||--o{ booking_notes : "booking_id"
+
+    %% booking_notes -> users (admin) (One-to-Many)
+    users ||--o{ booking_notes : "admin_id"
+
+    %% payments -> bookings (One-to-ZeroOrOne)
+    bookings ||--o| payments : "booking_id"
 
     %% payments -> users (One-to-Many)
     users ||--o{ payments : "user_id"
 
-    %% loyalty_cards -> users (One-to-One)
-    users ||--|| loyalty_cards : "user_id"
+    %% loyalty_cards -> users (One-to-ZeroOrOne)
+    users ||--o| loyalty_cards : "user_id"
 
     %% loyalty_stamps -> loyalty_cards (One-to-Many)
     loyalty_cards ||--o{ loyalty_stamps : "card_id"
 
-    %% loyalty_stamps -> bookings (Many-to-Many via junction)
+    %% loyalty_stamps -> bookings (Optional One-to-Many)
     bookings ||--o{ loyalty_stamps : "booking_id"
+
+    %% notifications -> users (One-to-Many)
+    users ||--o{ notifications : "user_id"
 
     %% customer_notes -> users (customer) (One-to-Many)
     users ||--o{ customer_notes : "user_id (customer)"
@@ -264,6 +360,14 @@ erDiagram
     %% sessions -> users (One-to-Many)
     users ||--o{ sessions : "user_id"
 
+    %% gallery_favorite -> users (One-to-Many)
+    users ||--o{ gallery_favorite : "user_id"
+
+    %% gallery_favorite -> gallery (One-to-Many)
+    gallery ||--o{ gallery_favorite : "gallery_id"
+
+    %% audit_logs -> users (Optional One-to-Many)
+    users ||--o{ audit_logs : "user_id"
 
     %% **Legend:**
     %% - `PK` = Primary Key
@@ -271,5 +375,5 @@ erDiagram
     %% - `UK` = Unique Key
     %% - `NN` = Not Null
     %% - `||--o{` = One-to-Many
+    %% - `||--o|` = One-to-ZeroOrOne
     %% - `||--||` = One-to-One
-    %% - `}o--o{` = Many-to-Many (via junction table)

@@ -3,7 +3,7 @@ erDiagram
     %% Pretty Nails Nail Salon Booking System - Entity Relationship Diagram
     %% ============================================================
     %% Generated from: backend/src/main/java/com/prettynails/entity/
-    %% 17 entities as of 2026-11-19
+    %% 19 entities as of 2026-12-03
     %% ============================================================
 
     %% ============================================================
@@ -30,6 +30,7 @@ erDiagram
         DateTime lockedUntil
         DateTime passwordChangedAt
         String passwordHistory
+        Boolean blocked
         DateTime createdAt
         DateTime updatedAt
     }
@@ -76,14 +77,16 @@ erDiagram
         UUID id PK
         UUID userId FK
         String status
-        DateTime appointmentDate
+        LocalDate appointmentDate
         String startTime
         String endTime
         Integer totalPrice
         Integer downpayment
         String notes
         String inspirationImg
+        String inspirationImages
         Boolean redeemLoyaltyReward
+        Long version
         DateTime createdAt
         DateTime updatedAt
     }
@@ -95,6 +98,16 @@ erDiagram
         UUID variantId FK
         Integer quantity
         Integer price
+        String shape
+        DateTime createdAt
+        DateTime updatedAt
+    }
+
+    BookingNote {
+        UUID id PK
+        UUID bookingId FK
+        UUID adminId FK
+        String content
         DateTime createdAt
         DateTime updatedAt
     }
@@ -107,6 +120,7 @@ erDiagram
         String status
         String method
         String reference
+        String proofImageUrl
         DateTime verifiedAt
         String verifiedBy
         Long version
@@ -116,7 +130,7 @@ erDiagram
 
     Availability {
         UUID id PK
-        DateTime date UK
+        LocalDate date UK
         Boolean isAvailable
         String startTime
         String endTime
@@ -130,8 +144,11 @@ erDiagram
         UUID id PK
         UUID userId FK UK
         Integer stampCount
+        String tier
+        String qrCode
         DateTime lastStampAt
         DateTime expiresAt
+        Long version
         DateTime createdAt
         DateTime updatedAt
     }
@@ -194,9 +211,20 @@ erDiagram
         String description
         String imageUrl
         String category
+        String style
+        String color
+        String shape
         Boolean isActive
+        Long viewCount
         DateTime createdAt
         DateTime updatedAt
+    }
+
+    GalleryFavorite {
+        UUID id PK
+        UUID userId FK
+        UUID galleryId FK
+        DateTime createdAt
     }
 
     Setting {
@@ -245,8 +273,14 @@ erDiagram
     %% User - CustomerNote as admin (One-to-Many: User 1 --- * CustomerNote)
     User ||--o{ CustomerNote : "adminNotes (admin)"
 
+    %% User - BookingNote as admin (One-to-Many: User 1 --- * BookingNote)
+    User ||--o{ BookingNote : "bookingNotes (admin)"
+
     %% User - Payment (One-to-Many: User 1 --- * Payment)
     User ||--o{ Payment : "payments"
+
+    %% User - GalleryFavorite (One-to-Many: User 1 --- * GalleryFavorite)
+    User ||--o{ GalleryFavorite : "galleryFavorites"
 
     %% User - AuditLog (One-to-Many: User 1 --- * AuditLog)
     User ||--o{ AuditLog : "auditLogs"
@@ -263,6 +297,9 @@ erDiagram
     %% Booking - BookingService (One-to-Many: Booking 1 --- * BookingService)
     Booking ||--o{ BookingService : "services"
 
+    %% Booking - BookingNote (One-to-Many: Booking 1 --- * BookingNote)
+    Booking ||--o{ BookingNote : "bookingNotes"
+
     %% Booking - Payment (One-to-ZeroOrOne: Booking 1 --- 0..1 Payment) [unique]
     Booking ||--o| Payment : "payment"
 
@@ -272,17 +309,29 @@ erDiagram
     %% LoyaltyCard - LoyaltyStamp (One-to-Many: LoyaltyCard 1 --- * LoyaltyStamp)
     LoyaltyCard ||--o{ LoyaltyStamp : "stamps"
 
+    %% Gallery - GalleryFavorite (One-to-Many: Gallery 1 --- * GalleryFavorite)
+    Gallery ||--o{ GalleryFavorite : "favorites"
+
     %% Notification - User (Many-to-One: Notification * --- 1 User)
     Notification }o--|| User : "user"
 
     %% ============================================================
     %% INDEXES (key ones)
     %% ============================================================
-    %% Notification: idx_notification_user_id, idx_notification_type, idx_notification_read, idx_notification_created_at, idx_notification_user_read
-    %% AuditLog: idx_audit_log_user_id, idx_audit_log_action, idx_audit_log_entity, idx_audit_log_created_at
-    %% Account: unique(provider, provider_account_id)
+    %% Account: idx_accounts_user_id, unique(provider, provider_account_id)
     %% Availability: unique(date)
-    %% VerificationToken: unique(identifier, token)
+    %% BookingNote: idx_booking_note_booking_id, idx_booking_note_admin_id
+    %% BookingService: idx_booking_services_booking_id, idx_booking_services_service_id
+    %% CustomerNote: idx_customer_note_user_id, idx_customer_note_admin_id
+    %% Gallery: idx_gallery_active_cat_created, idx_gallery_style_color_shape
+    %% GalleryFavorite: uk_gallery_favorite_user_gallery, idx_gallery_favorite_user_created, idx_gallery_favorite_gallery
+    %% LoyaltyStamp: idx_loyalty_stamps_card_id, idx_loyalty_stamps_booking_id, idx_loyalty_stamps_earned_at
+    %% Notification: idx_notification_user_id, idx_notification_type, idx_notification_is_read, idx_notification_created_at, idx_notification_user_is_read
+    %% Payment: idx_payments_user_id, idx_payments_status_verified_at
+    %% Service: idx_services_active_cat_created
+    %% Session: idx_sessions_user_id, idx_sessions_expires
+    %% VerificationToken: idx_verification_token_expires
+    %% AuditLog: idx_audit_log_user_id, idx_audit_log_action, idx_audit_log_entity, idx_audit_log_created_at
 
     %% ============================================================
     %% LEGEND
