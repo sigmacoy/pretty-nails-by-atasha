@@ -54,24 +54,6 @@ const STEPS = [
   { id: 4, title: 'Reservation deposit', icon: CreditCard },
 ];
 
-// Generate default slots when API is unavailable
-function generateDefaultSlots(): { startTime: string; endTime: string; available: boolean }[] {
-  const slots: { startTime: string; endTime: string; available: boolean }[] = [];
-  const startHour = 10; // 10:00 AM
-  const endHour = 19; // 7:00 PM (last slot starts at 18:30)
-
-  for (let hour = startHour; hour < endHour; hour++) {
-    for (const minute of ['00', '30']) {
-      const startTime = `${hour.toString().padStart(2, '0')}:${minute}`;
-      const nextHour = minute === '30' ? hour + 1 : hour;
-      const nextMinute = minute === '30' ? '00' : '30';
-      const endTime = `${nextHour.toString().padStart(2, '0')}:${nextMinute}`;
-      slots.push({ startTime, endTime, available: true });
-    }
-  }
-  return slots;
-}
-
 /**
  * PURPOSE: Multi-step appointment booking wizard (services, date/time, client details, payment/confirmation).
  * PARAMS: None.
@@ -219,6 +201,33 @@ export function BookingForm() {
     }
   }, [user, step3Form]);
 
+  // Load studio schedule & date overrides to prevent bookings on closed dates
+  const { data: availabilityDatesData, isLoading: availDatesLoading } = useQuery(
+    () => availabilityApi.getAvailable(true),
+    { enabled: true }
+  );
+  const { data: weeklyScheduleData, isLoading: weeklyScheduleLoading } = useQuery(
+    () => availabilityApi.getWeeklySchedule(),
+    { enabled: true }
+  );
+
+  const isDateClosed = useCallback(
+    (dateStr: string): boolean => {
+      if (!dateStr) return false;
+      const availabilities = availabilityDatesData?.data || [];
+      const weeklySchedule = weeklyScheduleData?.data || [];
+      const override = availabilities.find((a) => a.date.split('T')[0] === dateStr);
+      if (override) return !override.isAvailable;
+      const [y, m, d] = dateStr.split('-').map(Number);
+      if (!y || !m || !d) return false;
+      const dayOfWeek = new Date(y, m - 1, d).getDay();
+      const weeklyDay = weeklySchedule.find((s) => s.dayOfWeek === dayOfWeek);
+      if (weeklyDay) return !weeklyDay.isOpen;
+      return !availDatesLoading && !weeklyScheduleLoading;
+    },
+    [availabilityDatesData, weeklyScheduleData, availDatesLoading, weeklyScheduleLoading]
+  );
+
   // Load services
   const { data: servicesData, isLoading: servicesLoading, error: servicesError } = useQuery(
     () => servicesApi.getActive(),
@@ -237,19 +246,27 @@ export function BookingForm() {
     }, 0);
   }, [selectedServices, servicesData?.data]);
 
-  // Fetch available slots
-  const fetchAvailableSlots = useCallback(async (date: string, duration?: number) => {
+  // Fetch full 30-minute slot grid for date (contiguous duration filtering happens in filteredSlots)
+  const fetchAvailableSlots = useCallback(async (date: string, preferredTime?: string) => {
+    if (!date) {
+      setAvailableSlots([]);
+      setStartTime('');
+      setEndTime('');
+      step2Form.setValue('startTime', '');
+      return;
+    }
     setIsLoadingSlots(true);
     try {
-      const response = await availabilityApi.getSlots(date, duration);
-      const slots = response.data.map((slot) => ({
+      const response = await availabilityApi.getSlots(date);
+      const slots = (response.data || []).map((slot) => ({
         startTime: slot.startTime,
         endTime: slot.endTime,
         available: slot.available,
       }));
       setAvailableSlots(slots);
 
-      const targetSlot = slots.find((s) => s.available);
+      const preferred = preferredTime ? slots.find((s) => s.available && s.startTime === preferredTime) : undefined;
+      const targetSlot = preferred || slots.find((s) => s.available);
       if (targetSlot) {
         setStartTime(targetSlot.startTime);
         setEndTime(targetSlot.endTime);
@@ -261,13 +278,10 @@ export function BookingForm() {
       }
     } catch (error) {
       console.error('Failed to fetch availability:', error);
-      const fallback = generateDefaultSlots();
-      setAvailableSlots(fallback);
-      if (fallback.length > 0) {
-        setStartTime(fallback[0].startTime);
-        setEndTime(fallback[0].endTime);
-        step2Form.setValue('startTime', fallback[0].startTime, { shouldValidate: true });
-      }
+      setAvailableSlots([]);
+      setStartTime('');
+      setEndTime('');
+      step2Form.setValue('startTime', '');
     } finally {
       setIsLoadingSlots(false);
     }
@@ -290,12 +304,8 @@ export function BookingForm() {
     if (date) {
       setAppointmentDate(date);
       step2Form.setValue('appointmentDate', date);
-      fetchAvailableSlots(date, totalDuration || undefined);
+      fetchAvailableSlots(date, time || undefined);
       saveBookingDraft();
-    }
-    if (time) {
-      setStartTime(time);
-      step2Form.setValue('startTime', time);
     }
   }, [services, searchParams, step1Form, step2Form, fetchAvailableSlots]);
 
@@ -321,7 +331,7 @@ export function BookingForm() {
 
       // Fetch slots for the restored date
       if (draft.appointmentDate) {
-        fetchAvailableSlots(draft.appointmentDate, totalDuration || undefined);
+        fetchAvailableSlots(draft.appointmentDate, draft.startTime || undefined);
       }
     }
   }, [step1Form, step2Form, fetchAvailableSlots]);
@@ -349,19 +359,19 @@ export function BookingForm() {
   // Filter slots that can accommodate the full duration
   // We need to find contiguous available slots that can fit the total duration
   const filteredSlots = useMemo(() => {
+    if (appointmentDate && isDateClosed(appointmentDate)) {
+      return [];
+    }
     return availableSlots.filter((slot, index) => {
       // Only consider available slots as starting points
       if (!slot.available) return false;
-
-      // Calculate the end time if we start at this slot
-      const neededEndTime = calculateEndTime(slot.startTime, totalDuration);
 
       // Check if we have enough contiguous available slots
       let currentTime = slot.startTime;
       let hasContiguous = true;
 
       // Check each 30-minute interval needed
-      const intervalsNeeded = Math.ceil(totalDuration / 30);
+      const intervalsNeeded = totalDuration > 0 ? Math.ceil(totalDuration / 30) : 1;
       for (let i = 0; i < intervalsNeeded; i++) {
         const slotIndex = index + i;
         if (slotIndex >= availableSlots.length) {
@@ -391,7 +401,29 @@ export function BookingForm() {
 
       return hasContiguous;
     });
-  }, [availableSlots, totalDuration]);
+  }, [availableSlots, totalDuration, appointmentDate, isDateClosed]);
+
+  // Keep selected startTime and endTime valid whenever filteredSlots or totalDuration changes
+  useEffect(() => {
+    if (!appointmentDate || isDateClosed(appointmentDate) || filteredSlots.length === 0) {
+      if (startTime !== '') setStartTime('');
+      if (endTime !== '') setEndTime('');
+      step2Form.setValue('startTime', '');
+      return;
+    }
+    const matching = filteredSlots.find((s) => s.startTime === startTime);
+    const activeSlot = matching || filteredSlots[0];
+    const computedEnd = totalDuration > 0
+      ? calculateEndTime(activeSlot.startTime, totalDuration)
+      : activeSlot.endTime;
+    if (startTime !== activeSlot.startTime) {
+      setStartTime(activeSlot.startTime);
+      step2Form.setValue('startTime', activeSlot.startTime, { shouldValidate: true });
+    }
+    if (endTime !== computedEnd) {
+      setEndTime(computedEnd);
+    }
+  }, [appointmentDate, isDateClosed, filteredSlots, totalDuration, startTime, endTime, step2Form]);
 
   const handleNext = async (step: number) => {
     if (step === 1) {
@@ -402,15 +434,21 @@ export function BookingForm() {
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
     } else if (step === 2) {
+      if (isDateClosed(appointmentDate)) {
+        toast.error('The studio is closed on the selected date. Please choose another date.');
+        return;
+      }
       if (!startTime && filteredSlots.length > 0) {
         setStartTime(filteredSlots[0].startTime);
         const computedEndTime = calculateEndTime(filteredSlots[0].startTime, totalDuration);
         setEndTime(computedEndTime);
         step2Form.setValue('startTime', filteredSlots[0].startTime, { shouldValidate: true });
       }
-      if (startTime) {
+      if (startTime && filteredSlots.some((s) => s.startTime === startTime)) {
         setCurrentStep(3);
         saveBookingDraft();
+      } else {
+        toast.error('Please select an available time slot to continue.');
       }
     } else if (step === 3) {
       const valid = await step3Form.trigger();
@@ -556,6 +594,7 @@ export function BookingForm() {
                   availableSlots={availableSlots}
                   filteredSlots={filteredSlots}
                   isLoadingSlots={isLoadingSlots}
+                  isSelectedDateClosed={isDateClosed(appointmentDate)}
                   form={step2Form}
                   onBack={handleBack}
                   onNext={() => handleNext(2)}
@@ -1271,6 +1310,7 @@ function BookingStep2({
   availableSlots,
   filteredSlots,
   isLoadingSlots,
+  isSelectedDateClosed,
   form,
   onBack,
   onNext,
@@ -1286,6 +1326,7 @@ function BookingStep2({
   availableSlots: { startTime: string; endTime: string; available: boolean }[];
   filteredSlots: { startTime: string; endTime: string; available: boolean }[];
   isLoadingSlots: boolean;
+  isSelectedDateClosed: boolean;
   form: UseFormReturn<BookingStep2Input>;
   onBack: () => void;
   onNext: () => void;
@@ -1323,7 +1364,10 @@ function BookingStep2({
             onChange={(e) => {
               const date = e.target.value;
               setAppointmentDate(date);
+              setStartTime('');
+              setEndTime('');
               form.setValue('appointmentDate', date, { shouldValidate: true });
+              form.setValue('startTime', '');
               fetchAvailableSlots(date);
             }}
             className="w-full h-12 px-4 rounded-xl border border-rose-200/80 bg-white text-stone-900 text-sm focus:outline-none focus:ring-1 focus:ring-rose-800/30 focus:border-rose-800/40 font-mono tabular-nums shadow-xs"
@@ -1352,6 +1396,15 @@ function BookingStep2({
               </h4>
               <p className="font-sans text-xs text-stone-500 mt-1">
                 Select a date on the calendar to inspect open time slots
+              </p>
+            </div>
+          ) : isSelectedDateClosed ? (
+            <div className="rounded-2xl border border-stone-200/80 bg-stone-50/70 p-6 text-center">
+              <h4 className="font-serif text-sm sm:text-base text-stone-900 font-medium">
+                Closed
+              </h4>
+              <p className="font-sans text-xs text-stone-500 mt-1">
+                The studio is closed on this date. Please choose another date.
               </p>
             </div>
           ) : filteredSlots.length === 0 ? (
@@ -1417,7 +1470,7 @@ function BookingStep2({
         <button
           type="button"
           onClick={onNext}
-          disabled={!appointmentDate || isLoadingSlots}
+          disabled={!appointmentDate || !startTime || filteredSlots.length === 0 || isLoadingSlots || isSelectedDateClosed}
           className="h-12 sm:h-14 px-8 sm:px-10 rounded-full bg-rose-900 hover:bg-rose-950 disabled:opacity-50 disabled:pointer-events-none text-white font-medium text-sm sm:text-base tracking-normal shadow-[0_4px_16px_rgba(76,5,25,0.2)] hover:shadow-[0_6px_24px_rgba(76,5,25,0.32)] border border-rose-800/80 transition-all duration-200 inline-flex items-center justify-center"
         >
           <span>Continue to Client Record</span>

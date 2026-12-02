@@ -42,13 +42,14 @@ export default function AvailabilityPage() {
     { enabled: true }
   );
 
-  const { data: weeklyScheduleData } = useQuery(
+  const { data: weeklyScheduleData, isLoading: isLoadingWeekly } = useQuery(
     () => availabilityApi.getWeeklySchedule(),
     { enabled: true }
   );
 
   const availabilities = availabilityData?.data || [];
   const weeklySchedule = weeklyScheduleData?.data || [];
+  const scheduleLoaded = !isLoading && !isLoadingWeekly;
 
   // Generate calendar days
   const monthStart = startOfMonth(currentMonth);
@@ -79,7 +80,8 @@ export default function AvailabilityPage() {
     const avail = getAvailabilityForDate(date);
     if (avail) return !avail.isAvailable;
     const weeklyDay = weeklySchedule.find((s) => s.dayOfWeek === date.getDay());
-    return weeklyDay ? !weeklyDay.isOpen : false;
+    if (weeklyDay) return !weeklyDay.isOpen;
+    return scheduleLoaded;
   };
 
   // Fetch available slots from backend when selected date changes
@@ -105,7 +107,7 @@ export default function AvailabilityPage() {
 
   const handleDateClick = (date: Date) => {
     const dateStr = format(date, 'yyyy-MM-dd');
-    if (isPast(dateStr)) return;
+    if (isPast(dateStr) || isDateClosed(date)) return;
 
     setSelectedDate(date);
   };
@@ -187,22 +189,26 @@ export default function AvailabilityPage() {
                     <button
                       key={day.toISOString()}
                       type="button"
-                      onClick={() => !past && handleDateClick(day)}
-                      disabled={past || !isCurrentMonthDay}
+                      onClick={() => !past && !closed && handleDateClick(day)}
+                      disabled={past || !isCurrentMonthDay || closed}
                       className={cn(
                         'h-12 sm:h-14 w-full rounded-xl flex flex-col items-center justify-center text-xs sm:text-sm relative transition-all duration-150 select-none border',
                         !isCurrentMonthDay && 'text-stone-300/30 border-transparent pointer-events-none',
                         isCurrentMonthDay && past && 'text-stone-300 opacity-40 border-transparent cursor-not-allowed pointer-events-none',
                         isCurrentMonthDay && !past && !isSelected && available && 'border-rose-200/70 text-stone-900 hover:bg-rose-50 cursor-pointer font-medium hover:border-rose-300',
-                        closed && !isSelected && 'border-stone-200/60 text-stone-400 bg-stone-100/70 cursor-pointer hover:bg-stone-100',
+                        closed && !isSelected && 'border-stone-200/70 text-stone-400 bg-stone-100/80 cursor-not-allowed',
                         isCurrentMonthDay && !past && !isSelected && !available && !closed && hasData && 'border-stone-100/40 text-stone-400 bg-stone-50/40 cursor-not-allowed',
-                        isCurrentMonthDay && !past && !isSelected && !hasData && !closed && 'border-rose-100/60 text-stone-600 hover:bg-rose-50 cursor-pointer',
+                        isCurrentMonthDay && !past && !isSelected && !hasData && !closed && 'border-stone-100/60 text-stone-400 bg-stone-50/40 cursor-wait',
                         today && !isSelected && 'ring-1 ring-rose-500/60 font-semibold',
                         isSelected && 'bg-rose-900 border-rose-900 text-white font-semibold shadow-xs'
                       )}
-                      aria-label={format(day, 'EEEE, MMMM d, yyyy')}
+                      aria-label={
+                        closed
+                          ? `${format(day, 'EEEE, MMMM d, yyyy')} — Closed`
+                          : format(day, 'EEEE, MMMM d, yyyy')
+                      }
                       aria-selected={isSelected}
-                      aria-disabled={past}
+                      aria-disabled={past || closed}
                     >
                       <span className="tabular-nums relative z-10">{format(day, 'd')}</span>
                       {closed ? (

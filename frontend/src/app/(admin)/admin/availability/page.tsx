@@ -50,13 +50,13 @@ interface DaySchedule {
 }
 
 const DEFAULT_WEEKLY_SCHEDULE: DaySchedule[] = [
-  { dayOfWeek: 1, name: 'Monday', shortName: 'Mon', isOpen: true, startTime: '09:00', endTime: '18:00', maxSlots: 4 },
-  { dayOfWeek: 2, name: 'Tuesday', shortName: 'Tue', isOpen: true, startTime: '09:00', endTime: '18:00', maxSlots: 4 },
-  { dayOfWeek: 3, name: 'Wednesday', shortName: 'Wed', isOpen: true, startTime: '09:00', endTime: '18:00', maxSlots: 4 },
-  { dayOfWeek: 4, name: 'Thursday', shortName: 'Thu', isOpen: true, startTime: '09:00', endTime: '18:00', maxSlots: 4 },
-  { dayOfWeek: 5, name: 'Friday', shortName: 'Fri', isOpen: true, startTime: '09:00', endTime: '18:00', maxSlots: 4 },
-  { dayOfWeek: 6, name: 'Saturday', shortName: 'Sat', isOpen: true, startTime: '09:00', endTime: '18:00', maxSlots: 4 },
-  { dayOfWeek: 0, name: 'Sunday', shortName: 'Sun', isOpen: false, startTime: '10:00', endTime: '16:00', maxSlots: 2 },
+  { dayOfWeek: 1, name: 'Monday', shortName: 'Mon', isOpen: true, startTime: '09:00', endTime: '18:00', maxSlots: 20 },
+  { dayOfWeek: 2, name: 'Tuesday', shortName: 'Tue', isOpen: true, startTime: '09:00', endTime: '18:00', maxSlots: 20 },
+  { dayOfWeek: 3, name: 'Wednesday', shortName: 'Wed', isOpen: true, startTime: '09:00', endTime: '18:00', maxSlots: 20 },
+  { dayOfWeek: 4, name: 'Thursday', shortName: 'Thu', isOpen: true, startTime: '09:00', endTime: '18:00', maxSlots: 20 },
+  { dayOfWeek: 5, name: 'Friday', shortName: 'Fri', isOpen: true, startTime: '09:00', endTime: '18:00', maxSlots: 20 },
+  { dayOfWeek: 6, name: 'Saturday', shortName: 'Sat', isOpen: true, startTime: '09:00', endTime: '18:00', maxSlots: 20 },
+  { dayOfWeek: 0, name: 'Sunday', shortName: 'Sun', isOpen: false, startTime: '10:00', endTime: '16:00', maxSlots: 20 },
 ];
 
 function formatHourRange(startTime?: string, endTime?: string): string {
@@ -106,6 +106,7 @@ export default function AdminAvailabilityPage() {
   const [editingAvailability, setEditingAvailability] = useState<AvailabilityDto | null>(null);
   const [filterType, setFilterType] = useState<'all' | 'blackout' | 'open'>('all');
   const [isSyncing, setIsSyncing] = useState(false);
+  const [isSavingSchedule, setIsSavingSchedule] = useState(false);
   const [bookingsForDate, setBookingsForDate] = useState<BookingDto[]>([]);
   const [isLoadingBookings, setIsLoadingBookings] = useState(false);
 
@@ -301,30 +302,59 @@ export default function AdminAvailabilityPage() {
   };
 
   const handleSaveWeeklySchedule = async () => {
+    const normalized = weeklySchedule.map((item) => ({
+      ...item,
+      maxSlots: Math.max(item.maxSlots || 20, 20),
+    }));
     try {
-      await availabilityApi.updateWeeklySchedule(weeklySchedule);
-      localStorage.setItem('pretty_nails_working_hours', JSON.stringify(weeklySchedule));
+      setIsSavingSchedule(true);
+      await availabilityApi.updateWeeklySchedule(normalized);
+      setWeeklySchedule(normalized);
+      localStorage.setItem('pretty_nails_working_hours', JSON.stringify(normalized));
       toast.success('Studio operating hours saved.');
-    } catch {
-      toast.error('Could not save studio operating hours. Check connection and retry.');
+      refetch();
+    } catch (err: unknown) {
+      const axiosErr = err as { response?: { status?: number; data?: { message?: string } }; message?: string };
+      const status = axiosErr.response?.status;
+      if (status === 401 || status === 403) {
+        toast.error('Session expired or unauthorized. Please log in as admin again.');
+      } else if (status === 404) {
+        toast.error('Weekly schedule endpoint not found. Please restart the backend server and retry.');
+      } else {
+        toast.error(axiosErr.response?.data?.message || 'Could not save studio operating hours. Check connection and retry.');
+      }
+    } finally {
+      setIsSavingSchedule(false);
     }
   };
 
   // Batch sync weekly schedule to current month days
   const handleApplyScheduleToMonth = async () => {
+    const normalized = weeklySchedule.map((item) => ({
+      ...item,
+      maxSlots: Math.max(item.maxSlots || 20, 20),
+    }));
     try {
       setIsSyncing(true);
-      await availabilityApi.updateWeeklySchedule(weeklySchedule);
-      localStorage.setItem('pretty_nails_working_hours', JSON.stringify(weeklySchedule));
+      await availabilityApi.updateWeeklySchedule(normalized);
+      setWeeklySchedule(normalized);
+      localStorage.setItem('pretty_nails_working_hours', JSON.stringify(normalized));
       const daysInCurrentMonth = eachDayOfInterval({ start: monthStart, end: monthEnd });
       let appliedCount = 0;
 
       for (const day of daysInCurrentMonth) {
         const dateStr = format(day, 'yyyy-MM-dd');
         const existing = availabilities.find((a) => a.date.split('T')[0] === dateStr);
-        if (existing && !existing.isAvailable && existing.note && existing.note !== 'Closed (standard schedule)') continue;
+        if (
+          existing &&
+          existing.note &&
+          existing.note !== 'Closed (standard schedule)' &&
+          existing.note !== 'Open (standard schedule)'
+        ) {
+          continue;
+        }
 
-        const scheduleForDay = weeklySchedule.find((s) => s.dayOfWeek === day.getDay());
+        const scheduleForDay = normalized.find((s) => s.dayOfWeek === day.getDay());
         if (scheduleForDay) {
           await availabilityApi.upsert({
             date: dateStr,
@@ -332,7 +362,7 @@ export default function AdminAvailabilityPage() {
             startTime: scheduleForDay.startTime,
             endTime: scheduleForDay.endTime,
             maxSlots: scheduleForDay.maxSlots,
-            note: scheduleForDay.isOpen ? undefined : 'Closed (standard schedule)',
+            note: scheduleForDay.isOpen ? 'Open (standard schedule)' : 'Closed (standard schedule)',
           });
           appliedCount++;
         }
@@ -493,10 +523,11 @@ export default function AdminAvailabilityPage() {
               <Button
                 size="sm"
                 onClick={handleSaveWeeklySchedule}
+                disabled={isSavingSchedule || isSyncing}
                 className="gap-2 bg-rose-900 hover:bg-rose-950 text-white text-xs h-12 px-6 rounded-full font-medium transition-colors border border-rose-800/80 shadow-xs"
               >
                 <Check className="h-4 w-4" strokeWidth={1.5} />
-                <span>Save working hours</span>
+                <span>{isSavingSchedule ? 'Saving...' : 'Save working hours'}</span>
               </Button>
             </div>
           </CardContent>
