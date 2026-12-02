@@ -22,7 +22,7 @@ import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 import { Modal } from '@/components/ui/Modal';
 import { PaymentQRCode } from '@/components/booking/PaymentQRCode';
-import { formatDate, formatTime, formatPrice, isPast, isWithin24HoursManila, isPastManila } from '@/lib/utils';
+import { formatDate, formatTime, formatTimestampTime, formatPrice, isPast, isWithin24HoursManila, isPastManila } from '@/lib/utils';
 import { useMutation } from '@/hooks/useApi';
 import { bookingsApi, paymentsApi, availabilityApi } from '@/lib/api';
 import { toast } from 'sonner';
@@ -356,6 +356,7 @@ export function BookingCard({ booking, onCancel, onPaymentSubmitted }: BookingCa
             </div>
             <p className="text-xs text-stone-500 tabular-nums font-sans">
               Booked on {formatDate(booking.createdAt)}
+              {formatTimestampTime(booking.createdAt) ? ` at ${formatTimestampTime(booking.createdAt)}` : ''}
             </p>
           </div>
 

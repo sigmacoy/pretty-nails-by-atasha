@@ -32,6 +32,7 @@ import {
   formatPrice,
   formatDate,
   formatTime,
+  formatTimestampTime,
   getInitials,
   cn,
   isSafeImageUrl,
@@ -276,6 +277,7 @@ export function BookingDetailsDrawer({
               </div>
               <p className="text-xs text-stone-500 tabular-nums mt-0.5">
                 Created {formatDate(booking.createdAt)}
+                {formatTimestampTime(booking.createdAt) ? ` at ${formatTimestampTime(booking.createdAt)}` : ''}
               </p>
             </div>
           </div>

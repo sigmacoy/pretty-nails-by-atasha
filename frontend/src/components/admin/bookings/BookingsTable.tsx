@@ -23,6 +23,7 @@ import {
   formatDate,
   formatPrice,
   formatTime,
+  formatTimestampTime,
 } from '@/lib/utils';
 
 interface BookingsTableProps {
@@ -157,6 +158,7 @@ export function BookingsTable({
                   <span className="text-stone-400">•</span>
                   <span className="text-stone-500 tabular-nums">
                     Booked on {formatDate(row.createdAt)}
+                    {formatTimestampTime(row.createdAt) ? ` at ${formatTimestampTime(row.createdAt)}` : ''}
                   </span>
                 </div>
               </div>

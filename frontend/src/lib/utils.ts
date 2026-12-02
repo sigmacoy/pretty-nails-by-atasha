@@ -108,6 +108,26 @@ export function formatDateTime(dateString: string, timeString: string): string {
 }
 
 /**
+ * PURPOSE: Extracts and formats the time portion of an ISO timestamp into 12-hour "h:mm AM/PM" format.
+ * PARAMS: dateString (string) - ISO 8601 date-time string.
+ * RETURNS: string - 12-hour formatted time string, or empty string if parsing fails.
+ * SIDE EFFECTS: None.
+ * CALLED BY / CALLS: Calls parseISO, isValid, and formatTime.
+ * GOTCHAS: Returns '' silently on invalid input.
+ */
+export function formatTimestampTime(dateString: string): string {
+  try {
+    const date = parseISO(dateString);
+    if (!isValid(date)) return '';
+    const hours = String(date.getHours()).padStart(2, '0');
+    const minutes = String(date.getMinutes()).padStart(2, '0');
+    return formatTime(`${hours}:${minutes}`);
+  } catch {
+    return '';
+  }
+}
+
+/**
  * PURPOSE: Formats a user or card UUID into a prefixed 8-character loyalty member card ID.
  * PARAMS: id (string) - Raw identifier string.
  * RETURNS: string - Formatted ID as "PNA-XXXXXXXX", or empty string if id is falsy.
