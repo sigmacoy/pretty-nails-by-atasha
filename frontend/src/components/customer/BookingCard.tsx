@@ -13,7 +13,6 @@ import {
   Image as ImageIcon,
   ExternalLink,
   Receipt,
-  Eye,
   RotateCcw,
   Upload,
   X,
@@ -367,9 +366,6 @@ export function BookingCard({ booking, onCancel, onPaymentSubmitted }: BookingCa
                     +{inspirationImages.length - 1}
                   </span>
                 )}
-                <div className="absolute inset-0 bg-stone-950/30 opacity-0 group-hover:opacity-100 transition-opacity duration-150 flex items-center justify-center text-white">
-                  <Eye className="h-4 w-4 stroke-[1.5]" />
-                </div>
               </button>
             ) : (
               <div
