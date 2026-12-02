@@ -66,3 +66,7 @@ sims-reference/
 ### Agent configs (local) ###
 .agents/
 frontend/.env.local
+
+# Local AI agent indexes & memory
+.codegraph/
+.projectmem/
