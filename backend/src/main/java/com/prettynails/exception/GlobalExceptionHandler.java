@@ -156,7 +156,9 @@ public class GlobalExceptionHandler {
             message = "A required field is missing or invalid";
             status = HttpStatus.BAD_REQUEST;
         } else if (causeMessage.contains("duplicate") || causeMessage.contains("unique") || causeMessage.contains("constraint")) {
-            if (causeMessage.contains("service") || causeMessage.contains("services")) {
+            if (causeMessage.contains("uk_booking_slot_active")) {
+                message = "This time slot has just been booked. Please select another time.";
+            } else if (causeMessage.contains("service") || causeMessage.contains("services")) {
                 message = "Service name already exists";
             } else if (causeMessage.contains("variant")) {
                 message = "Variant name already exists for this service";
