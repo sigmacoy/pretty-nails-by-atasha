@@ -46,9 +46,9 @@ A full-stack nail salon booking and management system built with **Spring Boot 3
 - Admin dashboard for business management
 
 **Frontend (Next.js 14, React 18, TypeScript, Tailwind CSS):**
-- Public site: Home, Services, Gallery, Availability
-- Customer portal: Booking flow, My Bookings, Loyalty Card, Profile
-- Admin portal: Dashboard, Bookings, Services, Availability, Gallery, Loyalty, Customers, Reports, Settings
+- Public site: Home, Services, Gallery, Availability, Booking
+- Customer portal: My Bookings, Loyalty Card (with Stamp History), Profile
+- Admin portal: Dashboard, Bookings, Services, Availability, Gallery, Loyalty (with Tiers), Customers, Reports, Settings (with General Settings)
 
 ## Tech Stack
 
@@ -57,11 +57,12 @@ A full-stack nail salon booking and management system built with **Spring Boot 3
 | **Backend Framework** | Spring Boot 3.4.0 |
 | **Language** | Java 21 |
 | **Build Tool** | Maven (wrapper included) |
-| **Database** | PostgreSQL 16 (local) |
-| **ORM** | Spring Data JPA / Hibernate |
-| **Security** | Spring Security + JWT (jjwt 0.12.5) |
-| **Validation** | Bean Validation (Hibernate Validator) |
-| **Migration** | Flyway |
+| **Database** | PostgreSQL 16 (local / Docker), H2 (optional `local` profile) |
+| **ORM** | Spring Data JPA / Hibernate (`ddl-auto: update`) |
+| **Security** | Spring Security + JWT (jjwt 0.12.5) + OAuth2 Client (Google, Facebook) |
+| **Validation** | Bean Validation (Hibernate Validator) + zxcvbn |
+| **Rate Limiting** | Bucket4j + Caffeine |
+| **API Docs** | SpringDoc OpenAPI / Swagger UI 2.6.0 |
 | **Utilities** | Lombok |
 | **Frontend Framework** | Next.js 14 (App Router) |
 | **Frontend Language** | TypeScript (strict) |
@@ -69,8 +70,8 @@ A full-stack nail salon booking and management system built with **Spring Boot 3
 | **Forms** | React Hook Form + Zod |
 | **HTTP Client** | Axios (with JWT interceptors) |
 | **Charts** | Recharts |
-| **Notifications** | Sonner (toasts) |
-| **Testing** | Spring Boot Test, Spring Security Test, Jest, React Testing Library |
+| **Notifications** | Sonner (toasts) + SSE real-time notifications |
+| **Testing** | Spring Boot Test, Spring Security Test, Testcontainers, Jest, React Testing Library |
 | **Deployment** | Render (backend), Vercel (frontend), Docker Compose |
 
 ### Development Environment
@@ -83,14 +84,15 @@ A full-stack nail salon booking and management system built with **Spring Boot 3
 
 ### Authentication & Authorization
 - User registration with email/password
+- OAuth2 social login (Google, Facebook)
 - JWT-based stateless authentication
 - Role-based access control (CUSTOMER, ADMIN)
-- Secure password encoding (BCrypt)
+- Secure password encoding (BCrypt) & password policy (zxcvbn, history, HIBP check)
 - Custom UserDetailsService implementation
 - Profile management (update name, phone, nickname, avatar)
 - Password change with current password verification
-- Email verification & password reset (SendGrid)
-- Rate limiting on auth endpoints
+- Email verification & password reset (SendGrid; mocked in `local` profile)
+- Rate limiting on auth endpoints (Bucket4j) & account lockout protection
 
 ### Service Management
 - CRUD operations for nail services
@@ -101,12 +103,13 @@ A full-stack nail salon booking and management system built with **Spring Boot 3
 
 ### Booking System
 - Multi-step booking flow (Services → Date/Time → Details → Confirm)
-- Booking with multiple services and variants
-- Time slot validation against staff availability
+- Booking with multiple services, variants, and up to 5 inspiration image uploads
+- Time slot validation against staff availability & daily booking limit enforcement
 - Max slots per time slot enforcement
 - Booking status tracking (PENDING, CONFIRMED, COMPLETED, CANCELLED, NO_SHOW)
-- Customer booking history
-- Admin: one-click status updates
+- Customer booking history, cancellation, and rescheduling
+- Real-time customer notifications via Server-Sent Events (SSE)
+- Admin: confirm/cancel, completion checkout modal, no-show marking, booking notes, and user unblock
 
 ### Availability Management
 - Calendar-based schedule management
@@ -117,27 +120,28 @@ A full-stack nail salon booking and management system built with **Spring Boot 3
 
 ### Loyalty Program
 - Digital loyalty cards per customer (auto-created on registration)
-- Stamp collection per completed visit
-- Configurable rewards (stamps per service, stamps per amount, free service reward)
+- Stamp collection per completed visit & stamp history view
+- Configurable rewards & loyalty tiers
 - Automatic stamp issuance on booking completion
 - Admin: manual stamp add/remove/reset, card expiry extension
 
 ### Gallery/Portfolio
 - Image upload and management (local file storage)
-- Service category tagging
+- Service category, style, color, and shape tagging
+- Customer favorites and view count tracking
 - Public gallery endpoints for frontend display
 - Active/inactive toggle
 
 ### Admin Dashboard
 - Real-time stats: customers, bookings, revenue, active loyalty cards
-- Booking management with filters and status actions
+- Booking management with filters, notes, and completion checkout
 - Service catalog editor with variants
-- Availability scheduler
+- Availability scheduler & weekly working hours
 - Gallery manager
-- Loyalty program manager (view all cards, manual actions)
-- Customer CRM with internal notes
+- Loyalty program & tiers manager (view all cards, manual actions)
+- Customer CRM with internal notes and no-show unblocking
 - Revenue reports with charts (Recharts)
-- Salon settings (loyalty rules, stamp expiry)
+- Audit logs & salon settings (general settings, loyalty rules, stamp expiry)
 
 ## Architecture
 
@@ -152,13 +156,15 @@ A full-stack nail salon booking and management system built with **Spring Boot 3
 ### Package Structure (Backend)
 ```
 com.prettynails
-├── config          # Security, CORS, WebMvc configuration
+├── config          # Security, CORS, OpenAPI, RateLimit, DataSeeder, WebMvc
 ├── controller      # REST controllers (API endpoints)
 ├── dto             # Data Transfer Objects (request/response)
 ├── entity          # JPA entities (database models)
+├── exception       # Custom exceptions and GlobalExceptionHandler
 ├── repository      # Spring Data JPA repositories
-├── security        # JWT, filters, custom UserDetails
+├── security        # JWT, OAuth2, filters, custom UserDetails
 ├── service         # Business logic layer
+├── util            # Shared utilities (e.g., TimeProvider)
 └── PrettyNailsApplication.java  # Main entry point
 ```
 
@@ -192,11 +198,14 @@ psql -U postgres -c "CREATE DATABASE prettynails;"
 ```bash
 cd backend
 
-# Set PostgreSQL password (local)
-export DB_PASSWORD=your_postgres_password
-
-# Run backend (uses default profile = PostgreSQL)
+# Run backend (default profile = PostgreSQL at localhost:5432/prettynails, user=postgres, password=password)
 ./mvnw spring-boot:run
+
+# Or override PostgreSQL password if different from "password"
+./mvnw spring-boot:run -Dspring-boot.run.arguments="--spring.datasource.password=your_postgres_password"
+
+# Or run with in-memory H2 database (no PostgreSQL required)
+./mvnw spring-boot:run -Dspring-boot.run.profiles=local
 ```
 Verify: `curl http://localhost:8080/api/services`
 
@@ -210,17 +219,15 @@ pnpm dev
 Verify: Open `http://localhost:3000`
 
 #### 4. Default Credentials
-| Role | Email | Password |
-|------|-------|----------|
+| Role | Email / Username | Password |
+|------|------------------|----------|
 | Admin | `admin` | `admin` |
 | Customer | Self-registered | Your password |
 
 ### Quick Start (2 Terminal Tabs)
 ```bash
 # Tab 1: Backend
-cd backend
-export DB_PASSWORD=your_postgres_password
-./mvnw spring-boot:run
+cd backend && ./mvnw spring-boot:run
 
 # Tab 2: Frontend
 cd frontend && pnpm dev
@@ -359,12 +366,18 @@ logging:
 
 | Variable | Description | Required | Default |
 |----------|-------------|----------|---------|
-| `DB_PASSWORD` | PostgreSQL password | Yes | - |
-| `JWT_SECRET` | JWT signing key (min 256 bits) | No | (dev default in code) |
-| `JWT_EXPIRATION` | Token expiry in ms | No | 2592000000 (30 days) |
-| `PORT` | Server port | No | 8080 |
+| `DB_PASSWORD` | PostgreSQL password (Docker profile) | Docker only | `postgres` (in `docker-compose.yml`) |
+| `JWT_SECRET` | JWT signing key (min 256 bits / 32 chars) | Prod/Docker | (dev default in `application.yml`) |
+| `JWT_EXPIRATION` | Token expiry in ms | No | `2592000000` (30 days) |
+| `PORT` | Server port | No | `8080` |
+| `ADMIN_EMAIL` | Optional extra seeded admin email | No | - |
+| `ADMIN_PASSWORD` | Password for `ADMIN_EMAIL` | If `ADMIN_EMAIL` set | - |
 | `SENDGRID_API_KEY` | SendGrid API key for emails | No | - |
-| `SENDGRID_FROM_EMAIL` | Sender email address | No | - |
+| `SENDGRID_FROM_EMAIL` | Sender email address | No | `noreply@prettynails.example.com` |
+| `GOOGLE_CLIENT_ID` | Google OAuth2 client ID (Docker) | No | - |
+| `GOOGLE_CLIENT_SECRET` | Google OAuth2 client secret (Docker) | No | - |
+| `FACEBOOK_CLIENT_ID` | Facebook OAuth2 client ID (Docker) | No | - |
+| `FACEBOOK_CLIENT_SECRET` | Facebook OAuth2 client secret (Docker) | No | - |
 
 ### Frontend (`frontend/.env.local`)
 ```env
@@ -383,15 +396,19 @@ NEXT_PUBLIC_API_URL=http://localhost:8080/api
 | `ServiceVariant` | Service variations with pricing | id, serviceId, name, price, isActive |
 | `Booking` | Customer appointments | id, userId, status, appointmentDate, startTime, endTime, totalPrice, downpayment |
 | `BookingService` | Booking-service junction | id, bookingId, serviceId, variantId, quantity, price |
+| `BookingNote` | Admin/booking notes | id, bookingId, adminId, content |
 | `Payment` | Payment records | id, bookingId, userId, amount, status, method, reference, verifiedAt |
 | `Availability` | Salon time slots | id, date, isAvailable, startTime, endTime, maxSlots, note |
 | `LoyaltyCard` | Customer loyalty cards | id, userId, stampCount, lastStampAt, expiresAt |
 | `LoyaltyStamp` | Individual stamp records | id, cardId, bookingId, earnedAt, source, amount |
 | `CustomerNote` | Admin internal notes | id, userId, adminId, content, nickname |
+| `Notification` | Customer notifications (SSE) | id, userId, title, message, type, isRead |
+| `AuditLog` | Admin action audit trail | id, actorId, action, entityType, entityId, details |
 | `Session` | User sessions | id, sessionToken, userId, expires |
 | `VerificationToken` | Email verification tokens | id, identifier, token, expires |
-| `Gallery` | Portfolio images | id, title, description, imageUrl, category, isActive |
-| `Setting` | Key-value settings | id, key, value, description |
+| `Gallery` | Portfolio images | id, title, description, imageUrl, category, style, color, shape, viewCount, isActive |
+| `GalleryFavorite` | Customer gallery favorites | id, userId, galleryId |
+| `Setting` | Key-value settings | id, key (`setting_key`), value (`setting_value`), description |
 
 ### Key Relationships
 - User 1───* Booking
@@ -400,12 +417,14 @@ NEXT_PUBLIC_API_URL=http://localhost:8080/api
 - Service 1───* ServiceVariant
 - Booking 1───1 Payment
 
-### Sample Data (from data.sql)
-The application seeds initial data on startup:
+### Sample Data (`DataSeeder.java` & `data.sql`)
+On startup (non-`test` profiles), `DataSeeder` seeds initial data if empty:
 - 6 services with variants (BIAB, Extensions, Pedicure, Cleaning, Nail Art, Removal)
-- 6 gallery images
-- 4 loyalty settings (stamps required, expiry, per-service, per-amount)
-- Default admin user (`admin` / `admin`)
+- 6 gallery images (`/gallery/sample2.jpg` – `/gallery/sample7.jpg`)
+- Default weekly working hours (`weekly_working_hours` setting)
+- Default admin user (`admin` / `admin`) + optional configurable admin via `ADMIN_EMAIL` / `ADMIN_PASSWORD`
+
+`data.sql` also contains reference SQL inserts (including loyalty settings), though `spring.sql.init.mode` is set to `never`.
 
 ## Deployment
 
@@ -441,8 +460,7 @@ DB_PASSWORD=yourpassword JWT_SECRET=yoursecret docker compose up -d
 ### Backend
 ```bash
 cd backend
-./mvnw test                    # Unit + integration tests
-./mvnw jacoco:report           # Coverage report (target/site/jacoco/)
+./mvnw test                    # Unit + integration tests (uses testdb / Testcontainers)
 ```
 
 ### Frontend
@@ -461,6 +479,7 @@ app-dev-capstone/
 ├── pom.xml                          # Parent POM (optional multi-module)
 ├── README.md                        # This file
 ├── how-to-run.md                    # Detailed macOS setup guide
+├── .env.example                     # Example environment variables
 ├── .gitignore                       # Ignore patterns
 ├── .gitattributes                   # Git LFS/line-endings config
 ├── .java-version                    # Java version (21)
@@ -468,27 +487,29 @@ app-dev-capstone/
 ├── docker-compose.yml               # Docker Compose for full stack
 ├── DIAGRAMS/                        # ERD, class, activity, DB schema, use-case
 ├── docs/                            # Additional documentation
-├── scripts/                         # Utility scripts
 ├── backend/                         # Spring Boot 3.4.0 application
 │   ├── pom.xml
 │   ├── Dockerfile
+│   ├── mvnw / mvnw.cmd
 │   ├── src/
 │   │   ├── main/
 │   │   │   ├── java/com/prettynails/
-│   │   │   │   ├── config/          # Security, CORS, WebMvc
+│   │   │   │   ├── config/          # Security, CORS, OpenAPI, DataSeeder, WebMvc
 │   │   │   │   ├── controller/      # REST controllers
 │   │   │   │   ├── dto/             # Request/Response DTOs
 │   │   │   │   ├── entity/          # JPA entities
+│   │   │   │   ├── exception/       # Custom exceptions & GlobalExceptionHandler
 │   │   │   │   ├── repository/      # Spring Data repositories
-│   │   │   │   ├── security/        # JWT, filters, UserDetails
+│   │   │   │   ├── security/        # JWT, OAuth2, filters, UserDetails
 │   │   │   │   ├── service/         # Business logic
+│   │   │   │   ├── util/            # Shared utilities
 │   │   │   │   └── PrettyNailsApplication.java
 │   │   │   └── resources/
 │   │   │       ├── application.yml
 │   │   │       ├── application-local.yml
 │   │   │       ├── application-docker.yml
-│   │   │       ├── data.sql         # Seed data
-│   │   │       └── db/migration/    # Flyway migrations
+│   │   │       ├── data.sql         # Reference seed data
+│   │   │       └── db/migration/    # SQL migration scripts
 │   │   └── test/                    # Unit & integration tests
 │   └── target/                      # Build output (ignored)
 └── frontend/                        # Next.js 14 application
@@ -496,7 +517,7 @@ app-dev-capstone/
     ├── pnpm-lock.yaml
     ├── tsconfig.json
     ├── tailwind.config.ts
-    ├── next.config.mjs
+    ├── next.config.js
     ├── Dockerfile
     ├── .env.local                   # Local env (ignored)
     ├── src/
