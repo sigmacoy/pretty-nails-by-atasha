@@ -1,36 +1,35 @@
-
 flowchart TD
     subgraph Customer ["Customer"]
-        C1["Browse Services, Gallery & Available Dates"]
-        C2["Select Service, Variants & Desired Slot"]
-        C3["Upload Inspiration Photo & Downpayment Receipt"]
-        C4["Receive Cancellation Notice"]
-        C5["Receive Confirmation & Appointment Summary"]
+        C1["Browse Services, Lookbook Gallery & Available Dates"]
+        C2["Select Service, Variants/Shape & Desired Slot"]
+        C3["Upload up to 5 Inspiration Photos & Payment Receipt"]
+        C4["Receive Cancellation Notice (SSE)"]
+        C5["Receive Confirmation & Appointment Summary (SSE)"]
         C6["Arrive at Salon & Attend Appointment"]
-        C7["Scan Completion QR Code via Mobile App"]
-        C8["Receive Free Service Reward Voucher"]
-        C9["View Updated Loyalty Card Progress"]
+        C7["Receive Completion Notification (SSE)"]
+        C8["Unlock Free Nail Set Reward Voucher"]
+        C9["View Updated Loyalty Card Progress & Stamp History"]
     end
 
     subgraph System ["System (Backend)"]
-        S1["Check Real-Time Slot Availability"]
-        S_Slot{"Slot Available?"}
+        S1["Check Real-Time Slot Availability & Daily Booking Limit"]
+        S_Slot{"Slot Available & Within Limit?"}
         S2["Create Booking (PENDING) & Save Payment Proof"]
         S3["Cancel Booking, Release Slot & Notify Customer"]
         S4["Update Status to CONFIRMED & Notify Customer"]
-        S5["Validate QR Code & Credit Stamp to LoyaltyCard"]
-        S_Stamps{"10 Stamps Reached?"}
-        S6["Issue Free Reward Voucher to Customer"]
+        S5["Mark Booking COMPLETED, Apply Add-ons & Credit Stamp(s)"]
+        S_Stamps{"9 Stamps Reached?"}
+        S6["Issue Free Nail Set Reward Eligibility"]
         S7["Save Accumulated Stamps to LoyaltyCard"]
     end
 
     subgraph Admin ["Admin"]
-        A1["Review Booking Details & Payment Proof"]
+        A1["Review Booking Details, Inspiration Photos & Payment Proof"]
         A_Valid{"Payment Valid?"}
-        A2["Reject / Cancel Booking with Reason"]
-        A3["Approve & Confirm Booking"]
+        A2["Reject / Cancel Booking"]
+        A3["Approve & Confirm Booking (Overlap-Safe)"]
         A4["Perform Scheduled Nail Care / Art Service"]
-        A5["Mark Booking COMPLETED & Display Session QR Code"]
+        A5["Complete via Checkout Modal (Add-on & Stamp Toggle)"]
     end
 
     Start([Start]) --> C1
@@ -58,16 +57,16 @@ flowchart TD
     C6 --> A4
     A4 --> A5
 
-    A5 --> C7
-    C7 --> S5
+    A5 --> S5
     S5 --> S_Stamps
 
     S_Stamps -->|Yes| S6
     S_Stamps -->|No| S7
 
-    S6 --> C8
-    S7 --> C9
+    S6 --> C7
+    S7 --> C7
+    C7 --> C8
+    C7 --> C9
 
     C8 --> EndComplete([Salon Visit & Loyalty Completed])
     C9 --> EndComplete
-

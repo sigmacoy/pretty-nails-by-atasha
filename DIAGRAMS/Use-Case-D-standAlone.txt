@@ -1,4 +1,3 @@
-
 flowchart LR
     %% ============================================================
     %% ACTORS
@@ -11,30 +10,30 @@ flowchart LR
     subgraph System ["Pretty Nails by Atasha - Customer Application"]
 
         subgraph Shared ["Shared Features (All Developers)"]
-            UC_Auth(["Login / Register (Email & Social)"])
-            UC_Profile(["Manage Profile & Contact Info"])
+            UC_Auth(["Login / Register (Email, Verification & OAuth2)"])
+            UC_Profile(["Manage Profile, Password & SSE Notifications"])
         end
 
         subgraph Dev1 ["Dev 1: Booking & Scheduling (Mr. Ambe)"]
-            UC_Slot(["Select Date & Slot (Real-time Availability)"])
-            UC_Inspo(["Upload Inspiration Photo"])
-            UC_Proof(["Upload Downpayment Receipt (GCash/Maya)"])
+            UC_Slot(["Select Date & Overlap-Safe Slot (Real-Time Availability)"])
+            UC_Inspo(["Upload Inspiration Photos (Up to 5)"])
+            UC_Proof(["Upload Downpayment Receipt Screenshot (GCash/Maya)"])
             UC_History(["Track Appointment Status & Booking History"])
-            UC_Resched(["Request Reschedule or Cancellation"])
+            UC_Resched(["Reschedule or Cancel Booking"])
         end
 
         subgraph Dev2 ["Dev 2: Digital Loyalty (Mr. Bacalla)"]
-            UC_Card(["View Digital Stamp Card & Balance"])
-            UC_QR(["Present Customer QR Code for Scanning"])
-            UC_Progress(["Track Reward Progress (e.g. Free Gel Set)"])
-            UC_Redeem(["Redeem Reward Voucher (Discount/Freebie)"])
+            UC_Card(["View Digital 9-Stamp Card & Tier Progress"])
+            UC_EarnStamp(["Earn Stamp(s) Automatically on Completion"])
+            UC_Progress(["Track Reward Progress (Free Nail Set at 9 Stamps)"])
+            UC_Redeem(["Redeem Reward Voucher on Booking"])
             UC_StampHist(["View Stamp & Reward History"])
         end
 
         subgraph Dev3 ["Dev 3: Gallery & Service Menu (Mr. Bacus)"]
-            UC_Menu(["Browse Service Menu with Tiered Prices"])
-            UC_Gallery(["Browse Interactive Nail Art Gallery"])
-            UC_Filter(["Filter Gallery by Style, Color & Shape"])
+            UC_Menu(["Browse Service Menu with Tiered & Shape Prices"])
+            UC_Gallery(["Browse Interactive Nail Art Lookbook"])
+            UC_Filter(["Filter Gallery by Category, Style, Color & Shape"])
             UC_Fav(["Save / Favorite Nail Designs"])
             UC_BookDesign(["Book This Design (Direct Action)"])
         end
@@ -51,7 +50,7 @@ flowchart LR
     Customer --> UC_History
 
     Customer --> UC_Card
-    Customer --> UC_QR
+    Customer --> UC_EarnStamp
     Customer --> UC_Progress
     Customer --> UC_StampHist
 
@@ -81,6 +80,6 @@ flowchart LR
     classDef systemStyle fill:#ffffff,stroke:#37474f,stroke-width:2px;
 
     class Customer actorStyle;
-    class UC_Auth,UC_Profile,UC_Slot,UC_Inspo,UC_Proof,UC_History,UC_Resched,UC_Card,UC_QR,UC_Progress,UC_Redeem,UC_StampHist,UC_Menu,UC_Gallery,UC_Filter,UC_Fav,UC_BookDesign usecaseStyle;
+    class UC_Auth,UC_Profile,UC_Slot,UC_Inspo,UC_Proof,UC_History,UC_Resched,UC_Card,UC_EarnStamp,UC_Progress,UC_Redeem,UC_StampHist,UC_Menu,UC_Gallery,UC_Filter,UC_Fav,UC_BookDesign usecaseStyle;
     class Shared,Dev1,Dev2,Dev3 packageStyle;
     class System systemStyle;

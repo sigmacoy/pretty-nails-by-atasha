@@ -1,4 +1,3 @@
-
 classDiagram
     %% ============================================================
     %% Pretty Nails Salon - Core Domain Class Diagram (Simplified)
@@ -10,6 +9,7 @@ classDiagram
         -email: String
         -phone: String
         -role: String
+        -blocked: Boolean
         +register(): Boolean
         +updateProfile(name: String, phone: String): void
         +hasRole(role: String): Boolean
@@ -19,90 +19,103 @@ classDiagram
         -id: String
         -name: String
         -category: String
-        -basePrice: BigDecimal
+        -basePrice: Integer
         -duration: Integer
+        -isActive: Boolean
         +addVariant(variant: ServiceVariant): void
-        +updateDetails(name: String, basePrice: BigDecimal, duration: Integer): void
-        +calculateStartingPrice(): BigDecimal
+        +updateDetails(name: String, basePrice: Integer, duration: Integer): void
+        +calculateStartingPrice(): Integer
     }
 
     class ServiceVariant {
         -id: String
         -serviceId: String
         -name: String
-        -price: BigDecimal
-        +updatePrice(newPrice: BigDecimal): void
-        +getEffectivePrice(): BigDecimal
+        -price: Integer
+        +updatePrice(newPrice: Integer): void
+        +getEffectivePrice(): Integer
     }
 
     class Booking {
         -id: String
         -userId: String
         -appointmentDate: LocalDate
-        -startTime: LocalTime
-        -endTime: LocalTime
-        -totalPrice: BigDecimal
-        -downpayment: BigDecimal
+        -startTime: String
+        -endTime: String
+        -totalPrice: Integer
+        -downpayment: Integer
         -status: String
-        -inspirationImg: String
-        +calculateTotal(): BigDecimal
+        -inspirationImages: String
+        -redeemLoyaltyReward: Boolean
         +confirm(): void
+        +complete(addOnAmount: Integer, addStamp: Boolean): void
         +cancel(): void
+        +markNoShow(): void
     }
 
     class BookingService {
         -id: String
         -bookingId: String
-        -serviceVariantId: String
+        -serviceId: String
+        -variantId: String
         -quantity: Integer
-        -price: BigDecimal
-        +calculateSubtotal(): BigDecimal
+        -price: Integer
+        -shape: String
+        +calculateSubtotal(): Integer
         +updateQuantity(quantity: Integer): void
+    }
+
+    class BookingNote {
+        -id: String
+        -bookingId: String
+        -adminId: String
+        -content: String
+        -createdAt: LocalDateTime
     }
 
     class Payment {
         -id: String
         -bookingId: String
         -userId: String
-        -amount: BigDecimal
-        -paymentMethod: String
+        -amount: Integer
+        -method: String
         -status: String
-        -referenceNumber: String
-        -receiptUrl: String
-        +processPayment(): Boolean
-        +verifyPayment(adminId: String): void
-        +refund(): Boolean
+        -reference: String
+        -proofImageUrl: String
+        +createPayment(): Boolean
+        +uploadProof(file: MultipartFile): void
+        +verifyPayment(admin: User): void
     }
 
     class Availability {
         -id: String
-        -staffId: String
-        -dayOfWeek: String
-        -startTime: LocalTime
-        -endTime: LocalTime
-        -isRecurring: Boolean
-        +isAvailable(time: LocalTime): Boolean
-        +updateSchedule(start: LocalTime, end: LocalTime): void
+        -date: LocalDate
+        -isAvailable: Boolean
+        -startTime: String
+        -endTime: String
+        -maxSlots: Integer
+        +isAvailable(): Boolean
+        +updateSchedule(start: String, end: String): void
     }
 
     class LoyaltyCard {
         -id: String
         -userId: String
         -stampCount: Integer
-        -completedCards: Integer
+        -tier: String
+        -expiresAt: LocalDateTime
         +addStamp(stamp: LoyaltyStamp): void
-        +canRedeem(): Boolean
-        +redeemReward(): Boolean
+        +canRedeem(threshold: Integer): Boolean
+        +redeemReward(stamps: Integer): void
     }
 
     class LoyaltyStamp {
         -id: String
-        -loyaltyCardId: String
+        -cardId: String
         -bookingId: String
+        -source: StampSource
         -amount: Integer
         -earnedAt: LocalDateTime
-        +issueStamp(): void
-        +validateStamp(): Boolean
     }
 
     class Gallery {
@@ -110,18 +123,39 @@ classDiagram
         -title: String
         -imageUrl: String
         -category: String
-        -isFeatured: Boolean
-        +toggleFeatured(): void
-        +updateDetails(title: String, category: String): void
+        -style: String
+        -color: String
+        -shape: String
+        -viewCount: Long
+        -isActive: Boolean
+        +incrementViewCount(): void
+    }
+
+    class GalleryFavorite {
+        -id: String
+        -userId: String
+        -galleryId: String
+        -createdAt: LocalDateTime
+    }
+
+    class Notification {
+        -id: String
+        -userId: String
+        -type: String
+        -title: String
+        -message: String
+        -read: Boolean
+        -createdAt: LocalDateTime
+        +markAsRead(): void
     }
 
     class CustomerNote {
         -id: String
         -userId: String
-        -note: String
+        -adminId: String
+        -content: String
+        -nickname: String
         -createdAt: LocalDateTime
-        +addNote(content: String): void
-        +updateNote(content: String): void
     }
 
     %% ============================================================
@@ -131,15 +165,18 @@ classDiagram
     User "1" -- "0..1" LoyaltyCard : loyaltyCard
     User "1" *-- "0..*" Payment : payments
     User "1" *-- "0..*" CustomerNote : customerNotes
-    User "1" -- "0..*" Availability : staffAvailabilities
-    User "1" ..> "0..*" Gallery : manages
+    User "1" *-- "0..*" BookingNote : adminBookingNotes
+    User "1" *-- "0..*" GalleryFavorite : galleryFavorites
+    User "1" *-- "0..*" Notification : notifications
 
-    Service "1" *-- "1..*" ServiceVariant : variants
+    Service "1" *-- "0..*" ServiceVariant : variants
+    Service "1" -- "0..*" BookingService : bookings
     ServiceVariant "1" -- "0..*" BookingService : bookingServices
 
     Booking "1" *-- "1..*" BookingService : services
+    Booking "1" *-- "0..*" BookingNote : notes
     Booking "1" -- "0..1" Payment : payment
     Booking "1" -- "0..*" LoyaltyStamp : loyaltyStamps
 
     LoyaltyCard "1" *-- "0..*" LoyaltyStamp : stamps
-
+    Gallery "1" *-- "0..*" GalleryFavorite : favorites
