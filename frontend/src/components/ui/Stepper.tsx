@@ -16,6 +16,14 @@ interface StepperProps {
   className?: string;
 }
 
+/**
+ * PURPOSE: Displays a horizontal multi-step progress indicator with completed, active, and upcoming states.
+ * PARAMS: props (StepperProps) - steps array, currentStep (1-based step id), and optional className.
+ * RETURNS: JSX.Element - Stepper progress bar.
+ * SIDE EFFECTS: None.
+ * CALLED BY / CALLS: Calls cn; used by BookingForm.
+ * GOTCHAS: Compares step.id against currentStep using < for completed and === for current.
+ */
 export function Stepper({ steps, currentStep, className }: StepperProps) {
   return (
     <div className={cn('w-full', className)}>

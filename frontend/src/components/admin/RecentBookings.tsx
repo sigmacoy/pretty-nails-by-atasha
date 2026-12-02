@@ -12,6 +12,14 @@ interface RecentBookingsProps {
   totalElements: number;
 }
 
+/**
+ * PURPOSE: Displays a compact list of recent bookings on the admin dashboard with loading skeletons.
+ * PARAMS: props (RecentBookingsProps) - bookings array, isLoading flag, and optional totalElements count.
+ * RETURNS: JSX.Element - Recent bookings card.
+ * SIDE EFFECTS: None.
+ * CALLED BY / CALLS: Calls formatPrice, formatDateTime, getStatusColor; used by admin dashboard page.
+ * GOTCHAS: None.
+ */
 export function RecentBookings({ bookings, isLoading, totalElements }: RecentBookingsProps) {
   const columns = [
     {

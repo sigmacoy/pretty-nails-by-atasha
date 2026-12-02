@@ -26,6 +26,14 @@ const MIN_SCALE = 0.5;
 const MAX_SCALE = 5;
 const ZOOM_STEP = 0.15;
 
+/**
+ * PURPOSE: Full-screen image lightbox modal with keyboard/button navigation for gallery items.
+ * PARAMS: props (LightboxProps) - isOpen, onClose, images array, and initialIndex.
+ * RETURNS: JSX.Element | null - Lightbox modal when open, or null.
+ * SIDE EFFECTS: Registers keydown listeners for Escape, ArrowLeft, and ArrowRight.
+ * CALLED BY / CALLS: Used by public gallery page.
+ * GOTCHAS: None.
+ */
 export function Lightbox({ isOpen, onClose, images, initialIndex }: LightboxProps) {
   const [currentIndex, setCurrentIndex] = useState(initialIndex);
   const [scale, setScale] = useState(1);

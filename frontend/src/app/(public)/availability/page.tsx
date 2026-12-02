@@ -23,6 +23,14 @@ import { Button } from '@/components/ui';
 import { Badge } from '@/components/ui/Badge';
 import { formatTime, isPast, getManilaTodayString, cn, calculateEndTime } from '@/lib/utils';
 
+/**
+ * PURPOSE: Public availability calendar page showing open time slots for selected dates.
+ * PARAMS: None.
+ * RETURNS: JSX.Element - Availability page.
+ * SIDE EFFECTS: Fetches available slots via availabilityApi.getSlots().
+ * CALLED BY / CALLS: Calls availabilityApi.getSlots and formatTime; Next.js route `/availability`.
+ * GOTCHAS: None.
+ */
 export default function AvailabilityPage() {
   const [currentMonth, setCurrentMonth] = useState(new Date());
   const [selectedDate, setSelectedDate] = useState<Date | null>(null);

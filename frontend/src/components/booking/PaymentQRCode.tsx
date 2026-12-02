@@ -10,6 +10,14 @@ interface PaymentQRCodeProps {
   compact?: boolean;
 }
 
+/**
+ * PURPOSE: Displays a GCash or Maya payment QR code and deposit instructions for booking downpayments.
+ * PARAMS: props (PaymentQRCodeProps) - method ('GCASH'|'MAYA'), optional amount in centavos (default 10000), optional compact flag.
+ * RETURNS: JSX.Element - Payment QR code card.
+ * SIDE EFFECTS: None.
+ * CALLED BY / CALLS: Used by BookingForm and BookingCard.
+ * GOTCHAS: None.
+ */
 export function PaymentQRCode({ method, amount = 10000, compact = false }: PaymentQRCodeProps) {
   const [copied, setCopied] = useState(false);
 

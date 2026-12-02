@@ -15,6 +15,14 @@ import { toast } from 'sonner';
 import { QRCodeSVG } from 'qrcode.react';
 import { Gift, Clock, Info, AlertCircle, QrCode, Check, Copy, Wallet, Download, History, Award, ChevronRight } from 'lucide-react';
 
+/**
+ * PURPOSE: Customer loyalty page displaying the user's stamp card, tier progress, and reward status.
+ * PARAMS: None.
+ * RETURNS: JSX.Element - Loyalty card page.
+ * SIDE EFFECTS: Fetches loyalty card data via loyaltyApi.getCard().
+ * CALLED BY / CALLS: Calls loyaltyApi.getCard, LoyaltyCard, LoyaltyCardSkeleton; Next.js route `/loyalty`.
+ * GOTCHAS: None.
+ */
 export default function LoyaltyPage() {
   const { isAuthenticated } = useAuth();
   const [isScannerOpen, setIsScannerOpen] = useState(false);

@@ -19,6 +19,14 @@ const navigation = [
   { name: 'Reports', href: '/admin/reports', icon: BarChart2 },
 ];
 
+/**
+ * PURPOSE: Renders the navigation sidebar for the admin dashboard with responsive mobile drawer support.
+ * PARAMS: props ({ isOpen?: boolean; onClose?: () => void }) - Mobile open state and close callback.
+ * RETURNS: JSX.Element - Admin sidebar navigation panel.
+ * SIDE EFFECTS: Calls onClose when a navigation link or close button is clicked on mobile.
+ * CALLED BY / CALLS: Used by AdminLayout.
+ * GOTCHAS: None.
+ */
 export function AdminSidebar({ isOpen, onClose }: { isOpen?: boolean; onClose?: () => void }) {
   const pathname = usePathname();
   const { logout } = useAuth();

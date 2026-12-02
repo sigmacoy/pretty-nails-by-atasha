@@ -11,6 +11,14 @@ import { authApi } from '@/lib/api';
 import { changePasswordSchema, type ChangePasswordInput } from '@/lib/validations';
 import { toast } from 'sonner';
 
+/**
+ * PURPOSE: Renders the authenticated user's change-password form with strong-password validation.
+ * PARAMS: None.
+ * RETURNS: JSX.Element - Change password form.
+ * SIDE EFFECTS: Calls authApi.changePassword() and displays toast notifications.
+ * CALLED BY / CALLS: Calls authApi.changePassword and changePasswordSchema; used by profile page.
+ * GOTCHAS: None.
+ */
 export function ChangePasswordForm() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [showCurrentPassword, setShowCurrentPassword] = useState(false);

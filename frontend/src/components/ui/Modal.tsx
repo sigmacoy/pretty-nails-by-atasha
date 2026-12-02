@@ -23,6 +23,14 @@ const sizeClasses = {
   full: 'max-w-3xl',
 };
 
+/**
+ * PURPOSE: Renders an accessible modal dialog with backdrop, optional header, and close button.
+ * PARAMS: props (ModalProps) - isOpen, onClose, optional title, description, children, size ('sm'|'md'|'lg'|'xl'|'full'), and showClose.
+ * RETURNS: JSX.Element | null - Modal overlay and dialog when isOpen is true, or null when closed.
+ * SIDE EFFECTS: Calls onClose when clicking the backdrop or close button.
+ * CALLED BY / CALLS: Calls Button and cn; used by confirmation and detail modals.
+ * GOTCHAS: Stops click propagation inside the dialog container so inner clicks do not trigger onClose.
+ */
 export function Modal({
   isOpen,
   onClose,

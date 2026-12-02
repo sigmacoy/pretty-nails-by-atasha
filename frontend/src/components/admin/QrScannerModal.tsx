@@ -54,6 +54,14 @@ export interface QrScannerModalProps {
   onRedeemReward: (card: AdminLoyaltyCardDto) => Promise<void>;
 }
 
+/**
+ * PURPOSE: Admin modal QR scanner for scanning customer loyalty cards or booking QR codes.
+ * PARAMS: props (QrScannerModalProps) - isOpen, onClose, onScan, and optional title/description.
+ * RETURNS: JSX.Element | null - Modal with live camera QR scanner.
+ * SIDE EFFECTS: Starts/stops Html5Qrcode camera stream when opened/closed.
+ * CALLED BY / CALLS: Calls Html5Qrcode and Modal; used by admin loyalty/bookings pages.
+ * GOTCHAS: Requires browser camera permissions.
+ */
 export function QrScannerModal({
   isOpen,
   onClose,

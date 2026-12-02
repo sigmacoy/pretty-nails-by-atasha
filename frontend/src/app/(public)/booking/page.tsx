@@ -4,6 +4,14 @@ import { Suspense } from 'react';
 import { BookingForm } from './BookingForm';
 import { Skeleton } from '@/components/ui/Skeleton';
 
+/**
+ * PURPOSE: Public booking page wrapping BookingForm.
+ * PARAMS: None.
+ * RETURNS: JSX.Element - Booking page.
+ * SIDE EFFECTS: None.
+ * CALLED BY / CALLS: Calls BookingForm; Next.js route `/booking`.
+ * GOTCHAS: None.
+ */
 export default function BookingPage() {
   return (
     <Suspense

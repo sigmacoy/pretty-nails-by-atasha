@@ -65,6 +65,14 @@ function getSentenceStatusLabel(status: BookingStatus): string {
   }
 }
 
+/**
+ * PURPOSE: Displays the admin bookings table with status badges, payment info, and row actions.
+ * PARAMS: props (BookingsTableProps) - bookings list, loading state, pagination, and action callbacks.
+ * RETURNS: JSX.Element - Bookings management table.
+ * SIDE EFFECTS: Invokes row selection, status change, or reschedule callbacks.
+ * CALLED BY / CALLS: Calls StatusAction; used by admin bookings page.
+ * GOTCHAS: None.
+ */
 export function BookingsTable({
   bookings,
   isLoading,

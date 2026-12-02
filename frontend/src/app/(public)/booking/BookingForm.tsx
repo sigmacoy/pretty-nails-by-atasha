@@ -72,6 +72,14 @@ function generateDefaultSlots(): { startTime: string; endTime: string; available
   return slots;
 }
 
+/**
+ * PURPOSE: Multi-step appointment booking wizard (services, date/time, client details, payment/confirmation).
+ * PARAMS: None.
+ * RETURNS: JSX.Element - Interactive 4-step booking form.
+ * SIDE EFFECTS: Uses useBooking() to fetch services/slots and submit bookings; uploads inspiration/receipt images.
+ * CALLED BY / CALLS: Calls useBooking, Stepper, PaymentQRCode, FileUpload; used by BookingPage.
+ * GOTCHAS: None.
+ */
 export function BookingForm() {
   const router = useRouter();
   const searchParams = useSearchParams();

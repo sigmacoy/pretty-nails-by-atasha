@@ -341,6 +341,14 @@ function AuditLogTab() {
   );
 }
 
+/**
+ * PURPOSE: Admin settings page for configuring studio policies, payment details, and booking rules.
+ * PARAMS: None.
+ * RETURNS: JSX.Element - Admin settings page.
+ * SIDE EFFECTS: Fetches and updates studio settings via adminApi.
+ * CALLED BY / CALLS: Calls adminApi; Next.js route `/admin/settings`.
+ * GOTCHAS: None.
+ */
 export default function AdminSettingsPage() {
   const { addError, clearErrors } = useAdminErrors();
   const [activeTab, setActiveTab] = useState<SettingsTab>('settings');

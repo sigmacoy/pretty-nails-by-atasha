@@ -2,6 +2,14 @@ import Link from 'next/link';
 import { Facebook, Instagram, MapPin, Phone, Clock } from 'lucide-react';
 import { StudioMark } from './Header';
 
+/**
+ * PURPOSE: Renders the site-wide footer with studio branding, navigation links, and social/contact info.
+ * PARAMS: None.
+ * RETURNS: JSX.Element - Footer element.
+ * SIDE EFFECTS: None.
+ * CALLED BY / CALLS: Used by Layout and public pages.
+ * GOTCHAS: None.
+ */
 export function Footer() {
   const currentYear = new Date().getFullYear();
 

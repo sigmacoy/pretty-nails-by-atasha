@@ -23,6 +23,14 @@ export interface CompletionQRModalProps {
   appointmentDate?: string;
 }
 
+/**
+ * PURPOSE: Displays a QR code modal for an admin to present to a customer upon booking completion to award a loyalty stamp.
+ * PARAMS: props (CompletionQRModalProps) - isOpen, onClose, bookingId, customerName, and optional onStampAwarded.
+ * RETURNS: JSX.Element | null - Modal with completion QR code.
+ * SIDE EFFECTS: None.
+ * CALLED BY / CALLS: Calls Modal; used by admin bookings page.
+ * GOTCHAS: None.
+ */
 export function CompletionQRModal({
   isOpen,
   onClose,

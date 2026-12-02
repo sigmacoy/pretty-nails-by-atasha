@@ -3,6 +3,14 @@
 import { Suspense } from 'react';
 import { VerifyEmailForm } from '@/components/auth/VerifyEmailForm';
 
+/**
+ * PURPOSE: Email verification page rendering VerifyEmailForm.
+ * PARAMS: None.
+ * RETURNS: JSX.Element - Verify email page.
+ * SIDE EFFECTS: None.
+ * CALLED BY / CALLS: Calls VerifyEmailForm; Next.js route `/verify-email`.
+ * GOTCHAS: None.
+ */
 export default function VerifyEmailPage() {
   return (
     <Suspense

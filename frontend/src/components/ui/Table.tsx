@@ -25,6 +25,14 @@ interface TableProps<T> {
   hoverable?: boolean;
 }
 
+/**
+ * PURPOSE: Generic data table component with loading skeleton, empty state, and optional row actions.
+ * PARAMS: props (TableProps<T>) - columns, data, keyExtractor, isLoading, emptyMessage, renderRowActions, className, striped, hoverable.
+ * RETURNS: JSX.Element - Styled responsive HTML table.
+ * SIDE EFFECTS: None.
+ * CALLED BY / CALLS: Calls cn; used by admin tables.
+ * GOTCHAS: Renders a 5-row skeleton placeholder when isLoading is true.
+ */
 export function Table<T>({
   columns,
   data,
@@ -152,6 +160,14 @@ export interface PaginationProps {
   className?: string;
 }
 
+/**
+ * PURPOSE: Renders pagination controls with previous/next buttons and truncated page number buttons.
+ * PARAMS: props (PaginationProps) - currentPage (0-indexed), totalPages, onPageChange, showPageNumbers, maxPageNumbers, className.
+ * RETURNS: JSX.Element | null - Pagination bar, or null if totalPages <= 1.
+ * SIDE EFFECTS: Calls onPageChange(page) when a page button is clicked.
+ * CALLED BY / CALLS: Calls cn; used alongside Table.
+ * GOTCHAS: `currentPage` is 0-indexed while displayed page numbers are 1-indexed.
+ */
 export function Pagination({
   currentPage,
   totalPages,

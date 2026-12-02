@@ -21,6 +21,14 @@ const STATUS_FILTERS: { value: 'all' | BookingStatus; label: string }[] = [
   { value: 'NO_SHOW', label: 'No show' },
 ];
 
+/**
+ * PURPOSE: Customer bookings page listing upcoming and past appointments with payment upload and cancellation.
+ * PARAMS: None.
+ * RETURNS: JSX.Element - My Bookings page.
+ * SIDE EFFECTS: Fetches user bookings via bookingsApi.getUserBookings().
+ * CALLED BY / CALLS: Calls bookingsApi, BookingCard, BookingSkeleton; Next.js route `/my-bookings`.
+ * GOTCHAS: None.
+ */
 export default function MyBookingsPage() {
   const [activeFilter, setActiveFilter] = useState<'all' | BookingStatus>('all');
   const [showPast, setShowPast] = useState(false);

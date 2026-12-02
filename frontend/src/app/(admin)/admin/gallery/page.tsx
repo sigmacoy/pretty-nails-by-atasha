@@ -85,6 +85,14 @@ const shapeOptions: SelectOption[] = [
   { value: 'lipstick', label: 'Lipstick' },
 ];
 
+/**
+ * PURPOSE: Admin gallery management page for uploading, editing, and deleting nail art gallery items.
+ * PARAMS: None.
+ * RETURNS: JSX.Element - Admin gallery page.
+ * SIDE EFFECTS: Fetches and mutates gallery items via galleryApi.
+ * CALLED BY / CALLS: Calls galleryApi, GalleryGrid, GalleryForm; Next.js route `/admin/gallery`.
+ * GOTCHAS: None.
+ */
 export default function AdminGalleryPage() {
   const { addError, clearErrors } = useAdminErrors();
 

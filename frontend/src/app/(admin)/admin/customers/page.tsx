@@ -13,6 +13,14 @@ type StatusFilter = 'all' | 'active' | 'blocked';
 
 const PAGE_SIZE = 10;
 
+/**
+ * PURPOSE: Admin customers directory page for viewing customer profiles, booking counts, and editing internal notes.
+ * PARAMS: None.
+ * RETURNS: JSX.Element - Admin customers page.
+ * SIDE EFFECTS: Fetches customers and saves notes via adminApi.
+ * CALLED BY / CALLS: Calls CustomersTable, CustomerNoteModal, adminApi; Next.js route `/admin/customers`.
+ * GOTCHAS: None.
+ */
 export default function AdminCustomersPage() {
   const { addError, clearErrors } = useAdminErrors();
 

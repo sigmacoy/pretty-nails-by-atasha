@@ -3,6 +3,14 @@
 import { Suspense } from 'react';
 import { ResetPasswordForm } from '@/components/auth/ResetPasswordForm';
 
+/**
+ * PURPOSE: Reset-password page rendering ResetPasswordForm.
+ * PARAMS: None.
+ * RETURNS: JSX.Element - Reset password page.
+ * SIDE EFFECTS: None.
+ * CALLED BY / CALLS: Calls ResetPasswordForm; Next.js route `/reset-password`.
+ * GOTCHAS: None.
+ */
 export default function ResetPasswordPage() {
   return (
     <Suspense

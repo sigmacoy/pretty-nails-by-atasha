@@ -36,6 +36,14 @@ interface QRScannerProps {
   isOpen: boolean;
 }
 
+/**
+ * PURPOSE: Modal camera QR code scanner for scanning loyalty or booking QR codes using html5-qrcode.
+ * PARAMS: props (QRScannerProps) - onScanSuccess callback, onClose callback, and isOpen flag.
+ * RETURNS: JSX.Element | null - QR scanner modal.
+ * SIDE EFFECTS: Accesses device camera via Html5Qrcode and stops camera stream on close/unmount.
+ * CALLED BY / CALLS: Calls Html5Qrcode; used by loyalty/admin scanner flows.
+ * GOTCHAS: Requires camera permissions in the browser.
+ */
 export function QRScanner({ onScanSuccess, onClose, isOpen }: QRScannerProps) {
   const [isScanning, setIsScanning] = useState(false);
   const [hasPermission, setHasPermission] = useState(false);

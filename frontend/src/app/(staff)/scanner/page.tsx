@@ -6,6 +6,14 @@ import { QRScanner } from '@/components/staff/QRScanner';
 import { Loader2 } from 'lucide-react';
 import { useAuth } from '@/lib/auth';
 
+/**
+ * PURPOSE: Staff QR scanner page for scanning customer loyalty/booking QR codes and awarding stamps.
+ * PARAMS: None.
+ * RETURNS: JSX.Element - Staff scanner page.
+ * SIDE EFFECTS: Accesses camera via QRScanner and calls loyalty/booking APIs on scan.
+ * CALLED BY / CALLS: Calls QRScanner; Next.js route `/scanner`.
+ * GOTCHAS: None.
+ */
 export default function StaffScannerPage() {
   const router = useRouter();
   const { isLoading, isAuthenticated, user } = useAuth();

@@ -36,6 +36,14 @@ export interface BookingCardProps {
 
 export type DownpaymentStatus = 'PAID' | 'PENDING_VERIFICATION' | 'UNPAID';
 
+/**
+ * PURPOSE: Derives the downpayment verification status from a booking's payment and status fields.
+ * PARAMS: booking (BookingDto) - Booking record.
+ * RETURNS: DownpaymentStatus - Derived downpayment status string.
+ * SIDE EFFECTS: None.
+ * CALLED BY / CALLS: Called by BookingCard and DownpaymentBadge.
+ * GOTCHAS: None.
+ */
 export function getDownpaymentStatus(booking: BookingDto): DownpaymentStatus {
   if (booking.payment?.status === 'PAID') {
     return 'PAID';
@@ -49,6 +57,14 @@ export function getDownpaymentStatus(booking: BookingDto): DownpaymentStatus {
   return 'UNPAID';
 }
 
+/**
+ * PURPOSE: Renders a color-coded badge for a booking's status.
+ * PARAMS: { status } ({ status: BookingStatus }) - Booking status enum value.
+ * RETURNS: JSX.Element - Status badge element.
+ * SIDE EFFECTS: None.
+ * CALLED BY / CALLS: Called by BookingCard.
+ * GOTCHAS: None.
+ */
 export function StatusBadge({ status }: { status: BookingStatus }) {
   switch (status) {
     case 'CONFIRMED':
@@ -90,6 +106,14 @@ export function StatusBadge({ status }: { status: BookingStatus }) {
   }
 }
 
+/**
+ * PURPOSE: Renders a color-coded badge for a booking's downpayment status.
+ * PARAMS: { status } ({ status: DownpaymentStatus }) - Derived downpayment status.
+ * RETURNS: JSX.Element - Downpayment status badge.
+ * SIDE EFFECTS: None.
+ * CALLED BY / CALLS: Called by BookingCard.
+ * GOTCHAS: None.
+ */
 export function DownpaymentBadge({ status }: { status: DownpaymentStatus }) {
   switch (status) {
     case 'PAID':
@@ -147,6 +171,14 @@ function ServiceList({ services }: { services: BookingDto['services'] }) {
   );
 }
 
+/**
+ * PURPOSE: Displays a customer booking card with services, schedule, payment upload/QR, and cancellation controls.
+ * PARAMS: props (BookingCardProps) - booking, optional onCancel callback, optional onPaymentSubmitted callback.
+ * RETURNS: JSX.Element - Booking card with expandable details and modals.
+ * SIDE EFFECTS: Submits downpayment proof or cancels booking via bookingsApi; shows toast notifications.
+ * CALLED BY / CALLS: Calls StatusBadge, DownpaymentBadge, getDownpaymentStatus, bookingsApi; used by my-bookings page.
+ * GOTCHAS: None.
+ */
 export function BookingCard({ booking, onCancel, onPaymentSubmitted }: BookingCardProps) {
   const [showPaymentModal, setShowPaymentModal] = useState(false);
   const [showInspirationModal, setShowInspirationModal] = useState(false);
@@ -853,6 +885,14 @@ export interface BookingSkeletonProps {
   count?: number;
 }
 
+/**
+ * PURPOSE: Renders a list of loading skeleton placeholders matching BookingCard.
+ * PARAMS: props (BookingSkeletonProps) - Optional count of skeleton cards (default 3).
+ * RETURNS: JSX.Element - Stack of skeleton cards.
+ * SIDE EFFECTS: None.
+ * CALLED BY / CALLS: Used by my-bookings page during loading.
+ * GOTCHAS: None.
+ */
 export function BookingSkeleton({ count = 3 }: BookingSkeletonProps) {
   return (
     <div className="space-y-4">

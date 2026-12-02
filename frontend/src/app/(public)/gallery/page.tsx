@@ -1,18 +1,18 @@
 'use client';
 
-import { useState, useEffect, useMemo, useCallback } from 'react';
-import Link from 'next/link';
-import { Search, Eye, Check, Heart, Loader2, X } from 'lucide-react';
+import { useState, useEffect, useMemo, useCallback, useRef } from 'react';
+import { useRouter } from 'next/navigation';
+import { Search, Eye, Heart, X } from 'lucide-react';
 import { useQuery, useMutation } from '@/hooks/useApi';
 import { galleryApi } from '@/lib/api';
 import { GalleryDto, FavoriteResponse } from '@/types';
 import { Button } from '@/components/ui';
 import { Input } from '@/components/ui/Input';
-import { Modal } from '@/components/ui/Modal';
 import { Skeleton } from '@/components/ui/Skeleton';
 import { cn } from '@/lib/utils';
 import { toast } from 'sonner';
 import { Lightbox } from '@/components/gallery/Lightbox';
+import { useAuth } from '@/lib/auth';
 
 interface CategoryOption {
   value: string;
@@ -165,7 +165,16 @@ const localGalleryFallback: GalleryDto[] = [
   },
 ];
 
+/**
+ * PURPOSE: Public nail art gallery page with category/style filters and Lightbox image viewer.
+ * PARAMS: None.
+ * RETURNS: JSX.Element - Gallery page.
+ * SIDE EFFECTS: Fetches gallery items via galleryApi.getAll() and manages Lightbox state.
+ * CALLED BY / CALLS: Calls galleryApi and Lightbox; Next.js route `/gallery`.
+ * GOTCHAS: None.
+ */
 export default function GalleryPage() {
+  const { isAuthenticated, isLoading: authLoading } = useAuth();
   const [search, setSearch] = useState('');
   const [category, setCategory] = useState('');
   const [style, setStyle] = useState('');
@@ -176,6 +185,7 @@ export default function GalleryPage() {
   const [debouncedSearch, setDebouncedSearch] = useState('');
   const [favoriteIds, setFavoriteIds] = useState<string[]>([]);
   const [isLoadingFavorites, setIsLoadingFavorites] = useState(false);
+  const favoritesLoadedRef = useRef(false);
 
   // Debounced search with 300ms timing
   useEffect(() => {
@@ -185,8 +195,10 @@ export default function GalleryPage() {
     return () => clearTimeout(timer);
   }, [search]);
 
-  // Load user favorites on mount
+  // Load user favorites once when authenticated
   useEffect(() => {
+    if (!isAuthenticated || authLoading || favoritesLoadedRef.current) return;
+
     const loadFavorites = async () => {
       try {
         setIsLoadingFavorites(true);
@@ -194,15 +206,17 @@ export default function GalleryPage() {
         if (response.data) {
           setFavoriteIds(response.data);
         }
+        favoritesLoadedRef.current = true;
       } catch (error) {
-        // User might not be logged in, ignore
+        // Token might be expired, ignore silently
         console.log('Favorites not loaded:', error);
+        favoritesLoadedRef.current = true;
       } finally {
         setIsLoadingFavorites(false);
       }
     };
     loadFavorites();
-  }, []);
+  }, [isAuthenticated, authLoading]);
 
   const { data: galleryData, isLoading } = useQuery(
     () => galleryApi.getPublic({
@@ -540,6 +554,14 @@ interface GalleryItemProps {
 }
 
 function GalleryItem({ item, onClick, isFavorited = false, onFavoriteClick }: GalleryItemProps) {
+  const router = useRouter();
+
+  const handleSelectDesign = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    e.preventDefault();
+    router.push(`/booking?design=${encodeURIComponent(item.title)}`);
+  };
+
   return (
     <div
       onClick={onClick}
@@ -569,14 +591,19 @@ function GalleryItem({ item, onClick, isFavorited = false, onFavoriteClick }: Ga
             {onFavoriteClick && (
               <button
                 type="button"
-                onClick={(e) => onFavoriteClick(e, item.id)}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  e.preventDefault();
+                  onFavoriteClick(e, item.id);
+                }}
                 className={cn(
                   'p-2 rounded-full bg-stone-900/80 hover:bg-rose-950 border border-rose-900/60 transition-all duration-150',
                   isFavorited
-                    ? 'text-rose-400 fill-rose-400'
+                    ? 'text-rose-400'
                     : 'text-rose-100 hover:text-rose-400'
                 )}
                 aria-label={isFavorited ? 'Remove from favorites' : 'Add to favorites'}
+                aria-pressed={isFavorited}
               >
                 <Heart className="w-5 h-5 stroke-[1.5]" fill={isFavorited ? 'currentColor' : 'none'} />
               </button>
@@ -606,13 +633,13 @@ function GalleryItem({ item, onClick, isFavorited = false, onFavoriteClick }: Ga
             </p>
           )}
 
-          <Link
-            href={`/booking?design=${encodeURIComponent(item.title)}`}
-            onClick={(e) => e.stopPropagation()}
+          <button
+            type="button"
+            onClick={handleSelectDesign}
             className="mt-3.5 inline-flex items-center justify-center w-full h-11 px-4 rounded-full bg-rose-900 hover:bg-rose-950 text-white text-xs font-medium transition-colors duration-150 border border-rose-800/80 shadow-xs"
           >
             <span>Select Design</span>
-          </Link>
+          </button>
         </div>
       </div>
     </div>

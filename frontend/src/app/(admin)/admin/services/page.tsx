@@ -41,6 +41,14 @@ const CATEGORY_TABS = [
 
 const PAGE_SIZE = 8;
 
+/**
+ * PURPOSE: Admin services management page for listing, creating, editing, and deleting nail services.
+ * PARAMS: None.
+ * RETURNS: JSX.Element - Admin services page.
+ * SIDE EFFECTS: Fetches and mutates services via servicesApi.
+ * CALLED BY / CALLS: Calls servicesApi and ServiceForm; Next.js route `/admin/services`.
+ * GOTCHAS: None.
+ */
 export default function AdminServicesPage() {
   const { addError, clearErrors } = useAdminErrors();
 

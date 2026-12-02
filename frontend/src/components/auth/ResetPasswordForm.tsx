@@ -15,6 +15,14 @@ import { toast } from 'sonner';
 const OAUTH_GOOGLE_URL = `${process.env.NEXT_PUBLIC_API_BASE || '/api/backend'}/oauth2/authorization/google`;
 const OAUTH_FACEBOOK_URL = `${process.env.NEXT_PUBLIC_API_BASE || '/api/backend'}/oauth2/authorization/facebook`;
 
+/**
+ * PURPOSE: Renders the password reset form using a reset token from URL query parameters.
+ * PARAMS: None.
+ * RETURNS: JSX.Element - New password and confirmation form.
+ * SIDE EFFECTS: Calls authApi.resetPassword() and redirects to login on success.
+ * CALLED BY / CALLS: Calls authApi.resetPassword, resetPasswordSchema, useSearchParams; used by reset-password page.
+ * GOTCHAS: Requires a valid `token` query parameter.
+ */
 export function ResetPasswordForm() {
   const router = useRouter();
   const searchParams = useSearchParams();

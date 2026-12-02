@@ -17,6 +17,14 @@ import { isSafeRedirect } from '@/lib/utils';
 const OAUTH_GOOGLE_URL = `${process.env.NEXT_PUBLIC_API_BASE || '/api/backend'}/oauth2/authorization/google`;
 const OAUTH_FACEBOOK_URL = `${process.env.NEXT_PUBLIC_API_BASE || '/api/backend'}/oauth2/authorization/facebook`;
 
+/**
+ * PURPOSE: Renders the user login form with email/password validation, OAuth2 Google button, and redirect handling.
+ * PARAMS: None.
+ * RETURNS: JSX.Element - Login form card.
+ * SIDE EFFECTS: Calls authApi.login(), updates AuthContext via login(), and navigates to safe redirect URL or home.
+ * CALLED BY / CALLS: Calls authApi.login, useAuth, isSafeRedirect, loginSchema; used by login page.
+ * GOTCHAS: Validates redirect query param with isSafeRedirect() to prevent open redirects.
+ */
 export function LoginForm() {
   const router = useRouter();
   const searchParams = useSearchParams();

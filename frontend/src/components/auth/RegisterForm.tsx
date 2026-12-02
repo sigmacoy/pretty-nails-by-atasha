@@ -22,6 +22,14 @@ const OAUTH_FACEBOOK_URL = `${process.env.NEXT_PUBLIC_API_BASE || '/api/backend'
 const FIELD_ORDER = ['name', 'email', 'phone', 'password', 'confirmPassword'] as const;
 type FieldName = typeof FIELD_ORDER[number];
 
+/**
+ * PURPOSE: Renders the customer registration form with strong-password and Philippine mobile validation.
+ * PARAMS: None.
+ * RETURNS: JSX.Element - Registration form card.
+ * SIDE EFFECTS: Calls authApi.register(), updates AuthContext via login(), and navigates to home/redirect.
+ * CALLED BY / CALLS: Calls authApi.register, useAuth, registerSchema; used by register page.
+ * GOTCHAS: None.
+ */
 export function RegisterForm() {
   const router = useRouter();
   const searchParams = useSearchParams();

@@ -19,6 +19,14 @@ interface StatItem {
   icon: LucideIcon;
 }
 
+/**
+ * PURPOSE: Displays summary KPI cards (revenue, bookings, customers, etc.) on the admin dashboard.
+ * PARAMS: props (DashboardStatsProps) - stats object, isLoading flag, and optional reports data.
+ * RETURNS: JSX.Element - Grid of KPI stat cards.
+ * SIDE EFFECTS: None.
+ * CALLED BY / CALLS: Calls formatPrice; used by admin dashboard page.
+ * GOTCHAS: None.
+ */
 export function DashboardStats({ stats, isLoading, reports }: DashboardStatsProps) {
   const statCards: StatItem[] = [
     {

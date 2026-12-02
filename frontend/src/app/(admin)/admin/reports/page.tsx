@@ -11,6 +11,14 @@ import { adminApi } from '@/lib/api';
 import { ReportsView, ReportPeriod } from '@/components/admin/reports/ReportsView';
 import { useAdminErrors } from '@/components/admin/AdminErrorBanner';
 
+/**
+ * PURPOSE: Admin reports page fetching analytics data and rendering ReportsView.
+ * PARAMS: None.
+ * RETURNS: JSX.Element - Admin reports page.
+ * SIDE EFFECTS: Fetches report data via adminApi.
+ * CALLED BY / CALLS: Calls ReportsView and adminApi; Next.js route `/admin/reports`.
+ * GOTCHAS: None.
+ */
 export default function AdminReportsPage() {
   const { addError, clearErrors } = useAdminErrors();
   const [period, setPeriod] = useState<ReportPeriod>('this-month');

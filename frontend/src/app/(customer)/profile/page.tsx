@@ -11,6 +11,14 @@ import { formatDate } from '@/lib/utils';
 import { cn } from '@/lib/utils';
 import type { UserDto } from '@/types';
 
+/**
+ * PURPOSE: Customer profile page combining ProfileForm and ChangePasswordForm.
+ * PARAMS: None.
+ * RETURNS: JSX.Element - Profile settings page.
+ * SIDE EFFECTS: None.
+ * CALLED BY / CALLS: Calls ProfileForm and ChangePasswordForm; Next.js route `/profile`.
+ * GOTCHAS: None.
+ */
 export default function ProfilePage() {
   const { user, isLoading: authLoading } = useAuth();
   const [userData, setUserData] = useState<UserDto | null>(null);

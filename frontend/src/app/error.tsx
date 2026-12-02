@@ -4,6 +4,14 @@ import { useEffect } from 'react';
 import { Button } from '@/components/ui/Button';
 import { RefreshCw } from 'lucide-react';
 
+/**
+ * PURPOSE: Route-level React error boundary displaying a fallback UI and retry button.
+ * PARAMS: props ({ error: Error & { digest?: string }; reset: () => void }) - Caught error and reset callback.
+ * RETURNS: JSX.Element - Error fallback view.
+ * SIDE EFFECTS: Logs error to console; calls reset() on retry click.
+ * CALLED BY / CALLS: Next.js App Router error boundary.
+ * GOTCHAS: None.
+ */
 export default function Error({
   error,
   reset,

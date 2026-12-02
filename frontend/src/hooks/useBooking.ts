@@ -40,6 +40,14 @@ const initialState: BookingState = {
   redeemLoyaltyReward: false,
 };
 
+/**
+ * PURPOSE: Manages multi-step booking wizard state, service lookup, slot fetching, and booking submission.
+ * PARAMS: None.
+ * RETURNS: Object containing booking state, selectedServiceDetails, loading/submitting flags, state setters, fetchAvailableSlots, and submitBooking.
+ * SIDE EFFECTS: Fetches active services on mount via servicesApi.getActive(); fetches slots via availabilityApi.getSlots(); submits bookings via bookingsApi.create() with toast notifications.
+ * CALLED BY / CALLS: Called by BookingForm; calls servicesApi, availabilityApi, bookingsApi, calculateEndTime, and toast.
+ * GOTCHAS: Advances `step` automatically when setServices, setDateTime, or setDetails are called.
+ */
 export function useBooking() {
   const [state, setState] = useState<BookingState>(initialState);
   const [isLoading, setIsLoading] = useState(false);

@@ -14,6 +14,14 @@ const OAUTH_FACEBOOK_URL = `${process.env.NEXT_PUBLIC_API_BASE || '/api/backend'
 
 type VerifyStatus = 'verifying' | 'success' | 'error' | 'missing-token';
 
+/**
+ * PURPOSE: Handles email verification token submission from URL query params and resend-verification requests.
+ * PARAMS: None.
+ * RETURNS: JSX.Element - Email verification status and resend form.
+ * SIDE EFFECTS: Calls authApi.verifyEmail() or authApi.resendVerification() and displays toast notifications.
+ * CALLED BY / CALLS: Calls authApi and useSearchParams; used by verify-email/email-verify pages.
+ * GOTCHAS: None.
+ */
 export function VerifyEmailForm() {
   const router = useRouter();
   const searchParams = useSearchParams();

@@ -66,6 +66,14 @@ export const viewport: Viewport = {
   maximumScale: 5,
 };
 
+/**
+ * PURPOSE: Root Next.js layout configuring fonts, AuthProvider, and global Toaster notifications.
+ * PARAMS: { children } ({ children: React.ReactNode }) - Active route tree.
+ * RETURNS: JSX.Element - HTML document shell.
+ * SIDE EFFECTS: Wraps app in AuthProvider and mounts Sonner Toaster.
+ * CALLED BY / CALLS: Next.js App Router root layout.
+ * GOTCHAS: None.
+ */
 export default function RootLayout({
   children,
 }: {

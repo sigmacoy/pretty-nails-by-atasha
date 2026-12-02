@@ -83,6 +83,14 @@ function getSentenceStatusLabel(status: BookingStatus): string {
   }
 }
 
+/**
+ * PURPOSE: Slide-over drawer displaying full booking details, payment proof, and admin status/reschedule actions.
+ * PARAMS: props (BookingDetailsDrawerProps) - booking, isOpen, onClose, and action callbacks.
+ * RETURNS: JSX.Element | null - Slide-over drawer when open.
+ * SIDE EFFECTS: Invokes status update, payment verification, or reschedule callbacks.
+ * CALLED BY / CALLS: Used by admin bookings page.
+ * GOTCHAS: None.
+ */
 export function BookingDetailsDrawer({
   booking,
   isOpen,

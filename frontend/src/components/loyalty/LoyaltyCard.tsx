@@ -32,6 +32,14 @@ function LacquerDropMark({ className = 'h-3.5 w-3.5' }: { className?: string }) 
   );
 }
 
+/**
+ * PURPOSE: Displays a customer's loyalty stamp card with stamp progress, tier badge, and QR code.
+ * PARAMS: props (LoyaltyCardProps) - Loyalty card data and display options.
+ * RETURNS: JSX.Element - Styled loyalty card.
+ * SIDE EFFECTS: None.
+ * CALLED BY / CALLS: Calls formatMemberCardId; used by loyalty pages.
+ * GOTCHAS: None.
+ */
 export function LoyaltyCard({
   data,
   maxStamps = 10,

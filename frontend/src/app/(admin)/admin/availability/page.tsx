@@ -89,6 +89,14 @@ function formatTime(timeStr: string): string {
   }
 }
 
+/**
+ * PURPOSE: Admin availability management page for configuring studio working hours and blocked dates/slots.
+ * PARAMS: None.
+ * RETURNS: JSX.Element - Admin availability page.
+ * SIDE EFFECTS: Fetches and updates availability rules via availabilityApi.
+ * CALLED BY / CALLS: Calls availabilityApi; Next.js route `/admin/availability`.
+ * GOTCHAS: None.
+ */
 export default function AdminAvailabilityPage() {
   const { addError, clearErrors } = useAdminErrors();
 

@@ -9,6 +9,14 @@ interface AdminLayoutProps {
   children: ReactNode;
 }
 
+/**
+ * PURPOSE: Layout wrapper for admin pages, combining AdminSidebar, mobile header toggle, and main content area.
+ * PARAMS: { children } (AdminLayoutProps) - Admin page content.
+ * RETURNS: JSX.Element - Admin dashboard shell.
+ * SIDE EFFECTS: Manages mobile sidebar open/close state.
+ * CALLED BY / CALLS: Calls AdminSidebar; used by admin route group layout.
+ * GOTCHAS: None.
+ */
 export function AdminLayout({ children }: AdminLayoutProps) {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
 

@@ -25,6 +25,14 @@ import Link from 'next/link';
 
 type FilterType = 'all' | 'earned' | 'redeemed' | 'expired' | 'adjustment';
 
+/**
+ * PURPOSE: Displays the customer's loyalty stamp transaction history.
+ * PARAMS: None.
+ * RETURNS: JSX.Element - Stamp history page.
+ * SIDE EFFECTS: Fetches stamp history via loyaltyApi.
+ * CALLED BY / CALLS: Calls loyaltyApi; Next.js route `/loyalty/stamp-history`.
+ * GOTCHAS: None.
+ */
 export default function CustomerStampHistoryPage() {
   const [filter, setFilter] = useState<FilterType>('all');
   const [sortOrder, setSortOrder] = useState<'desc' | 'asc'>('desc');

@@ -58,6 +58,14 @@ const ROSE_PALETTE_STEPS = [
   '#fb7185', // rose-400
 ];
 
+/**
+ * PURPOSE: Displays admin analytics, revenue charts, service popularity, and exportable report summaries.
+ * PARAMS: props (ReportsViewProps) - Report data, date range state, loading flag, and filter callbacks.
+ * RETURNS: JSX.Element - Admin reports dashboard view.
+ * SIDE EFFECTS: Invokes date range / filter callbacks.
+ * CALLED BY / CALLS: Calls RevenueChart and formatPrice; used by admin reports page.
+ * GOTCHAS: None.
+ */
 export function ReportsView({
   reports,
   isLoading,

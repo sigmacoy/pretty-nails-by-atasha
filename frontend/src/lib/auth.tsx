@@ -16,6 +16,14 @@ interface AuthContextType {
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
+/**
+ * PURPOSE: Provides authentication state, user profile, and login/logout actions to the React tree.
+ * PARAMS: { children } ({ children: ReactNode }) - Child components wrapped by the provider.
+ * RETURNS: JSX.Element - AuthContext.Provider wrapping children.
+ * SIDE EFFECTS: Reads `prettynails_token` from localStorage, syncs it to document.cookie, calls authApi.me(), and redirects to '/' on logout.
+ * CALLED BY / CALLS: Calls authApi.me, authApi.logout, clearAuthToken; used in root/app layouts.
+ * GOTCHAS: Sets isLoading to false only after initial token check or authApi.me() completes.
+ */
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUserState] = useState<UserDto | null>(null);
   const [isLoading, setIsLoading] = useState(true);
@@ -90,6 +98,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }
 
+/**
+ * PURPOSE: Hook to access the current authentication context (user, isAuthenticated, isAdmin, login, logout, refreshUser).
+ * PARAMS: None.
+ * RETURNS: AuthContextType - Authentication state and action methods.
+ * SIDE EFFECTS: None.
+ * CALLED BY / CALLS: Called by pages and components requiring auth state.
+ * GOTCHAS: Throws an Error if called outside of an AuthProvider.
+ */
 export function useAuth() {
   const context = useContext(AuthContext);
   if (context === undefined) {
@@ -117,6 +133,14 @@ const AdminErrorContext = createContext<AdminErrorContextType | undefined>(undef
 
 const AUTO_DISMISS_DELAY = 10000; // 10 seconds
 
+/**
+ * PURPOSE: Provides shared error banner state and actions across admin pages.
+ * PARAMS: { children } ({ children: ReactNode }) - Admin child components.
+ * RETURNS: JSX.Element - AdminErrorContext.Provider wrapping children.
+ * SIDE EFFECTS: Manages local error list state.
+ * CALLED BY / CALLS: Used in admin layout.
+ * GOTCHAS: AUTO_DISMISS_DELAY is defined but not wired to a timer inside this provider.
+ */
 export function AdminErrorProvider({ children }: { children: ReactNode }) {
   const [errors, setErrors] = useState<AdminError[]>([]);
 
@@ -152,6 +176,14 @@ export function AdminErrorProvider({ children }: { children: ReactNode }) {
   return <AdminErrorContext.Provider value={value}>{children}</AdminErrorContext.Provider>;
 }
 
+/**
+ * PURPOSE: Hook to access and manage admin-level error messages from AdminErrorContext.
+ * PARAMS: None.
+ * RETURNS: AdminErrorContextType - Error list and addError/dismissError/dismissAllErrors/clearErrors helpers.
+ * SIDE EFFECTS: None.
+ * CALLED BY / CALLS: Called by admin pages and AdminErrorBanner.
+ * GOTCHAS: Throws an Error if called outside of an AdminErrorProvider.
+ */
 export function useAdminErrors() {
   const context = useContext(AdminErrorContext);
   if (context === undefined) {

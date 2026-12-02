@@ -12,6 +12,14 @@ import { useAuth } from '@/lib/auth';
 /**
  * Signature Studio Logo Avatar for Pretty Nails by Atasha
  */
+/**
+ * PURPOSE: Renders the Pretty Nails brand mark/logo at a configurable size.
+ * PARAMS: props ({ className?: string; size?: 'sm' | 'md' | 'lg' }) - Optional styling and size variant.
+ * RETURNS: JSX.Element - Brand mark element.
+ * SIDE EFFECTS: None.
+ * CALLED BY / CALLS: Used by Header and auth/layout components.
+ * GOTCHAS: None.
+ */
 export function StudioMark({ className, size = 'md' }: { className?: string; size?: 'sm' | 'md' | 'lg' }) {
   const dims = size === 'sm' ? 'h-7 w-7' : size === 'lg' ? 'h-10 w-10' : 'h-8 w-8';
 
@@ -33,6 +41,14 @@ export function StudioMark({ className, size = 'md' }: { className?: string; siz
   );
 }
 
+/**
+ * PURPOSE: Renders the top navigation bar with brand logo, route links, auth/user menu, and mobile drawer.
+ * PARAMS: None.
+ * RETURNS: JSX.Element - Site header element.
+ * SIDE EFFECTS: Reads auth state via useAuth(); toggles mobile menu state; triggers logout.
+ * CALLED BY / CALLS: Calls StudioMark and useAuth(); used by Layout.
+ * GOTCHAS: None.
+ */
 export function Header() {
   const pathname = usePathname();
   const { user, isAuthenticated, isAdmin, logout } = useAuth();

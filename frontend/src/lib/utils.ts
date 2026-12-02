@@ -2,14 +2,38 @@ import { clsx, type ClassValue } from 'clsx';
 import { twMerge } from 'tailwind-merge';
 import { format, parseISO, isValid } from 'date-fns';
 
+/**
+ * PURPOSE: Merges Tailwind CSS class names and resolves conflicting utility classes.
+ * PARAMS: inputs (ClassValue[]) - Class values, arrays, or conditional objects accepted by clsx.
+ * RETURNS: string - Merged class name string.
+ * SIDE EFFECTS: None.
+ * CALLED BY / CALLS: Calls clsx and twMerge; called across UI components.
+ * GOTCHAS: None.
+ */
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
 
+/**
+ * PURPOSE: Formats a monetary amount in centavos as a Philippine Peso currency string.
+ * PARAMS: centavos (number) - Price in centavos (100 centavos = 1 PHP).
+ * RETURNS: string - Formatted price string prefixed with '₱' and two decimal places.
+ * SIDE EFFECTS: None.
+ * CALLED BY / CALLS: Called by service, booking, and report components.
+ * GOTCHAS: Assumes centavos is a finite number; negative values produce '₱-X.XX'.
+ */
 export function formatPrice(centavos: number): string {
   return `₱${(centavos / 100).toFixed(2)}`;
 }
 
+/**
+ * PURPOSE: Formats an ISO date string into a long human-readable Philippine English date.
+ * PARAMS: dateString (string) - ISO 8601 date string; options (Intl.DateTimeFormatOptions, optional) - Overrides for default formatting.
+ * RETURNS: string - Formatted date string, or 'Invalid date' if parsing fails.
+ * SIDE EFFECTS: None.
+ * CALLED BY / CALLS: Calls date-fns parseISO and isValid.
+ * GOTCHAS: Returns 'Invalid date' silently on invalid input or thrown exceptions.
+ */
 export function formatDate(dateString: string, options?: Intl.DateTimeFormatOptions): string {
   try {
     const date = parseISO(dateString);
@@ -26,6 +50,14 @@ export function formatDate(dateString: string, options?: Intl.DateTimeFormatOpti
   }
 }
 
+/**
+ * PURPOSE: Formats an ISO date string into a short Philippine English date (e.g., "Dec 2, 2026").
+ * PARAMS: dateString (string) - ISO 8601 date string.
+ * RETURNS: string - Short formatted date string, or 'Invalid date' if parsing fails.
+ * SIDE EFFECTS: None.
+ * CALLED BY / CALLS: Calls parseISO and isValid; called by formatDateTime and formatRelativeTime.
+ * GOTCHAS: Returns 'Invalid date' silently on invalid input or thrown exceptions.
+ */
 export function formatDateShort(dateString: string): string {
   try {
     const date = parseISO(dateString);
@@ -40,6 +72,14 @@ export function formatDateShort(dateString: string): string {
   }
 }
 
+/**
+ * PURPOSE: Converts a 24-hour "HH:mm" time string into a 12-hour "h:mm AM/PM" string.
+ * PARAMS: timeString (string) - Time string in "HH:mm" format.
+ * RETURNS: string - 12-hour formatted time string, or the original string if parsing fails.
+ * SIDE EFFECTS: None.
+ * CALLED BY / CALLS: Called by formatDateTime and booking/availability components.
+ * GOTCHAS: Expects exactly two colon-separated parts; returns input unchanged on malformed strings.
+ */
 export function formatTime(timeString: string): string {
   try {
     const parts = timeString.split(':');
@@ -55,16 +95,40 @@ export function formatTime(timeString: string): string {
   }
 }
 
+/**
+ * PURPOSE: Combines a date string and time string into a single readable date-time string.
+ * PARAMS: dateString (string) - ISO date string; timeString (string) - Time string in "HH:mm" format.
+ * RETURNS: string - Combined string in the form "<short date> at <12-hour time>".
+ * SIDE EFFECTS: None.
+ * CALLED BY / CALLS: Calls formatDateShort and formatTime.
+ * GOTCHAS: None.
+ */
 export function formatDateTime(dateString: string, timeString: string): string {
   return `${formatDateShort(dateString)} at ${formatTime(timeString)}`;
 }
 
+/**
+ * PURPOSE: Formats a user or card UUID into a prefixed 8-character loyalty member card ID.
+ * PARAMS: id (string) - Raw identifier string.
+ * RETURNS: string - Formatted ID as "PNA-XXXXXXXX", or empty string if id is falsy.
+ * SIDE EFFECTS: None.
+ * CALLED BY / CALLS: Called by loyalty card components.
+ * GOTCHAS: Strips non-alphanumeric characters and truncates to 8 characters.
+ */
 export function formatMemberCardId(id: string): string {
   if (!id) return '';
   const clean = id.replace(/[^a-zA-Z0-9]/g, '').toUpperCase();
   return `PNA-${clean.slice(0, 8)}`;
 }
 
+/**
+ * PURPOSE: Maps a booking status string to Tailwind CSS background and text color classes.
+ * PARAMS: status (string) - Booking status (PENDING, CONFIRMED, COMPLETED, CANCELLED, NO_SHOW).
+ * RETURNS: string - Tailwind CSS class string for badge styling.
+ * SIDE EFFECTS: None.
+ * CALLED BY / CALLS: Called by booking status badges and tables.
+ * GOTCHAS: Unknown statuses fall back to gray styling.
+ */
 export function getStatusColor(status: string): string {
   switch (status) {
     case 'PENDING':
@@ -82,6 +146,14 @@ export function getStatusColor(status: string): string {
   }
 }
 
+/**
+ * PURPOSE: Converts an uppercase snake_case status string into Title Case words.
+ * PARAMS: status (string) - Raw status string (e.g., "NO_SHOW").
+ * RETURNS: string - Human-readable label (e.g., "No Show").
+ * SIDE EFFECTS: None.
+ * CALLED BY / CALLS: Called by booking status displays.
+ * GOTCHAS: None.
+ */
 export function getStatusLabel(status: string): string {
   return status
     .toLowerCase()
@@ -91,6 +163,14 @@ export function getStatusLabel(status: string): string {
     .join(' ');
 }
 
+/**
+ * PURPOSE: Maps a service or gallery category string to Tailwind CSS badge color classes.
+ * PARAMS: category (string) - Category key (GEL, EXTENSION, PEDICURE, ADDON, NAIL_ART).
+ * RETURNS: string - Tailwind CSS class string.
+ * SIDE EFFECTS: None.
+ * CALLED BY / CALLS: Called by service and gallery category badges.
+ * GOTCHAS: Unknown categories fall back to gray styling.
+ */
 export function getCategoryColor(category: string): string {
   switch (category) {
     case 'GEL':
@@ -108,6 +188,14 @@ export function getCategoryColor(category: string): string {
   }
 }
 
+/**
+ * PURPOSE: Maps a service variant enum value to its display label.
+ * PARAMS: variant (string) - Variant key (SMALL, MEDIUM, LONG).
+ * RETURNS: string - Display label ("Short", "Medium", "Long") or the original string if unknown.
+ * SIDE EFFECTS: None.
+ * CALLED BY / CALLS: Called by service and booking UI components.
+ * GOTCHAS: None.
+ */
 export function getVariantLabel(variant: string): string {
   switch (variant) {
     case 'SMALL':
@@ -121,6 +209,14 @@ export function getVariantLabel(variant: string): string {
   }
 }
 
+/**
+ * PURPOSE: Converts a string into a URL-safe lowercase hyphenated slug.
+ * PARAMS: text (string) - Input text to slugify.
+ * RETURNS: string - Lowercase slug with non-word characters removed and spaces replaced by hyphens.
+ * SIDE EFFECTS: None.
+ * CALLED BY / CALLS: None observed in frontend; utility helper.
+ * GOTCHAS: Strips all non-ASCII word characters.
+ */
 export function slugify(text: string): string {
   return text
     .toLowerCase()
@@ -129,15 +225,39 @@ export function slugify(text: string): string {
     .replace(/^-+|-+$/g, '');
 }
 
+/**
+ * PURPOSE: Truncates a string to a maximum length and appends "..." if exceeded.
+ * PARAMS: text (string) - Input text; length (number) - Maximum character count before truncation.
+ * RETURNS: string - Original text if within limit, or trimmed substring with "..." appended.
+ * SIDE EFFECTS: None.
+ * CALLED BY / CALLS: Utility helper.
+ * GOTCHAS: None.
+ */
 export function truncate(text: string, length: number): string {
   if (text.length <= length) return text;
   return text.slice(0, length).trim() + '...';
 }
 
+/**
+ * PURPOSE: Generates a random UUID v4 string using the Web Crypto API.
+ * PARAMS: None.
+ * RETURNS: string - UUID v4 string.
+ * SIDE EFFECTS: None.
+ * CALLED BY / CALLS: Calls crypto.randomUUID().
+ * GOTCHAS: Requires a secure context or Node/browser environment with crypto.randomUUID.
+ */
 export function generateId(): string {
   return crypto.randomUUID();
 }
 
+/**
+ * PURPOSE: Wraps a function so it only executes after `wait` ms have elapsed since the last call.
+ * PARAMS: func (T) - Function to debounce; wait (number) - Delay in milliseconds.
+ * RETURNS: Debounced function with a `.cancel()` method to clear any pending timer.
+ * SIDE EFFECTS: Manages an internal setTimeout timer.
+ * CALLED BY / CALLS: Utility helper.
+ * GOTCHAS: Return value of `func` is discarded.
+ */
 export function debounce<T extends (...args: unknown[]) => unknown>(
   func: T,
   wait: number
@@ -154,6 +274,14 @@ export function debounce<T extends (...args: unknown[]) => unknown>(
   return debounced;
 }
 
+/**
+ * PURPOSE: Extracts up to two uppercase initials from a person's full name.
+ * PARAMS: name (string) - Full name string.
+ * RETURNS: string - Up to 2 uppercase characters representing initials.
+ * SIDE EFFECTS: None.
+ * CALLED BY / CALLS: Called by Avatar and profile components.
+ * GOTCHAS: Returns empty string for whitespace-only input.
+ */
 export function getInitials(name: string): string {
   return name
     .trim()
@@ -165,6 +293,14 @@ export function getInitials(name: string): string {
     .slice(0, 2);
 }
 
+/**
+ * PURPOSE: Checks whether an ISO date string corresponds to today's date in Asia/Manila timezone.
+ * PARAMS: dateString (string) - ISO 8601 date string.
+ * RETURNS: boolean - True if the date matches today in Manila; false if invalid or not today.
+ * SIDE EFFECTS: None.
+ * CALLED BY / CALLS: Calls date-fns parseISO and isValid.
+ * GOTCHAS: None.
+ */
 export function isToday(dateString: string): boolean {
   const today = new Date();
   const manilaToday = new Date(today.toLocaleString('en-US', { timeZone: 'Asia/Manila' }));
@@ -173,6 +309,14 @@ export function isToday(dateString: string): boolean {
   return date.toDateString() === manilaToday.toDateString();
 }
 
+/**
+ * PURPOSE: Checks whether an ISO date string is strictly before today (00:00:00) in Asia/Manila timezone.
+ * PARAMS: dateString (string) - ISO 8601 date string.
+ * RETURNS: boolean - True if the date is in the past; false if today, future, or invalid.
+ * SIDE EFFECTS: None.
+ * CALLED BY / CALLS: Calls date-fns parseISO and isValid.
+ * GOTCHAS: None.
+ */
 export function isPast(dateString: string): boolean {
   const today = new Date();
   const manilaToday = new Date(today.toLocaleString('en-US', { timeZone: 'Asia/Manila' }));
@@ -182,16 +326,40 @@ export function isPast(dateString: string): boolean {
   return date < manilaToday;
 }
 
+/**
+ * PURPOSE: Returns a new Date shifted by a given number of days without mutating the input Date.
+ * PARAMS: date (Date) - Base date; days (number) - Number of days to add (can be negative).
+ * RETURNS: Date - New Date instance.
+ * SIDE EFFECTS: None.
+ * CALLED BY / CALLS: Utility helper.
+ * GOTCHAS: None.
+ */
 export function addDays(date: Date, days: number): Date {
   const result = new Date(date);
   result.setDate(result.getDate() + days);
   return result;
 }
 
+/**
+ * PURPOSE: Returns the number of days in a given month and year.
+ * PARAMS: year (number) - Full year; month (number) - Zero-indexed month (0 = January, 11 = December).
+ * RETURNS: number - Total days in that month (28-31).
+ * SIDE EFFECTS: None.
+ * CALLED BY / CALLS: Called by calendar/availability components.
+ * GOTCHAS: `month` is 0-indexed, matching JS Date conventions.
+ */
 export function getDaysInMonth(year: number, month: number): number {
   return new Date(year, month + 1, 0).getDate();
 }
 
+/**
+ * PURPOSE: Returns the day-of-week index for the first day of a given month.
+ * PARAMS: year (number) - Full year; month (number) - Zero-indexed month (0 = January, 11 = December).
+ * RETURNS: number - Day of week (0 = Sunday, 6 = Saturday).
+ * SIDE EFFECTS: None.
+ * CALLED BY / CALLS: Called by calendar/availability components.
+ * GOTCHAS: `month` is 0-indexed, matching JS Date conventions.
+ */
 export function getFirstDayOfMonth(year: number, month: number): number {
   return new Date(year, month, 1).getDay(); // 0 = Sunday
 }

@@ -18,6 +18,14 @@ const TIMEZONE_OPTIONS: SelectOption[] = [
   { value: 'UTC', label: 'UTC' },
 ];
 
+/**
+ * PURPOSE: Admin general settings page for studio profile, contact info, and general preferences.
+ * PARAMS: None.
+ * RETURNS: JSX.Element - Admin general settings page.
+ * SIDE EFFECTS: Fetches and updates general settings via adminApi.
+ * CALLED BY / CALLS: Calls adminApi; Next.js route `/admin/settings/general`.
+ * GOTCHAS: None.
+ */
 export default function AdminGeneralSettingsPage() {
   const { addError, clearErrors } = useAdminErrors();
   const [isSaving, setIsSaving] = useState(false);

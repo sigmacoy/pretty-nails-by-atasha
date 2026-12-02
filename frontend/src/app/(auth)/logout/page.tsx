@@ -4,6 +4,14 @@ import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 
+/**
+ * PURPOSE: Dedicated logout route that signs the user out and redirects to home.
+ * PARAMS: None.
+ * RETURNS: JSX.Element - Loading/signing-out indicator.
+ * SIDE EFFECTS: Calls useAuth().logout() on mount.
+ * CALLED BY / CALLS: Calls useAuth; Next.js route `/logout`.
+ * GOTCHAS: None.
+ */
 export default function LogoutPage() {
   const router = useRouter();
   const [cleared, setCleared] = useState(false);

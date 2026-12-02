@@ -64,6 +64,14 @@ function getSentenceLabel(status: BookingStatus): string {
   }
 }
 
+/**
+ * PURPOSE: Renders inline status transition buttons and reschedule trigger for an admin booking row.
+ * PARAMS: props (StatusActionProps) - bookingId, userId, currentStatus, onStatusChange, onReschedule, totalDuration.
+ * RETURNS: JSX.Element - Action button group/dropdown.
+ * SIDE EFFECTS: Calls onStatusChange or onReschedule when clicked.
+ * CALLED BY / CALLS: Used by BookingsTable and BookingDetailsDrawer.
+ * GOTCHAS: None.
+ */
 export function StatusAction({ bookingId, userId, currentStatus, onStatusChange, onReschedule, totalDuration }: StatusActionProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [isUpdating, setIsUpdating] = useState(false);

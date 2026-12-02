@@ -14,6 +14,14 @@ interface AdminErrorBannerProps {
 
 const DEFAULT_AUTO_DISMISS_DELAY = 10000; // 10 seconds
 
+/**
+ * PURPOSE: Renders dismissible error banners for admin-level errors with optional auto-dismissal.
+ * PARAMS: props (AdminErrorBannerProps) - Optional autoDismissDelay in milliseconds.
+ * RETURNS: JSX.Element | null - Error banner stack, or null when no errors exist.
+ * SIDE EFFECTS: Reads/dismisses errors from useAdminErrors() and sets auto-dismiss timers.
+ * CALLED BY / CALLS: Calls useAdminErrors(); used by AdminLayout.
+ * GOTCHAS: None.
+ */
 export function AdminErrorBanner({ autoDismissDelay = DEFAULT_AUTO_DISMISS_DELAY }: AdminErrorBannerProps) {
   const { errors, dismissError, dismissAllErrors } = useAdminErrors();
   const timeoutsRef = useRef<ReturnType<typeof setTimeout>[]>([]);

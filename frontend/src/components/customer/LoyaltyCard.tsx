@@ -81,6 +81,14 @@ function TierBadge({ tier }: { tier: string }) {
   );
 }
 
+/**
+ * PURPOSE: Displays the customer's loyalty card with stamp slots, tier progress, and QR code.
+ * PARAMS: props (LoyaltyCardProps) - Loyalty card data and display options.
+ * RETURNS: JSX.Element - Customer loyalty card component.
+ * SIDE EFFECTS: None.
+ * CALLED BY / CALLS: Calls formatMemberCardId; used by customer loyalty page.
+ * GOTCHAS: None.
+ */
 export function LoyaltyCard({
   data,
   maxStamps = 10,
@@ -301,6 +309,14 @@ function StampWell({
   );
 }
 
+/**
+ * PURPOSE: Renders a loading skeleton placeholder matching the LoyaltyCard layout.
+ * PARAMS: None.
+ * RETURNS: JSX.Element - Animated skeleton card.
+ * SIDE EFFECTS: None.
+ * CALLED BY / CALLS: Used by customer loyalty page during loading.
+ * GOTCHAS: None.
+ */
 export function LoyaltyCardSkeleton() {
   return (
     <div className="rounded-3xl border border-rose-200/80 bg-[#FDFBF7][#1A1316] p-6 sm:p-8 space-y-6">

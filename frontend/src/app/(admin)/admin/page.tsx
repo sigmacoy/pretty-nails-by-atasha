@@ -17,6 +17,14 @@ import {
 } from 'lucide-react';
 import { useAdminErrors } from '@/components/admin/AdminErrorBanner';
 
+/**
+ * PURPOSE: Admin dashboard overview page displaying KPI stats, revenue chart, and recent bookings.
+ * PARAMS: None.
+ * RETURNS: JSX.Element - Admin dashboard page.
+ * SIDE EFFECTS: Fetches dashboard stats, reports, and recent bookings via adminApi/bookingsApi.
+ * CALLED BY / CALLS: Calls DashboardStats, RevenueChart, RecentBookings; Next.js route `/admin`.
+ * GOTCHAS: None.
+ */
 export default function AdminDashboard() {
   const { addError, clearErrors } = useAdminErrors();
 

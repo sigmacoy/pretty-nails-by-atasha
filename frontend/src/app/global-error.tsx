@@ -3,6 +3,14 @@
 import { Button } from '@/components/ui/Button';
 import { RefreshCw } from 'lucide-react';
 
+/**
+ * PURPOSE: Global root-level error boundary rendered when RootLayout itself throws an error.
+ * PARAMS: props ({ error: Error & { digest?: string }; reset: () => void }) - Caught error and reset callback.
+ * RETURNS: JSX.Element - Minimal HTML/body error fallback.
+ * SIDE EFFECTS: Calls reset() on retry click.
+ * CALLED BY / CALLS: Next.js App Router global error boundary.
+ * GOTCHAS: Must render its own <html> and <body> tags.
+ */
 export default function GlobalError({
   error,
   reset,

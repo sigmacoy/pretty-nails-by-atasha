@@ -13,6 +13,14 @@ import { profileSchema, type ProfileInput } from '@/lib/validations';
 import { useAuth } from '@/lib/auth';
 import { toast } from 'sonner';
 
+/**
+ * PURPOSE: Renders the authenticated user's profile edit form (name, phone, nickname).
+ * PARAMS: None.
+ * RETURNS: JSX.Element - Profile edit form.
+ * SIDE EFFECTS: Calls authApi.updateProfile(), refreshes AuthContext via refreshUser(), and shows toast notifications.
+ * CALLED BY / CALLS: Calls authApi.updateProfile, useAuth, and profileSchema; used by profile page.
+ * GOTCHAS: None.
+ */
 export function ProfileForm() {
   const { user, refreshUser } = useAuth();
   const [isSubmitting, setIsSubmitting] = useState(false);

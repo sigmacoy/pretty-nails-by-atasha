@@ -46,6 +46,14 @@ export interface ServiceFormProps {
   isSubmitting: boolean;
 }
 
+/**
+ * PURPOSE: Form for creating or editing a nail service, including variants (SMALL/MEDIUM/LONG) and shape pricing rules.
+ * PARAMS: props (ServiceFormProps) - initialData, onSubmit, onCancel, and loading state.
+ * RETURNS: JSX.Element - Service configuration form.
+ * SIDE EFFECTS: Validates input with serviceSchema and invokes onSubmit.
+ * CALLED BY / CALLS: Calls serviceSchema; used by admin services page.
+ * GOTCHAS: None.
+ */
 export function ServiceForm({
   isOpen,
   onClose,

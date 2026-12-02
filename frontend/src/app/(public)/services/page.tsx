@@ -129,6 +129,14 @@ const defaultServicesFallback: ServiceDto[] = [
   },
 ];
 
+/**
+ * PURPOSE: Public services catalog page displaying active nail services, variants, and pricing.
+ * PARAMS: None.
+ * RETURNS: JSX.Element - Services listing page.
+ * SIDE EFFECTS: Fetches active services via servicesApi.getActive().
+ * CALLED BY / CALLS: Calls servicesApi.getActive and formatPrice; Next.js route `/services`.
+ * GOTCHAS: None.
+ */
 export default function ServicesPage() {
   const [activeCategory, setActiveCategory] = useState<'all' | 'GEL' | 'EXTENSION' | 'PEDICURE' | 'ADDON'>('all');
   const [expandedServices, setExpandedServices] = useState<Set<string>>(new Set());

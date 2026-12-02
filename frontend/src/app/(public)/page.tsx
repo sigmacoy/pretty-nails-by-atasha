@@ -9,6 +9,14 @@ import { useQuery } from '@/hooks/useApi';
 import { ServiceDto, GalleryDto } from '@/types';
 import { formatPrice } from '@/lib/utils';
 
+/**
+ * PURPOSE: Public landing page showcasing studio hero, featured services, gallery preview, and booking CTAs.
+ * PARAMS: None.
+ * RETURNS: JSX.Element - Home page.
+ * SIDE EFFECTS: None.
+ * CALLED BY / CALLS: Next.js route `/`.
+ * GOTCHAS: None.
+ */
 export default function HomePage() {
   const { data: servicesData, isLoading: servicesLoading } = useQuery(
     () => servicesApi.getActive(),

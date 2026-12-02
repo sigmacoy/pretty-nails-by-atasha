@@ -69,6 +69,14 @@ export const SHAPE_OPTIONS = [
 
 export const ATELIER_CATEGORIES = STUDIO_CATEGORIES;
 
+/**
+ * PURPOSE: Form modal/panel for creating or editing a gallery item (image upload, category, style, color, shape).
+ * PARAMS: props (GalleryFormProps) - initialData (for edit), onSubmit, onCancel, and loading state.
+ * RETURNS: JSX.Element - Gallery item form.
+ * SIDE EFFECTS: Uploads image via FileUpload and submits form data via onSubmit.
+ * CALLED BY / CALLS: Calls FileUpload; used by admin gallery page.
+ * GOTCHAS: None.
+ */
 export function GalleryForm({
   isOpen,
   onClose,

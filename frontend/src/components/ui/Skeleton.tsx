@@ -9,6 +9,14 @@ export interface SkeletonProps extends HTMLAttributes<HTMLDivElement> {
   height?: string | number;
 }
 
+/**
+ * PURPOSE: Renders an animated pulsing placeholder block for loading states.
+ * PARAMS: props (SkeletonProps) - Optional variant ('text'|'circular'|'rectangular'), width, height, className, and div attributes; ref - Forwarded div ref.
+ * RETURNS: JSX.Element - Skeleton placeholder div.
+ * SIDE EFFECTS: None.
+ * CALLED BY / CALLS: Calls cn; used by SkeletonText, SkeletonCard, and loading views.
+ * GOTCHAS: None.
+ */
 const Skeleton = forwardRef<HTMLDivElement, SkeletonProps>(
   ({ className, variant = 'text', width, height, ...props }, ref) => {
     const baseStyles = 'animate-pulse rounded bg-muted overflow-hidden';
@@ -37,6 +45,14 @@ export interface SkeletonTextProps {
   className?: string;
 }
 
+/**
+ * PURPOSE: Renders multiple stacked text Skeleton lines with a shorter final line.
+ * PARAMS: props (SkeletonTextProps) - Optional lines count (default 3) and className.
+ * RETURNS: JSX.Element - Container of text skeleton lines.
+ * SIDE EFFECTS: None.
+ * CALLED BY / CALLS: Calls Skeleton and cn.
+ * GOTCHAS: None.
+ */
 export function SkeletonText({ lines = 3, className }: SkeletonTextProps) {
   return (
     <div className={cn('space-y-2', className)}>
@@ -51,6 +67,14 @@ export interface SkeletonCardProps {
   className?: string;
 }
 
+/**
+ * PURPOSE: Renders a card-shaped Skeleton placeholder with avatar, title lines, body block, and footer tags.
+ * PARAMS: props (SkeletonCardProps) - Optional className.
+ * RETURNS: JSX.Element - Card skeleton layout.
+ * SIDE EFFECTS: None.
+ * CALLED BY / CALLS: Calls Skeleton and cn.
+ * GOTCHAS: None.
+ */
 export function SkeletonCard({ className }: SkeletonCardProps) {
   return (
     <div className={cn('space-y-4 p-6 border rounded-xl bg-card', className)}>

@@ -52,6 +52,14 @@ api.interceptors.response.use(
 );
 
 // Helper to clear token
+/**
+ * PURPOSE: Removes the stored authentication token from localStorage and expires the auth cookie.
+ * PARAMS: None.
+ * RETURNS: void - Nothing.
+ * SIDE EFFECTS: Mutates localStorage (`prettynails_token`) and `document.cookie`.
+ * CALLED BY / CALLS: Called by authApi.logout and AuthProvider.
+ * GOTCHAS: No-ops on server-side rendering where `window` is undefined.
+ */
 export const clearAuthToken = () => {
   if (typeof window !== 'undefined') {
     localStorage.removeItem(TOKEN_KEY);

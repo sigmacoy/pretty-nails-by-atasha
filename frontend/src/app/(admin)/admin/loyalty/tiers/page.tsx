@@ -61,6 +61,14 @@ const INITIAL_REQUEST: LoyaltyTiersRequest = {
   })),
 };
 
+/**
+ * PURPOSE: Admin loyalty tiers configuration page for viewing and editing tier thresholds and rewards.
+ * PARAMS: None.
+ * RETURNS: JSX.Element - Admin loyalty tiers page.
+ * SIDE EFFECTS: Fetches and updates tier settings via loyaltyApi/adminApi.
+ * CALLED BY / CALLS: Next.js route `/admin/loyalty/tiers`.
+ * GOTCHAS: None.
+ */
 export default function AdminLoyaltyTiersPage() {
   const { addError, clearErrors } = useAdminErrors();
 

@@ -36,6 +36,14 @@ const sortOptions: SelectOption[] = [
   { value: 'totalPrice,asc', label: 'Total price (low to high)' },
 ];
 
+/**
+ * PURPOSE: Renders filter controls (status, date range, search query) for the admin bookings list.
+ * PARAMS: props (BookingFiltersProps) - Current filter values and change/reset callbacks.
+ * RETURNS: JSX.Element - Filter bar.
+ * SIDE EFFECTS: Calls filter change callbacks on user input.
+ * CALLED BY / CALLS: Used by admin bookings page.
+ * GOTCHAS: None.
+ */
 export function BookingFilters({
   search,
   onSearchChange,

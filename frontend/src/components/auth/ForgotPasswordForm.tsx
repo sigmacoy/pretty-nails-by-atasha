@@ -15,6 +15,14 @@ import { toast } from 'sonner';
 const OAUTH_GOOGLE_URL = `${process.env.NEXT_PUBLIC_API_BASE || '/api/backend'}/oauth2/authorization/google`;
 const OAUTH_FACEBOOK_URL = `${process.env.NEXT_PUBLIC_API_BASE || '/api/backend'}/oauth2/authorization/facebook`;
 
+/**
+ * PURPOSE: Renders the forgot-password form to request a password reset email.
+ * PARAMS: None.
+ * RETURNS: JSX.Element - Email input form and submission confirmation state.
+ * SIDE EFFECTS: Calls authApi.forgotPassword() and displays toast/status feedback.
+ * CALLED BY / CALLS: Calls authApi.forgotPassword and forgotPasswordSchema; used by forgot-password page.
+ * GOTCHAS: None.
+ */
 export function ForgotPasswordForm() {
   const router = useRouter();
   const [isSubmitting, setIsSubmitting] = useState(false);

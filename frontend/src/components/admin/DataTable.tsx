@@ -175,6 +175,14 @@ function MobileCard<T>({
 }
 MobileCard.displayName = 'MobileCard';
 
+/**
+ * PURPOSE: Generic admin data table with sorting, search/filtering, pagination, and row actions.
+ * PARAMS: props (DataTableProps<T>) - columns, data, keyExtractor, loading, pagination, and action handlers.
+ * RETURNS: JSX.Element - Interactive admin data table.
+ * SIDE EFFECTS: Manages local sort/filter state and invokes pagination/action callbacks.
+ * CALLED BY / CALLS: Used by admin management tables.
+ * GOTCHAS: None.
+ */
 export function DataTable<T>({
   columns,
   data,

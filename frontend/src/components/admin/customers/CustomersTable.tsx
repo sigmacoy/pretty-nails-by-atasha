@@ -28,6 +28,14 @@ export interface CustomersTableProps {
   emptyMessage?: string;
 }
 
+/**
+ * PURPOSE: Displays the admin customer directory table with search, loyalty info, and note-editing actions.
+ * PARAMS: props (CustomersTableProps) - customers list, loading state, and action callbacks.
+ * RETURNS: JSX.Element - Customers table.
+ * SIDE EFFECTS: Invokes note modal or detail callbacks on row action.
+ * CALLED BY / CALLS: Used by admin customers page.
+ * GOTCHAS: None.
+ */
 export function CustomersTable({
   customers,
   isLoading,

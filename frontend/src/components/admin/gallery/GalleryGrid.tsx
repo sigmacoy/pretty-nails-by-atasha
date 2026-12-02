@@ -35,6 +35,14 @@ function formatCategory(category?: string): string {
   );
 }
 
+/**
+ * PURPOSE: Displays a responsive grid of gallery items in the admin gallery manager with edit/delete actions.
+ * PARAMS: props (GalleryGridProps) - items array, loading state, and edit/delete callbacks.
+ * RETURNS: JSX.Element - Gallery item grid.
+ * SIDE EFFECTS: Invokes onEdit or onDelete callbacks.
+ * CALLED BY / CALLS: Used by admin gallery page.
+ * GOTCHAS: None.
+ */
 export function GalleryGrid({
   items,
   isLoading,

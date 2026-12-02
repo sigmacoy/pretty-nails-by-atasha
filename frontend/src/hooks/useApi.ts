@@ -17,6 +17,14 @@ interface UseQueryResult<T> {
   refetch: () => Promise<void>;
 }
 
+/**
+ * PURPOSE: Generic data-fetching hook with loading/error state, dependency-based refetching, and stale-request protection.
+ * PARAMS: queryFn (() => Promise<T>) - Async function returning data; options (UseQueryOptions<T, TDeps>) - Optional enabled flag, deps array, and onSuccess/onError callbacks.
+ * RETURNS: UseQueryResult<T> - Object with data, isLoading, isError, error, and refetch().
+ * SIDE EFFECTS: Executes queryFn on mount (if enabled) and whenever deps change.
+ * CALLED BY / CALLS: Called by pages and components for API data fetching.
+ * GOTCHAS: Uses requestIdRef to ignore out-of-order responses; deps are compared shallowly by index.
+ */
 export function useQuery<T, TDeps extends readonly unknown[] = []>(
   queryFn: () => Promise<T>,
   options: UseQueryOptions<T, TDeps> = {}
@@ -114,6 +122,14 @@ interface UseMutationResult<TData, TVariables> {
   reset: () => void;
 }
 
+/**
+ * PURPOSE: Generic mutation hook for async create/update/delete operations with loading and error state.
+ * PARAMS: mutationFn ((variables: TVariables) => Promise<TData>) - Async mutation function; options (UseMutationOptions<TData, TVariables>) - Optional onSuccess, onError, onSettled callbacks.
+ * RETURNS: UseMutationResult<TData, TVariables> - Object with mutate, mutateAsync, isPending, isError, error, data, and reset.
+ * SIDE EFFECTS: Invokes mutationFn and updates hook state; catches errors and returns null instead of throwing.
+ * CALLED BY / CALLS: Called by form and action components.
+ * GOTCHAS: Both mutate and mutateAsync swallow errors and return null on failure (error is stored in state and passed to onError).
+ */
 export function useMutation<TData, TVariables>(
   mutationFn: (variables: TVariables) => Promise<TData>,
   options: UseMutationOptions<TData, TVariables> = {}

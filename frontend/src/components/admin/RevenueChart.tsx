@@ -47,6 +47,14 @@ function RevenueCustomTooltip({ active, payload, label }: CustomTooltipProps) {
   return null;
 }
 
+/**
+ * PURPOSE: Renders a Recharts revenue chart for the admin dashboard and reports views.
+ * PARAMS: props (RevenueChartProps) - Chart data points, loading state, and display options.
+ * RETURNS: JSX.Element - Responsive revenue chart container.
+ * SIDE EFFECTS: None.
+ * CALLED BY / CALLS: Calls Recharts components and formatPrice; used by admin dashboard and reports.
+ * GOTCHAS: None.
+ */
 export function RevenueChart({
   data,
   isLoading,

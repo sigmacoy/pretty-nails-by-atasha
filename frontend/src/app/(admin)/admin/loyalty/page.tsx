@@ -42,6 +42,14 @@ interface AdminLoyaltyPage {
 
 const DEFAULT_PAGE_SIZE = 10;
 
+/**
+ * PURPOSE: Admin loyalty management page for scanning customer QR codes and managing loyalty stamps/rewards.
+ * PARAMS: None.
+ * RETURNS: JSX.Element - Admin loyalty page.
+ * SIDE EFFECTS: Fetches loyalty records and awards/removes stamps via loyaltyApi; opens QrScannerModal.
+ * CALLED BY / CALLS: Calls loyaltyApi and QrScannerModal; Next.js route `/admin/loyalty`.
+ * GOTCHAS: None.
+ */
 export default function AdminLoyaltyPage() {
   const { addError, clearErrors } = useAdminErrors();
 

@@ -82,6 +82,14 @@ async function compressImage(file: File, maxDimension = 1920, quality = 0.85): P
   });
 }
 
+/**
+ * PURPOSE: Drag-and-drop and click-to-browse image upload component with client-side validation, compression, and preview.
+ * PARAMS: props (FileUploadProps) - value, onChange, onFileSelect, onRemove, label, helperText, error, disabled, className, accept, maxSizeMB, placeholder, showPreview.
+ * RETURNS: JSX.Element - File upload dropzone and preview UI.
+ * SIDE EFFECTS: Reads/compresses selected image files, uploads via uploadFile(), and manages preview/progress state.
+ * CALLED BY / CALLS: Calls uploadFile() and compressImage(); used by BookingForm and admin forms.
+ * GOTCHAS: Synchronizes previewUrl with the controlled `value` prop.
+ */
 export const FileUpload: FC<FileUploadProps> = ({
   value,
   onChange,

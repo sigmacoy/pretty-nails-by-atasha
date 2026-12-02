@@ -11,6 +11,14 @@ interface QRScannerProps {
   onScanError?: (error: string) => void;
 }
 
+/**
+ * PURPOSE: Staff-facing inline QR code scanner component for scanning customer booking/loyalty QR codes.
+ * PARAMS: props (QRScannerProps) - onScanSuccess and optional onScanError callbacks.
+ * RETURNS: JSX.Element - Camera scanner container.
+ * SIDE EFFECTS: Starts/stops Html5Qrcode camera stream on mount/unmount.
+ * CALLED BY / CALLS: Calls Html5Qrcode; used by staff scanner page.
+ * GOTCHAS: None.
+ */
 export function QRScanner({ onScanSuccess, onScanError }: QRScannerProps) {
   const router = useRouter();
   const videoRef = useRef<HTMLVideoElement>(null);
