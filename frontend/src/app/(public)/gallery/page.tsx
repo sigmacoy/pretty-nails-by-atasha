@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useMemo, useCallback, useRef } from 'react';
 import { useRouter } from 'next/navigation';
-import { Search, Eye, Heart, X } from 'lucide-react';
+import { Search, Eye, Heart, X, ChevronDown } from 'lucide-react';
 import { useQuery, useMutation } from '@/hooks/useApi';
 import { galleryApi } from '@/lib/api';
 import { GalleryDto, FavoriteResponse } from '@/types';
@@ -373,10 +373,14 @@ export default function GalleryPage() {
           </p>
         </div>
 
-        {/* Search & Category Filter Row */}
-        <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4 mb-10">
+        {/* Category Tabs & Search / Attribute Filters */}
+        <div className="flex flex-col gap-4 mb-10">
           {/* Category tabs */}
-          <div className="flex items-center gap-2 overflow-x-auto pb-1 md:pb-0 scrollbar-none" role="tablist" aria-label="Lookbook categories">
+          <div
+            className="flex items-center gap-2 overflow-x-auto pb-1 sm:pb-0 sm:flex-wrap scrollbar-none"
+            role="tablist"
+            aria-label="Lookbook categories"
+          >
             {GALLERY_CATEGORIES.map((cat) => {
               const isActive = category === cat.value;
               return (
@@ -399,43 +403,10 @@ export default function GalleryPage() {
             })}
           </div>
 
-          {/* Style, Color, Shape Filter Dropdowns */}
-          <div className="flex flex-wrap items-center gap-2 w-full md:w-auto shrink-0">
-            <select
-              value={style}
-              onChange={(e) => setStyle(e.target.value)}
-              className="h-11 px-4 text-xs sm:text-sm bg-white/90 border-rose-200/80 rounded-full focus:outline-none focus:ring-1 focus:ring-rose-800/30 focus:border-rose-800/40 appearance-none cursor-pointer"
-              aria-label="Filter by style"
-            >
-              {STYLE_FILTERS.map((opt) => (
-                <option key={opt.value} value={opt.value}>{opt.label}</option>
-              ))}
-            </select>
-            <select
-              value={color}
-              onChange={(e) => setColor(e.target.value)}
-              className="h-11 px-4 text-xs sm:text-sm bg-white/90 border-rose-200/80 rounded-full focus:outline-none focus:ring-1 focus:ring-rose-800/30 focus:border-rose-800/40 appearance-none cursor-pointer"
-              aria-label="Filter by color"
-            >
-              {COLOR_FILTERS.map((opt) => (
-                <option key={opt.value} value={opt.value}>{opt.label}</option>
-              ))}
-            </select>
-            <select
-              value={shape}
-              onChange={(e) => setShape(e.target.value)}
-              className="h-11 px-4 text-xs sm:text-sm bg-white/90 border-rose-200/80 rounded-full focus:outline-none focus:ring-1 focus:ring-rose-800/30 focus:border-rose-800/40 appearance-none cursor-pointer"
-              aria-label="Filter by shape"
-            >
-              {SHAPE_FILTERS.map((opt) => (
-                <option key={opt.value} value={opt.value}>{opt.label}</option>
-              ))}
-            </select>
-          </div>
-
-          {/* Search input */}
-          <div className="flex items-center gap-2 w-full md:w-80 shrink-0">
-            <div className="relative flex-1">
+          {/* Search + Style, Color, Shape Filters */}
+          <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3 pt-4 border-t border-rose-200/60">
+            {/* Search input */}
+            <div className="relative flex-1 md:max-w-sm">
               <label htmlFor="gallery-search-input" className="sr-only">
                 Search lookbook designs
               </label>
@@ -449,20 +420,54 @@ export default function GalleryPage() {
                 placeholder="Search lookbook designs..."
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                className="pl-10 h-11 text-xs sm:text-sm bg-white/90 border-rose-200/80 rounded-full focus:outline-none focus:ring-1 focus:ring-rose-800/30 focus:border-rose-800/40"
+                className="pl-10 h-10 text-xs sm:text-sm bg-white/90 border border-rose-200/80 rounded-full focus:outline-none focus:ring-1 focus:ring-rose-800/30 focus:border-rose-800/40"
               />
             </div>
-            {hasFilters && (
-              <Button
-                variant="ghost"
-                size="sm"
-                onClick={handleClearFilters}
-                className="h-11 px-4 text-xs text-stone-500 hover:text-stone-900 rounded-full shrink-0 border border-rose-200/80"
-                title="Clear all filters"
-              >
-                <span>Reset</span>
-              </Button>
-            )}
+
+            {/* Style, Color, Shape Filter Dropdowns */}
+            <div className="flex flex-wrap items-center gap-2">
+              {[
+                { value: style, setter: setStyle, options: STYLE_FILTERS, label: 'Filter by style' },
+                { value: color, setter: setColor, options: COLOR_FILTERS, label: 'Filter by color' },
+                { value: shape, setter: setShape, options: SHAPE_FILTERS, label: 'Filter by shape' },
+              ].map(({ value, setter, options, label }) => (
+                <div key={label} className="relative flex-1 sm:flex-initial min-w-[130px]">
+                  <select
+                    value={value}
+                    onChange={(e) => setter(e.target.value)}
+                    className={cn(
+                      'w-full h-10 pl-4 pr-9 text-xs sm:text-sm rounded-full border appearance-none cursor-pointer transition-colors focus:outline-none focus:ring-1 focus:ring-rose-800/30 focus:border-rose-800/40',
+                      value
+                        ? 'bg-rose-50/90 border-rose-300 text-rose-900 font-medium'
+                        : 'bg-white/90 border-rose-200/80 text-stone-700 hover:bg-rose-50/50'
+                    )}
+                    aria-label={label}
+                  >
+                    {options.map((opt) => (
+                      <option key={opt.value} value={opt.value}>
+                        {opt.label}
+                      </option>
+                    ))}
+                  </select>
+                  <ChevronDown
+                    className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-stone-400"
+                    strokeWidth={1.75}
+                  />
+                </div>
+              ))}
+
+              {hasFilters && (
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  onClick={handleClearFilters}
+                  className="h-10 px-4 text-xs text-stone-600 hover:text-stone-900 hover:bg-rose-50 rounded-full shrink-0 border border-rose-200/80 bg-white/80"
+                  title="Clear all filters"
+                >
+                  <span>Reset</span>
+                </Button>
+              )}
+            </div>
           </div>
         </div>
 
