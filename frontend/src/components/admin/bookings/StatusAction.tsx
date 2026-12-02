@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { ChevronDown, Check, Calendar, Clock, Bell, Eye, Image as ImageIcon, QrCode } from 'lucide-react';
+import { ChevronDown, Check, Calendar, Clock, Bell, Eye, Image as ImageIcon } from 'lucide-react';
 import { Modal } from '@/components/ui/Modal';
 import { Button } from '@/components/ui/Button';
 import { Textarea } from '@/components/ui/Textarea';
@@ -23,7 +23,7 @@ interface StatusActionProps {
   onViewProof?: () => void;
   hasInspiration?: boolean;
   onViewInspiration?: () => void;
-  onShowCompletionQR?: () => void;
+  onRequestComplete?: () => void;
 }
 
 const STATUS_OPTIONS: { value: BookingStatus; label: string }[] = [
@@ -87,7 +87,7 @@ export function StatusAction({
   onViewProof,
   hasInspiration = false,
   onViewInspiration,
-  onShowCompletionQR,
+  onRequestComplete,
 }: StatusActionProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [isUpdating, setIsUpdating] = useState(false);
@@ -152,6 +152,11 @@ export function StatusAction({
   const handleStatusSelect = (status: BookingStatus) => {
     setIsOpen(false);
     if (status === currentStatus || isUpdating) return;
+
+    if (status === 'COMPLETED' && onRequestComplete) {
+      onRequestComplete();
+      return;
+    }
 
     if (status === 'CANCELLED' || status === 'NO_SHOW') {
       setTargetStatus(status);
@@ -254,7 +259,6 @@ export function StatusAction({
   const hasExtraActions =
     (hasInspiration && Boolean(onViewInspiration)) ||
     (hasProof && Boolean(onViewProof)) ||
-    (currentStatus === 'COMPLETED' && Boolean(onShowCompletionQR)) ||
     (Boolean(onReschedule) && (currentStatus === 'PENDING' || currentStatus === 'CONFIRMED')) ||
     ['PENDING', 'CONFIRMED'].includes(currentStatus);
 
@@ -357,20 +361,6 @@ export function StatusAction({
                     >
                       <Eye className="h-4 w-4 text-rose-800 stroke-[1.5]" />
                       <span>View Payment Proof</span>
-                    </button>
-                  )}
-
-                  {currentStatus === 'COMPLETED' && onShowCompletionQR && (
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setIsOpen(false);
-                        onShowCompletionQR();
-                      }}
-                      className="flex items-center gap-2 px-3.5 py-2.5 text-xs font-medium rounded-xl border border-rose-200/80 bg-white text-stone-800 hover:bg-rose-50/70 transition-colors"
-                    >
-                      <QrCode className="h-4 w-4 text-rose-800 stroke-[1.5]" />
-                      <span>Completion QR Stamp</span>
                     </button>
                   )}
 

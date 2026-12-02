@@ -269,15 +269,42 @@ public class BookingService {
 
     @Transactional
     public BookingDto completeBooking(String bookingId) {
+        return completeBooking(bookingId, null);
+    }
+
+    @Transactional
+    public BookingDto completeBooking(String bookingId, CompleteBookingRequest request) {
         Booking booking = bookingRepository.findById(bookingId)
                 .orElseThrow(() -> new ResourceNotFoundException("Booking", "id", bookingId));
+
+        if (request != null && request.getAdditionalAmount() != null && request.getAdditionalAmount() > 0) {
+            int currentTotal = booking.getTotalPrice() != null ? booking.getTotalPrice() : 0;
+            booking.setTotalPrice(currentTotal + request.getAdditionalAmount());
+
+            String formattedAmount = String.format("₱%.2f", request.getAdditionalAmount() / 100.0);
+            String reason = request.getAdditionalReason() != null ? request.getAdditionalReason().trim() : "";
+            String addOnNote = reason.isEmpty()
+                    ? String.format("[Add-on +%s]", formattedAmount)
+                    : String.format("[Add-on +%s: %s]", formattedAmount, reason);
+
+            String existingNotes = booking.getNotes();
+            String updatedNotes = (existingNotes == null || existingNotes.isBlank())
+                    ? addOnNote
+                    : existingNotes + "\n" + addOnNote;
+            if (updatedNotes.length() > 2000) {
+                updatedNotes = updatedNotes.substring(0, 2000);
+            }
+            booking.setNotes(updatedNotes);
+        }
 
         // Update status to COMPLETED
         booking.setStatus("COMPLETED");
         booking = bookingRepository.save(booking);
 
-        // Add loyalty stamp on booking completion
-        loyaltyService.addStampOnBookingCompletion(bookingId, booking.getUserId());
+        // Add loyalty stamp on booking completion unless admin opted out
+        if (loyaltyService != null && (request == null || Boolean.TRUE.equals(request.getAddStamp()))) {
+            loyaltyService.addStampOnBookingCompletion(bookingId, booking.getUserId());
+        }
 
         return mapToBookingDto(booking);
     }

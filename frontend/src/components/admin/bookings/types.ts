@@ -79,6 +79,17 @@ export async function transitionBookingStatus(
 }
 
 /**
+ * Admin completes a booking with optional extra amount/reason and stamp choice
+ */
+export async function completeBookingAdmin(
+  bookingId: string,
+  data: { additionalAmount?: number; additionalReason?: string; addStamp: boolean }
+): Promise<BookingDto> {
+  const res = await api.put<BookingDto>(`/admin/bookings/${bookingId}/complete`, data);
+  return res.data;
+}
+
+/**
  * Admin reschedules a booking
  */
 export async function adminRescheduleBooking(

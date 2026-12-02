@@ -202,7 +202,7 @@ export function LoyaltyCard({
               10-Stamp Complimentary Gel Reward
             </p>
             <p className="text-stone-600 leading-relaxed font-normal">
-              10 completed appointments unlock a complimentary structured BIAB overlay or gel manicure treatment. Present this card or your member QR code to your nail artist during checkout to redeem.
+              10 completed appointments unlock a complimentary structured BIAB overlay or gel manicure treatment. Present this card to your nail artist during checkout to redeem.
             </p>
           </div>
         </div>

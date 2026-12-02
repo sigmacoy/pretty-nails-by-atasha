@@ -10,11 +10,9 @@ import { Badge } from '@/components/ui/Badge';
 import { Modal } from '@/components/ui/Modal';
 import { Skeleton } from '@/components/ui/Skeleton';
 import { Select, SelectOption } from '@/components/ui/Select';
-import { QrScannerModal } from '@/components/admin/QrScannerModal';
 import { toast } from 'sonner';
 import { cn } from '@/lib/utils';
 import {
-  QrCode,
   Award,
   Plus,
   Minus,
@@ -55,7 +53,6 @@ export default function AdminLoyaltyPage() {
 
   const [currentPage, setCurrentPage] = useState(0);
   const [search, setSearch] = useState('');
-  const [isScannerOpen, setIsScannerOpen] = useState(false);
   const [selectedCard, setSelectedCard] = useState<AdminLoyaltyCardDto | null>(null);
   const [activeTab, setActiveTab] = useState<'cards' | 'tiers'>('cards');
 
@@ -238,15 +235,6 @@ export default function AdminLoyaltyPage() {
     setAdjustModalOpen(true);
   };
 
-  // Scanner modal callbacks
-  const handleScannerIssueStamps = async (card: AdminLoyaltyCardDto, amount: number) => {
-    await handleAction(card, 'ADD_STAMP', amount);
-  };
-
-  const handleScannerRedeemReward = async (card: AdminLoyaltyCardDto) => {
-    await handleAction(card, 'REMOVE_STAMP', maxStamps);
-  };
-
   return (
     <div className="space-y-8 bg-[#FFF0F3][#160D12] text-foreground min-h-screen p-6 sm:p-8 lg:p-10 transition-colors selection:bg-rose-200 selection:text-rose-950">
       {/* Header & Top Action Bar */}
@@ -256,19 +244,8 @@ export default function AdminLoyaltyPage() {
             Digital Stamp Administration
           </h1>
           <p className="mt-2 text-sm text-stone-600 max-w-2xl font-normal leading-relaxed">
-            Monitor client stamp card balances, verify 9-stamp complimentary nail set redemptions, and scan member QR cards.
+            Monitor client stamp card balances, verify 9-stamp complimentary nail set redemptions, and manage member stamps.
           </p>
-        </div>
-
-        <div className="flex items-center gap-3">
-          <Button
-            variant="primary"
-            onClick={() => setIsScannerOpen(true)}
-            className="h-14 sm:h-16 px-8 sm:px-10 rounded-full bg-rose-900 hover:bg-rose-950 text-white font-medium text-sm sm:text-base border border-rose-800/80 shadow-[0_4px_20px_rgba(76,5,25,0.25)] flex items-center gap-2.5 transition-all shrink-0"
-          >
-            <QrCode className="w-4 h-4" strokeWidth={1.5} />
-            <span>Scan member QR</span>
-          </Button>
         </div>
       </div>
 
@@ -687,16 +664,6 @@ export default function AdminLoyaltyPage() {
           </div>
         </div>
       )}
-
-      {/* Staff QR Scanner Modal */}
-      <QrScannerModal
-        isOpen={isScannerOpen}
-        onClose={() => setIsScannerOpen(false)}
-        cards={cards}
-        settings={settings}
-        onIssueStamps={handleScannerIssueStamps}
-        onRedeemReward={handleScannerRedeemReward}
-      />
 
       {/* Quick Stamp Issuance Dialog */}
       <Modal

@@ -4,7 +4,7 @@ import { useState, useMemo, useCallback } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card';
 import { Button } from '@/components/ui/Button';
 import { BookingsTable, BookingFilters } from '@/components/admin/bookings';
-import { CompletionQRModal } from '@/components/admin/CompletionQRModal';
+import { CompletionCheckoutModal } from '@/components/admin/CompletionCheckoutModal';
 import { bookingsApi, adminApi } from '@/lib/api';
 import { useQuery } from '@/hooks/useApi';
 import { AdminBookingPage, AdminCustomerPage, BookingStatus, BookingDto, CustomerListDto } from '@/types';
@@ -44,11 +44,10 @@ export default function AdminBookingsPage() {
   const [sortBy, setSortBy] = useState('appointmentDate,desc');
   const [currentPage, setCurrentPage] = useState(0);
 
-  // Completion QR Code Modal state
-  const [completionQRBookingId, setCompletionQRBookingId] = useState<string | null>(null);
-  const [completionQRCustomerName, setCompletionQRCustomerName] = useState<string | undefined>(undefined);
-  const [completionQRServiceSummary, setCompletionQRServiceSummary] = useState<string | undefined>(undefined);
-  const [isCompletionQROpen, setIsCompletionQROpen] = useState(false);
+  // Completion Checkout Modal state
+  const [completionBooking, setCompletionBooking] = useState<BookingDto | null>(null);
+  const [completionCustomerName, setCompletionCustomerName] = useState<string | undefined>(undefined);
+  const [isCompletionOpen, setIsCompletionOpen] = useState(false);
 
   // Today's ISO date string (YYYY-MM-DD)
   const todayStr = useMemo(() => {
@@ -211,37 +210,30 @@ export default function AdminBookingsPage() {
     }
   };
 
-  // Trigger Completion QR Code Modal
-  const handleTriggerCompletionQR = useCallback(
+  // Trigger Completion Checkout Modal when admin selects COMPLETED
+  const handleRequestComplete = useCallback(
     (bookingId: string) => {
-      const target = allRawBookings.find((b) => b.id === bookingId);
-      const cust = target ? customerMap[target.userId] : null;
+      const target = allRawBookings.find((b) => b.id === bookingId) || bookings.find((b) => b.id === bookingId);
+      if (!target) return;
+      const cust = customerMap[target.userId];
       const cName =
         cust?.name ||
         (target as unknown as { customerName?: string })?.customerName ||
-        `Customer #${target?.userId?.slice(-6) || ''}`;
-      const sSummary = target?.services
-        ?.map((s) => s.service?.name || s.serviceId)
-        .join(', ');
+        `Customer #${target.userId?.slice(-6) || ''}`;
 
-      setCompletionQRBookingId(bookingId);
-      setCompletionQRCustomerName(cName);
-      setCompletionQRServiceSummary(sSummary);
-      setIsCompletionQROpen(true);
+      setCompletionBooking(target);
+      setCompletionCustomerName(cName);
+      setIsCompletionOpen(true);
     },
-    [allRawBookings, customerMap]
+    [allRawBookings, bookings, customerMap]
   );
 
   // Handle status update
   const handleStatusChange = useCallback(
-    (bookingId: string, newStatus: BookingStatus) => {
+    () => {
       refetch();
-      // Automatically present Completion QR Code modal upon COMPLETED transition
-      if (newStatus === 'COMPLETED') {
-        handleTriggerCompletionQR(bookingId);
-      }
     },
-    [refetch, handleTriggerCompletionQR]
+    [refetch]
   );
 
   // Clear all filters
@@ -521,19 +513,19 @@ export default function AdminBookingsPage() {
             totalPages={totalPages}
             onPageChange={(page) => setCurrentPage(page)}
             onStatusChange={handleStatusChange}
-            onShowCompletionQR={handleTriggerCompletionQR}
+            onRequestComplete={handleRequestComplete}
             customerMap={customerMap}
           />
         </CardContent>
       </Card>
 
-      {/* Completion QR Code Modal for In-Salon Loyalty Stamping */}
-      <CompletionQRModal
-        isOpen={isCompletionQROpen}
-        onClose={() => setIsCompletionQROpen(false)}
-        bookingId={completionQRBookingId}
-        customerName={completionQRCustomerName}
-        serviceSummary={completionQRServiceSummary}
+      {/* Completion Checkout Modal (Total Payment, Add Amount, Loyalty Stamp Choice) */}
+      <CompletionCheckoutModal
+        isOpen={isCompletionOpen}
+        onClose={() => setIsCompletionOpen(false)}
+        booking={completionBooking}
+        customerName={completionCustomerName}
+        onCompleted={refetch}
       />
     </div>
   );

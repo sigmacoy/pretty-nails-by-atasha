@@ -4,8 +4,8 @@ import { useState } from 'react';
 import {
   Calendar,
   Clock,
-  Eye,
   ExternalLink,
+  Image as ImageIcon,
   Receipt,
 } from 'lucide-react';
 import { Pagination } from '@/components/ui/Table';
@@ -32,7 +32,7 @@ interface BookingsTableProps {
   totalPages: number;
   onPageChange: (page: number) => void;
   onStatusChange: (bookingId: string, status: BookingStatus) => void;
-  onShowCompletionQR?: (bookingId: string) => void;
+  onRequestComplete?: (bookingId: string) => void;
   onReschedule?: (bookingId: string, data: { appointmentDate: string; startTime: string; endTime?: string }) => void;
   customerMap?: Record<string, CustomerListDto>;
 }
@@ -68,7 +68,7 @@ export function BookingsTable({
   totalPages,
   onPageChange,
   onStatusChange,
-  onShowCompletionQR,
+  onRequestComplete,
   onReschedule,
   customerMap = {},
 }: BookingsTableProps) {
@@ -115,7 +115,6 @@ export function BookingsTable({
           row.userId;
 
         const inspirationImages = getInspirationImages(row);
-        const primaryInspirationUrl = inspirationImages[0] || null;
         const downpaymentStatus = getDownpaymentStatus(row);
         const paymentRef = row.payment?.reference || extRow.paymentReference;
         const paymentMethodLabel = formatPaymentMethod(row.payment?.method);
@@ -131,73 +130,34 @@ export function BookingsTable({
             key={row.id}
             className="rounded-2xl border border-rose-200/80 bg-white/95 text-stone-900 shadow-card overflow-hidden transition-colors duration-150 p-5 sm:p-6 lg:p-7 backdrop-blur-sm"
           >
-            {/* Header row: Inspiration Thumbnail, Service Title, Badges, Customer Info, Total Fee */}
-            <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 mb-4">
-              <div className="flex items-start gap-3 sm:gap-4 flex-1 min-w-0">
-                {primaryInspirationUrl ? (
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setInspirationModal({
-                        booking: row,
-                        images: inspirationImages,
-                        activeIndex: 0,
-                      })
-                    }
-                    className="relative h-14 w-14 rounded-xl overflow-hidden border border-rose-200/80 bg-stone-100 shrink-0 group focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-rose-800/30 focus-visible:border-rose-800/40"
-                    title="View inspiration reference"
-                    aria-label="View inspiration photo"
-                  >
-                    <img
-                      src={primaryInspirationUrl}
-                      alt="Inspiration reference design"
-                      className="h-full w-full object-cover transition-opacity duration-150 group-hover:opacity-85"
-                    />
-                    {inspirationImages.length > 1 && (
-                      <span className="absolute bottom-1 right-1 rounded-full bg-stone-950/80 text-white text-[10px] px-1.5 py-0.5 leading-none font-medium">
-                        +{inspirationImages.length - 1}
-                      </span>
-                    )}
-                    <div className="absolute inset-0 bg-stone-950/30 opacity-0 group-hover:opacity-100 transition-opacity duration-150 flex items-center justify-center text-white">
-                      <Eye className="h-4 w-4 stroke-[1.5]" />
-                    </div>
-                  </button>
-                ) : (
-                  <div
-                    className="h-14 w-14 rounded-xl bg-rose-50/40 border border-rose-200/80 flex items-center justify-center shrink-0 text-rose-800"
-                    aria-hidden="true"
-                  >
-                    <span className="font-serif italic font-normal text-lg">PN</span>
-                  </div>
-                )}
+            {/* Header row: Queue, Service Title, Badges, Customer Info, Total Fee */}
+            <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
+              <div className="min-w-0 flex-1">
+                <div className="flex items-center gap-2 flex-wrap mb-1.5">
+                  <span className="font-mono text-xs font-semibold text-rose-900 bg-rose-50/70 border border-rose-200/80 px-2 py-0.5 rounded-md tabular-nums">
+                    #{queueNum.toString().padStart(2, '0')}
+                  </span>
+                  <h3 className="text-lg sm:text-xl font-serif text-stone-900 truncate">
+                    {row.services?.length === 1
+                      ? row.services[0].service?.name || 'Salon service'
+                      : `${row.services?.length || 0} services`}
+                  </h3>
+                  <StatusBadge status={row.status} />
+                  <DownpaymentBadge status={downpaymentStatus} isAdmin />
+                </div>
 
-                <div className="min-w-0 flex-1">
-                  <div className="flex items-center gap-2 flex-wrap mb-2">
-                    <span className="font-mono text-xs font-semibold text-rose-900 bg-rose-50/70 border border-rose-200/80 px-2 py-0.5 rounded-md tabular-nums">
-                      #{queueNum.toString().padStart(2, '0')}
-                    </span>
-                    <h3 className="text-lg sm:text-xl font-serif text-stone-900 truncate">
-                      {row.services?.length === 1
-                        ? row.services[0].service?.name || 'Salon service'
-                        : `${row.services?.length || 0} services`}
-                    </h3>
-                    <StatusBadge status={row.status} />
-                    <DownpaymentBadge status={downpaymentStatus} isAdmin />
-                  </div>
-
-                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-stone-600 font-sans">
-                    <span className="font-medium text-stone-800">
-                      {customerName}
-                    </span>
-                    <span className="text-stone-400">•</span>
-                    <span className="font-mono text-[11px] text-stone-500 truncate max-w-[220px]">
-                      {customerEmail}
-                    </span>
-                    <span className="text-stone-400">•</span>
-                    <span className="text-stone-500 tabular-nums">
-                      Booked on {formatDate(row.createdAt)}
-                    </span>
-                  </div>
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-stone-600 font-sans">
+                  <span className="font-medium text-stone-800">
+                    {customerName}
+                  </span>
+                  <span className="text-stone-400">•</span>
+                  <span className="font-mono text-[11px] text-stone-500 truncate max-w-[220px]">
+                    {customerEmail}
+                  </span>
+                  <span className="text-stone-400">•</span>
+                  <span className="text-stone-500 tabular-nums">
+                    Booked on {formatDate(row.createdAt)}
+                  </span>
                 </div>
               </div>
 
@@ -209,9 +169,13 @@ export function BookingsTable({
               </div>
             </div>
 
-            {/* Itemized Services Breakdown */}
-            <div className="border-t border-b border-rose-200/70 py-4 my-4">
-              {row.services && row.services.length > 0 ? (
+            {/* Itemized Services Breakdown (only when multiple services, quantity > 1, or empty) */}
+            {!row.services || row.services.length === 0 ? (
+              <div className="border-t border-b border-rose-200/60 py-3.5 my-4">
+                <p className="text-xs text-stone-500 font-sans">No services</p>
+              </div>
+            ) : row.services.length > 1 || (row.services[0]?.quantity || 1) > 1 ? (
+              <div className="border-t border-b border-rose-200/60 py-3.5 my-4">
                 <div className="space-y-2.5 font-sans">
                   {row.services.map((bookingService, sIdx) => (
                     <div
@@ -238,10 +202,10 @@ export function BookingsTable({
                     </div>
                   ))}
                 </div>
-              ) : (
-                <p className="text-xs text-stone-500 font-sans">No services</p>
-              )}
-            </div>
+              </div>
+            ) : (
+              <div className="border-t border-rose-200/60 my-4" />
+            )}
 
             {/* Metadata Strip & Admin Action Buttons */}
             <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 font-sans">
@@ -275,6 +239,22 @@ export function BookingsTable({
               </div>
 
               <div className="flex items-center gap-2 flex-wrap lg:justify-end">
+                {inspirationImages.length > 0 && (
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setInspirationModal({
+                        booking: row,
+                        images: inspirationImages,
+                        activeIndex: 0,
+                      })
+                    }
+                    className="inline-flex items-center justify-center h-10 px-4 rounded-full border border-rose-200/80 bg-white hover:bg-rose-50 text-stone-700 text-xs font-medium gap-1.5 transition-colors"
+                  >
+                    <ImageIcon className="h-3.5 w-3.5 stroke-[1.5]" />
+                    Inspiration
+                  </button>
+                )}
                 <StatusAction
                   bookingId={row.id}
                   userId={row.userId}
@@ -292,8 +272,8 @@ export function BookingsTable({
                   }
                   hasProof={hasProof}
                   onViewProof={() => setViewProofBooking(row)}
-                  onShowCompletionQR={
-                    onShowCompletionQR ? () => onShowCompletionQR(row.id) : undefined
+                  onRequestComplete={
+                    onRequestComplete ? () => onRequestComplete(row.id) : undefined
                   }
                 />
               </div>

@@ -173,6 +173,20 @@ public class BookingDtos {
     @Builder
     @NoArgsConstructor
     @AllArgsConstructor
+    public static class CompleteBookingRequest {
+        @Min(0)
+        private Integer additionalAmount;
+
+        @Size(max = 500)
+        private String additionalReason;
+
+        private Boolean addStamp;
+    }
+
+    @Data
+    @Builder
+    @NoArgsConstructor
+    @AllArgsConstructor
     public static class RescheduleRequest {
         @NotBlank
         private String appointmentDate;

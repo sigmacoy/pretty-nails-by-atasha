@@ -56,46 +56,51 @@ export function Modal({
         onClick={onClose}
         aria-hidden="true"
       />
-      <div className="fixed inset-0 z-50 flex items-center justify-center p-4 overflow-y-auto">
-        <div
-          className={cn(
-            'relative w-full rounded-xl border border-rose-200/80 bg-card text-card-foreground shadow-float my-8',
-            sizeClasses[size]
-          )}
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby={title ? 'modal-title' : undefined}
-          aria-describedby={description ? 'modal-description' : undefined}
-          onClick={(e) => e.stopPropagation()}
-        >
-          {(title || showClose) && (
-            <div className="flex items-start justify-between p-5 sm:p-6 border-b border-rose-200/80">
-              <div>
-                {title && (
-                  <h2 id="modal-title" className="text-base sm:text-lg font-serif font-medium text-stone-900">
-                    {title}
-                  </h2>
-                )}
-                {description && (
-                  <p id="modal-description" className="mt-1 text-xs sm:text-sm text-stone-500 font-normal">
-                    {description}
-                  </p>
+      <div
+        className="fixed inset-0 z-50 overflow-y-auto p-4"
+        onClick={onClose}
+      >
+        <div className="flex min-h-full items-center justify-center">
+          <div
+            className={cn(
+              'relative w-full rounded-xl border border-rose-200/80 bg-card text-card-foreground shadow-float my-8',
+              sizeClasses[size]
+            )}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby={title ? 'modal-title' : undefined}
+            aria-describedby={description ? 'modal-description' : undefined}
+            onClick={(e) => e.stopPropagation()}
+          >
+            {(title || showClose) && (
+              <div className="flex items-start justify-between p-5 sm:p-6 border-b border-rose-200/80">
+                <div>
+                  {title && (
+                    <h2 id="modal-title" className="text-base sm:text-lg font-serif font-medium text-stone-900">
+                      {title}
+                    </h2>
+                  )}
+                  {description && (
+                    <p id="modal-description" className="mt-1 text-xs sm:text-sm text-stone-500 font-normal">
+                      {description}
+                    </p>
+                  )}
+                </div>
+                {showClose && (
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    onClick={onClose}
+                    className="h-8 w-8 text-stone-500 hover:text-stone-900 rounded-md shrink-0 ml-4"
+                    aria-label="Close dialog"
+                  >
+                    <X className="h-4 w-4 stroke-[1.5]" />
+                  </Button>
                 )}
               </div>
-              {showClose && (
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  onClick={onClose}
-                  className="h-8 w-8 text-stone-500 hover:text-stone-900 rounded-md shrink-0 ml-4"
-                  aria-label="Close dialog"
-                >
-                  <X className="h-4 w-4 stroke-[1.5]" />
-                </Button>
-              )}
-            </div>
-          )}
-          <div className="p-5 sm:p-6">{children}</div>
+            )}
+            <div className="p-5 sm:p-6">{children}</div>
+          </div>
         </div>
       </div>
     </Fragment>,

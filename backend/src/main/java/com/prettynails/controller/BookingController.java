@@ -90,8 +90,10 @@ public class BookingController extends BaseController {
 
     @PreAuthorize("hasRole('ADMIN')")
     @PutMapping("/admin/bookings/{id}/complete")
-    public ResponseEntity<BookingDto> completeBooking(@PathVariable String id) {
-        BookingDto completedBooking = bookingService.completeBooking(id);
+    public ResponseEntity<BookingDto> completeBooking(
+            @PathVariable String id,
+            @Valid @RequestBody(required = false) CompleteBookingRequest request) {
+        BookingDto completedBooking = bookingService.completeBooking(id, request);
         return ResponseEntity.ok(completedBooking);
     }
 

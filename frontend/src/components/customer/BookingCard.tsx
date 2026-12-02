@@ -342,45 +342,21 @@ export function BookingCard({ booking, onCancel, onPaymentSubmitted }: BookingCa
   return (
     <>
       <div className="rounded-2xl border border-rose-200/80 bg-white/95 text-stone-900 shadow-card overflow-hidden transition-colors duration-150 p-5 sm:p-6 lg:p-7 backdrop-blur-sm">
-        {/* Header row: Thumbnail, Service Name, Status Badges, Total Fee */}
-        <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 mb-4">
-          <div className="flex items-start gap-3 sm:gap-4 flex-1 min-w-0">
-            {primaryInspirationUrl ? (
-              <div className="relative h-14 w-14 rounded-xl overflow-hidden border border-rose-200/80 bg-stone-100 shrink-0">
-                <img
-                  src={primaryInspirationUrl}
-                  alt="Inspiration reference design"
-                  className="h-full w-full object-cover"
-                />
-                {inspirationImages.length > 1 && (
-                  <span className="absolute bottom-1 right-1 rounded-full bg-stone-950/80 text-white text-[10px] px-1.5 py-0.5 leading-none font-medium">
-                    +{inspirationImages.length - 1}
-                  </span>
-                )}
-              </div>
-            ) : (
-              <div
-                className="h-14 w-14 rounded-xl bg-rose-50/40 border border-rose-200/80 flex items-center justify-center shrink-0 text-rose-800"
-                aria-hidden="true"
-              >
-                <span className="font-serif italic font-normal text-lg">PN</span>
-              </div>
-            )}
-
-            <div className="min-w-0 flex-1">
-              <div className="flex items-center gap-2 flex-wrap mb-2">
-                <h3 className="text-lg sm:text-xl font-serif text-stone-900 truncate">
-                  {booking.services.length === 1
-                    ? booking.services[0].service?.name || 'Salon service'
-                    : `${booking.services.length} services`}
-                </h3>
-                <StatusBadge status={booking.status} />
-                <DownpaymentBadge status={downpaymentStatus} />
-              </div>
-              <p className="text-xs text-stone-500 tabular-nums font-sans">
-                Booked on {formatDate(booking.createdAt)}
-              </p>
+        {/* Header row: Service Name, Status Badges, Total Fee */}
+        <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
+          <div className="min-w-0 flex-1">
+            <div className="flex items-center gap-2 flex-wrap mb-1.5">
+              <h3 className="text-lg sm:text-xl font-serif text-stone-900 truncate">
+                {booking.services.length === 1
+                  ? booking.services[0].service?.name || 'Salon service'
+                  : `${booking.services.length} services`}
+              </h3>
+              <StatusBadge status={booking.status} />
+              <DownpaymentBadge status={downpaymentStatus} />
             </div>
+            <p className="text-xs text-stone-500 tabular-nums font-sans">
+              Booked on {formatDate(booking.createdAt)}
+            </p>
           </div>
 
           <div className="text-left sm:text-right shrink-0">
@@ -391,10 +367,14 @@ export function BookingCard({ booking, onCancel, onPaymentSubmitted }: BookingCa
           </div>
         </div>
 
-        {/* Itemized Services Breakdown */}
-        <div className="border-t border-b border-rose-200/70 py-4 my-4">
-          <ServiceList services={booking.services} />
-        </div>
+        {/* Itemized Services Breakdown (only when multiple services or quantity > 1) */}
+        {booking.services.length > 1 || (booking.services[0]?.quantity || 1) > 1 ? (
+          <div className="border-t border-b border-rose-200/60 py-3.5 my-4">
+            <ServiceList services={booking.services} />
+          </div>
+        ) : (
+          <div className="border-t border-rose-200/60 my-4" />
+        )}
 
         {/* Metadata Strip & Action Buttons */}
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 font-sans">
@@ -432,11 +412,14 @@ export function BookingCard({ booking, onCancel, onPaymentSubmitted }: BookingCa
           </div>
 
           <div className="flex items-center gap-2.5 flex-wrap">
-            {inspirationUrl && (
+            {inspirationImages.length > 0 && (
               <button
                 type="button"
-                onClick={() => setShowInspirationModal(true)}
-                className="inline-flex items-center justify-center h-10 px-4 rounded-full border border-rose-200/80 bg-white hover:bg-rose-50:bg-rose-950/40 text-stone-700 text-xs font-medium gap-1.5 transition-colors"
+                onClick={() => {
+                  setActiveInspirationIndex(0);
+                  setShowInspirationModal(true);
+                }}
+                className="inline-flex items-center justify-center h-10 px-4 rounded-full border border-rose-200/80 bg-white hover:bg-rose-50 text-stone-700 text-xs font-medium gap-1.5 transition-colors"
               >
                 <ImageIcon className="h-3.5 w-3.5 stroke-[1.5]" />
                 Inspiration

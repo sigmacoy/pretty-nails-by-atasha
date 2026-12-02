@@ -4,16 +4,13 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { useQuery } from '@/hooks/useApi';
 import { loyaltyApi } from '@/lib/api';
-import { LoyaltyCardDto, StampResponse, LoyaltySettingsDto, StampHistoryDto, StampHistoryEntryDto, LoyaltyTiersDto, LoyaltyTierDto, LoyaltyStampDto } from '@/types';
+import { LoyaltyCardDto, LoyaltySettingsDto, StampHistoryDto, StampHistoryEntryDto, LoyaltyTiersDto, LoyaltyTierDto, LoyaltyStampDto } from '@/types';
 import { LoyaltyCard } from '@/components/customer/LoyaltyCard';
-import { QRScanner } from '@/components/loyalty/QRScanner';
-import { Modal } from '@/components/ui/Modal';
 import { Badge } from '@/components/ui/Badge';
 import { formatDate, formatMemberCardId } from '@/lib/utils';
 import { useAuth } from '@/lib/auth';
 import { toast } from 'sonner';
-import { QRCodeSVG } from 'qrcode.react';
-import { Gift, Clock, Info, AlertCircle, QrCode, Check, Copy, Wallet, Download, History, Award, ChevronRight } from 'lucide-react';
+import { Gift, Clock, Info, AlertCircle, Check, Copy, History, Award, ChevronRight } from 'lucide-react';
 
 /**
  * PURPOSE: Customer loyalty page displaying the user's stamp card, tier progress, and reward status.
@@ -25,9 +22,6 @@ import { Gift, Clock, Info, AlertCircle, QrCode, Check, Copy, Wallet, Download, 
  */
 export default function LoyaltyPage() {
   const { isAuthenticated } = useAuth();
-  const [isScannerOpen, setIsScannerOpen] = useState(false);
-  const [isCustomerQROpen, setIsCustomerQROpen] = useState(false);
-  const [isAddingStamp, setIsAddingStamp] = useState(false);
   const [hasCopiedVoucher, setHasCopiedVoucher] = useState(false);
   const [activeTab, setActiveTab] = useState<'card' | 'history' | 'tiers'>('card');
   const [historyFilter, setHistoryFilter] = useState<'all' | 'EARNED' | 'REDEEMED' | 'EXPIRED' | 'ADJUSTMENT'>('all');
@@ -117,26 +111,6 @@ export default function LoyaltyPage() {
     setHasCopiedVoucher(true);
     toast.success('Studio reward voucher code copied to clipboard.');
     setTimeout(() => setHasCopiedVoucher(false), 2000);
-  };
-
-  const handleAddStamp = async (qrCode: string) => {
-    setIsAddingStamp(true);
-    try {
-      const response = await loyaltyApi.addStamp(qrCode);
-      const result = response.data as StampResponse;
-
-      if (result.success) {
-        toast.success(result.message || 'Loyalty stamp recorded for your studio card.');
-        refetch();
-      } else {
-        toast.error(result.message || 'Unable to record loyalty stamp. Please present your code to studio staff.');
-      }
-    } catch (err: unknown) {
-      const axiosError = err as { response?: { data?: { message?: string } } };
-      toast.error(axiosError.response?.data?.message || 'Unable to record loyalty stamp. Please present your code to studio staff.');
-    } finally {
-      setIsAddingStamp(false);
-    }
   };
 
   if (!isAuthenticated) {
@@ -234,8 +208,6 @@ export default function LoyaltyPage() {
         <LoyaltyCard
           data={loyaltyCard}
           maxStamps={MAX_STAMPS}
-          onScanQR={() => setIsScannerOpen(true)}
-          onShowQR={() => setIsCustomerQROpen(true)}
           isLoading={isLoading}
         />
 
@@ -288,17 +260,9 @@ export default function LoyaltyPage() {
                     </button>
                   </div>
                 </div>
-                <button
-                  type="button"
-                  onClick={() => setIsCustomerQROpen(true)}
-                  className="inline-flex items-center justify-center h-10 px-5 rounded-full border border-rose-200/80 bg-white hover:bg-rose-50 text-stone-800 text-xs font-medium gap-1.5 transition-colors shadow-xs"
-                >
-                  <QrCode className="h-3.5 w-3.5 stroke-[1.5]" />
-                  Present Voucher QR
-                </button>
               </div>
               <p className="text-xs text-stone-600 leading-relaxed border-t border-rose-200/60 pt-2.5">
-                Redeemable for one complimentary gel manicure or structured BIAB treatment. Present this card or voucher QR to your nail artist during checkout.
+                Redeemable for one complimentary gel manicure or structured BIAB treatment. Present this voucher code to your nail artist during checkout.
               </p>
             </div>
           ) : (
@@ -650,51 +614,6 @@ export default function LoyaltyPage() {
             Tiers
           </button>
         </div>
-
-        {/* Member QR Presentation Modal */}
-        <Modal
-          isOpen={isCustomerQROpen}
-          onClose={() => setIsCustomerQROpen(false)}
-          title="Member Stamp QR"
-          description="Present to nail artist during checkout to record your visit."
-          size="sm"
-        >
-          <div className="space-y-4 pt-1 font-sans">
-            <div className="flex justify-center py-2">
-              <div className="p-4 rounded-2xl bg-white border border-rose-200/80 shadow-card">
-                <QRCodeSVG
-                  value={loyaltyCard.id}
-                  size={180}
-                  level="M"
-                />
-              </div>
-            </div>
-
-            <div className="text-center space-y-1">
-              <p className="text-[11px] font-mono text-stone-500 tabular-nums">
-                Card ID: {loyaltyCard.id}
-              </p>
-              <p className="text-xs text-stone-600">
-                Staff scans this QR code to issue stamps or verify reward redemption.
-              </p>
-            </div>
-
-            <button
-              type="button"
-              onClick={() => setIsCustomerQROpen(false)}
-              className="w-full inline-flex items-center justify-center h-10 px-5 rounded-full bg-rose-900 hover:bg-rose-950 text-white text-xs font-medium transition-colors shadow-xs"
-            >
-              Done
-            </button>
-          </div>
-        </Modal>
-
-        {/* QR Scanner Modal */}
-        <QRScanner
-          isOpen={isScannerOpen}
-          onClose={() => setIsScannerOpen(false)}
-          onScanSuccess={handleAddStamp}
-        />
       </div>
     </div>
   );

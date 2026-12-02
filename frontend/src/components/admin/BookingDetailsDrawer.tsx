@@ -20,7 +20,6 @@ import {
   Tag,
   ShieldCheck,
   AlertCircle,
-  QrCode,
   Award,
 } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
@@ -46,7 +45,6 @@ interface BookingDetailsDrawerProps {
   onClose: () => void;
   onStatusUpdated?: (bookingId: string, newStatus: BookingStatus) => void;
   customer?: CustomerListDto | null;
-  onTriggerCompletionQR?: (bookingId: string) => void;
 }
 
 function getRestrainedStatusBadge(status: BookingStatus) {
@@ -97,7 +95,6 @@ export function BookingDetailsDrawer({
   onClose,
   onStatusUpdated,
   customer,
-  onTriggerCompletionQR,
 }: BookingDetailsDrawerProps) {
   const [isUpdating, setIsUpdating] = useState(false);
   const [copiedRef, setCopiedRef] = useState(false);
@@ -191,11 +188,6 @@ export function BookingDetailsDrawer({
       await transitionBookingStatus(booking.id, newStatus, reason);
       toast.success(`Appointment status updated to ${getSentenceStatusLabel(newStatus)}.`);
       onStatusUpdated?.(booking.id, newStatus);
-
-      // If marked COMPLETED and completion QR callback is provided, trigger it
-      if (newStatus === 'COMPLETED' && onTriggerCompletionQR) {
-        onTriggerCompletionQR(booking.id);
-      }
 
       // Close reason modal if open
       setReasonModalOpen(false);
@@ -697,17 +689,6 @@ export function BookingDetailsDrawer({
                   <CheckCircle2 className="h-4 w-4 text-emerald-600 stroke-[1.5]" />
                   Appointment completed
                 </span>
-                {onTriggerCompletionQR && (
-                  <Button
-                    size="sm"
-                    variant="outline"
-                    onClick={() => onTriggerCompletionQR(booking.id)}
-                    className="h-9 px-4 text-xs gap-1.5 rounded-full border-rose-300/80 text-rose-900 bg-white/90"
-                  >
-                    <QrCode className="h-3.5 w-3.5 stroke-[1.5]" />
-                    Completion QR
-                  </Button>
-                )}
               </div>
             )}
 
