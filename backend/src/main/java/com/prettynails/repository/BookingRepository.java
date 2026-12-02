@@ -59,6 +59,8 @@ public interface BookingRepository extends JpaRepository<Booking, String> {
 
     boolean existsByAppointmentDateAndStartTimeAndStatusIn(LocalDate appointmentDate, String startTime, List<String> statuses);
 
+    boolean existsByUserIdAndAppointmentDateAndStatusIn(String userId, LocalDate appointmentDate, List<String> statuses);
+
     @Query("SELECT COUNT(b) FROM Booking b WHERE b.appointmentDate = :appointmentDate AND b.startTime = :startTime AND b.status IN :statuses AND b.id != :excludeId")
     long countByAppointmentDateAndStartTimeAndStatusInAndIdNot(
             @Param("appointmentDate") LocalDate appointmentDate,

@@ -295,6 +295,40 @@ export const adminApi = {
   }) => api.post('/notifications/send', { userId, event }),
 };
 
+// Notifications API
+export const notificationsApi = {
+  getHistory: (params?: { type?: string; unreadOnly?: boolean; page?: number; size?: number }) =>
+    api.get<{
+      notifications: Array<{
+        id: string;
+        userId: string;
+        type: string;
+        title: string;
+        message: string;
+        timestamp: string;
+        read: boolean;
+        actionUrl?: string;
+      }>;
+      totalElements: number;
+    }>('/notifications/history', { params }),
+
+  getUnreadCount: () => api.get<number>('/notifications/unread-count'),
+
+  markAsRead: (notificationId: string) =>
+    api.post(`/notifications/${notificationId}/read`),
+
+  markAllAsRead: () => api.post('/notifications/read-all'),
+
+  send: (userId: string, event: {
+    type: string;
+    title: string;
+    message: string;
+    data?: Record<string, unknown>;
+    actionUrl?: string;
+    priority?: number;
+  }) => api.post('/notifications/send', { userId, event }),
+};
+
 // Payments API
 export const paymentsApi = {
   getByBookingId: (bookingId: string) =>

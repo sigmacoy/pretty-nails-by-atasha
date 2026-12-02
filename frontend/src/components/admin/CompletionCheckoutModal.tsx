@@ -84,9 +84,10 @@ export function CompletionCheckoutModal({
         addStamp,
       });
 
+      const awardedStamps = finalTotal > 100000 ? 2 : 1;
       toast.success(
         addStamp
-          ? 'Appointment completed and +1 loyalty stamp added.'
+          ? `Appointment completed and +${awardedStamps} loyalty ${awardedStamps === 1 ? 'stamp' : 'stamps'} added.`
           : 'Appointment completed without adding a loyalty stamp.'
       );
       onCompleted();
@@ -251,7 +252,7 @@ export function CompletionCheckoutModal({
               )}
             >
               <CheckCircle2 className="h-3.5 w-3.5 stroke-[1.75]" />
-              Yes, Add Stamp
+              {finalTotal > 100000 ? 'Yes, Add 2 Stamps' : 'Yes, Add Stamp'}
             </button>
             <button
               type="button"

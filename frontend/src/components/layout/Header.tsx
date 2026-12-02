@@ -7,6 +7,7 @@ import { useState, useRef, useEffect } from 'react';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui';
 import { Avatar } from '@/components/ui/Avatar';
+import { NotificationBell } from '@/components/layout/NotificationBell';
 import { useAuth } from '@/lib/auth';
 
 /**
@@ -164,6 +165,7 @@ export function Header() {
         </div>
 
         <div className="flex items-center gap-3">
+          {isAuthenticated && !isAdmin && <NotificationBell />}
           {isAuthenticated ? (
             <div
               ref={userMenuRef}

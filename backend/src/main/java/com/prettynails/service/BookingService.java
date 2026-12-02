@@ -22,6 +22,7 @@ import com.prettynails.repository.ServiceVariantRepository;
 import com.prettynails.repository.UserRepository;
 import com.prettynails.service.LoyaltyService;
 import com.prettynails.service.NoShowPolicyService;
+import com.prettynails.service.NotificationService;
 import com.prettynails.service.ServiceService;
 import com.prettynails.util.TimeProvider;
 import lombok.RequiredArgsConstructor;
@@ -50,6 +51,7 @@ public class BookingService {
     private final LoyaltyCardRepository loyaltyCardRepository;
     private final LoyaltyService loyaltyService;
     private final NoShowPolicyService noShowPolicyService;
+    private final NotificationService notificationService;
     private final TimeProvider timeProvider;
     private final ServiceService serviceService;
     private final AvailabilityService availabilityService;
@@ -63,6 +65,12 @@ public class BookingService {
     public BookingResponse createBooking(User user, BookingRequest request) {
         // 1. Parse appointmentDate
         LocalDate appointmentDate = LocalDate.parse(request.getAppointmentDate());
+
+        // 1a. Enforce one active booking per customer per day
+        if (user != null && bookingRepository.existsByUserIdAndAppointmentDateAndStatusIn(
+                user.getId(), appointmentDate, List.of("PENDING", "CONFIRMED"))) {
+            throw new BadRequestException("You already have an active booking on this date. Only one booking per day is allowed.");
+        }
 
         // 2. Check availability (if not available or holiday -> 400)
         Availability availability = availabilityRepository.findByDate(appointmentDate).orElse(null);
@@ -306,6 +314,13 @@ public class BookingService {
             loyaltyService.addStampOnBookingCompletion(bookingId, booking.getUserId());
         }
 
+        sendBookingNotification(
+                booking,
+                "BOOKING_COMPLETED",
+                "Appointment Completed",
+                "Your appointment on " + booking.getAppointmentDate() + " is now marked as completed."
+        );
+
         return mapToBookingDto(booking);
     }
 
@@ -356,6 +371,13 @@ public class BookingService {
             loyaltyService.redeemRewardStamps(booking.getUserId(), booking.getId(), loyaltyService.getRewardThreshold());
         }
 
+        sendBookingNotification(
+                booking,
+                "BOOKING_CONFIRMED",
+                "Booking Confirmed",
+                "Your appointment on " + booking.getAppointmentDate() + " at " + booking.getStartTime() + " has been confirmed."
+        );
+
         return mapToBookingDto(booking);
     }
 
@@ -377,6 +399,13 @@ public class BookingService {
 
         booking.setStatus("CANCELLED");
         booking = bookingRepository.save(booking);
+
+        sendBookingNotification(
+                booking,
+                "BOOKING_CANCELLED",
+                "Booking Cancelled",
+                "Your appointment on " + booking.getAppointmentDate() + " at " + booking.getStartTime() + " was cancelled."
+        );
 
         return mapToBookingDto(booking);
     }
@@ -412,6 +441,26 @@ public class BookingService {
             return serviceRepository.findByName("Nail Gel Pedicure").orElse(null);
         }
         return serviceRepository.findAll().stream().findFirst().orElse(null);
+    }
+
+    private void sendBookingNotification(Booking booking, String type, String title, String message) {
+        if (notificationService == null || booking.getUserId() == null) {
+            return;
+        }
+        try {
+            notificationService.sendToUser(
+                    booking.getUserId(),
+                    com.prettynails.dto.NotificationDtos.NotificationEvent.builder()
+                            .type(type)
+                            .title(title)
+                            .message(message)
+                            .actionUrl("/my-bookings")
+                            .priority(2)
+                            .build()
+            );
+        } catch (Exception ignored) {
+            // Notification delivery should not roll back booking state transitions
+        }
     }
 
     private String calculateEndTime(String startTime, int durationMinutes) {
