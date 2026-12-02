@@ -212,8 +212,12 @@ export const loyaltyApi = {
 
 // Availability API
 export const availabilityApi = {
-  getAvailable: () => api.get<import('@/types').AvailabilityDto[]>('/availability'),
+  getAvailable: (includeClosed?: boolean) =>
+    api.get<import('@/types').AvailabilityDto[]>('/availability', {
+      params: includeClosed ? { includeClosed: true } : undefined,
+    }),
   getSlots: (date: string, duration?: number) => api.get<import('@/types').AvailabilitySlotDto[]>('/availability/slots', { params: { date, duration } }),
+  getWeeklySchedule: () => api.get<import('@/types').DayScheduleDto[]>('/availability/weekly-schedule'),
 
   // Admin
   getAdmin: (params?: { start?: string; end?: string }) =>
@@ -223,6 +227,8 @@ export const availabilityApi = {
   delete: (id: string) => api.delete(`/admin/availability/${id}`),
   getBookingsForDate: (date: string) =>
     api.get<import('@/types').BookingDto[]>(`/admin/availability/${date}/bookings`),
+  updateWeeklySchedule: (data: import('@/types').DayScheduleDto[]) =>
+    api.put<import('@/types').DayScheduleDto[]>('/admin/availability/weekly-schedule', data),
 };
 
 // Public Settings API

@@ -38,11 +38,17 @@ export default function AvailabilityPage() {
   const [isLoadingSlots, setIsLoadingSlots] = useState(false);
 
   const { data: availabilityData, isLoading } = useQuery(
-    () => availabilityApi.getAvailable(),
+    () => availabilityApi.getAvailable(true),
+    { enabled: true }
+  );
+
+  const { data: weeklyScheduleData } = useQuery(
+    () => availabilityApi.getWeeklySchedule(),
     { enabled: true }
   );
 
   const availabilities = availabilityData?.data || [];
+  const weeklySchedule = weeklyScheduleData?.data || [];
 
   // Generate calendar days
   const monthStart = startOfMonth(currentMonth);
@@ -66,9 +72,16 @@ export default function AvailabilityPage() {
     return availabilities.some((a) => a.date.split('T')[0] === dateStr);
   };
 
+  const isDateClosed = (date: Date): boolean => {
+    const avail = getAvailabilityForDate(date);
+    if (avail) return !avail.isAvailable;
+    const weeklyDay = weeklySchedule.find((s) => s.dayOfWeek === date.getDay());
+    return weeklyDay ? !weeklyDay.isOpen : false;
+  };
+
   // Fetch available slots from backend when selected date changes
   useEffect(() => {
-    if (selectedDate) {
+    if (selectedDate && !isDateClosed(selectedDate)) {
       const dateStr = format(selectedDate, 'yyyy-MM-dd');
       setIsLoadingSlots(true);
       availabilityApi.getSlots(dateStr)
@@ -83,8 +96,9 @@ export default function AvailabilityPage() {
         });
     } else {
       setTimeSlots([]);
+      setIsLoadingSlots(false);
     }
-  }, [selectedDate]);
+  }, [selectedDate, availabilityData, weeklyScheduleData]);
 
   const handleDateClick = (date: Date) => {
     const dateStr = format(date, 'yyyy-MM-dd');
@@ -169,6 +183,7 @@ export default function AvailabilityPage() {
                   const past = isPast(dateStr);
                   const available = isDateAvailable(day);
                   const hasData = hasAvailabilityData(day);
+                  const closed = isCurrentMonthDay && !past && isDateClosed(day);
 
                   return (
                     <button
@@ -181,8 +196,9 @@ export default function AvailabilityPage() {
                         !isCurrentMonthDay && 'text-stone-300/30 border-transparent pointer-events-none',
                         isCurrentMonthDay && past && 'text-stone-300 opacity-40 border-transparent cursor-not-allowed pointer-events-none',
                         isCurrentMonthDay && !past && !isSelected && available && 'border-rose-200/70 text-stone-900 hover:bg-rose-50 cursor-pointer font-medium hover:border-rose-300',
-                        isCurrentMonthDay && !past && !isSelected && !available && hasData && 'border-stone-100/40 text-stone-400 bg-stone-50/40 cursor-not-allowed',
-                        isCurrentMonthDay && !past && !isSelected && !hasData && 'border-rose-100/60 text-stone-600 hover:bg-rose-50 cursor-pointer',
+                        closed && !isSelected && 'border-stone-200/60 text-stone-400 bg-stone-100/70 cursor-pointer hover:bg-stone-100',
+                        isCurrentMonthDay && !past && !isSelected && !available && !closed && hasData && 'border-stone-100/40 text-stone-400 bg-stone-50/40 cursor-not-allowed',
+                        isCurrentMonthDay && !past && !isSelected && !hasData && !closed && 'border-rose-100/60 text-stone-600 hover:bg-rose-50 cursor-pointer',
                         today && !isSelected && 'ring-1 ring-rose-500/60 font-semibold',
                         isSelected && 'bg-rose-900 border-rose-900 text-white font-semibold shadow-xs'
                       )}
@@ -191,13 +207,24 @@ export default function AvailabilityPage() {
                       aria-disabled={past}
                     >
                       <span className="tabular-nums relative z-10">{format(day, 'd')}</span>
-                      {isCurrentMonthDay && hasData && !past && (
+                      {closed ? (
                         <span
                           className={cn(
-                            'absolute bottom-1.5 left-1/2 -translate-x-1/2 h-1 w-1 rounded-full',
-                            isSelected ? 'bg-white' : available ? 'bg-rose-700' : 'bg-stone-300'
+                            'text-[9px] font-medium uppercase tracking-tight leading-none mt-0.5',
+                            isSelected ? 'text-rose-100' : 'text-stone-400'
                           )}
-                        />
+                        >
+                          Closed
+                        </span>
+                      ) : (
+                        isCurrentMonthDay && hasData && !past && (
+                          <span
+                            className={cn(
+                              'absolute bottom-1.5 left-1/2 -translate-x-1/2 h-1 w-1 rounded-full',
+                              isSelected ? 'bg-white' : available ? 'bg-rose-700' : 'bg-stone-300'
+                            )}
+                          />
+                        )
                       )}
                     </button>
                   );
@@ -213,6 +240,10 @@ export default function AvailabilityPage() {
                 <div className="flex items-center gap-2">
                   <span className="h-2 w-2 rounded-full bg-stone-300" />
                   <span>Fully Booked</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <span className="h-2 w-2 rounded-full bg-stone-400" />
+                  <span>Closed</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <span className="h-2.5 w-2.5 rounded-sm ring-1 ring-rose-500" />
@@ -247,6 +278,15 @@ export default function AvailabilityPage() {
                         <Loader2 className="h-8 w-8 animate-spin text-rose-800" strokeWidth={1.5} />
                         <p className="text-xs sm:text-sm text-stone-600">Loading available time slots...</p>
                       </div>
+                    </div>
+                  ) : isDateClosed(selectedDate) && !isPast(format(selectedDate, 'yyyy-MM-dd')) ? (
+                    <div className="text-center py-14 px-4 rounded-2xl border border-stone-200/80 bg-stone-50/70">
+                      <h4 className="text-xl font-serif font-normal text-stone-900 mb-2">
+                        Closed
+                      </h4>
+                      <p className="text-xs sm:text-sm text-stone-600 max-w-xs mx-auto leading-relaxed font-sans">
+                        The studio is closed on this date. Please choose another date.
+                      </p>
                     </div>
                   ) : timeSlots.length === 0 ? (
                     <div className="text-center py-14 px-4 rounded-2xl border border-rose-200/80 bg-white/80">

@@ -122,6 +122,23 @@ export default function AdminAvailabilityPage() {
     return DEFAULT_WEEKLY_SCHEDULE;
   });
 
+  const { data: weeklyScheduleData } = useQuery(
+    () => availabilityApi.getWeeklySchedule(),
+    { enabled: true, deps: [] }
+  );
+
+  useEffect(() => {
+    const remote = weeklyScheduleData?.data;
+    if (remote && remote.length > 0) {
+      setWeeklySchedule(remote);
+      try {
+        localStorage.setItem('pretty_nails_working_hours', JSON.stringify(remote));
+      } catch {
+        // ignore storage errors
+      }
+    }
+  }, [weeklyScheduleData]);
+
   const { data: availData, isLoading: loading, refetch } = useQuery(
     () => availabilityApi.getAdmin(),
     {
@@ -283,8 +300,9 @@ export default function AdminAvailabilityPage() {
     );
   };
 
-  const handleSaveWeeklySchedule = () => {
+  const handleSaveWeeklySchedule = async () => {
     try {
+      await availabilityApi.updateWeeklySchedule(weeklySchedule);
       localStorage.setItem('pretty_nails_working_hours', JSON.stringify(weeklySchedule));
       toast.success('Studio operating hours saved.');
     } catch {
@@ -296,6 +314,8 @@ export default function AdminAvailabilityPage() {
   const handleApplyScheduleToMonth = async () => {
     try {
       setIsSyncing(true);
+      await availabilityApi.updateWeeklySchedule(weeklySchedule);
+      localStorage.setItem('pretty_nails_working_hours', JSON.stringify(weeklySchedule));
       const daysInCurrentMonth = eachDayOfInterval({ start: monthStart, end: monthEnd });
       let appliedCount = 0;
 

@@ -380,6 +380,16 @@ export interface AvailabilitySlotDto {
   available: boolean;
 }
 
+export interface DayScheduleDto {
+  dayOfWeek: number; // 0 = Sunday, 1 = Monday, ... 6 = Saturday
+  name: string;
+  shortName: string;
+  isOpen: boolean;
+  startTime: string;
+  endTime: string;
+  maxSlots: number;
+}
+
 // ---------- Admin ----------
 export interface AdminStatsDto {
   totalCustomers: number;
