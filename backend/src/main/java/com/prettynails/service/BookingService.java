@@ -26,6 +26,7 @@ import com.prettynails.service.NotificationService;
 import com.prettynails.service.ServiceService;
 import com.prettynails.util.TimeProvider;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -39,6 +40,7 @@ import java.util.stream.Collectors;
 
 @Service
 @RequiredArgsConstructor
+@Slf4j
 public class BookingService {
 
     private final BookingRepository bookingRepository;
@@ -116,7 +118,10 @@ public class BookingService {
             if (service != null) {
                 ServiceVariant variant = null;
                 if (sr.getVariantId() != null) {
-                    variant = serviceVariantRepository.findByServiceIdAndName(service.getId(), sr.getVariantId())
+                    final com.prettynails.entity.Service resolvedService = service;
+                    variant = serviceVariantRepository.findById(sr.getVariantId())
+                            .filter(v -> v.getServiceId().equals(resolvedService.getId()))
+                            .or(() -> serviceVariantRepository.findByServiceIdAndName(resolvedService.getId(), sr.getVariantId()))
                             .orElse(service.getVariants().stream().findFirst().orElse(null));
                 } else if (!service.getVariants().isEmpty()) {
                     variant = service.getVariants().get(0);
@@ -458,8 +463,9 @@ public class BookingService {
                             .priority(2)
                             .build()
             );
-        } catch (Exception ignored) {
+        } catch (Exception ex) {
             // Notification delivery should not roll back booking state transitions
+            log.warn("Failed to send booking notification for booking {}: {}", booking.getId(), ex.getMessage());
         }
     }
 

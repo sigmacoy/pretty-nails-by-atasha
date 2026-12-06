@@ -462,6 +462,24 @@ export interface CustomerListDto {
   loyaltyStamps: number;
 }
 
+export interface CustomerDetailDto {
+  id: string;
+  name: string;
+  email: string;
+  phone?: string;
+  role: string;
+  nickname?: string;
+  emailVerified?: string;
+  createdAt: string;
+  loyaltyStamps: number;
+  rewardThreshold: number;
+  loyaltyCardExpiresAt?: string;
+  totalBookings: number;
+  completedBookings: number;
+  totalSpent: number;
+  bookings: BookingDto[];
+}
+
 export interface CustomerNoteRequest {
   content: string;
 }

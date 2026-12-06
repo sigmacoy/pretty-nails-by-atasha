@@ -10,6 +10,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
@@ -39,19 +40,14 @@ public class NotificationService {
      * Sends a notification to a specific user.
      * Persists to database and pushes to SSE stream if connected.
      */
-    @Transactional
+    @Transactional(propagation = Propagation.REQUIRES_NEW)
     public void sendToUser(String userId, NotificationEvent event) {
-        // Ensure event has ID and timestamp
-        if (event.getId() == null) {
-            event.setId(UUID.randomUUID().toString());
-        }
         if (event.getTimestamp() == null) {
             event.setTimestamp(timeProvider.localNow());
         }
 
-        // Persist to database
+        // Persist to database without pre-setting @GeneratedValue UUID id so Hibernate persists cleanly
         Notification notification = Notification.builder()
-                .id(event.getId())
                 .userId(userId)
                 .type(event.getType())
                 .title(event.getTitle())
@@ -62,7 +58,8 @@ public class NotificationService {
                 .read(false)
                 .createdAt(event.getTimestamp())
                 .build();
-        notificationRepository.save(notification);
+        notification = notificationRepository.save(notification);
+        event.setId(notification.getId());
 
         // Push to SSE if user is connected
         pushToSse(userId, event);

@@ -12,6 +12,7 @@ import {
   CheckCircle,
   Phone,
   Mail,
+  Eye,
 } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 
@@ -22,6 +23,7 @@ export interface CustomersTableProps {
   totalPages: number;
   onPageChange: (page: number) => void;
   onAddNote: (customer: CustomerListDto) => void;
+  onInspect?: (customer: CustomerListDto) => void;
   blockedCustomerIds?: Set<string>;
   onToggleBlock?: (customer: CustomerListDto) => void;
   customerNicknames?: Record<string, string>;
@@ -43,6 +45,7 @@ export function CustomersTable({
   totalPages,
   onPageChange,
   onAddNote,
+  onInspect,
   blockedCustomerIds,
   onToggleBlock,
   customerNicknames = {},
@@ -150,6 +153,17 @@ export function CustomersTable({
   // eslint-disable-next-line react/display-name
   const renderActions = useMemo(() => (row: CustomerListDto) => (
     <div className="flex items-center justify-end gap-1">
+      {onInspect && (
+        <Button
+          variant="ghost"
+          size="sm"
+          onClick={() => onInspect(row)}
+          className="h-7 px-2 text-xs font-medium gap-1 text-rose-800 hover:text-rose-950 hover:bg-rose-50 rounded-md"
+        >
+          <Eye className="h-3.5 w-3.5" strokeWidth={1.5} />
+          <span>Inspect</span>
+        </Button>
+      )}
       <Button
         variant="ghost"
         size="sm"
@@ -177,7 +191,7 @@ export function CustomersTable({
         </Button>
       )}
     </div>
-  ), [blockedSet, onAddNote, onToggleBlock]);
+  ), [blockedSet, onAddNote, onInspect, onToggleBlock]);
 
   // Mobile card render
   // eslint-disable-next-line react/display-name
@@ -272,6 +286,17 @@ export function CustomersTable({
 
         {/* Actions */}
         <div className="pt-2 border-t border-rose-200/60 flex justify-end gap-1">
+          {onInspect && (
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={() => onInspect(row)}
+              className="h-7 px-2 text-xs font-medium gap-1 text-rose-800 hover:text-rose-950 hover:bg-rose-50 rounded-md"
+            >
+              <Eye className="h-3.5 w-3.5" strokeWidth={1.5} />
+              <span>Inspect</span>
+            </Button>
+          )}
           <Button
             variant="ghost"
             size="sm"
@@ -301,7 +326,7 @@ export function CustomersTable({
         </div>
       </div>
     );
-  }, [blockedSet, customerNicknames, onAddNote, onToggleBlock]);
+  }, [blockedSet, customerNicknames, onAddNote, onInspect, onToggleBlock]);
 
   const columns = useMemo<DataTableColumn<CustomerListDto>[]>(() => [
     {

@@ -3,9 +3,12 @@
 import { useState, useCallback, useMemo } from 'react';
 import { useQuery, useMutation } from '@/hooks/useApi';
 import { adminApi } from '@/lib/api';
-import { CustomerListDto } from '@/types';
+import { CustomerListDto, CustomerDetailDto } from '@/types';
 import { CustomersTable, CustomerNoteModal } from '@/components/admin/customers';
-import { Search, X, CheckCircle, Ban, Calendar, Users, Loader2 } from 'lucide-react';
+import { Modal } from '@/components/ui/Modal';
+import { Badge } from '@/components/ui/Badge';
+import { formatDate, formatPrice, formatTime } from '@/lib/utils';
+import { Search, X, CheckCircle, Ban, Calendar, Users, Loader2, Award, Mail, Phone } from 'lucide-react';
 import { toast } from 'sonner';
 import { useAdminErrors } from '@/components/admin/AdminErrorBanner';
 
@@ -29,6 +32,9 @@ export default function AdminCustomersPage() {
   const [statusFilter, setStatusFilter] = useState<StatusFilter>('all');
   const [selectedCustomer, setSelectedCustomer] = useState<CustomerListDto | null>(null);
   const [noteModalOpen, setNoteModalOpen] = useState(false);
+  const [inspectModalOpen, setInspectModalOpen] = useState(false);
+  const [inspectedCustomer, setInspectedCustomer] = useState<CustomerDetailDto | null>(null);
+  const [inspectLoading, setInspectLoading] = useState(false);
   const [blockedCustomers, setBlockedCustomers] = useState<Set<string>>(new Set());
   const [customerNicknames, setCustomerNicknames] = useState<Record<string, string>>({});
 
@@ -136,6 +142,21 @@ export default function AdminCustomersPage() {
   const handleCloseNoteModal = useCallback(() => {
     setNoteModalOpen(false);
     setSelectedCustomer(null);
+  }, []);
+
+  const handleInspectCustomer = useCallback(async (customer: CustomerListDto) => {
+    setInspectModalOpen(true);
+    setInspectedCustomer(null);
+    setInspectLoading(true);
+    try {
+      const res = await adminApi.getCustomerDetail(customer.id);
+      setInspectedCustomer(res.data);
+    } catch {
+      toast.error('Failed to load customer details.');
+      setInspectModalOpen(false);
+    } finally {
+      setInspectLoading(false);
+    }
   }, []);
 
   const handleSaveNoteSuccess = useCallback((customer: CustomerListDto, nickname?: string) => {
@@ -286,6 +307,7 @@ export default function AdminCustomersPage() {
           totalPages={totalPages}
           onPageChange={setCurrentPage}
           onAddNote={handleOpenNoteModal}
+          onInspect={handleInspectCustomer}
           blockedCustomerIds={blockedCustomers}
           onToggleBlock={handleToggleBlock}
           customerNicknames={customerNicknames}
@@ -307,6 +329,109 @@ export default function AdminCustomersPage() {
         initialNickname={selectedCustomer ? customerNicknames[selectedCustomer.id] || '' : ''}
         onSaveSuccess={handleSaveNoteSuccess}
       />
+
+      {/* Customer Inspect Modal */}
+      <Modal
+        isOpen={inspectModalOpen}
+        onClose={() => setInspectModalOpen(false)}
+        title={inspectedCustomer ? `Client Profile: ${inspectedCustomer.name}` : 'Client Profile'}
+        size="lg"
+      >
+        {inspectLoading ? (
+          <div className="py-12 flex items-center justify-center gap-2 text-sm text-stone-500">
+            <Loader2 className="h-4 w-4 animate-spin text-rose-800" />
+            <span>Loading client profile and history...</span>
+          </div>
+        ) : inspectedCustomer ? (
+          <div className="space-y-6 max-h-[75vh] overflow-y-auto pr-1">
+            {/* Profile & Contact */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 rounded-xl border border-rose-200/70 bg-rose-50/40 p-4 text-xs">
+              <div className="space-y-1.5">
+                <p className="text-[11px] uppercase tracking-wider text-rose-800 font-semibold">Profile Details</p>
+                <p className="text-sm font-medium text-stone-900">{inspectedCustomer.name}</p>
+                <p className="flex items-center gap-1.5 text-stone-600">
+                  <Mail className="h-3.5 w-3.5 text-rose-700" />
+                  <span>{inspectedCustomer.email}</span>
+                </p>
+                {inspectedCustomer.phone && (
+                  <p className="flex items-center gap-1.5 text-stone-600">
+                    <Phone className="h-3.5 w-3.5 text-rose-700" />
+                    <span>{inspectedCustomer.phone}</span>
+                  </p>
+                )}
+              </div>
+              <div className="space-y-1.5">
+                <p className="text-[11px] uppercase tracking-wider text-rose-800 font-semibold">Studio Loyalty & Summary</p>
+                <p className="flex items-center gap-1.5 text-stone-800 font-medium">
+                  <Award className="h-3.5 w-3.5 text-rose-800" />
+                  <span>
+                    {inspectedCustomer.loyaltyStamps} / {inspectedCustomer.rewardThreshold || 9} stamps
+                  </span>
+                  {inspectedCustomer.loyaltyStamps >= (inspectedCustomer.rewardThreshold || 9) && (
+                    <Badge variant="success" className="text-[10px]">Free Nail Set Ready</Badge>
+                  )}
+                </p>
+                <p className="text-stone-600">
+                  Bookings: <span className="font-mono font-medium text-stone-900">{inspectedCustomer.totalBookings}</span> total ({inspectedCustomer.completedBookings} completed)
+                </p>
+                <p className="text-stone-600">
+                  Lifetime spend: <span className="font-mono font-medium text-stone-900">{formatPrice(inspectedCustomer.totalSpent || 0)}</span>
+                </p>
+              </div>
+            </div>
+
+            {/* Booking History */}
+            <div className="space-y-2.5">
+              <h3 className="text-xs font-semibold uppercase tracking-wider text-rose-800">
+                Booking History ({inspectedCustomer.bookings?.length || 0})
+              </h3>
+              {inspectedCustomer.bookings && inspectedCustomer.bookings.length > 0 ? (
+                <div className="space-y-2">
+                  {inspectedCustomer.bookings.map((b) => (
+                    <div
+                      key={b.id}
+                      className="rounded-xl border border-rose-200/70 bg-white p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs"
+                    >
+                      <div className="space-y-0.5">
+                        <div className="flex items-center gap-2">
+                          <span className="font-medium text-stone-900">
+                            {formatDate(b.appointmentDate)} · {formatTime(b.startTime)}
+                          </span>
+                          <Badge
+                            variant={
+                              b.status === 'COMPLETED'
+                                ? 'success'
+                                : b.status === 'CONFIRMED'
+                                ? 'info'
+                                : b.status === 'CANCELLED'
+                                ? 'destructive'
+                                : 'warning'
+                            }
+                          >
+                            {b.status}
+                          </Badge>
+                        </div>
+                        <p className="text-stone-600">
+                          {b.services && b.services.length > 0
+                            ? b.services.map((s) => s.service?.name || 'Treatment').join(', ')
+                            : 'Studio Appointment'}
+                        </p>
+                      </div>
+                      <div className="font-mono font-medium text-stone-900 tabular-nums shrink-0">
+                        {formatPrice(b.totalPrice)}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <p className="text-xs text-stone-500 italic py-4 text-center border border-dashed border-rose-200 rounded-xl">
+                  No bookings recorded for this customer yet.
+                </p>
+              )}
+            </div>
+          </div>
+        ) : null}
+      </Modal>
     </div>
   );
 }

@@ -285,25 +285,31 @@ public class AvailabilityService {
 
     @Transactional
     public AvailabilityDto createAvailability(AvailabilityRequest request) {
+        boolean isAvailable = request.getIsAvailable() != null ? request.getIsAvailable() : true;
+        String startTime = (request.getStartTime() != null && !request.getStartTime().isBlank()) ? request.getStartTime() : "08:00";
+        String endTime = (request.getEndTime() != null && !request.getEndTime().isBlank()) ? request.getEndTime() : "22:00";
+        int maxSlots = request.getMaxSlots() != null ? request.getMaxSlots() : 4;
+        String note = request.getNote() != null ? request.getNote() : "";
+
         Availability availability = availabilityRepository.findByDate(request.getDate())
                 .map(existing -> {
-                    existing.setIsAvailable(request.getIsAvailable());
-                    existing.setStartTime(request.getStartTime());
-                    existing.setEndTime(request.getEndTime());
-                    existing.setMaxSlots(request.getMaxSlots());
-                    existing.setNote(request.getNote());
+                    existing.setIsAvailable(isAvailable);
+                    existing.setStartTime(startTime);
+                    existing.setEndTime(endTime);
+                    existing.setMaxSlots(maxSlots);
+                    existing.setNote(note);
                     return existing;
                 })
                 .orElseGet(() -> Availability.builder()
                         .date(request.getDate())
-                        .isAvailable(request.getIsAvailable())
-                        .startTime(request.getStartTime())
-                        .endTime(request.getEndTime())
-                        .maxSlots(request.getMaxSlots())
-                        .note(request.getNote())
+                        .isAvailable(isAvailable)
+                        .startTime(startTime)
+                        .endTime(endTime)
+                        .maxSlots(maxSlots)
+                        .note(note)
                         .build());
 
-        availability = availabilityRepository.save(availability);
+        availability = availabilityRepository.saveAndFlush(availability);
         return mapToDto(availability);
     }
 
@@ -313,13 +319,13 @@ public class AvailabilityService {
                 .orElseThrow(() -> new ResourceNotFoundException("Availability", "id", id));
 
         availability.setDate(request.getDate());
-        availability.setIsAvailable(request.getIsAvailable());
-        availability.setStartTime(request.getStartTime());
-        availability.setEndTime(request.getEndTime());
-        availability.setMaxSlots(request.getMaxSlots());
-        availability.setNote(request.getNote());
+        availability.setIsAvailable(request.getIsAvailable() != null ? request.getIsAvailable() : true);
+        availability.setStartTime((request.getStartTime() != null && !request.getStartTime().isBlank()) ? request.getStartTime() : "08:00");
+        availability.setEndTime((request.getEndTime() != null && !request.getEndTime().isBlank()) ? request.getEndTime() : "22:00");
+        availability.setMaxSlots(request.getMaxSlots() != null ? request.getMaxSlots() : 4);
+        availability.setNote(request.getNote() != null ? request.getNote() : "");
 
-        availability = availabilityRepository.save(availability);
+        availability = availabilityRepository.saveAndFlush(availability);
         return mapToDto(availability);
     }
 
@@ -339,7 +345,7 @@ public class AvailabilityService {
                 .endTime(a.getEndTime())
                 .maxSlots(a.getMaxSlots())
                 .note(null)
-                .createdAt(a.getCreatedAt().toString())
+                .createdAt(a.getCreatedAt() != null ? a.getCreatedAt().toString() : null)
                 .updatedAt(a.getUpdatedAt() != null ? a.getUpdatedAt().toString() : null)
                 .build();
     }
@@ -353,7 +359,7 @@ public class AvailabilityService {
                 .endTime(a.getEndTime())
                 .maxSlots(a.getMaxSlots())
                 .note(a.getNote())
-                .createdAt(a.getCreatedAt().toString())
+                .createdAt(a.getCreatedAt() != null ? a.getCreatedAt().toString() : null)
                 .updatedAt(a.getUpdatedAt() != null ? a.getUpdatedAt().toString() : null)
                 .build();
     }

@@ -520,7 +520,16 @@ export function BookingForm() {
       };
 
       const response = await bookingsApi.create(bookingData);
-      // Payment record is created atomically by backend when paymentReference is provided
+      // Upload payment proof receipt screenshot if provided
+      const createdBookingId = (response.data as unknown as { bookingId?: string; id?: string })?.bookingId || response.data?.id;
+      if (receiptFile && createdBookingId) {
+        try {
+          await paymentsApi.uploadProof(createdBookingId, receiptFile);
+        } catch (uploadError) {
+          console.error('Payment proof upload failed after booking creation:', uploadError);
+          toast.error('Booking created, but receipt screenshot upload failed. You can re-upload it on My Bookings.');
+        }
+      }
 
       // Clear draft on successful booking
       clearBookingDraft();

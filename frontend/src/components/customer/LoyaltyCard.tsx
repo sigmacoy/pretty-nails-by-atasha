@@ -192,17 +192,17 @@ export function LoyaltyCard({
           </div>
         )}
 
-        {/* 10-Stamp Complimentary Gel Reward Notice */}
+        {/* 9-Stamp Free Nail Set Reward Notice */}
         <div className="p-4 sm:p-5 rounded-2xl bg-rose-50/70 border border-rose-200/80 flex items-start gap-3.5 font-sans">
           <div className="p-2 rounded-xl bg-rose-100/80 text-rose-900 shrink-0 border border-rose-200">
             <Gift className="h-5 w-5 stroke-[1.5]" />
           </div>
           <div className="space-y-1 text-xs">
             <p className="font-serif font-medium text-sm text-stone-900">
-              10-Stamp Complimentary Gel Reward
+              {maxStamps}-Stamp Free Nail Set Reward
             </p>
             <p className="text-stone-600 leading-relaxed font-normal">
-              10 completed appointments unlock a complimentary structured BIAB overlay or gel manicure treatment. Present this card to your nail artist during checkout to redeem.
+              {maxStamps} completed appointments unlock a complimentary Free Nail Set treatment. Present this card to your nail artist during checkout to redeem.
             </p>
           </div>
         </div>

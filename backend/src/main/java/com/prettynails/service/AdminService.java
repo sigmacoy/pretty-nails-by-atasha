@@ -86,36 +86,62 @@ public class AdminService {
     /**
      * Get reports for a given period
      */
+    @Transactional(readOnly = true)
     public AdminReportsDto getReports(String period) {
-        LocalDateTime startDateTime;
         LocalDateTime endDateTime = timeProvider.localNow();
+        LocalDate end = endDateTime.toLocalDate();
+        LocalDateTime startDateTime;
+        LocalDate start;
 
-        if ("week".equalsIgnoreCase(period)) {
-            startDateTime = endDateTime.minusWeeks(1);
-        } else if ("month".equalsIgnoreCase(period)) {
-            startDateTime = endDateTime.minusMonths(1);
-        } else if ("quarter".equalsIgnoreCase(period)) {
-            startDateTime = endDateTime.minusMonths(3);
-        } else if ("year".equalsIgnoreCase(period)) {
-            startDateTime = endDateTime.minusYears(1);
-        } else {
-            // Default to month
-            startDateTime = endDateTime.minusMonths(1);
+        String normalized = period != null ? period.trim().toLowerCase() : "this-month";
+        switch (normalized) {
+            case "today" -> {
+                start = end;
+                startDateTime = start.atStartOfDay();
+            }
+            case "this-week", "week" -> {
+                startDateTime = endDateTime.minusWeeks(1);
+                start = startDateTime.toLocalDate();
+            }
+            case "last-month" -> {
+                LocalDate firstOfLastMonth = end.minusMonths(1).withDayOfMonth(1);
+                start = firstOfLastMonth;
+                end = firstOfLastMonth.withDayOfMonth(firstOfLastMonth.lengthOfMonth());
+                startDateTime = start.atStartOfDay();
+                endDateTime = end.atTime(23, 59, 59);
+            }
+            case "quarter" -> {
+                startDateTime = endDateTime.minusMonths(3);
+                start = startDateTime.toLocalDate();
+            }
+            case "this-year", "year" -> {
+                start = end.withDayOfYear(1);
+                startDateTime = start.atStartOfDay();
+            }
+            case "this-month", "month" -> {
+                start = end.withDayOfMonth(1);
+                startDateTime = start.atStartOfDay();
+            }
+            default -> {
+                startDateTime = endDateTime.minusMonths(1);
+                start = startDateTime.toLocalDate();
+            }
         }
 
-        LocalDate start = startDateTime.toLocalDate();
-        LocalDate end = endDateTime.toLocalDate();
-
-        // Revenue in period
+        // Revenue in period (from completed bookings)
         Long revenue = bookingRepository.sumTotalPriceByStatusAndDateBetween("COMPLETED", start, end);
         if (revenue == null) revenue = 0L;
 
-        // Bookings count in period
-        long bookingsCount = bookingRepository.countByAppointmentDateBetween(start, end);
+        // Active & completed bookings count in period
+        List<String> activeAndCompleted = List.of("PENDING", "CONFIRMED", "COMPLETED");
+        long bookingsCount = bookingRepository.countByAppointmentDateBetweenAndStatusIn(start, end, activeAndCompleted);
 
-        // Top services in period
-        List<Booking> completedBookings = bookingRepository.findByStatusAndAppointmentDateBetween("COMPLETED", start, end);
-        Map<String, Long> serviceCounts = completedBookings.stream()
+        // Top services in period across completed and active bookings
+        List<Booking> periodBookings = bookingRepository.findByAppointmentDateBetweenOrderByAppointmentDateAscStartTimeAsc(start, end)
+                .stream()
+                .filter(b -> activeAndCompleted.contains(b.getStatus()))
+                .toList();
+        Map<String, Long> serviceCounts = periodBookings.stream()
                 .flatMap(booking -> booking.getServices().stream())
                 .collect(Collectors.groupingBy(
                         bs -> bs.getService() != null ? bs.getService().getName() : "Unknown",
@@ -253,6 +279,53 @@ public class AdminService {
         List<CustomerListDto> pageContent = (start <= end) ? dtos.subList(start, end) : List.of();
 
         return new PageImpl<>(pageContent, pageable, dtos.size());
+    }
+
+    /**
+     * Get detailed customer profile, booking history, and loyalty status
+     */
+    @Transactional(readOnly = true)
+    public CustomerDetailDto getCustomerDetail(String userId) {
+        User user = userRepository.findById(userId)
+                .orElseThrow(() -> new ResourceNotFoundException("User", "id", userId));
+
+        Optional<LoyaltyCard> loyaltyCardOpt = loyaltyCardRepository.findByUserId(userId);
+        int stamps = loyaltyCardOpt.map(LoyaltyCard::getStampCount).orElse(0);
+        LocalDateTime expiresAt = loyaltyCardOpt.map(LoyaltyCard::getExpiresAt).orElse(null);
+        int rewardThreshold = getLoyaltySettings().getRewardThreshold() != null
+                ? getLoyaltySettings().getRewardThreshold()
+                : 9;
+
+        List<Booking> bookings = bookingRepository.findByUserIdOrderByAppointmentDateDesc(userId);
+        List<BookingDto> bookingDtos = bookings.stream()
+                .map(this::mapToBookingDto)
+                .collect(Collectors.toList());
+
+        long completedCount = bookings.stream()
+                .filter(b -> "COMPLETED".equals(b.getStatus()))
+                .count();
+        long totalSpent = bookings.stream()
+                .filter(b -> "COMPLETED".equals(b.getStatus()) && b.getTotalPrice() != null)
+                .mapToLong(Booking::getTotalPrice)
+                .sum();
+
+        return CustomerDetailDto.builder()
+                .id(user.getId())
+                .name(user.getName())
+                .email(user.getEmail())
+                .phone(user.getPhone())
+                .role(user.getRole())
+                .nickname(user.getNickname())
+                .emailVerified(user.getEmailVerified())
+                .createdAt(user.getCreatedAt())
+                .loyaltyStamps(stamps)
+                .rewardThreshold(rewardThreshold)
+                .loyaltyCardExpiresAt(expiresAt)
+                .totalBookings((long) bookings.size())
+                .completedBookings(completedCount)
+                .totalSpent(totalSpent)
+                .bookings(bookingDtos)
+                .build();
     }
 
     /**

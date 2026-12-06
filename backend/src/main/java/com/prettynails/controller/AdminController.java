@@ -101,6 +101,11 @@ public class AdminController {
         return ResponseEntity.ok(response);
     }
 
+    @GetMapping("/customers/{userId}")
+    public ResponseEntity<CustomerDetailDto> getCustomerDetail(@PathVariable String userId) {
+        return ResponseEntity.ok(adminService.getCustomerDetail(userId));
+    }
+
     @GetMapping("/customers/{userId}/notes")
     public ResponseEntity<List<CustomerNoteDto>> getCustomerNotes(@PathVariable String userId) {
         List<CustomerNoteDto> notes = adminService.getCustomerNotes(userId);

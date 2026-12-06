@@ -80,7 +80,7 @@ public class GalleryService {
                 .isActive(request.getIsActive() != null ? request.getIsActive() : true)
                 .build();
 
-        gallery = galleryRepository.save(gallery);
+        gallery = galleryRepository.saveAndFlush(gallery);
         return mapToDto(gallery);
     }
 
@@ -98,7 +98,7 @@ public class GalleryService {
         gallery.setShape(request.getShape());
         gallery.setIsActive(request.getIsActive() != null ? request.getIsActive() : true);
 
-        gallery = galleryRepository.save(gallery);
+        gallery = galleryRepository.saveAndFlush(gallery);
         return mapToDto(gallery);
     }
 
@@ -170,7 +170,7 @@ public class GalleryService {
                 .shape(g.getShape())
                 .isActive(g.getIsActive())
                 .viewCount(g.getViewCount())
-                .createdAt(g.getCreatedAt().toString())
+                .createdAt(g.getCreatedAt() != null ? g.getCreatedAt().toString() : null)
                 .updatedAt(g.getUpdatedAt() != null ? g.getUpdatedAt().toString() : null)
                 .build();
     }

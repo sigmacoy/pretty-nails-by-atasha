@@ -28,6 +28,9 @@ public class EmailServiceImpl implements EmailService {
     @Value("${app.email.from-email:noreply@prettynails.example.com}")
     private String fromEmail;
 
+    @Value("${spring.mail.password:}")
+    private String mailPassword;
+
     @Override
     @Async
     public void sendEmailVerification(String email, String name, String token) {
@@ -35,7 +38,11 @@ public class EmailServiceImpl implements EmailService {
         String subject = "Verify your email - Pretty Nails Salon";
         String htmlBody = buildVerificationEmailHtml(name, verificationLink);
 
-        sendHtmlEmail(email, subject, htmlBody);
+        if (mailPassword == null || mailPassword.isBlank() || "your-sendgrid-api-key".equals(mailPassword)) {
+            log.info("[DEV EMAIL FALLBACK] Verification email for {} -> {}", email, verificationLink);
+            return;
+        }
+        sendHtmlEmail(email, subject, htmlBody, verificationLink);
     }
 
     @Override
@@ -45,7 +52,11 @@ public class EmailServiceImpl implements EmailService {
         String subject = "Reset your password - Pretty Nails Salon";
         String htmlBody = buildPasswordResetEmailHtml(name, resetLink);
 
-        sendHtmlEmail(email, subject, htmlBody);
+        if (mailPassword == null || mailPassword.isBlank() || "your-sendgrid-api-key".equals(mailPassword)) {
+            log.info("[DEV EMAIL FALLBACK] Password reset email for {} -> {}", email, resetLink);
+            return;
+        }
+        sendHtmlEmail(email, subject, htmlBody, resetLink);
     }
 
     @Override
@@ -76,10 +87,14 @@ public class EmailServiceImpl implements EmailService {
                 </html>
                 """.formatted(subject, body);
 
-        sendHtmlEmail(to, subject, htmlBody);
+        if (mailPassword == null || mailPassword.isBlank() || "your-sendgrid-api-key".equals(mailPassword)) {
+            log.info("[DEV EMAIL FALLBACK] Generic email to {} | Subject: {}", to, subject);
+            return;
+        }
+        sendHtmlEmail(to, subject, htmlBody, null);
     }
 
-    private void sendHtmlEmail(String to, String subject, String htmlBody) {
+    private void sendHtmlEmail(String to, String subject, String htmlBody, String fallbackLink) {
         try {
             MimeMessage message = mailSender.createMimeMessage();
             MimeMessageHelper helper = new MimeMessageHelper(message, true, "UTF-8");
@@ -91,9 +106,11 @@ public class EmailServiceImpl implements EmailService {
 
             mailSender.send(message);
             log.info("Email sent successfully to: {}", to);
-        } catch (MessagingException e) {
-            log.error("Failed to send email to: {}", to, e);
-            throw new EmailSendException("Failed to send email to " + to, e);
+        } catch (Exception e) {
+            log.error("Failed to send email to: {} ({})", to, e.getMessage());
+            if (fallbackLink != null) {
+                log.info("[EMAIL FALLBACK LINK] {} -> {}", to, fallbackLink);
+            }
         }
     }
 

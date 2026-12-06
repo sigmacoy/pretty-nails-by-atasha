@@ -256,6 +256,8 @@ export const adminApi = {
     api.put<import('@/types').GeneralSettingsDto>('/admin/settings/general', data),
   getCustomers: (search?: string) =>
     api.get<import('@/types').CustomerListDto[]>('/admin/customers', { params: { search } }),
+  getCustomerDetail: (userId: string) =>
+    api.get<import('@/types').CustomerDetailDto>(`/admin/customers/${userId}`),
   blockCustomer: (userId: string) =>
     api.patch<{ message: string }>(`/admin/customers/${userId}/block`),
   unblockCustomer: (userId: string) =>

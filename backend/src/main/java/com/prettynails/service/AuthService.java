@@ -61,6 +61,7 @@ public class AuthService {
         } catch (JsonProcessingException e) {
             throw new IllegalStateException("Failed to serialize password history", e);
         }
+        String verificationToken = UUID.randomUUID().toString();
         User user = User.builder()
                 .name(request.getName())
                 .email(request.getEmail().toLowerCase().trim())
@@ -69,7 +70,8 @@ public class AuthService {
                 .role("CUSTOMER")
                 .passwordChangedAt(timeProvider.localNow())
                 .passwordHistory(passwordHistoryJson)
-                .emailVerified(timeProvider.localNow()) // Auto-verify for prototype smooth login
+                .emailVerificationToken(verificationToken)
+                .emailVerificationTokenExpiresAt(timeProvider.localNow().plusHours(VERIFICATION_TOKEN_EXPIRY_HOURS))
                 .build();
 
         user = userRepository.save(user);
@@ -82,8 +84,7 @@ public class AuthService {
                 .build();
         loyaltyCardRepository.save(loyaltyCard);
 
-        // No email verification token needed for auto-verified prototype users
-        // Commented out for prototype: emailService.sendEmailVerification(...)
+        emailService.sendEmailVerification(user.getEmail(), user.getName(), verificationToken);
 
         String token = jwtUtil.generateToken(user);
         return AuthResponse.builder()

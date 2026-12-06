@@ -40,7 +40,6 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
             "/api/auth/forgot-password",
             "/api/auth/reset-password",
             "/api/availability",
-            "/api/gallery",
             "/uploads/",
             "/api/uploads/",
             "/oauth2/",

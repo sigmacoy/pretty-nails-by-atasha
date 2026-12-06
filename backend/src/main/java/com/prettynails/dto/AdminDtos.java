@@ -96,6 +96,28 @@ public class AdminDtos {
     @Builder
     @NoArgsConstructor
     @AllArgsConstructor
+    public static class CustomerDetailDto {
+        private String id;
+        private String name;
+        private String email;
+        private String phone;
+        private String role;
+        private String nickname;
+        private LocalDateTime emailVerified;
+        private LocalDateTime createdAt;
+        private Integer loyaltyStamps;
+        private Integer rewardThreshold;
+        private LocalDateTime loyaltyCardExpiresAt;
+        private Long totalBookings;
+        private Long completedBookings;
+        private Long totalSpent;
+        private List<BookingDtos.BookingDto> bookings;
+    }
+
+    @Data
+    @Builder
+    @NoArgsConstructor
+    @AllArgsConstructor
     public static class CustomerNoteRequest {
         @NotBlank
         private String content;

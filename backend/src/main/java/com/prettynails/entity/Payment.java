@@ -48,7 +48,7 @@ public class Payment {
     @Builder.Default
     private String reference = "";
 
-    @Column(name = "proof_image_url", length = 500)
+    @Column(name = "proof_image_url", columnDefinition = "TEXT")
     private String proofImageUrl;
 
     @Column(name = "verified_at")

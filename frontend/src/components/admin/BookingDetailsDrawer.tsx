@@ -99,6 +99,7 @@ export function BookingDetailsDrawer({
 }: BookingDetailsDrawerProps) {
   const [isUpdating, setIsUpdating] = useState(false);
   const [copiedRef, setCopiedRef] = useState(false);
+  const [showProofModal, setShowProofModal] = useState(false);
   const [isPhotoModalOpen, setIsPhotoModalOpen] = useState(false);
   const [activePhotoIndex, setActivePhotoIndex] = useState(0);
 
@@ -511,7 +512,7 @@ export function BookingDetailsDrawer({
                       <Button
                         variant="outline"
                         size="sm"
-                        onClick={() => window.open(payment.proofImageUrl, '_blank')}
+                        onClick={() => setShowProofModal(true)}
                         className="h-8 px-3 gap-1 text-xs rounded-full border-rose-300/80 text-rose-900"
                       >
                         <ExternalLink className="h-3.5 w-3.5 stroke-[1.5]" />
@@ -544,6 +545,34 @@ export function BookingDetailsDrawer({
                 </span>
               )}
             </div>
+
+            {payment?.proofImageUrl && (
+              <div className="rounded-xl border border-rose-200/70 bg-white p-3 space-y-2">
+                <div className="flex items-center justify-between">
+                  <span className="text-[11px] font-medium text-stone-600">
+                    Attached payment receipt
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setShowProofModal(true)}
+                    className="text-xs font-medium text-rose-800 hover:text-rose-950 underline underline-offset-2"
+                  >
+                    Enlarge
+                  </button>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setShowProofModal(true)}
+                  className="block w-full overflow-hidden rounded-lg border border-rose-200/60 bg-rose-50/30"
+                >
+                  <img
+                    src={payment.proofImageUrl}
+                    alt="Customer payment proof"
+                    className="max-h-48 w-full object-contain mx-auto"
+                  />
+                </button>
+              </div>
+            )}
 
             <div className="rounded-xl border border-rose-200/60 bg-rose-50/30 p-3 text-xs text-stone-600 space-y-1">
               <p className="font-medium text-stone-900">Manual Verification Policy:</p>
@@ -837,6 +866,31 @@ export function BookingDetailsDrawer({
                 className="h-10 px-5 rounded-full text-xs font-medium"
               >
                 {pendingAction === 'NO_SHOW' ? 'Confirm no-show' : 'Confirm cancellation'}
+              </Button>
+            </div>
+          </div>
+        </Modal>
+      )}
+
+      {/* Payment Proof Lightbox Modal */}
+      {showProofModal && payment?.proofImageUrl && (
+        <Modal
+          isOpen={showProofModal}
+          onClose={() => setShowProofModal(false)}
+          title="Customer Payment Proof"
+          size="lg"
+        >
+          <div className="space-y-4">
+            <div className="rounded-xl border border-rose-200 bg-rose-50/30 p-2 flex items-center justify-center">
+              <img
+                src={payment.proofImageUrl}
+                alt="Customer payment proof full view"
+                className="max-h-[70vh] w-auto object-contain rounded-lg"
+              />
+            </div>
+            <div className="flex justify-end">
+              <Button variant="outline" onClick={() => setShowProofModal(false)}>
+                Close
               </Button>
             </div>
           </div>

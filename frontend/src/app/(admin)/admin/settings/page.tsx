@@ -3,7 +3,8 @@
 import { useState, useEffect, useCallback } from 'react';
 import { useQuery, useMutation } from '@/hooks/useApi';
 import { adminApi } from '@/lib/api';
-import { LoyaltySettingsDto, AuditLogDto, AuditLogPage } from '@/types';
+import Link from 'next/link';
+import { LoyaltySettingsDto, GeneralSettingsDto, AuditLogDto, AuditLogPage } from '@/types';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/Card';
 import { Button } from '@/components/ui';
 import { Input } from '@/components/ui/Input';
@@ -27,6 +28,13 @@ import {
 } from 'lucide-react';
 import { useAdminErrors } from '@/components/admin/AdminErrorBanner';
 import { formatDate, formatTime, cn } from '@/lib/utils';
+
+const INITIAL_GENERAL_DEFAULTS: GeneralSettingsDto = {
+  openTime: '09:00',
+  closeTime: '18:00',
+  slotDuration: 30,
+  timezone: 'Asia/Manila',
+};
 
 const INITIAL_DEFAULTS: LoyaltySettingsDto = {
   stampsPerService: 1,
@@ -353,6 +361,7 @@ export default function AdminSettingsPage() {
   const { addError, clearErrors } = useAdminErrors();
   const [activeTab, setActiveTab] = useState<SettingsTab>('settings');
   const [formData, setFormData] = useState<LoyaltySettingsDto>(INITIAL_DEFAULTS);
+  const [generalData, setGeneralData] = useState<GeneralSettingsDto>(INITIAL_GENERAL_DEFAULTS);
 
   const { data: settingsData, isLoading, refetch } = useQuery(
     () => adminApi.getSettings(),
@@ -367,12 +376,23 @@ export default function AdminSettingsPage() {
     }
   );
 
+  const { data: generalSettingsData, refetch: refetchGeneral } = useQuery(
+    () => adminApi.getGeneralSettings(),
+    { enabled: true }
+  );
+
   const updateMutation = useMutation(
-    (data: LoyaltySettingsDto) => adminApi.updateSettings(data),
+    async ({ loyalty, general }: { loyalty: LoyaltySettingsDto; general: GeneralSettingsDto }) => {
+      await Promise.all([
+        adminApi.updateSettings(loyalty),
+        adminApi.updateGeneralSettings(general),
+      ]);
+    },
     {
       onSuccess: () => {
         toast.success('Studio configuration updated.');
         refetch();
+        refetchGeneral();
       },
       onError: (error: Error) => {
         toast.error(error.message || 'Could not save studio settings. Check connection and retry.');
@@ -387,26 +407,49 @@ export default function AdminSettingsPage() {
     }
   }, [settingsData]);
 
+  useEffect(() => {
+    if (generalSettingsData?.data) {
+      setGeneralData({
+        openTime: generalSettingsData.data.openTime || '09:00',
+        closeTime: generalSettingsData.data.closeTime || '18:00',
+        slotDuration: generalSettingsData.data.slotDuration || 30,
+        timezone: generalSettingsData.data.timezone || 'Asia/Manila',
+      });
+    }
+  }, [generalSettingsData]);
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    updateMutation.mutate(formData);
+    updateMutation.mutate({ loyalty: formData, general: generalData });
   };
 
   const handleChange = (field: keyof LoyaltySettingsDto, value: string | number) => {
     setFormData(prev => ({ ...prev, [field]: value }));
   };
 
+  const handleGeneralChange = (field: keyof GeneralSettingsDto, value: string | number) => {
+    setGeneralData(prev => ({ ...prev, [field]: value }));
+  };
+
   const handleReset = () => {
     if (settingsData?.data) {
       setFormData(settingsData.data);
-      toast.info('Studio configuration changes reset to saved values.');
     } else {
       setFormData(INITIAL_DEFAULTS);
     }
+    if (generalSettingsData?.data) {
+      setGeneralData(generalSettingsData.data);
+    } else {
+      setGeneralData(INITIAL_GENERAL_DEFAULTS);
+    }
+    toast.info('Studio configuration changes reset to saved values.');
   };
 
   const activeSaved = settingsData?.data || INITIAL_DEFAULTS;
-  const isDirty = JSON.stringify(formData) !== JSON.stringify(activeSaved);
+  const activeGeneralSaved = generalSettingsData?.data || INITIAL_GENERAL_DEFAULTS;
+  const isDirty =
+    JSON.stringify(formData) !== JSON.stringify(activeSaved) ||
+    JSON.stringify(generalData) !== JSON.stringify(activeGeneralSaved);
 
   return (
     <div className="space-y-8 -m-4 sm:-m-6 lg:-m-8 p-6 sm:p-8 lg:p-10 min-h-screen bg-[#FFF0F3][#160D12] text-foreground selection:bg-rose-200 selection:text-rose-950 transition-colors pb-16">
@@ -770,6 +813,95 @@ export default function AdminSettingsPage() {
                     </button>
                   );
                 })}
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* Domain 5: Operational Booking Settings */}
+        <Card className="rounded-2xl border border-rose-200/80 bg-white/80 backdrop-blur-sm shadow-[0_4px_24px_rgba(26,14,21,0.04)] overflow-hidden">
+          <CardHeader className="border-b border-rose-200/60 pb-5">
+            <div className="flex items-center justify-between gap-3">
+              <div className="flex items-center gap-3">
+                <div className="h-10 w-10 rounded-full bg-rose-50/40 border border-rose-200/70 flex items-center justify-center text-rose-800 shrink-0">
+                  <Clock className="h-5 w-5 stroke-[1.5]" />
+                </div>
+                <div>
+                  <CardTitle className="text-lg font-serif font-medium text-stone-900">
+                    5. Operational Booking Settings
+                  </CardTitle>
+                  <CardDescription className="text-xs text-stone-500 mt-0.5">
+                    Configure default studio operating hours, booking slot intervals, and studio timezone
+                  </CardDescription>
+                </div>
+              </div>
+              <Link
+                href="/admin/settings/general"
+                className="text-xs font-medium text-rose-800 hover:text-rose-950 underline underline-offset-4 shrink-0"
+              >
+                Open General Settings
+              </Link>
+            </div>
+          </CardHeader>
+          <CardContent className="pt-6 space-y-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <Input
+                label="Default opening time"
+                type="time"
+                value={generalData.openTime}
+                onChange={(e) => handleGeneralChange('openTime', e.target.value)}
+                helperText="Default studio opening hour for booking grids"
+              />
+              <Input
+                label="Default closing time"
+                type="time"
+                value={generalData.closeTime}
+                onChange={(e) => handleGeneralChange('closeTime', e.target.value)}
+                helperText="Default studio closing hour for booking grids"
+              />
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label
+                  htmlFor="booking-slot-duration"
+                  className="block text-xs font-semibold uppercase tracking-wider text-rose-800 mb-2"
+                >
+                  Booking slot duration
+                </label>
+                <select
+                  id="booking-slot-duration"
+                  value={String(generalData.slotDuration)}
+                  onChange={(e) => handleGeneralChange('slotDuration', Number(e.target.value))}
+                  className="w-full h-12 rounded-xl border border-rose-200 bg-white px-4 text-sm text-stone-900 focus:outline-none focus:ring-2 focus:ring-rose-300"
+                >
+                  <option value="15">15 minutes</option>
+                  <option value="30">30 minutes</option>
+                  <option value="45">45 minutes</option>
+                  <option value="60">60 minutes (1 hour)</option>
+                  <option value="90">90 minutes (1.5 hours)</option>
+                  <option value="120">120 minutes (2 hours)</option>
+                </select>
+                <p className="mt-1.5 text-xs text-stone-500">Default time grid interval for customer booking slots</p>
+              </div>
+
+              <div>
+                <label
+                  htmlFor="booking-timezone"
+                  className="block text-xs font-semibold uppercase tracking-wider text-rose-800 mb-2"
+                >
+                  Studio timezone
+                </label>
+                <select
+                  id="booking-timezone"
+                  value={generalData.timezone}
+                  onChange={(e) => handleGeneralChange('timezone', e.target.value)}
+                  className="w-full h-12 rounded-xl border border-rose-200 bg-white px-4 text-sm text-stone-900 focus:outline-none focus:ring-2 focus:ring-rose-300"
+                >
+                  <option value="Asia/Manila">Asia/Manila (PHT)</option>
+                  <option value="UTC">UTC</option>
+                </select>
+                <p className="mt-1.5 text-xs text-stone-500">Timezone used for appointment scheduling and reminders</p>
               </div>
             </div>
           </CardContent>
