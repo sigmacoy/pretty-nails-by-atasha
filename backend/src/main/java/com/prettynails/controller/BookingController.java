@@ -101,9 +101,18 @@ public class BookingController extends BaseController {
     @GetMapping("/admin/bookings")
     public ResponseEntity<List<BookingDto>> getAllBookings(
             @RequestParam(required = false) String status,
+            @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate date,
+            @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate start,
+            @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate end,
             @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate startDate,
-            @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate endDate) {
-        List<BookingDto> bookings = bookingService.getAllBookings(status, startDate, endDate);
+            @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate endDate,
+            @RequestParam(required = false) String search,
+            @RequestParam(required = false, defaultValue = "appointmentDate,desc") String sort) {
+        LocalDate effectiveStart = start != null ? start : startDate;
+        LocalDate effectiveEnd = end != null ? end : endDate;
+        List<BookingDto> bookings = bookingService.getAllBookings(
+                date, effectiveStart, effectiveEnd, status, search, sort
+        );
         return ResponseEntity.ok(bookings);
     }
 

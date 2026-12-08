@@ -25,6 +25,10 @@ public class BookingSpecification {
             // Date range filter
             if (start != null && end != null) {
                 predicates.add(criteriaBuilder.between(root.get("appointmentDate"), start, end));
+            } else if (start != null) {
+                predicates.add(criteriaBuilder.greaterThanOrEqualTo(root.get("appointmentDate"), start));
+            } else if (end != null) {
+                predicates.add(criteriaBuilder.lessThanOrEqualTo(root.get("appointmentDate"), end));
             }
 
             // Status filter
@@ -34,21 +38,15 @@ public class BookingSpecification {
                 predicates.add(root.get("status").in(statusList));
             }
 
-            // Search filter (name or email)
+            // Search filter (name, email, or booking ID)
             if (search != null && !search.trim().isEmpty()) {
-                String searchPattern = "%" + search.toLowerCase() + "%";
+                String searchPattern = "%" + search.trim().toLowerCase() + "%";
                 Join<Object, Object> userJoin = root.join("user", JoinType.LEFT);
                 Predicate namePredicate = criteriaBuilder.like(criteriaBuilder.lower(userJoin.get("name")), searchPattern);
                 Predicate emailPredicate = criteriaBuilder.like(criteriaBuilder.lower(userJoin.get("email")), searchPattern);
-                predicates.add(criteriaBuilder.or(namePredicate, emailPredicate));
+                Predicate idPredicate = criteriaBuilder.like(criteriaBuilder.lower(root.get("id")), searchPattern);
+                predicates.add(criteriaBuilder.or(namePredicate, emailPredicate, idPredicate));
             }
-
-            // Default ordering
-            query.orderBy(
-                    criteriaBuilder.desc(root.get("appointmentDate")),
-                    criteriaBuilder.desc(root.get("startTime")),
-                    criteriaBuilder.desc(root.get("createdAt"))
-            );
 
             return criteriaBuilder.and(predicates.toArray(new Predicate[0]));
         };

@@ -15,6 +15,7 @@ import com.prettynails.exception.ResourceNotFoundException;
 import com.prettynails.repository.AvailabilityRepository;
 import com.prettynails.repository.BookingRepository;
 import com.prettynails.repository.BookingServiceRepository;
+import com.prettynails.repository.BookingSpecification;
 import com.prettynails.repository.LoyaltyCardRepository;
 import com.prettynails.repository.PaymentRepository;
 import com.prettynails.repository.ServiceRepository;
@@ -33,6 +34,7 @@ import org.springframework.transaction.annotation.Transactional;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
+import java.util.Arrays;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
@@ -330,18 +332,64 @@ public class BookingService {
     }
 
     public List<BookingDto> getAllBookings(String status, LocalDate startDate, LocalDate endDate) {
-        List<Booking> bookings;
-        if (status != null && !status.isEmpty() && startDate != null && endDate != null) {
-            bookings = bookingRepository.findByAppointmentDateBetweenAndStatus(startDate, endDate, status);
-        } else if (status != null && !status.isEmpty()) {
-            bookings = bookingRepository.findByStatus(status);
-        } else if (startDate != null && endDate != null) {
-            bookings = bookingRepository.findByAppointmentDateBetweenOrderByAppointmentDateAscStartTimeAsc(startDate, endDate);
-        } else {
-            bookings = bookingRepository.findAll();
+        return getAllBookings(null, startDate, endDate, status, null, "appointmentDate,desc");
+    }
+
+    public List<BookingDto> getAllBookings(
+            LocalDate date,
+            LocalDate startDate,
+            LocalDate endDate,
+            String status,
+            String search,
+            String sortParam) {
+        String singleStatus = null;
+        List<String> statusList = null;
+        if (status != null && !status.isBlank() && !"ALL".equalsIgnoreCase(status.trim())) {
+            String[] parts = status.split(",");
+            if (parts.length == 1) {
+                singleStatus = parts[0].trim().toUpperCase();
+            } else {
+                statusList = Arrays.stream(parts)
+                        .map(String::trim)
+                        .filter(s -> !s.isEmpty() && !"ALL".equalsIgnoreCase(s))
+                        .map(String::toUpperCase)
+                        .toList();
+            }
         }
 
+        org.springframework.data.domain.Sort sort = parseAdminBookingSort(sortParam);
+        List<Booking> bookings = bookingRepository.findAll(
+                BookingSpecification.adminBookings(date, startDate, endDate, singleStatus, statusList, search),
+                sort
+        );
+
         return bookings.stream().map(this::mapToBookingDto).collect(Collectors.toList());
+    }
+
+    private org.springframework.data.domain.Sort parseAdminBookingSort(String sortParam) {
+        String field = "appointmentDate";
+        org.springframework.data.domain.Sort.Direction direction = org.springframework.data.domain.Sort.Direction.DESC;
+
+        if (sortParam != null && !sortParam.isBlank()) {
+            String[] parts = sortParam.split(",");
+            if (parts.length >= 1 && !parts[0].isBlank()) {
+                String candidate = parts[0].trim();
+                if (List.of("appointmentDate", "createdAt", "totalPrice", "status", "startTime").contains(candidate)) {
+                    field = candidate;
+                }
+            }
+            if (parts.length >= 2 && "asc".equalsIgnoreCase(parts[1].trim())) {
+                direction = org.springframework.data.domain.Sort.Direction.ASC;
+            }
+        }
+
+        if ("appointmentDate".equals(field)) {
+            return org.springframework.data.domain.Sort.by(direction, "appointmentDate")
+                    .and(org.springframework.data.domain.Sort.by(direction, "startTime"))
+                    .and(org.springframework.data.domain.Sort.by(org.springframework.data.domain.Sort.Direction.DESC, "createdAt"));
+        }
+        return org.springframework.data.domain.Sort.by(direction, field)
+                .and(org.springframework.data.domain.Sort.by(org.springframework.data.domain.Sort.Direction.DESC, "createdAt"));
     }
 
     @Transactional

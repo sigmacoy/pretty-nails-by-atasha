@@ -106,13 +106,12 @@ public class ServiceService {
 
         service = serviceRepository.save(service);
 
-        // Update variants in-place by name to preserve variant IDs for existing bookings
+        // Update variants in-place by name to preserve variant IDs and Hibernate's managed collection
         if (request.getVariants() != null) {
             List<ServiceVariant> existingVariants = variantRepository.findByServiceId(id);
             Map<String, ServiceVariant> existingByName = existingVariants.stream()
                     .collect(Collectors.toMap(v -> v.getName().toUpperCase(), v -> v, (a, b) -> a));
 
-            List<ServiceVariant> updatedList = new ArrayList<>();
             Set<String> keptIds = new HashSet<>();
 
             for (ServiceVariantRequest vr : request.getVariants()) {
@@ -120,25 +119,30 @@ public class ServiceService {
                 ServiceVariant existing = existingByName.get(key);
                 if (existing != null) {
                     existing.setPrice(vr.getPrice());
-                    updatedList.add(variantRepository.save(existing));
-                    keptIds.add(existing.getId());
+                    ServiceVariant saved = variantRepository.save(existing);
+                    keptIds.add(saved.getId());
+                    if (service.getVariants().stream().noneMatch(v -> saved.getId().equals(v.getId()))) {
+                        service.getVariants().add(saved);
+                    }
                 } else {
                     ServiceVariant created = ServiceVariant.builder()
                             .serviceId(service.getId())
                             .name(vr.getName())
                             .price(vr.getPrice())
                             .build();
-                    updatedList.add(variantRepository.save(created));
+                    ServiceVariant saved = variantRepository.save(created);
+                    keptIds.add(saved.getId());
+                    service.getVariants().add(saved);
                 }
             }
 
             for (ServiceVariant oldVariant : existingVariants) {
                 if (!keptIds.contains(oldVariant.getId()) && !variantHasActiveBookings(oldVariant.getId())) {
+                    service.getVariants().removeIf(v -> oldVariant.getId().equals(v.getId()));
                     variantRepository.delete(oldVariant);
                 }
             }
             variantRepository.flush();
-            service.setVariants(updatedList);
         }
 
         return mapToServiceDto(service);

@@ -12,7 +12,7 @@ Clicking on gallery images triggers an infinite loading state on the frontend.
 Affected Pages
 /gallery
 
-QA Status:
+QA Status: FIXED ✅
 
 
 Issue 2: (Admin) Bookings appointment filter does not filter properly and misorders bookings
@@ -29,7 +29,7 @@ The appointment filter does not filter bookings properly and orders the booking 
 Affected Pages
 /admin/bookings
 
-QA Status: 
+QA Status: FIXED ✅
 
 Issue 3: (Admin) Completed bookings do not dynamically update in the reports chart
 
@@ -46,7 +46,7 @@ Affected Pages
 /admin/reports
 /admin/bookings
 
-QA Status:
+QA Status: FIXED ✅
 
 
 Issue 4: (Admin) Updating service prices fails with Hibernate JpaSystemException on Service.variants
@@ -65,5 +65,5 @@ Affected Pages
 /services
 /booking
 
-QA Status:
+QA Status: FIXED ✅
 

@@ -244,6 +244,12 @@ export function Lightbox({ isOpen, onClose, images, initialIndex }: LightboxProp
     resetTransform();
   }, [initialIndex, resetTransform]);
 
+  useEffect(() => {
+    if (isOpen && imgRef.current?.complete && imgRef.current.naturalWidth > 0) {
+      setIsLoading(false);
+    }
+  }, [isOpen, currentIndex, currentImage?.imageUrl]);
+
   const navigate = useCallback(
     (direction: number) => {
       const newIndex = (currentIndex + direction + images.length) % images.length;
@@ -356,7 +362,10 @@ export function Lightbox({ isOpen, onClose, images, initialIndex }: LightboxProp
               </div>
               <p className="text-stone-300 text-base font-medium">Failed to load image</p>
               <button
-                onClick={handleImageLoad}
+                onClick={() => {
+                  setHasError(false);
+                  setIsLoading(true);
+                }}
                 className="px-4 py-2 bg-rose-600 text-white rounded-lg text-sm font-medium hover:bg-rose-500 transition-colors"
               >
                 Retry
@@ -365,7 +374,7 @@ export function Lightbox({ isOpen, onClose, images, initialIndex }: LightboxProp
           </div>
         )}
 
-        {!isLoading && !hasError && (
+        {!hasError && (
           <img
             ref={imgRef}
             src={currentImage.imageUrl}
@@ -374,6 +383,7 @@ export function Lightbox({ isOpen, onClose, images, initialIndex }: LightboxProp
               'max-w-full max-h-[85vh] object-contain',
               'transition-transform duration-200 ease-studio',
               'origin-center',
+              isLoading && 'opacity-0',
               scale > 1 && 'cursor-grab',
               isDragging && 'cursor-grabbing',
               scale <= 1 && 'cursor-zoom-in'

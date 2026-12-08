@@ -116,10 +116,12 @@ public class AdminService {
             }
             case "this-year", "year" -> {
                 start = end.withDayOfYear(1);
+                end = end.withDayOfYear(end.lengthOfYear());
                 startDateTime = start.atStartOfDay();
             }
             case "this-month", "month" -> {
                 start = end.withDayOfMonth(1);
+                end = end.withDayOfMonth(end.lengthOfMonth());
                 startDateTime = start.atStartOfDay();
             }
             default -> {
@@ -132,15 +134,11 @@ public class AdminService {
         Long revenue = bookingRepository.sumTotalPriceByStatusAndDateBetween("COMPLETED", start, end);
         if (revenue == null) revenue = 0L;
 
-        // Active & completed bookings count in period
-        List<String> activeAndCompleted = List.of("PENDING", "CONFIRMED", "COMPLETED");
-        long bookingsCount = bookingRepository.countByAppointmentDateBetweenAndStatusIn(start, end, activeAndCompleted);
+        // Completed bookings count in period
+        long bookingsCount = bookingRepository.countByStatusAndAppointmentDateBetween("COMPLETED", start, end);
 
-        // Top services in period across completed and active bookings
-        List<Booking> periodBookings = bookingRepository.findByAppointmentDateBetweenOrderByAppointmentDateAscStartTimeAsc(start, end)
-                .stream()
-                .filter(b -> activeAndCompleted.contains(b.getStatus()))
-                .toList();
+        // Top services in period across completed bookings
+        List<Booking> periodBookings = bookingRepository.findByStatusAndAppointmentDateBetween("COMPLETED", start, end);
         Map<String, Long> serviceCounts = periodBookings.stream()
                 .flatMap(booking -> booking.getServices().stream())
                 .collect(Collectors.groupingBy(
@@ -435,42 +433,40 @@ public class AdminService {
      */
     public RevenueReportDto getRevenueReport(String period) {
         LocalDateTime endDateTime = timeProvider.localNow();
+        LocalDate today = endDateTime.toLocalDate();
         LocalDateTime startDateTime;
         List<RevenueDataPoint> dataPoints;
 
-        if ("week".equalsIgnoreCase(period)) {
-            startDateTime = endDateTime.minusWeeks(1);
-            // Daily breakdown for week
+        String normalized = period != null ? period.trim().toLowerCase() : "month";
+        if ("week".equals(normalized) || "this-week".equals(normalized)) {
+            // Daily breakdown for last 7 days ending today
             dataPoints = java.util.stream.IntStream.range(0, 7)
                     .mapToObj(i -> {
-                        LocalDate dayStart = startDateTime.plusDays(i).toLocalDate();
-                        LocalDate dayEnd = dayStart.plusDays(1);
-                        Long revenue = bookingRepository.sumTotalPriceByStatusAndDateBetween("COMPLETED", dayStart, dayEnd);
-                        Long count = bookingRepository.countByStatusAndAppointmentDateBetween("COMPLETED", dayStart, dayEnd);
+                        LocalDate day = today.minusDays(6 - i);
+                        Long revenue = bookingRepository.sumTotalPriceByStatusAndDateBetween("COMPLETED", day, day);
+                        Long count = bookingRepository.countByStatusAndAppointmentDateBetween("COMPLETED", day, day);
                         return RevenueDataPoint.builder()
-                                .label(dayStart.toString())
+                                .label(day.toString())
                                 .revenue(revenue != null ? revenue : 0L)
                                 .bookingsCount(count)
                                 .build();
                     })
                     .collect(Collectors.toList());
-        } else if ("month".equalsIgnoreCase(period)) {
-            startDateTime = endDateTime.minusMonths(1);
-            // Daily breakdown for month
+        } else if ("month".equals(normalized) || "this-month".equals(normalized)) {
+            // Daily breakdown for last 30 days ending today
             dataPoints = java.util.stream.IntStream.range(0, 30)
                     .mapToObj(i -> {
-                        LocalDate dayStart = startDateTime.plusDays(i).toLocalDate();
-                        LocalDate dayEnd = dayStart.plusDays(1);
-                        Long revenue = bookingRepository.sumTotalPriceByStatusAndDateBetween("COMPLETED", dayStart, dayEnd);
-                        Long count = bookingRepository.countByStatusAndAppointmentDateBetween("COMPLETED", dayStart, dayEnd);
+                        LocalDate day = today.minusDays(29 - i);
+                        Long revenue = bookingRepository.sumTotalPriceByStatusAndDateBetween("COMPLETED", day, day);
+                        Long count = bookingRepository.countByStatusAndAppointmentDateBetween("COMPLETED", day, day);
                         return RevenueDataPoint.builder()
-                                .label(dayStart.toString())
+                                .label(day.toString())
                                 .revenue(revenue != null ? revenue : 0L)
                                 .bookingsCount(count)
                                 .build();
                     })
                     .collect(Collectors.toList());
-        } else if ("quarter".equalsIgnoreCase(period)) {
+        } else if ("quarter".equals(normalized)) {
             startDateTime = endDateTime.minusMonths(3);
             // Weekly breakdown for quarter
             dataPoints = java.util.stream.IntStream.range(0, 12)
