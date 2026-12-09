@@ -294,17 +294,26 @@ export function BookingForm() {
   }, [step2Form]);
 
   // Pre-select service from URL
+  const preselectApplied = useRef(false);
   useEffect(() => {
     const serviceId = searchParams.get('service');
+    const category = searchParams.get('category');
     const date = searchParams.get('date');
     const time = searchParams.get('time');
 
-    if (serviceId && services.length > 0) {
-      const service = services.find((s) => s.id === serviceId);
+    // Pre-select once: a specific service, or the first service in the gallery design's category
+    if (!preselectApplied.current && services.length > 0) {
+      const service = serviceId
+        ? services.find((s) => s.id === serviceId)
+        : category
+          ? services.find((s) => s.category?.toUpperCase() === category.toUpperCase())
+          : undefined;
       if (service) {
         const defaultVariant = service.variants[0]?.id;
-        setSelectedServices([{ serviceId, variantId: defaultVariant, quantity: 1 }]);
-        step1Form.setValue('services', [{ serviceId, variantId: defaultVariant, quantity: 1 }]);
+        const preselected = [{ serviceId: service.id, variantId: defaultVariant, quantity: 1 }];
+        setSelectedServices(preselected);
+        step1Form.setValue('services', preselected);
+        preselectApplied.current = true;
       }
     }
     if (date) {

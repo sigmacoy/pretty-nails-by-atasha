@@ -564,7 +564,9 @@ function GalleryItem({ item, onClick, isFavorited = false, onFavoriteClick }: Ga
   const handleSelectDesign = (e: React.MouseEvent) => {
     e.stopPropagation();
     e.preventDefault();
-    router.push(`/booking?design=${encodeURIComponent(item.title)}`);
+    const params = new URLSearchParams({ design: item.title });
+    if (item.category) params.set('category', item.category);
+    router.push(`/booking?${params.toString()}`);
   };
 
   return (
