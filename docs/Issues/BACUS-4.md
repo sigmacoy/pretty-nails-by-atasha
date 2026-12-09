@@ -12,7 +12,7 @@ Both an "X" close button and a labeled "Back" button with an arrow are rendered 
 Affected Pages
 /gallery
 
-QA STATUS: OPEN
+QA STATUS: FIXED
 
 Issue 2: (Admin) "Appointment Date (Oldest First)" sort option does not order by the farthest scheduled appointment date
 
@@ -28,4 +28,16 @@ The "Appointment Date (Oldest First)" filter fails to sort bookings starting fro
 Affected Pages
 /admin/bookings
 
-QA STATUS: OPEN
+QA STATUS: FIXED
+
+Issue 3: (Admin) Bookings marked as "Completed" are not automatically placed at the end of the sorted list
+
+Description On the admin bookings management page, bookings with a "Completed" status remain mixed with active/upcoming bookings rather than being automatically grouped at the bottom of the list and ordered by date.
+
+Expected Result Any booking marked as "Completed" should automatically be pushed to the end of the bookings list, ordered sequentially by date, regardless of the active sorting filter.
+
+Actual Result Bookings marked as "Completed" are not separated from active bookings and remain interspersed throughout the list.
+
+Affected Pages /admin/bookings
+
+QA STATUS: FIXED
