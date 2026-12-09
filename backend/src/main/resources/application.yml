@@ -59,6 +59,9 @@ jwt:
 server:
   port: ${PORT:8080}
 
+bucket4j:
+  enabled: false
+
 app:
   cors:
     allowed-origins: http://localhost:3000,http://localhost:3001,http://localhost:3002

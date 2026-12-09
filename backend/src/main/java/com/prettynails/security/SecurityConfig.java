@@ -4,12 +4,15 @@ import com.prettynails.config.RateLimitConfig;
 import com.prettynails.exception.GlobalExceptionHandler;
 import jakarta.servlet.http.HttpServletResponse;
 import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Conditional;
 import org.springframework.context.annotation.ConditionContext;
 import org.springframework.core.type.AnnotatedTypeMetadata;
+
+import java.util.Optional;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.AuthenticationProvider;
 import org.springframework.security.authentication.dao.DaoAuthenticationProvider;
@@ -41,6 +44,14 @@ class OAuth2EnabledCondition implements org.springframework.context.annotation.C
     }
 }
 
+class RateLimitEnabledCondition implements org.springframework.context.annotation.Condition {
+    @Override
+    public boolean matches(ConditionContext context, AnnotatedTypeMetadata metadata) {
+        String enabled = context.getEnvironment().getProperty("bucket4j.enabled");
+        return enabled != null && enabled.equalsIgnoreCase("true");
+    }
+}
+
 @Configuration
 @EnableWebSecurity
 @EnableMethodSecurity
@@ -49,8 +60,11 @@ public class SecurityConfig {
 
     private final JwtAuthenticationFilter jwtAuthenticationFilter;
     private final CustomUserDetailsService customUserDetailsService;
-    private final RateLimitFilter rateLimitFilter;
     private final GlobalExceptionHandler globalExceptionHandler;
+    private final Optional<RateLimitFilter> rateLimitFilter;
+
+    @Value("${bucket4j.enabled:false}")
+    private boolean rateLimitEnabled;
 
     @Value("${app.cors.allowed-origins}")
     private String allowedOrigins;
@@ -84,9 +98,12 @@ public class SecurityConfig {
                 )
                 .sessionManagement(session -> session
                         .sessionCreationPolicy(SessionCreationPolicy.STATELESS)
-                )
-                .addFilterBefore(rateLimitFilter, UsernamePasswordAuthenticationFilter.class)
-                .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class);
+                );
+
+        if (rateLimitEnabled && rateLimitFilter.isPresent()) {
+            http.addFilterBefore(rateLimitFilter.get(), UsernamePasswordAuthenticationFilter.class);
+        }
+        http.addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class);
 
         return http.build();
     }
