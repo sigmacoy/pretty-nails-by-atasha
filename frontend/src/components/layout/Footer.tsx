@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { Facebook, Instagram, MapPin, Phone, Clock } from 'lucide-react';
 import { StudioMark } from './Header';
+import { FooterHours } from './FooterHours';
 
 /**
  * PURPOSE: Renders the site-wide footer with studio branding, navigation links, and social/contact info.
@@ -37,7 +38,6 @@ export function Footer() {
   const contactInfo = {
     address: 'Sitio Sto. Niño B, Aranas Extension, Cebu City',
     phone: '+63 977 284 6167',
-    hours: 'Sat – Sun: 8:00 AM – 10:00 PM',
   };
 
   return (
@@ -134,7 +134,7 @@ export function Footer() {
               </div>
               <div className="flex items-start gap-2.5">
                 <Clock className="h-4 w-4 stroke-[1.5] text-stone-400 shrink-0 mt-0.5" aria-hidden="true" />
-                <span>{contactInfo.hours}</span>
+                <FooterHours />
               </div>
             </address>
           </div>
