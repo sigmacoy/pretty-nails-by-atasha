@@ -459,24 +459,6 @@ export function Lightbox({ isOpen, onClose, images, initialIndex }: LightboxProp
               </>
           )}
 
-          {/* Always-visible Back button (works on touch devices, no hover/auto-hide dependency) */}
-          <button
-              type="button"
-              onClick={onClose}
-              className={cn(
-                  'absolute top-4 left-4 z-30',
-                  'h-11 pl-3 pr-4 rounded-full bg-stone-900/80 backdrop-blur',
-                  'flex items-center gap-1.5 text-stone-100 text-sm font-medium',
-                  'hover:bg-stone-800/90 hover:text-rose-300',
-                  'transition-colors duration-200',
-                  'focus:outline-none focus:ring-2 focus:ring-rose-500/50'
-              )}
-              aria-label="Back to gallery"
-          >
-            <ChevronLeft className="w-5 h-5 stroke-[1.75]" />
-            <span>Back</span>
-          </button>
-
           <button
               type="button"
               onClick={onClose}

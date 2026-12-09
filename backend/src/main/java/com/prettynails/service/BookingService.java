@@ -363,17 +363,22 @@ public class BookingService {
                 sort
         );
 
-        // "Appointment date" (descending) means nearest upcoming appointment first, then past ones
-        // most-recent first. This keeps it distinct from "Created date" ordering.
-        if (isUpcomingFirstSort(sortParam)) {
+        // Appointment date sorting is relative to today:
+        //  - "upcoming first" (desc): nearest upcoming first, then past ones most-recent first.
+        //  - "oldest first" (asc): the exact inverse - farthest scheduled appointment first,
+        //    then past ones oldest first.
+        if (isAppointmentDateSort(sortParam)) {
+            boolean ascending = isAscendingSort(sortParam);
             LocalDate today = timeProvider.today();
+            java.util.Comparator<Booking> byDateTime = java.util.Comparator.comparing(Booking::getAppointmentDate)
+                    .thenComparing(Booking::getStartTime);
             List<Booking> upcoming = bookings.stream()
                     .filter(b -> !b.getAppointmentDate().isBefore(today))
-                    .sorted(java.util.Comparator.comparing(Booking::getAppointmentDate)
-                            .thenComparing(Booking::getStartTime))
+                    .sorted(ascending ? byDateTime.reversed() : byDateTime)
                     .toList();
             List<Booking> past = bookings.stream()
                     .filter(b -> b.getAppointmentDate().isBefore(today))
+                    .sorted(ascending ? byDateTime : byDateTime.reversed())
                     .toList();
             List<Booking> reordered = new ArrayList<>(bookings.size());
             reordered.addAll(upcoming);
@@ -381,23 +386,42 @@ public class BookingService {
             bookings = reordered;
         }
 
+        // COMPLETED bookings always go to the end of the list (regardless of the active sort),
+        // ordered sequentially by appointment date and start time.
+        List<Booking> activeBookings = bookings.stream()
+                .filter(b -> !"COMPLETED".equalsIgnoreCase(b.getStatus()))
+                .toList();
+        List<Booking> completedBookings = bookings.stream()
+                .filter(b -> "COMPLETED".equalsIgnoreCase(b.getStatus()))
+                .sorted(java.util.Comparator.comparing(Booking::getAppointmentDate)
+                        .thenComparing(Booking::getStartTime))
+                .toList();
+        List<Booking> grouped = new ArrayList<>(bookings.size());
+        grouped.addAll(activeBookings);
+        grouped.addAll(completedBookings);
+        bookings = grouped;
+
         return bookings.stream().map(this::mapToBookingDto).collect(Collectors.toList());
     }
 
-    private boolean isUpcomingFirstSort(String sortParam) {
-        String field = "appointmentDate";
-        boolean ascending = false;
-        if (sortParam != null && !sortParam.isBlank()) {
-            String[] parts = sortParam.split(",");
-            if (parts.length >= 1 && !parts[0].isBlank()) {
-                String candidate = parts[0].trim();
-                if (List.of("appointmentDate", "createdAt", "totalPrice", "status", "startTime").contains(candidate)) {
-                    field = candidate;
-                }
-            }
-            ascending = parts.length >= 2 && "asc".equalsIgnoreCase(parts[1].trim());
+    private boolean isAppointmentDateSort(String sortParam) {
+        if (sortParam == null || sortParam.isBlank()) {
+            return true; // default sort is appointmentDate
         }
-        return "appointmentDate".equals(field) && !ascending;
+        String[] parts = sortParam.split(",");
+        String candidate = parts.length >= 1 ? parts[0].trim() : "";
+        if (candidate.isEmpty() || !List.of("appointmentDate", "createdAt", "totalPrice", "status", "startTime").contains(candidate)) {
+            return true; // falls back to appointmentDate
+        }
+        return "appointmentDate".equals(candidate);
+    }
+
+    private boolean isAscendingSort(String sortParam) {
+        if (sortParam == null || sortParam.isBlank()) {
+            return false;
+        }
+        String[] parts = sortParam.split(",");
+        return parts.length >= 2 && "asc".equalsIgnoreCase(parts[1].trim());
     }
 
     private org.springframework.data.domain.Sort parseAdminBookingSort(String sortParam) {
