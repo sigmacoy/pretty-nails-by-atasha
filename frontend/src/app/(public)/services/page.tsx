@@ -142,15 +142,15 @@ export default function ServicesPage() {
   const [expandedServices, setExpandedServices] = useState<Set<string>>(new Set());
 
   const { data: servicesData, isLoading, error } = useQuery(
-    () => servicesApi.getActive(),
-    { enabled: true }
+      () => servicesApi.getActive(),
+      { enabled: true }
   );
 
   const rawServices = servicesData?.data || [];
   const services = rawServices.length > 0 ? rawServices : defaultServicesFallback;
   const filteredServices = activeCategory === 'all'
-    ? services
-    : services.filter((s: ServiceDto) => {
+      ? services
+      : services.filter((s: ServiceDto) => {
         if (activeCategory === 'GEL') {
           return s.category === 'GEL' || s.category === 'CLEANING';
         }
@@ -171,156 +171,156 @@ export default function ServicesPage() {
 
   if (isLoading) {
     return (
-      <div className="w-full flex-1 bg-[#FFF0F3] text-stone-900 py-10 sm:py-14 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
-          <div className="mb-10 space-y-3 max-w-2xl mx-auto text-center flex flex-col items-center">
-            <Skeleton className="h-4 w-48 bg-rose-200/50 rounded-full" />
-            <Skeleton className="h-10 w-96 bg-rose-200/50 rounded-lg" />
-            <Skeleton className="h-4 w-full max-w-xl bg-rose-200/40 rounded-md" />
-          </div>
-          <div className="flex flex-wrap justify-center gap-2 mb-10">
-            {SERVICE_CATEGORIES.map((cat) => (
-              <Skeleton key={cat.value} className="h-10 w-36 bg-rose-200/40 rounded-full" />
-            ))}
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {Array.from({ length: 6 }).map((_, i) => (
-              <div key={i} className="h-80 rounded-2xl border border-rose-200/80 bg-white/90 p-6 space-y-4">
-                <Skeleton className="h-4 w-28 bg-rose-100/50" />
-                <Skeleton className="h-6 w-48 bg-rose-100/50" />
-                <Skeleton className="h-12 w-full bg-rose-100/60" />
-                <div className="pt-8 flex justify-between items-center">
-                  <Skeleton className="h-4 w-20 bg-rose-100/50" />
-                  <Skeleton className="h-8 w-24 bg-rose-100/50" />
-                </div>
-              </div>
-            ))}
+        <div className="w-full flex-1 bg-[#FFF0F3] text-stone-900 py-10 sm:py-14 px-4 sm:px-6 lg:px-8">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+            <div className="mb-10 space-y-3 max-w-2xl mx-auto text-center flex flex-col items-center">
+              <Skeleton className="h-4 w-48 bg-rose-200/50 rounded-full" />
+              <Skeleton className="h-10 w-96 bg-rose-200/50 rounded-lg" />
+              <Skeleton className="h-4 w-full max-w-xl bg-rose-200/40 rounded-md" />
+            </div>
+            <div className="flex flex-wrap justify-center gap-2 mb-10">
+              {SERVICE_CATEGORIES.map((cat) => (
+                  <Skeleton key={cat.value} className="h-10 w-36 bg-rose-200/40 rounded-full" />
+              ))}
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              {Array.from({ length: 6 }).map((_, i) => (
+                  <div key={i} className="h-80 rounded-2xl border border-rose-200/80 bg-white/90 p-6 space-y-4">
+                    <Skeleton className="h-4 w-28 bg-rose-100/50" />
+                    <Skeleton className="h-6 w-48 bg-rose-100/50" />
+                    <Skeleton className="h-12 w-full bg-rose-100/60" />
+                    <div className="pt-8 flex justify-between items-center">
+                      <Skeleton className="h-4 w-20 bg-rose-100/50" />
+                      <Skeleton className="h-8 w-24 bg-rose-100/50" />
+                    </div>
+                  </div>
+              ))}
+            </div>
           </div>
         </div>
-      </div>
     );
   }
 
   if (error && rawServices.length === 0) {
     return (
-      <div className="flex-1 min-h-[calc(100vh-14rem)] flex items-center justify-center py-10 px-4 bg-[#FFF0F3] text-stone-900">
-        <div className="rounded-2xl border border-rose-200/80 bg-white/90 p-10 sm:p-12 text-center max-w-md mx-auto shadow-card">
-          <h2 className="text-2xl font-serif font-normal text-stone-900 mb-2">
-            Unable to load services
-          </h2>
-          <p className="text-xs sm:text-sm text-stone-600 mb-6 font-sans leading-relaxed">
-            We could not retrieve live updates from the service catalog. You can reload or continue to booking.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-3 justify-center">
-            <Button
-              variant="outline"
-              className="rounded-full px-6 border-rose-300/80 hover:bg-rose-50"
-              onClick={() => window.location.reload()}
-            >
-              Reload Catalog
-            </Button>
-            <Link href="/booking">
-              <button
-                type="button"
-                className="inline-flex items-center justify-center px-6 py-2.5 rounded-full bg-rose-900 hover:bg-rose-950 text-white text-sm font-medium transition-colors"
+        <div className="flex-1 min-h-[calc(100vh-14rem)] flex items-center justify-center py-10 px-4 bg-[#FFF0F3] text-stone-900">
+          <div className="rounded-2xl border border-rose-200/80 bg-white/90 p-10 sm:p-12 text-center max-w-md mx-auto shadow-card">
+            <h2 className="text-2xl font-serif font-normal text-stone-900 mb-2">
+              Unable to load services
+            </h2>
+            <p className="text-xs sm:text-sm text-stone-600 mb-6 font-sans leading-relaxed">
+              We could not retrieve live updates from the service catalog. You can reload or continue to booking.
+            </p>
+            <div className="flex flex-col sm:flex-row gap-3 justify-center">
+              <Button
+                  variant="outline"
+                  className="rounded-full px-6 border-rose-300/80 hover:bg-rose-50"
+                  onClick={() => window.location.reload()}
               >
-                Direct Booking
-              </button>
-            </Link>
+                Reload Catalog
+              </Button>
+              <Link href="/booking">
+                <button
+                    type="button"
+                    className="inline-flex items-center justify-center px-6 py-2.5 rounded-full bg-rose-900 hover:bg-rose-950 text-white text-sm font-medium transition-colors"
+                >
+                  Direct Booking
+                </button>
+              </Link>
+            </div>
           </div>
         </div>
-      </div>
     );
   }
 
   return (
-    <div className="w-full flex-1 bg-[#FFF0F3] text-stone-900 py-10 sm:py-14 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
-        {/* Header */}
-        <div className="max-w-3xl mx-auto text-center mb-12">
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-normal tracking-tight text-stone-900 leading-[1.08]">
-            Curated Services & Treatment Rates
-          </h1>
-          <p className="mt-4 text-sm sm:text-base text-stone-600 max-w-2xl mx-auto font-normal leading-relaxed">
-            Structured BIAB gel overlays, Japanese apex gel architecture, soft gel extensions, and hospital-grade dry cuticle prep. Every treatment is private, unhurried, and dedicated to natural nail plate preservation.
-          </p>
-        </div>
-
-        {/* Category Tabs */}
-        <div className="flex flex-wrap items-center gap-2 sm:gap-2.5 mb-10" role="tablist" aria-label="Service categories">
-          {SERVICE_CATEGORIES.map((category) => (
-            <button
-              key={category.value}
-              role="tab"
-              aria-selected={activeCategory === category.value}
-              onClick={() => setActiveCategory(category.value as typeof activeCategory)}
-              className={cn(
-                'inline-flex items-center px-4 sm:px-5 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm transition-all duration-200 select-none border',
-                activeCategory === category.value
-                  ? 'bg-rose-900 text-white font-medium border-rose-900 shadow-xs'
-                  : 'bg-white/80 text-stone-700 hover:bg-rose-50 border-rose-200/80 font-normal'
-              )}
-            >
-              {category.label}
-            </button>
-          ))}
-        </div>
-
-        {/* Services Grid */}
-        {filteredServices.length === 0 ? (
-          <div className="rounded-2xl border border-rose-200/80 bg-white/80 p-12 text-center max-w-md mx-auto shadow-card my-12">
-            <h2 className="text-xl font-serif font-normal text-stone-900 mb-2">
-              No services found in this category
-            </h2>
-            <p className="text-xs sm:text-sm text-stone-600 font-sans leading-relaxed">
-              No treatments are currently available under this specific category. Select another category above to view services.
+      <div className="w-full flex-1 bg-[#FFF0F3] text-stone-900 py-10 sm:py-14 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+          {/* Header */}
+          <div className="max-w-3xl mx-auto text-center mb-12">
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-normal tracking-tight text-stone-900 leading-[1.08]">
+              Curated Services & Treatment Rates
+            </h1>
+            <p className="mt-4 text-sm sm:text-base text-stone-600 max-w-2xl mx-auto font-normal leading-relaxed">
+              Structured BIAB gel overlays, Japanese apex gel architecture, soft gel extensions, and hospital-grade dry cuticle prep. Every treatment is private, unhurried, and dedicated to natural nail plate preservation.
             </p>
           </div>
-        ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-            {filteredServices.map((service: ServiceDto) => (
-              <ServiceCard
-                key={service.id}
-                service={service}
-                isExpanded={expandedServices.has(service.id)}
-                onToggle={() => toggleExpand(service.id)}
-              />
+
+          {/* Category Tabs */}
+          <div className="flex flex-wrap items-center gap-2 sm:gap-2.5 mb-10" role="tablist" aria-label="Service categories">
+            {SERVICE_CATEGORIES.map((category) => (
+                <button
+                    key={category.value}
+                    role="tab"
+                    aria-selected={activeCategory === category.value}
+                    onClick={() => setActiveCategory(category.value as typeof activeCategory)}
+                    className={cn(
+                        'inline-flex items-center px-4 sm:px-5 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm transition-all duration-200 select-none border',
+                        activeCategory === category.value
+                            ? 'bg-rose-900 text-white font-medium border-rose-900 shadow-xs'
+                            : 'bg-white/80 text-stone-700 hover:bg-rose-50 border-rose-200/80 font-normal'
+                    )}
+                >
+                  {category.label}
+                </button>
             ))}
           </div>
-        )}
 
-        {/* Bottom Reservation Invitation CTA */}
-        <div className="mt-16 sm:mt-20 rounded-2xl border border-rose-200/80 bg-gradient-to-br from-white via-rose-50/50 to-pink-50/30 p-8 sm:p-12 text-center shadow-card max-w-3xl mx-auto">
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-serif font-normal text-stone-900 tracking-tight">
-            Reserve your private studio session
-          </h2>
-          <p className="mt-3 text-xs sm:text-sm text-stone-600 font-normal max-w-lg mx-auto leading-relaxed">
-            A reservation deposit via GCash or Maya guarantees your exclusive appointment slot. Atasha manually verifies each deposit before confirming your appointment. Rescheduling is available up to 24 hours in advance via your client portal.
-          </p>
-          <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
-            <Link href="/booking" className="w-full sm:w-auto">
-              <button
-                type="button"
-                className="w-full sm:w-auto inline-flex items-center justify-center h-14 sm:h-16 px-10 rounded-full bg-rose-900 hover:bg-rose-950 text-white font-medium text-base sm:text-lg tracking-normal shadow-[0_6px_24px_rgba(76,5,25,0.28)] hover:shadow-[0_8px_32px_rgba(76,5,25,0.4)] border border-rose-800/80 transition-all duration-300 hover:scale-[1.01]"
-              >
-                Reserve an Appointment
-              </button>
-            </Link>
-            <Link href="/availability" className="w-full sm:w-auto">
-              <button
-                type="button"
-                className="w-full sm:w-auto inline-flex items-center justify-center h-14 sm:h-16 px-8 sm:px-10 rounded-full bg-white/95 hover:bg-rose-50/90 text-rose-950 font-medium text-base sm:text-lg border border-rose-300/80 shadow-xs transition-colors duration-200"
-              >
-                Check Calendar Dates
-              </button>
-            </Link>
+          {/* Services Grid */}
+          {filteredServices.length === 0 ? (
+              <div className="rounded-2xl border border-rose-200/80 bg-white/80 p-12 text-center max-w-md mx-auto shadow-card my-12">
+                <h2 className="text-xl font-serif font-normal text-stone-900 mb-2">
+                  No services found in this category
+                </h2>
+                <p className="text-xs sm:text-sm text-stone-600 font-sans leading-relaxed">
+                  No treatments are currently available under this specific category. Select another category above to view services.
+                </p>
+              </div>
+          ) : (
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+                {filteredServices.map((service: ServiceDto) => (
+                    <ServiceCard
+                        key={service.id}
+                        service={service}
+                        isExpanded={expandedServices.has(service.id)}
+                        onToggle={() => toggleExpand(service.id)}
+                    />
+                ))}
+              </div>
+          )}
+
+          {/* Bottom Reservation Invitation CTA */}
+          <div className="mt-16 sm:mt-20 rounded-2xl border border-rose-200/80 bg-gradient-to-br from-white via-rose-50/50 to-pink-50/30 p-8 sm:p-12 text-center shadow-card max-w-3xl mx-auto">
+            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-serif font-normal text-stone-900 tracking-tight">
+              Reserve your private studio session
+            </h2>
+            <p className="mt-3 text-xs sm:text-sm text-stone-600 font-normal max-w-lg mx-auto leading-relaxed">
+              A reservation deposit via GCash or Maya guarantees your exclusive appointment slot. Atasha manually verifies each deposit before confirming your appointment. Rescheduling is available up to 24 hours in advance via your client portal.
+            </p>
+            <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
+              <Link href="/booking" className="w-full sm:w-auto">
+                <button
+                    type="button"
+                    className="w-full sm:w-auto inline-flex items-center justify-center h-14 sm:h-16 px-10 rounded-full bg-rose-900 hover:bg-rose-950 text-white font-medium text-base sm:text-lg tracking-normal shadow-[0_6px_24px_rgba(76,5,25,0.28)] hover:shadow-[0_8px_32px_rgba(76,5,25,0.4)] border border-rose-800/80 transition-all duration-300 hover:scale-[1.01]"
+                >
+                  Reserve an Appointment
+                </button>
+              </Link>
+              <Link href="/availability" className="w-full sm:w-auto">
+                <button
+                    type="button"
+                    className="w-full sm:w-auto inline-flex items-center justify-center h-14 sm:h-16 px-8 sm:px-10 rounded-full bg-white/95 hover:bg-rose-50/90 text-rose-950 font-medium text-base sm:text-lg border border-rose-300/80 shadow-xs transition-colors duration-200"
+                >
+                  Check Calendar Dates
+                </button>
+              </Link>
+            </div>
+            <p className="mt-4 text-xs text-rose-800/70 font-normal tracking-wide">
+              GCash and Maya downpayment review
+            </p>
           </div>
-          <p className="mt-4 text-xs text-rose-800/70 font-normal tracking-wide">
-            GCash and Maya downpayment review
-          </p>
         </div>
       </div>
-    </div>
   );
 }
 
@@ -333,156 +333,154 @@ interface ServiceCardProps {
 function ServiceCard({ service, isExpanded, onToggle }: ServiceCardProps) {
   const basePrice = service.basePrice;
   const hasVariants = service.variants && service.variants.length > 0;
-  const minVariantPrice = hasVariants
-    ? Math.min(...service.variants.map((v) => v.price))
-    : basePrice;
 
   return (
-    <Card className="flex flex-col justify-between h-full rounded-2xl border border-rose-200/80 bg-white/90 shadow-card hover:border-rose-300 transition-all duration-200">
-      <CardContent className="p-6 sm:p-7 flex flex-col h-full justify-between">
-        <div>
-          {/* Header Row */}
-          <div className="flex items-start justify-between gap-3 mb-3">
-            <div className="space-y-1">
+      <Card className="flex flex-col justify-between h-full rounded-2xl border border-rose-200/80 bg-white/90 shadow-card hover:border-rose-300 transition-all duration-200">
+        <CardContent className="p-6 sm:p-7 flex flex-col h-full justify-between">
+          <div>
+            {/* Header Row */}
+            <div className="flex items-start justify-between gap-3 mb-3">
+              <div className="space-y-1">
               <span className="text-[11px] font-medium uppercase tracking-[0.2em] text-rose-800/80 block">
                 {getCategoryLabel(service.category)}
               </span>
-              <h3 className="text-lg font-serif font-medium text-stone-900 tracking-tight leading-snug">
-                {service.name}
-              </h3>
-            </div>
-            {hasVariants && (
-              <button
-                type="button"
-                onClick={onToggle}
-                className="p-1.5 rounded-full text-stone-400 hover:text-stone-700 hover:bg-rose-50 transition-colors duration-150 shrink-0 border border-transparent hover:border-rose-200"
-                aria-expanded={isExpanded}
-                aria-label={isExpanded ? 'Collapse length tiers' : 'Expand length tiers'}
-                title={isExpanded ? 'Collapse length tiers' : 'Expand length tiers'}
-              >
-                <ChevronDown
-                  className={cn('h-4 w-4 transition-transform duration-200', isExpanded && 'rotate-180')}
-                  strokeWidth={1.5}
-                />
-              </button>
-            )}
-          </div>
-
-          {/* Description */}
-          {service.description && (
-            <p className="text-xs sm:text-sm text-stone-600 font-normal leading-relaxed line-clamp-3 mb-4">
-              {service.description}
-            </p>
-          )}
-
-          {/* Tiered Pricing / Variant Details */}
-          {hasVariants && (
-            <div className="mb-4">
-              {!isExpanded ? (
-                <div className="pt-3 border-t border-rose-100/60">
+                <h3 className="text-lg font-serif font-medium text-stone-900 tracking-tight leading-snug">
+                  {service.name}
+                </h3>
+              </div>
+              {hasVariants && (
                   <button
-                    type="button"
-                    onClick={onToggle}
-                    className="w-full flex items-center justify-between text-xs text-stone-600 hover:text-rose-950 py-1 transition-colors duration-150 group text-left"
-                    aria-expanded={isExpanded}
+                      type="button"
+                      onClick={onToggle}
+                      className="p-1.5 rounded-full text-stone-400 hover:text-stone-700 hover:bg-rose-50 transition-colors duration-150 shrink-0 border border-transparent hover:border-rose-200"
+                      aria-expanded={isExpanded}
+                      aria-label={isExpanded ? 'Collapse length tiers' : 'Expand length tiers'}
+                      title={isExpanded ? 'Collapse length tiers' : 'Expand length tiers'}
                   >
+                    <ChevronDown
+                        className={cn('h-4 w-4 transition-transform duration-200', isExpanded && 'rotate-180')}
+                        strokeWidth={1.5}
+                    />
+                  </button>
+              )}
+            </div>
+
+            {/* Description */}
+            {service.description && (
+                <p className="text-xs sm:text-sm text-stone-600 font-normal leading-relaxed line-clamp-3 mb-4">
+                  {service.description}
+                </p>
+            )}
+
+            {/* Tiered Pricing / Variant Details */}
+            {hasVariants && (
+                <div className="mb-4">
+                  {!isExpanded ? (
+                      <div className="pt-3 border-t border-rose-100/60">
+                        <button
+                            type="button"
+                            onClick={onToggle}
+                            className="w-full flex items-center justify-between text-xs text-stone-600 hover:text-rose-950 py-1 transition-colors duration-150 group text-left"
+                            aria-expanded={isExpanded}
+                        >
                     <span className="flex items-center gap-1.5 font-normal">
                       <span className="font-medium text-stone-900">
                         {service.variants.length} length tiers:
                       </span>{' '}
                       {service.variants.map((v) => getVariantLabel(v.name)).join(' · ')}
                     </span>
-                    <span className="text-[11px] text-rose-700 group-hover:underline shrink-0">
+                          <span className="text-[11px] text-rose-700 group-hover:underline shrink-0">
                       View rates
                     </span>
-                  </button>
-                </div>
-              ) : (
-                <div className="pt-3 border-t border-rose-100/60 space-y-2">
-                  <div className="flex items-center justify-between">
+                        </button>
+                      </div>
+                  ) : (
+                      <div className="pt-3 border-t border-rose-100/60 space-y-2">
+                        <div className="flex items-center justify-between">
                     <span className="text-xs font-medium text-stone-800">
                       Length tiers & rates
                     </span>
-                    <button
-                      type="button"
-                      onClick={onToggle}
-                      className="text-[11px] text-rose-700 hover:underline transition-colors duration-150"
-                    >
-                      Hide
-                    </button>
-                  </div>
-                  <div className="space-y-1.5">
-                    {service.variants.map((variant) => (
-                      <div
-                        key={variant.id}
-                        className="flex items-center justify-between px-3 py-2 rounded-xl bg-rose-50/40 border border-rose-200/60 text-xs"
-                      >
-                        <div className="flex items-center gap-2">
+                          <button
+                              type="button"
+                              onClick={onToggle}
+                              className="text-[11px] text-rose-700 hover:underline transition-colors duration-150"
+                          >
+                            Hide
+                          </button>
+                        </div>
+                        <div className="space-y-1.5">
+                          {service.variants.map((variant) => (
+                              <div
+                                  key={variant.id}
+                                  className="flex items-center justify-between px-3 py-2 rounded-xl bg-rose-50/40 border border-rose-200/60 text-xs"
+                              >
+                                <div className="flex items-center gap-2">
                           <span className="font-medium text-stone-900">
                             {getVariantLabel(variant.name)}
                           </span>
-                          <span className="text-[11px] text-stone-400 tabular-nums">
+                                  <span className="text-[11px] text-stone-400 tabular-nums">
                             · {service.duration} mins
                           </span>
-                        </div>
-                        <span className="font-serif font-semibold text-rose-950 tabular-nums">
+                                </div>
+                                <span className="font-serif font-semibold text-rose-950 tabular-nums">
                           {formatPrice(variant.price)}
                         </span>
+                              </div>
+                          ))}
+                        </div>
                       </div>
-                    ))}
-                  </div>
+                  )}
                 </div>
-              )}
-            </div>
-          )}
+            )}
 
-          {/* Add-on Rate display when category is ADDON and has no variants */}
-          {!hasVariants && service.category === 'ADDON' && (
-            <div className="mb-4 pt-3 border-t border-rose-100/60">
-              <div className="flex items-center justify-between text-xs px-3 py-2 rounded-xl bg-rose-50/40 border border-rose-200/60">
-                <span className="text-stone-700 font-medium">Add-on rate</span>
-                <span className="font-serif font-semibold text-rose-950 tabular-nums">
+            {/* Add-on Rate display when category is ADDON and has no variants */}
+            {!hasVariants && service.category === 'ADDON' && (
+                <div className="mb-4 pt-3 border-t border-rose-100/60">
+                  <div className="flex items-center justify-between text-xs px-3 py-2 rounded-xl bg-rose-50/40 border border-rose-200/60">
+                    <span className="text-stone-700 font-medium">Add-on rate</span>
+                    <span className="font-serif font-semibold text-rose-950 tabular-nums">
                   {formatPrice(service.basePrice)}
                 </span>
-              </div>
-            </div>
-          )}
-        </div>
-
-        {/* Pricing, Duration & Action Footer */}
-        <div>
-          <div className="pt-4 border-t border-rose-100/60 flex items-center justify-between">
-            <div className="text-xs text-stone-500">
-              <span className="tabular-nums">{service.duration} mins</span>
-            </div>
-            <div className="text-right">
-              <div className="flex items-baseline justify-end gap-1">
-                {hasVariants && (
-                  <span className="text-xs text-stone-500 font-normal">from</span>
-                )}
-                <span className="text-lg sm:text-xl font-serif font-semibold text-rose-950 tabular-nums">
-                  {formatPrice(hasVariants ? minVariantPrice : basePrice)}
-                </span>
-              </div>
-              <span className="text-[11px] text-stone-400 font-normal">
-                {hasVariants ? 'starting rate' : service.category === 'ADDON' ? 'add-on rate' : 'standard rate'}
-              </span>
-            </div>
+                  </div>
+                </div>
+            )}
           </div>
 
-          <Link
-            href={`/booking?service=${service.id}`}
-            className="mt-5 block"
-          >
-            <button
-              type="button"
-              className="w-full h-12 sm:h-14 px-6 rounded-full bg-rose-900 hover:bg-rose-950 text-white font-medium text-sm tracking-normal shadow-xs transition-colors duration-200 inline-flex items-center justify-center border border-rose-800/80"
+          {/* Pricing, Duration & Action Footer */}
+          <div>
+            <div className="pt-4 border-t border-rose-100/60 flex items-center justify-between">
+              <div className="text-xs text-stone-500">
+                <span className="tabular-nums">{service.duration} mins</span>
+              </div>
+              <div className="text-right">
+                <div className="flex items-baseline justify-end gap-1">
+                  {hasVariants && (
+                      <span className="text-xs text-stone-500 font-normal">from</span>
+                  )}
+                  {/* Use basePrice so this matches Step 1 of the booking flow */}
+                  <span className="text-lg sm:text-xl font-serif font-semibold text-rose-950 tabular-nums">
+                  {formatPrice(basePrice)}
+                </span>
+                </div>
+                <span className="text-[11px] text-stone-400 font-normal">
+                {hasVariants ? 'starting rate' : service.category === 'ADDON' ? 'add-on rate' : 'standard rate'}
+              </span>
+              </div>
+            </div>
+
+            <Link
+                href={`/booking?service=${service.id}`}
+                className="mt-5 block"
             >
-              Select Treatment
-            </button>
-          </Link>
-        </div>
-      </CardContent>
-    </Card>
+              <button
+                  type="button"
+                  className="w-full h-12 sm:h-14 px-6 rounded-full bg-rose-900 hover:bg-rose-950 text-white font-medium text-sm tracking-normal shadow-xs transition-colors duration-200 inline-flex items-center justify-center border border-rose-800/80"
+              >
+                Select Treatment
+              </button>
+            </Link>
+          </div>
+        </CardContent>
+      </Card>
   );
 }
