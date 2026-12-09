@@ -363,7 +363,41 @@ public class BookingService {
                 sort
         );
 
+        // "Appointment date" (descending) means nearest upcoming appointment first, then past ones
+        // most-recent first. This keeps it distinct from "Created date" ordering.
+        if (isUpcomingFirstSort(sortParam)) {
+            LocalDate today = timeProvider.today();
+            List<Booking> upcoming = bookings.stream()
+                    .filter(b -> !b.getAppointmentDate().isBefore(today))
+                    .sorted(java.util.Comparator.comparing(Booking::getAppointmentDate)
+                            .thenComparing(Booking::getStartTime))
+                    .toList();
+            List<Booking> past = bookings.stream()
+                    .filter(b -> b.getAppointmentDate().isBefore(today))
+                    .toList();
+            List<Booking> reordered = new ArrayList<>(bookings.size());
+            reordered.addAll(upcoming);
+            reordered.addAll(past);
+            bookings = reordered;
+        }
+
         return bookings.stream().map(this::mapToBookingDto).collect(Collectors.toList());
+    }
+
+    private boolean isUpcomingFirstSort(String sortParam) {
+        String field = "appointmentDate";
+        boolean ascending = false;
+        if (sortParam != null && !sortParam.isBlank()) {
+            String[] parts = sortParam.split(",");
+            if (parts.length >= 1 && !parts[0].isBlank()) {
+                String candidate = parts[0].trim();
+                if (List.of("appointmentDate", "createdAt", "totalPrice", "status", "startTime").contains(candidate)) {
+                    field = candidate;
+                }
+            }
+            ascending = parts.length >= 2 && "asc".equalsIgnoreCase(parts[1].trim());
+        }
+        return "appointmentDate".equals(field) && !ascending;
     }
 
     private org.springframework.data.domain.Sort parseAdminBookingSort(String sortParam) {
@@ -525,17 +559,17 @@ public class BookingService {
     private BookingDto mapToBookingDto(Booking booking) {
         List<BookingServiceDto> serviceDtos = booking.getServices() != null ?
                 booking.getServices().stream()
-                .map(bs -> BookingServiceDto.builder()
-                        .id(bs.getId())
-                        .bookingId(bs.getBookingId())
-                        .serviceId(bs.getServiceId())
-                        .variantId(bs.getVariantId())
-                        .quantity(bs.getQuantity())
-                        .price(bs.getPrice())
-                        .shape(bs.getShape())
-                        .service(mapToServiceDto(bs.getService()))
-                        .build())
-                .collect(Collectors.toList()) : List.of();
+                        .map(bs -> BookingServiceDto.builder()
+                                .id(bs.getId())
+                                .bookingId(bs.getBookingId())
+                                .serviceId(bs.getServiceId())
+                                .variantId(bs.getVariantId())
+                                .quantity(bs.getQuantity())
+                                .price(bs.getPrice())
+                                .shape(bs.getShape())
+                                .service(mapToServiceDto(bs.getService()))
+                                .build())
+                        .collect(Collectors.toList()) : List.of();
 
         PaymentDto paymentDto = null;
         if (booking.getPayment() != null) {
@@ -730,8 +764,8 @@ public class BookingService {
         if (endTime == null || endTime.isEmpty()) {
             int bookedDuration = booking.getServices() != null
                     ? booking.getServices().stream()
-                            .mapToInt(bs -> (bs.getService() != null && bs.getService().getDuration() != null ? bs.getService().getDuration() : 0) * (bs.getQuantity() != null ? bs.getQuantity() : 1))
-                            .sum()
+                    .mapToInt(bs -> (bs.getService() != null && bs.getService().getDuration() != null ? bs.getService().getDuration() : 0) * (bs.getQuantity() != null ? bs.getQuantity() : 1))
+                    .sum()
                     : 0;
             endTime = calculateEndTime(request.getStartTime(), bookedDuration > 0 ? bookedDuration : 180);
         }
@@ -795,13 +829,13 @@ public class BookingService {
         if (service == null) return null;
         List<ServiceVariantDto> variantDtos = service.getVariants() != null ?
                 service.getVariants().stream()
-                .map(v -> ServiceVariantDto.builder()
-                        .id(v.getId())
-                        .serviceId(v.getServiceId())
-                        .name(v.getName())
-                        .price(v.getPrice())
-                        .build())
-                .collect(Collectors.toList()) : List.of();
+                        .map(v -> ServiceVariantDto.builder()
+                                .id(v.getId())
+                                .serviceId(v.getServiceId())
+                                .name(v.getName())
+                                .price(v.getPrice())
+                                .build())
+                        .collect(Collectors.toList()) : List.of();
 
         return ServiceDto.builder()
                 .id(service.getId())

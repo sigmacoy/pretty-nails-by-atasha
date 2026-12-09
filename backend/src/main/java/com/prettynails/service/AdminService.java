@@ -100,8 +100,10 @@ public class AdminService {
                 startDateTime = start.atStartOfDay();
             }
             case "this-week", "week" -> {
-                startDateTime = endDateTime.minusWeeks(1);
-                start = startDateTime.toLocalDate();
+                // Calendar week (Monday through Sunday) so weekend bookings are included
+                start = end.with(java.time.temporal.TemporalAdjusters.previousOrSame(java.time.DayOfWeek.MONDAY));
+                end = start.plusDays(6);
+                startDateTime = start.atStartOfDay();
             }
             case "last-month" -> {
                 LocalDate firstOfLastMonth = end.minusMonths(1).withDayOfMonth(1);
@@ -439,10 +441,11 @@ public class AdminService {
 
         String normalized = period != null ? period.trim().toLowerCase() : "month";
         if ("week".equals(normalized) || "this-week".equals(normalized)) {
-            // Daily breakdown for last 7 days ending today
+            // Daily breakdown for the current calendar week (Monday through Sunday)
+            LocalDate weekStart = today.with(java.time.temporal.TemporalAdjusters.previousOrSame(java.time.DayOfWeek.MONDAY));
             dataPoints = java.util.stream.IntStream.range(0, 7)
                     .mapToObj(i -> {
-                        LocalDate day = today.minusDays(6 - i);
+                        LocalDate day = weekStart.plusDays(i);
                         Long revenue = bookingRepository.sumTotalPriceByStatusAndDateBetween("COMPLETED", day, day);
                         Long count = bookingRepository.countByStatusAndAppointmentDateBetween("COMPLETED", day, day);
                         return RevenueDataPoint.builder()
