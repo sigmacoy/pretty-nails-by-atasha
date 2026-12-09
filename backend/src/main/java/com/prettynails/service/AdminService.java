@@ -100,10 +100,8 @@ public class AdminService {
                 startDateTime = start.atStartOfDay();
             }
             case "this-week", "week" -> {
-                // Calendar week (Monday through Sunday) so weekend bookings are included
-                start = end.with(java.time.temporal.TemporalAdjusters.previousOrSame(java.time.DayOfWeek.MONDAY));
-                end = start.plusDays(6);
-                startDateTime = start.atStartOfDay();
+                startDateTime = endDateTime.minusWeeks(1);
+                start = startDateTime.toLocalDate();
             }
             case "last-month" -> {
                 LocalDate firstOfLastMonth = end.minusMonths(1).withDayOfMonth(1);
@@ -244,6 +242,7 @@ public class AdminService {
      */
     @Transactional
     public GeneralSettingsDto updateGeneralSettings(GeneralSettingsDto settings) {
+        GeneralSettingsDto previous = getGeneralSettings();
         String json;
         try {
             json = objectMapper.writeValueAsString(settings);
@@ -256,7 +255,45 @@ public class AdminService {
         setting.setValue(json);
         settingRepository.save(setting);
 
+        // Only overwrite the weekly hours when the admin actually changed the booking hours
+        boolean hoursChanged = !java.util.Objects.equals(previous.getOpenTime(), settings.getOpenTime())
+                || !java.util.Objects.equals(previous.getCloseTime(), settings.getCloseTime());
+        if (hoursChanged && settings.getOpenTime() != null && settings.getCloseTime() != null) {
+            applyBookingHours(settings.getOpenTime(), settings.getCloseTime());
+        }
+
         return settings;
+    }
+
+    /**
+     * Copies the booking hours to the weekly schedule, which the availability and booking pages read.
+     * Per-date rows with custom hours are left alone.
+     */
+    private void applyBookingHours(String openTime, String closeTime) {
+        var weekly = availabilityService.getWeeklySchedule();
+        if (weekly.isEmpty()) {
+            return;
+        }
+
+        // Update future per-date rows that were still using the old weekly hours
+        for (var row : availabilityRepository.findByDateGreaterThanEqual(timeProvider.today())) {
+            int dayOfWeek = row.getDate().getDayOfWeek().getValue() % 7;
+            boolean usesWeeklyHours = weekly.stream().anyMatch(day ->
+                    java.util.Objects.equals(day.getDayOfWeek(), dayOfWeek)
+                            && java.util.Objects.equals(day.getStartTime(), row.getStartTime())
+                            && java.util.Objects.equals(day.getEndTime(), row.getEndTime()));
+            if (usesWeeklyHours) {
+                row.setStartTime(openTime);
+                row.setEndTime(closeTime);
+                availabilityRepository.save(row);
+            }
+        }
+
+        weekly.forEach(day -> {
+            day.setStartTime(openTime);
+            day.setEndTime(closeTime);
+        });
+        availabilityService.updateWeeklySchedule(weekly);
     }
 
     /**
@@ -441,11 +478,10 @@ public class AdminService {
 
         String normalized = period != null ? period.trim().toLowerCase() : "month";
         if ("week".equals(normalized) || "this-week".equals(normalized)) {
-            // Daily breakdown for the current calendar week (Monday through Sunday)
-            LocalDate weekStart = today.with(java.time.temporal.TemporalAdjusters.previousOrSame(java.time.DayOfWeek.MONDAY));
+            // Daily breakdown for last 7 days ending today
             dataPoints = java.util.stream.IntStream.range(0, 7)
                     .mapToObj(i -> {
-                        LocalDate day = weekStart.plusDays(i);
+                        LocalDate day = today.minusDays(6 - i);
                         Long revenue = bookingRepository.sumTotalPriceByStatusAndDateBetween("COMPLETED", day, day);
                         Long count = bookingRepository.countByStatusAndAppointmentDateBetween("COMPLETED", day, day);
                         return RevenueDataPoint.builder()
