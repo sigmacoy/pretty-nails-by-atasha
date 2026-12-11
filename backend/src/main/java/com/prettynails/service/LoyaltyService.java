@@ -8,7 +8,6 @@ import com.prettynails.entity.Setting;
 import com.prettynails.entity.User;
 import com.prettynails.exception.BadRequestException;
 import com.prettynails.exception.ResourceNotFoundException;
-import com.prettynails.repository.BookingRepository;
 import com.prettynails.repository.LoyaltyCardRepository;
 import com.prettynails.repository.LoyaltyStampRepository;
 import com.prettynails.repository.SettingRepository;
@@ -16,6 +15,7 @@ import com.prettynails.repository.UserRepository;
 import com.prettynails.util.TimeProvider;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
@@ -23,19 +23,18 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
-import java.util.Base64;
 import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
 
 @Service
 @RequiredArgsConstructor
+@Slf4j
 public class LoyaltyService {
 
     private final LoyaltyCardRepository loyaltyCardRepository;
     private final LoyaltyStampRepository loyaltyStampRepository;
     private final UserRepository userRepository;
-    private final BookingRepository bookingRepository;
     private final SettingRepository settingRepository;
     private final TimeProvider timeProvider;
     private final AdminService adminService;
@@ -44,96 +43,8 @@ public class LoyaltyService {
     private static final String LOYALTY_TIERS_KEY = "loyalty_tiers";
 
     /**
-     * Adds a stamp to the user's loyalty card when a booking is completed.
-     *
-     * @param bookingId the ID of the completed booking
-     * @param userId the ID of the user
-     * @return the updated stamp count
-     */
-    @Transactional
-    public int addStampOnBookingCompletion(String bookingId, String userId) {
-        return addStampCore(userId, bookingId, "SERVICE", false).getStampCount();
-    }
-
-    /**
-     * Core stamp-adding logic shared by all stamp methods.
-     * Handles: duplicate check, card get-or-create, increment, timestamps, stamp record creation.
-     *
-     * @param userId the user ID
-     * @param bookingId the booking ID
-     * @param source the stamp source (e.g., "SERVICE", "QR_SCAN", "QR_SCAN_STAFF")
-     * @param includeRewardThreshold whether to include reward threshold in response
-     * @return StampResponse with success, stampCount, and optionally requiredStamps
-     */
-    private StampResponse addStampCore(String userId, String bookingId, String source, boolean includeRewardThreshold) {
-        // Check if stamp already exists for this booking
-        if (loyaltyStampRepository.existsByBookingId(bookingId)) {
-            LoyaltyCard existingCard = loyaltyCardRepository.findByUserId(userId).orElse(null);
-            return StampResponse.builder()
-                    .success(false)
-                    .stampCount(existingCard != null ? existingCard.getStampCount() : 0)
-                    .message("Stamp already exists for this booking")
-                    .build();
-        }
-
-        // Get or create loyalty card
-        LoyaltyCard loyaltyCard = loyaltyCardRepository.findByUserId(userId)
-                .orElseGet(() -> {
-                    LoyaltyCard newCard = LoyaltyCard.builder()
-                            .userId(userId)
-                            .stampCount(0)
-                            .tier("BRONZE")
-                            .expiresAt(timeProvider.localNow().plusYears(1))
-                            .build();
-                    return loyaltyCardRepository.save(newCard);
-                });
-
-        // Determine stamp count: > 1000 PHP (> 100000 centavos) earns 2 stamps, otherwise 1 stamp
-        int stampsToAdd = 1;
-        if (bookingId != null && !bookingId.startsWith("MANUAL:")) {
-            var bookingOpt = bookingRepository.findById(bookingId);
-            if (bookingOpt.isPresent() && bookingOpt.get().getTotalPrice() != null && bookingOpt.get().getTotalPrice() > 100000) {
-                stampsToAdd = 2;
-            }
-        }
-
-        // Add stamp(s)
-        int newStampCount = (loyaltyCard.getStampCount() != null ? loyaltyCard.getStampCount() : 0) + stampsToAdd;
-        LocalDateTime now = timeProvider.localNow();
-        loyaltyCard.setStampCount(newStampCount);
-        loyaltyCard.setLastStampAt(now);
-        loyaltyCard.setExpiresAt(now.plusMonths(12));
-
-        // Update tier based on new stamp count
-        String newTier = calculateTier(newStampCount);
-        loyaltyCard.setTier(newTier);
-
-        loyaltyCardRepository.save(loyaltyCard);
-
-        // Create stamp record
-        LoyaltyStamp stamp = LoyaltyStamp.builder()
-                .cardId(loyaltyCard.getId())
-                .bookingId(bookingId)
-                .earnedAt(now)
-                .source(LoyaltyStamp.StampSource.valueOf(source))
-                .amount(stampsToAdd)
-                .build();
-        loyaltyStampRepository.save(stamp);
-
-        StampResponse.StampResponseBuilder builder = StampResponse.builder()
-                .success(true)
-                .stampCount(newStampCount)
-                .message(stampsToAdd > 1 ? stampsToAdd + " stamps added successfully" : "Stamp added successfully");
-
-        if (includeRewardThreshold) {
-            builder.requiredStamps(getRewardThreshold());
-        }
-
-        return builder.build();
-    }
-
-    /**
-     * Returns configured reward threshold with 9 stamps as studio default.
+     * Get reward threshold (stamps needed for free service).
+     * Kept public for BookingService validation at booking creation.
      */
     public int getRewardThreshold() {
         int rewardThreshold = adminService.getLoyaltySettings().getRewardThreshold();
@@ -141,381 +52,24 @@ public class LoyaltyService {
     }
 
     /**
-     * Calculate tier based on stamp count
+     * @deprecated Auto-stamp on booking completion removed. Admin manually adds stamps via adminLoyaltyAction.
+     * No-op stub to keep BookingService compilation.
      */
-    private String calculateTier(int stampCount) {
-        LoyaltyTiersDto tiers = getLoyaltyTiers();
-        if (tiers.getTiers() != null) {
-            for (LoyaltyTierDto tier : tiers.getTiers()) {
-                if (stampCount >= tier.getMinStamps() && (tier.getMaxStamps() == null || stampCount <= tier.getMaxStamps())) {
-                    return tier.getName();
-                }
-            }
-        }
-        // Default fallback
-        if (stampCount >= 8) return "GOLD";
-        if (stampCount >= 4) return "SILVER";
-        return "BRONZE";
-    }
-
-    /**
-     * Get next reward info based on current stamp count
-     */
-    private LoyaltyCardDto.LoyaltyCardDtoBuilder addRewardInfo(LoyaltyCardDto.LoyaltyCardDtoBuilder builder, int stampCount) {
-        LoyaltyTiersDto tiers = getLoyaltyTiers();
-        LoyaltySettingsDto settings = adminService.getLoyaltySettings();
-
-        if (tiers.getTiers() != null) {
-            // Find current tier and next tier
-            LoyaltyTierDto currentTier = null;
-            LoyaltyTierDto nextTier = null;
-
-            for (LoyaltyTierDto tier : tiers.getTiers()) {
-                if (stampCount >= tier.getMinStamps() && (tier.getMaxStamps() == null || stampCount <= tier.getMaxStamps())) {
-                    currentTier = tier;
-                }
-                if (tier.getMinStamps() > stampCount && (nextTier == null || tier.getMinStamps() < nextTier.getMinStamps())) {
-                    nextTier = tier;
-                }
-            }
-
-            if (currentTier != null) {
-                builder.tier(currentTier.getName());
-            }
-
-            if (nextTier != null) {
-                builder.nextReward(nextTier.getRewards() != null && !nextTier.getRewards().isEmpty()
-                        ? nextTier.getRewards().get(0)
-                        : "Free Service");
-                builder.stampsToNextReward(nextTier.getMinStamps() - stampCount);
-            } else if (currentTier != null && currentTier.getRewards() != null && !currentTier.getRewards().isEmpty()) {
-                // At highest tier, show next reward from current tier if available
-                builder.nextReward(currentTier.getRewards().get(0));
-                int rewardThreshold = settings.getRewardThreshold() > 0 ? settings.getRewardThreshold() : 9;
-                builder.stampsToNextReward(Math.max(0, rewardThreshold - stampCount));
-            }
-        }
-
-        return builder;
-    }
-
-    /**
-     * Generate QR code for loyalty card (base64-encoded placeholder data URL)
-     */
-    private String generateQrCode(String cardId) {
-        String qrData = "LOYALTY_CARD:" + cardId;
-        // In production, use a proper QR code library like ZXing
-        // For now, return a base64 placeholder that the frontend can render
-        return "data:image/png;base64," + Base64.getEncoder().encodeToString(qrData.getBytes());
-    }
-
-    /**
-     * Parse QR code to extract bookingId and stampType.
-     * Supported formats:
-     * - "BOOKING:<bookingId>"
-     * - "BOOKING:<bookingId>:<stampType>"
-     * - "<bookingId>:<stampType>[:<timestamp>]"
-     * - "LOYALTY_CARD:<cardId>" (for staff scanner)
-     */
-    private ParsedQr parseQrCode(String qrCode) {
-        String trimmedQr = qrCode.trim();
-        String bookingId;
-        String stampType = "SERVICE";
-
-        if (trimmedQr.startsWith("BOOKING:")) {
-            String afterPrefix = trimmedQr.substring("BOOKING:".length()).trim();
-            if (afterPrefix.isEmpty()) {
-                throw new BadRequestException("Invalid QR code format");
-            }
-            if (afterPrefix.contains(":")) {
-                String[] subParts = afterPrefix.split(":", 2);
-                bookingId = subParts[0];
-                if (subParts.length > 1 && !subParts[1].isBlank()) {
-                    stampType = subParts[1];
-                }
-            } else {
-                bookingId = afterPrefix;
-            }
-        } else if (trimmedQr.startsWith("LOYALTY_CARD:")) {
-            // Staff scanner QR format
-            bookingId = trimmedQr.substring("LOYALTY_CARD:".length()).trim();
-            stampType = "LOYALTY_CARD";
-        } else {
-            String[] parts = trimmedQr.split(":");
-            if (parts.length < 2) {
-                throw new BadRequestException("Invalid QR code format");
-            }
-            bookingId = parts[0];
-            stampType = parts[1];
-        }
-
-        return new ParsedQr(bookingId, stampType);
-    }
-
-    private record ParsedQr(String bookingId, String stampType) {}
-
-    /**
-     * Get user's loyalty card (creates one if it doesn't exist)
-     */
-    public LoyaltyCardDto getLoyaltyCard(String userId) {
-        LoyaltyCard loyaltyCard = loyaltyCardRepository.findByUserId(userId)
-                .orElseGet(() -> {
-                    LoyaltyCard newCard = LoyaltyCard.builder()
-                            .userId(userId)
-                            .stampCount(0)
-                            .tier("BRONZE")
-                            .expiresAt(timeProvider.localNow().plusYears(1))
-                            .build();
-                    return loyaltyCardRepository.save(newCard);
-                });
-
-        // Generate QR code if not present
-        if (loyaltyCard.getQrCode() == null || loyaltyCard.getQrCode().isBlank()) {
-            loyaltyCard.setQrCode(generateQrCode(loyaltyCard.getId()));
-            loyaltyCardRepository.save(loyaltyCard);
-        }
-
-        return mapToLoyaltyCardDto(loyaltyCard);
-    }
-
-    /**
-     * Get user's stamp history (creates loyalty card if it doesn't exist)
-     */
-    public List<LoyaltyStampDto> getStampHistory(String userId) {
-        LoyaltyCard loyaltyCard = loyaltyCardRepository.findByUserId(userId)
-                .orElseGet(() -> {
-                    LoyaltyCard newCard = LoyaltyCard.builder()
-                            .userId(userId)
-                            .stampCount(0)
-                            .tier("BRONZE")
-                            .expiresAt(timeProvider.localNow().plusYears(1))
-                            .build();
-                    return loyaltyCardRepository.save(newCard);
-                });
-
-        List<LoyaltyStamp> stamps = loyaltyStampRepository.findByCardIdOrderByEarnedAtDesc(loyaltyCard.getId());
-        return stamps.stream()
-                .map(this::mapToLoyaltyStampDto)
-                .collect(Collectors.toList());
-    }
-
-    /**
-     * Add stamp via QR code (customer facing)
-     * Supports formats:
-     * - "BOOKING:<bookingId>"
-     * - "bookingId:stampType:timestamp"
-     * Verifies booking existence, ownership, and COMPLETED status before awarding stamp.
-     */
+    @Deprecated
     @Transactional
-    public StampResponse addStampViaQr(String userId, String qrCode) {
-        if (qrCode == null || qrCode.isBlank()) {
-            return StampResponse.builder()
-                    .success(false)
-                    .stampCount(0)
-                    .message("Invalid QR code format")
-                    .build();
-        }
-
-        try {
-            ParsedQr parsed = parseQrCode(qrCode);
-            String bookingId = parsed.bookingId();
-
-            // Verify booking exists and belongs to this user
-            var bookingOpt = bookingRepository.findById(bookingId);
-            if (bookingOpt.isEmpty()) {
-                return StampResponse.builder()
-                        .success(false)
-                        .stampCount(0)
-                        .message("Booking not found")
-                        .build();
-            }
-
-            var booking = bookingOpt.get();
-            if (!booking.getUserId().equals(userId)) {
-                return StampResponse.builder()
-                        .success(false)
-                        .stampCount(0)
-                        .message("Unauthorized: booking does not belong to you")
-                        .build();
-            }
-
-            // Verify booking is COMPLETED (stamps only for completed services)
-            if (!"COMPLETED".equals(booking.getStatus())) {
-                return StampResponse.builder()
-                        .success(false)
-                        .stampCount(0)
-                        .message("Stamps can only be earned for completed bookings")
-                        .build();
-            }
-
-            return addStampCore(userId, bookingId, parsed.stampType(), false);
-        } catch (BadRequestException e) {
-            return StampResponse.builder()
-                    .success(false)
-                    .stampCount(0)
-                    .message(e.getMessage())
-                    .build();
-        }
+    public int addStampOnBookingCompletion(String bookingId, String userId) {
+        log.warn("addStampOnBookingCompletion called but feature disabled. Admin must manually add stamps.");
+        return 0;
     }
 
     /**
-     * Add stamp via QR code by booking ID (staff facing)
-     * The QR code contains the booking ID, and staff can add a stamp for that booking
-     * without customer authentication.
-     *
-     * QR Code formats supported:
-     * - "BOOKING:<bookingId>"
-     * - "bookingId:stampType:timestamp"
+     * @deprecated Reward redemption on booking confirmation removed. Admin manually manages stamps via adminLoyaltyAction.
+     * No-op stub to keep BookingService compilation.
      */
-    @Transactional
-    public StampResponse addStampViaQrByBookingId(String qrCode) {
-        if (qrCode == null || qrCode.isBlank()) {
-            return StampResponse.builder()
-                    .success(false)
-                    .stampCount(0)
-                    .message("Invalid QR code format")
-                    .build();
-        }
-
-        try {
-            ParsedQr parsed = parseQrCode(qrCode);
-            String bookingId = parsed.bookingId();
-
-            // Find the booking to get the user ID
-            var bookingOpt = bookingRepository.findById(bookingId);
-            if (bookingOpt.isEmpty()) {
-                return StampResponse.builder()
-                        .success(false)
-                        .stampCount(0)
-                        .message("Booking not found")
-                        .build();
-            }
-
-            var booking = bookingOpt.get();
-
-            // Verify booking is COMPLETED (stamps only for completed services)
-            if (!"COMPLETED".equals(booking.getStatus())) {
-                return StampResponse.builder()
-                        .success(false)
-                        .stampCount(0)
-                        .message("Stamps can only be earned for completed bookings")
-                        .build();
-            }
-
-            String userId = booking.getUserId();
-            // Staff source includes "_STAFF" suffix
-            return addStampCore(userId, bookingId, parsed.stampType() + "_STAFF", true);
-        } catch (BadRequestException e) {
-            return StampResponse.builder()
-                    .success(false)
-                    .stampCount(0)
-                    .message(e.getMessage())
-                    .build();
-        }
-    }
-
-    /**
-     * Staff QR scan - lookup loyalty card by QR code
-     */
-    public QrScanResponse scanQrCode(String qrCode) {
-        if (qrCode == null || qrCode.isBlank()) {
-            throw new BadRequestException("Invalid QR code");
-        }
-
-        try {
-            ParsedQr parsed = parseQrCode(qrCode);
-
-            if ("LOYALTY_CARD".equals(parsed.stampType())) {
-                // Direct loyalty card lookup
-                String cardId = parsed.bookingId();
-                LoyaltyCard loyaltyCard = loyaltyCardRepository.findById(cardId)
-                        .orElseThrow(() -> new ResourceNotFoundException("LoyaltyCard", "id", cardId));
-
-                User user = userRepository.findById(loyaltyCard.getUserId()).orElse(null);
-                return QrScanResponse.builder()
-                        .customerId(loyaltyCard.getUserId())
-                        .loyaltyCardId(loyaltyCard.getId())
-                        .currentStamps(loyaltyCard.getStampCount())
-                        .customerName(user != null ? user.getName() : "Unknown")
-                        .tier(loyaltyCard.getTier())
-                        .build();
-            } else {
-                // Booking-based lookup
-                String bookingId = parsed.bookingId();
-                var bookingOpt = bookingRepository.findById(bookingId);
-                if (bookingOpt.isEmpty()) {
-                    throw new ResourceNotFoundException("Booking", "id", bookingId);
-                }
-
-                var booking = bookingOpt.get();
-                LoyaltyCard loyaltyCard = loyaltyCardRepository.findByUserId(booking.getUserId())
-                        .orElseGet(() -> {
-                            LoyaltyCard newCard = LoyaltyCard.builder()
-                                    .userId(booking.getUserId())
-                                    .stampCount(0)
-                                    .tier("BRONZE")
-                                    .expiresAt(timeProvider.localNow().plusYears(1))
-                                    .build();
-                            return loyaltyCardRepository.save(newCard);
-                        });
-
-                User user = userRepository.findById(booking.getUserId()).orElse(null);
-                return QrScanResponse.builder()
-                        .customerId(booking.getUserId())
-                        .loyaltyCardId(loyaltyCard.getId())
-                        .currentStamps(loyaltyCard.getStampCount())
-                        .customerName(user != null ? user.getName() : "Unknown")
-                        .tier(loyaltyCard.getTier())
-                        .build();
-            }
-        } catch (BadRequestException e) {
-            throw e;
-        } catch (Exception e) {
-            throw new BadRequestException("Failed to scan QR code: " + e.getMessage());
-        }
-    }
-
-    /**
-     * Staff add stamp after QR scan
-     */
-    @Transactional
-    public StampResponse addStampAfterScan(String loyaltyCardId) {
-        LoyaltyCard loyaltyCard = loyaltyCardRepository.findById(loyaltyCardId)
-                .orElseThrow(() -> new ResourceNotFoundException("LoyaltyCard", "id", loyaltyCardId));
-
-        String userId = loyaltyCard.getUserId();
-        // Use a special booking ID for manual stamps
-        String manualBookingId = "MANUAL:" + timeProvider.localNow().toEpochSecond(java.time.ZoneOffset.UTC);
-
-        return addStampCore(userId, manualBookingId, "MANUAL_STAFF", true);
-    }
-
-    /**
-     * Deducts stamps when a loyalty reward is redeemed on booking confirmation.
-     */
+    @Deprecated
     @Transactional
     public void redeemRewardStamps(String userId, String bookingId, int stampCountToDeduct) {
-        LoyaltyCard loyaltyCard = loyaltyCardRepository.findByUserId(userId)
-                .orElseThrow(() -> new ResourceNotFoundException("LoyaltyCard", "userId", userId));
-
-        int current = loyaltyCard.getStampCount() != null ? loyaltyCard.getStampCount() : 0;
-        int newCount = Math.max(0, current - stampCountToDeduct);
-        loyaltyCard.setStampCount(newCount);
-
-        // Recalculate tier after deduction
-        String newTier = calculateTier(newCount);
-        loyaltyCard.setTier(newTier);
-
-        loyaltyCardRepository.save(loyaltyCard);
-
-        LoyaltyStamp redemptionStamp = LoyaltyStamp.builder()
-                .cardId(loyaltyCard.getId())
-                .bookingId(bookingId)
-                .earnedAt(timeProvider.localNow())
-                .source(LoyaltyStamp.StampSource.REWARD_REDEMPTION)
-                .amount(-stampCountToDeduct)
-                .build();
-        loyaltyStampRepository.save(redemptionStamp);
+        log.warn("redeemRewardStamps called but feature disabled. Admin must manually manage reward redemption.");
     }
 
     /**
@@ -530,6 +84,7 @@ public class LoyaltyService {
 
     /**
      * Admin loyalty actions (add/remove/reset/extend stamps)
+     * Only way to modify stamps - no auto-stamping, no QR scanning
      */
     @Transactional
     public LoyaltyActionResponse adminLoyaltyAction(LoyaltyActionRequest request) {
@@ -585,6 +140,24 @@ public class LoyaltyService {
                 .loyaltyCard(mapToAdminLoyaltyCardDto(loyaltyCard, user))
                 .message(message)
                 .build();
+    }
+
+    /**
+     * Calculate tier based on stamp count
+     */
+    private String calculateTier(int stampCount) {
+        LoyaltyTiersDto tiers = getLoyaltyTiers();
+        if (tiers.getTiers() != null) {
+            for (LoyaltyTierDto tier : tiers.getTiers()) {
+                if (stampCount >= tier.getMinStamps() && (tier.getMaxStamps() == null || stampCount <= tier.getMaxStamps())) {
+                    return tier.getName();
+                }
+            }
+        }
+        // Default fallback
+        if (stampCount >= 8) return "GOLD";
+        if (stampCount >= 4) return "SILVER";
+        return "BRONZE";
     }
 
     /**
@@ -657,33 +230,6 @@ public class LoyaltyService {
         loyaltyCardRepository.saveAll(allCards);
 
         return tiersDto;
-    }
-
-    private LoyaltyCardDto mapToLoyaltyCardDto(LoyaltyCard card) {
-        LoyaltyCardDto.LoyaltyCardDtoBuilder builder = LoyaltyCardDto.builder()
-                .id(card.getId())
-                .userId(card.getUserId())
-                .stampCount(card.getStampCount())
-                .qrCode(card.getQrCode())
-                .lastStampAt(card.getLastStampAt())
-                .expiresAt(card.getExpiresAt());
-
-        // Add tier and reward info
-        int stampCount = card.getStampCount() != null ? card.getStampCount() : 0;
-        addRewardInfo(builder, stampCount);
-
-        return builder.build();
-    }
-
-    private LoyaltyStampDto mapToLoyaltyStampDto(LoyaltyStamp stamp) {
-        return LoyaltyStampDto.builder()
-                .id(stamp.getId())
-                .cardId(stamp.getCardId())
-                .bookingId(stamp.getBookingId())
-                .earnedAt(stamp.getEarnedAt())
-                .source(stamp.getSource().name())
-                .amount(stamp.getAmount())
-                .build();
     }
 
     private AdminLoyaltyCardDto mapToAdminLoyaltyCardDto(LoyaltyCard card) {
