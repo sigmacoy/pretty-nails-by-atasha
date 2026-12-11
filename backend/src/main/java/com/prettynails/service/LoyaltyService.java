@@ -58,10 +58,11 @@ public class LoyaltyService {
     /**
      * Core stamp-adding logic shared by all stamp methods.
      * Handles: duplicate check, card get-or-create, increment, timestamps, stamp record creation.
+     * Centralizes all five stamp sources: SERVICE, AMOUNT, QR_SCAN, QR_SCAN_STAFF, MANUAL_STAFF.
      *
      * @param userId the user ID
      * @param bookingId the booking ID
-     * @param source the stamp source (e.g., "SERVICE", "QR_SCAN", "QR_SCAN_STAFF")
+     * @param source the logical stamp source (e.g., "SERVICE", "QR_SCAN", "QR_SCAN_STAFF", "MANUAL_STAFF")
      * @param includeRewardThreshold whether to include reward threshold in response
      * @return StampResponse with success, stampCount, and optionally requiredStamps
      */
@@ -88,12 +89,14 @@ public class LoyaltyService {
                     return loyaltyCardRepository.save(newCard);
                 });
 
-        // Determine stamp count: > 1000 PHP (> 100000 centavos) earns 2 stamps, otherwise 1 stamp
+        // Determine stamp count and effective source: > 1000 PHP (> 100000 centavos) earns 2 stamps with AMOUNT source, otherwise 1 stamp with SERVICE source
         int stampsToAdd = 1;
+        LoyaltyStamp.StampSource effectiveSource = LoyaltyStamp.StampSource.SERVICE;
         if (bookingId != null && !bookingId.startsWith("MANUAL:")) {
             var bookingOpt = bookingRepository.findById(bookingId);
             if (bookingOpt.isPresent() && bookingOpt.get().getTotalPrice() != null && bookingOpt.get().getTotalPrice() > 100000) {
                 stampsToAdd = 2;
+                effectiveSource = LoyaltyStamp.StampSource.AMOUNT;
             }
         }
 
@@ -110,12 +113,15 @@ public class LoyaltyService {
 
         loyaltyCardRepository.save(loyaltyCard);
 
-        // Create stamp record
+        // Create stamp record with effective source (maps logical sources to valid enum values)
+        // Logical sources: SERVICE, QR_SCAN, QR_SCAN_STAFF, MANUAL_STAFF → SERVICE enum
+        // AMOUNT (booking > ₱1000) → AMOUNT enum
+        // bookingId kept as original for referential integrity
         LoyaltyStamp stamp = LoyaltyStamp.builder()
                 .cardId(loyaltyCard.getId())
                 .bookingId(bookingId)
                 .earnedAt(now)
-                .source(LoyaltyStamp.StampSource.valueOf(source))
+                .source(effectiveSource)
                 .amount(stampsToAdd)
                 .build();
         loyaltyStampRepository.save(stamp);
@@ -348,7 +354,8 @@ public class LoyaltyService {
                         .build();
             }
 
-            return addStampCore(userId, bookingId, parsed.stampType(), false);
+            // Delegate to core stamp engine - logical source QR_SCAN maps to SERVICE/AMOUNT based on amount
+            return addStampCore(userId, bookingId, "QR_SCAN", false);
         } catch (BadRequestException e) {
             return StampResponse.builder()
                     .success(false)
@@ -403,8 +410,8 @@ public class LoyaltyService {
             }
 
             String userId = booking.getUserId();
-            // Staff source includes "_STAFF" suffix
-            return addStampCore(userId, bookingId, parsed.stampType() + "_STAFF", true);
+            // Delegate to core stamp engine - logical source QR_SCAN_STAFF maps to SERVICE/AMOUNT based on amount
+            return addStampCore(userId, bookingId, "QR_SCAN_STAFF", true);
         } catch (BadRequestException e) {
             return StampResponse.builder()
                     .success(false)
@@ -484,22 +491,42 @@ public class LoyaltyService {
                 .orElseThrow(() -> new ResourceNotFoundException("LoyaltyCard", "id", loyaltyCardId));
 
         String userId = loyaltyCard.getUserId();
-        // Use a special booking ID for manual stamps
-        String manualBookingId = "MANUAL:" + timeProvider.localNow().toEpochSecond(java.time.ZoneOffset.UTC);
+        // Use a unique booking ID for manual stamps (UUID to prevent collision)
+        String manualBookingId = "MANUAL:" + java.util.UUID.randomUUID();
 
+        // Delegate to core stamp engine - logical source MANUAL_STAFF maps to SERVICE (manual stamps are always 1)
         return addStampCore(userId, manualBookingId, "MANUAL_STAFF", true);
     }
 
     /**
      * Deducts stamps when a loyalty reward is redeemed on booking confirmation.
+     * Executes during booking CONFIRM, not completion.
+     * Deducts exactly rewardThreshold (default 9).
+     * Prevents negative stamp counts.
+     * Creates a negative LoyaltyStamp record with source REWARD_REDEMPTION.
+     * Recalculates tier and preserves zero-downpayment behavior.
+     * Prevents duplicate redemption for the same booking.
+     *
+     * @param userId the user ID
+     * @param bookingId the booking ID
+     * @param stampCountToDeduct deprecated - reward threshold is now obtained internally via getRewardThreshold()
      */
     @Transactional
     public void redeemRewardStamps(String userId, String bookingId, int stampCountToDeduct) {
         LoyaltyCard loyaltyCard = loyaltyCardRepository.findByUserId(userId)
                 .orElseThrow(() -> new ResourceNotFoundException("LoyaltyCard", "userId", userId));
 
+        // Check for duplicate redemption on this booking (using existing repository methods)
+        List<LoyaltyStamp> existingStamps = loyaltyStampRepository.findByCardId(loyaltyCard.getId());
+        boolean alreadyRedeemed = existingStamps.stream()
+                .anyMatch(s -> bookingId.equals(s.getBookingId()) && s.getSource() == LoyaltyStamp.StampSource.REWARD_REDEMPTION);
+        if (alreadyRedeemed) {
+            return; // Already redeemed for this booking, idempotent
+        }
+
+        int rewardThreshold = getRewardThreshold();
         int current = loyaltyCard.getStampCount() != null ? loyaltyCard.getStampCount() : 0;
-        int newCount = Math.max(0, current - stampCountToDeduct);
+        int newCount = Math.max(0, current - rewardThreshold);
         loyaltyCard.setStampCount(newCount);
 
         // Recalculate tier after deduction
@@ -513,7 +540,7 @@ public class LoyaltyService {
                 .bookingId(bookingId)
                 .earnedAt(timeProvider.localNow())
                 .source(LoyaltyStamp.StampSource.REWARD_REDEMPTION)
-                .amount(-stampCountToDeduct)
+                .amount(-rewardThreshold)
                 .build();
         loyaltyStampRepository.save(redemptionStamp);
     }
@@ -530,6 +557,9 @@ public class LoyaltyService {
 
     /**
      * Admin loyalty actions (add/remove/reset/extend stamps)
+     * Consolidates ADD_STAMP, REMOVE_STAMP, RESET, and EXTEND.
+     * Preserves each action's existing expiry logic.
+     * Recalculates tier and returns the updated card and message.
      */
     @Transactional
     public LoyaltyActionResponse adminLoyaltyAction(LoyaltyActionRequest request) {
@@ -629,6 +659,9 @@ public class LoyaltyService {
 
     /**
      * Update loyalty tiers configuration
+     * Preserves Bronze/Silver/Gold configuration updates, including thresholds, rewards, and colors.
+     * Serializes configuration to JSON and saves it in the settings table.
+     * Recalculates all existing loyalty cards and batch-saves the results.
      */
     @Transactional
     public LoyaltyTiersDto updateLoyaltyTiers(LoyaltyTiersRequest request) {

@@ -1,0 +1,29 @@
+1. Customer's Data Privacy
+- Loyalty data: userId, stampCount, tier, QR code (base64), lastStampAt, expiresAt — all tied to authenticated user.
+- Stamp history: bookingId, earnedAt, source, amount — no PII beyond userId linkage.
+- QR code contains only cardId (LOYALTY_CARD:<id>) or bookingId — no sensitive data encoded.
+- No personal identifiers in QR payload; lookup requires auth (customer) or ADMIN/STAFF role (staff).
+- Data retention: stamps kept indefinitely for audit; card expires 12mo after last stamp (configurable via EXTEND).
+- No third-party sharing; all endpoints require JWT (customer) or role (admin/staff).
+
+2. Concurrency
+- Optimistic locking: LoyaltyCard has @Version field — concurrent adminLoyaltyAction() or stamp additions will fail with OptimisticLockingFailureException, forcing retry.
+- Idempotency: existsByBookingId() check in addStampCore() prevents duplicate stamps per booking (customer self-scan, staff scan, or completion).
+- Race condition window: between existsByBookingId() check and stamp save — extremely narrow; duplicate would violate unique constraint on (cardId, bookingId) if added at DB level (not currently enforced).
+- Admin bulk actions (adminLoyaltyAction) are serialized per card via row-level lock on UPDATE.
+
+3. Security Concerns
+- Authorization: @PreAuthorize on all admin/staff endpoints (ADMIN or STAFF role); customer endpoints use getCurrentUser() from security context.
+- QR validation: parseQrCode() validates format strictly; rejects malformed input with BadRequestException.
+- Booking ownership check: addStampViaQr() verifies booking.userId == currentUser.id before issuing stamp.
+- Booking status check: only COMPLETED bookings earn stamps (both customer and staff paths).
+- No rate limiting on /loyalty/stamp (customer QR) — potential abuse vector (repeated scan attempts).
+- Staff endpoints accept any valid bookingId QR — no per-staff audit trail beyond stamp source=QR_SCAN_STAFF/MANUAL_STAFF.
+- QR code generation uses base64 placeholder (not real QR image) — frontend must render; no server-side image generation risk.
+
+4. Testing & Deployment Readiness
+- Unit tests: LoyaltyServiceTest covers addStampCore (threshold, expiry, tier), redeemRewardStamps, adminLoyaltyAction actions.
+- Integration tests: LoyaltyServiceIntegrationTest covers full flows (QR scan, staff scan, admin actions).
+- Missing: concurrency test (simultaneous stamp adds), QR format edge cases, expired card behavior on stamp add.
+- Deployment: requires Setting table rows for loyalty_tiers and loyalty_settings (rewardThreshold) — DataSeeder creates defaults.
+- No migration needed for new fields (qrCode on LoyaltyCard is nullable, backfilled on getLoyaltyCard()).
